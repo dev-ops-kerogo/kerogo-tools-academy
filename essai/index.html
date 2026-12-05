@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 1';
+var KTA_VERSION = 'hébergée 06/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1024,28 +1024,20 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
 .repere-etape{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
 
 /* 06/12 · 1 (27e message de Katia) */
-/* Bandeau du prochain webinaire, tout en haut : couleurs de la carte webinaire (classe affiche-webinaire), texte qui défile lentement */
-#bandeau-webinaire{display:flex;flex-direction:row;align-items:center;gap:14px;padding:8px max(16px,calc((100vw - 1240px) / 2 + 32px));border-radius:0;min-height:56px;z-index:6}
-#bandeau-webinaire[hidden]{display:none}
-body.large #bandeau-webinaire{padding-left:clamp(32px,4vw,72px);padding-right:clamp(32px,4vw,72px)}
-@media (max-width:720px){body.large #bandeau-webinaire{padding:8px 16px}}
-#bandeau-webinaire::after{display:none}
-#bandeau-webinaire .bw-date{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.14);line-height:1.1;text-align:center}
-#bandeau-webinaire .bw-jour{font-weight:800;font-size:15px}#bandeau-webinaire .bw-heure{font-size:12px;font-weight:700;color:var(--citron,#BBE756)}
-#bandeau-webinaire .bw-fenetre{flex:1 1 auto;min-width:0;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-#bandeau-webinaire .bw-piste{display:flex;width:max-content;animation:bw-defile var(--duree,40s) linear infinite}
-#bandeau-webinaire:hover .bw-piste,#bandeau-webinaire:focus-within .bw-piste{animation-play-state:paused}
-#bandeau-webinaire .bw-texte{white-space:nowrap;padding-right:64px;font-size:15px;line-height:1.4}
-#bandeau-webinaire .bw-texte .surtitre{font-size:13px;margin-right:6px}#bandeau-webinaire .bw-texte strong{font-weight:800}
-@keyframes bw-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){#bandeau-webinaire .bw-piste{animation:none}#bandeau-webinaire .bw-texte+.bw-texte{display:none}#bandeau-webinaire .bw-texte{overflow:hidden;text-overflow:ellipsis;max-width:100%}#bandeau-webinaire .bw-piste{width:auto}}
-#bandeau-webinaire .bw-actions{flex:0 0 auto;display:flex;align-items:center;gap:12px}
-#bandeau-webinaire .bw-actions .btn{min-height:38px;padding:0 16px;font-size:14px}
-#bandeau-webinaire .bw-actions .webi-inscrit+.doux{display:none}
-#bandeau-webinaire .bw-actions .doux{color:#fff;font-weight:700;font-size:14px!important;white-space:nowrap}
-#bandeau-webinaire .bw-actions .webi-inscrit{font-weight:800;font-size:14px}
-#bandeau-webinaire .bw-programme{border:0;background:none;padding:0;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
-@media (max-width:720px){#bandeau-webinaire{gap:10px;padding:8px 12px}#bandeau-webinaire .bw-programme{display:none}#bandeau-webinaire .bw-date{min-width:54px;padding:4px 8px}#bandeau-webinaire .bw-texte{font-size:14px}}
+/* 06/12 · 2 (28e message de Katia) : le bandeau du haut porte le Boost d’XP (couleurs du bandeau Boost), texte qui défile lentement */
+#bandeau-haut{display:flex;flex-direction:row;align-items:center;gap:14px;padding:8px max(16px,calc((100vw - 1240px) / 2 + 32px));min-height:52px;position:relative;z-index:6;background:linear-gradient(100deg,#433FC1,#1D63A8);color:#fff}
+#bandeau-haut[hidden]{display:none}
+body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(32px,4vw,72px)}
+@media (max-width:720px){body.large #bandeau-haut,#bandeau-haut{gap:10px;padding:8px 12px}}
+#bandeau-haut .bh-eclair{flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px}
+#bandeau-haut .bh-fenetre{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+#bandeau-haut .bh-piste{display:flex;width:max-content;animation:bh-defile var(--duree,40s) linear infinite}
+#bandeau-haut:hover .bh-piste{animation-play-state:paused}
+#bandeau-haut .bh-texte{white-space:nowrap;padding-right:96px;font-size:15px;line-height:1.4;color:#fff}
+#bandeau-haut .bh-texte strong{font-weight:800}
+@keyframes bh-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#bandeau-haut .bh-fenetre{-webkit-mask-image:none;mask-image:none}#bandeau-haut .bh-piste{animation:none;width:auto}#bandeau-haut .bh-texte+.bh-texte{display:none}#bandeau-haut .bh-texte{white-space:normal;padding-right:0}}
+@media (max-width:720px){#bandeau-haut .bh-texte{font-size:14px}}
 /* Menu rangé par thème, une icône par entrée, page en cours mise en évidence, Admin à part */
 .nav .nav-groupe{margin:14px 16px 2px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
 .nav .nav-groupe[hidden]{display:none}
@@ -1078,7 +1070,7 @@ body.large #bandeau-webinaire{padding-left:clamp(32px,4vw,72px);padding-right:cl
 </style>
 </head>
 <body>
-<div class="bandeau-webi affiche-webinaire" id="bandeau-webinaire" role="region" aria-label="Prochain webinaire" hidden></div>
+<div class="bandeau-haut" id="bandeau-haut" role="region" aria-label="Boost d’XP en cours" hidden></div>
 <div class="page">
   <header class="entete">
     <div class="marque">
@@ -2095,7 +2087,7 @@ function majEntete() {
   const mpn = document.getElementById('mp-nom'); if (mpn) mpn.textContent = nomComplet(ETAT.joueur) || ETAT.joueur.prenom || '';
   const mpm = document.getElementById('mp-mail'); if (mpm) mpm.textContent = ETAT.joueur.email || '';
   const sd = document.getElementById('se-deconnecter'); if (sd) sd.hidden = typeof window.ktaDeconnecter !== 'function';
-  majBandeauWebinaire();
+  majBandeauBoost();
   const xp = document.getElementById('salut-xp');
   if (xp) xp.textContent = nbr(ETAT.joueur.xp) + ' XP';
 }
@@ -2336,7 +2328,6 @@ function rendreAccueil(ancre) {
       <span class="pastille-badge" id="salut-xp" title="Tes XP (points d’expérience) mesurent ta progression dans l’AcademIA">${nbr(j.xp)} XP</span>
     </section>
     ${d ? carteDebut(p) + carteEtape0() : ''}
-    ${bandeauBoost()}
     ${d ? '' : carteProchaineTel(p)}
     <div id="carte-webinaire">${carteWebinaire()}</div>
     ${carteRecertification()}
@@ -2414,7 +2405,9 @@ function accueilV3(j, n, p, d) {
   /* 05/12 · 1 (25e message de Katia) : bannière et « Deviens un as de l’IA » en un seul bloc ; sous la prochaine mission, une ligne avec
      le carrousel (classement des sites, quiz du mois, défi de la semaine) et la carte Kerogoat, fixe.
      06/12 · 1 (27e message) : la bannière en premier (avant « Bonjour »), sur ordinateur comme sur téléphone ; le prochain webinaire passe
-     dans le bandeau du haut de page ; à sa place, la compétence de la semaine pour le pôle de la personne */
+     dans le bandeau du haut de page ; à sa place, la compétence de la semaine pour le pôle de la personne.
+     06/12 · 2 (28e message) : le Boost d’XP passe dans le bandeau du haut ; le prochain webinaire revient en carte sous « Bonjour »,
+     à la place du Boost (rien sans webinaire à venir) ; plus de « Focus compétence » dans les nouveautés (la compétence de la semaine est au-dessus) */
   const goat = carteKerogoat('accueil');
   return `<div class="pile accueil-v3${d ? ' accueil-debut' : ''}">
     ${banniereAccueil()}
@@ -2424,11 +2417,11 @@ function accueilV3(j, n, p, d) {
       <span class="pastille-badge" id="salut-xp" title="Tes XP (points d’expérience) mesurent ta progression dans l’AcademIA">${nbr(j.xp)} XP</span>
     </section>
     ${d ? carteDebut(p) + carteEtape0() : ''}
-    ${bandeauBoost()}
+    <div id="carte-webinaire">${carteWebinaire(true)}</div>
     ${blocProchaine(n, p, d)}
     <div class="ligne-goat${goat ? '' : ' seul'}" id="ligne-goat">${carrouselAccueil()}${goat}</div>
     <div id="competence-semaine">${carteCompetenceSemaine()}</div>
-    ${rendreNouveautes()}
+    ${rendreNouveautes(true)}
     ${carteRecertification()}
     ${d ? '' : carteEtape0()}
     ${carteDocuments()}
@@ -2676,10 +2669,11 @@ function carteClassementMini() {
     ${graphBarres(lignes.slice(0, 3).map((x, i) => ({ label: (i + 1) + '. ' + x.site, valeur: x.xp, max: max, couleur: i === 0 ? 'var(--soleil)' : '' })), ' XP')}</section>`;
 }
 
-function rendreNouveautes() {
-  if (!ETAT.aLaUne || !ETAT.aLaUne.length) return '';
-  return `<section class="carte entre" style="display:flex;flex-direction:column;gap:16px"><h2 class="titre" style="font-size:24px">Les nouveautés</h2>
-    <div class="regles">${ETAT.aLaUne.slice(0, 3).map((a) => `<article class="regle"><p class="surtitre">${esc(a.type || 'Nouveau')}</p>
+function rendreNouveautes(sansFocus) {
+  const L = (ETAT.aLaUne || []).filter((a) => !(sansFocus && a.type === 'Focus compétence'));   /* 06/12 · 2 : l’accueil V3 a déjà la compétence de la semaine */
+  if (!L.length) return '';
+  return `<section class="carte entre" style="display:flex;flex-direction:column;gap:16px" id="nouveautes-accueil"><h2 class="titre" style="font-size:24px">Les nouveautés</h2>
+    <div class="regles">${L.slice(0, 3).map((a) => `<article class="regle"><p class="surtitre">${esc(a.type || 'Nouveau')}</p>
       <p class="titre" style="font-size:18px">${esc(a.titre)}</p>${a.lien ? `<a href="${esc(a.lien)}" target="_blank" rel="noopener" style="font-weight:700">Ouvrir</a>` : ''}</article>`).join('')}</div></section>`;
 }
 
@@ -2874,15 +2868,24 @@ function majBoutonRetourBeta() {
     envoyer.disabled = false;
   };
 }
-/* Boost d'XP en cours (points 18 et 19 du 25 novembre 2026) : bandeau de l'accueil */
+/* Boost d'XP en cours (points 18 et 19 du 25 novembre 2026).
+   06/12 · 2 (28e message de Katia) : bandeau tout en haut de toutes les pages, au-dessus de l’en-tête, avec ses couleurs et son texte ;
+   il défile lentement, sauf si l’appareil demande moins d’animations ; sans boost en cours, pas de bandeau */
 const finBoost = (b) => { const d = new Date(new Date(b.fin).getTime() - 3600000); return d.toLocaleDateString('fr-FR', { weekday: 'long' }) + ' soir'; };
-function bandeauBoost() {
-  const b = ETAT.boost;
-  if (!fonction('boosts') || !b || !b.mult || new Date(b.fin) < new Date()) return '';
-  const xm = (ETAT.xpParMission || 50), mult = String(b.mult).replace('.', ',');
-  return `<section class="bandeau-boost entre" id="bandeau-boost"><span class="boost-eclair" aria-hidden="true">⚡</span>
-    <div><p class="titre" style="font-size:22px">Boost d’XP ×${mult}${b.site ? ' pour ton site' : ''}</p>
-    <p>Jusqu’à ${esc(finBoost(b))} : chaque mission validée rapporte ${nbr(Math.round(xm * b.mult))} XP au lieu de ${nbr(xm)}.${b.site ? ' Ton site a relevé le défi d’équipe du mois.' : ''}</p></div></section>`;
+function boostEnCours() { const b = ETAT && ETAT.boost; return fonction('boosts') && b && b.mult && new Date(b.fin) >= new Date() ? b : null; }
+function texteBoost(b) {
+  const xm = 50, mult = String(b.mult).replace('.', ',');
+  return { titre: 'Boost d’XP ×' + mult + (b.site ? ' pour ton site' : ''),
+    phrase: 'Jusqu’à ' + finBoost(b) + ' : chaque mission validée rapporte ' + nbr(Math.round(xm * b.mult)) + ' XP au lieu de ' + nbr(xm) + '.' + (b.site ? ' Ton site a relevé le défi d’équipe du mois.' : '') };
+}
+function majBandeauBoost() {
+  const z = document.getElementById('bandeau-haut'); if (!z) return;
+  const b = ETAT ? boostEnCours() : null;
+  if (!b) { z.hidden = true; if (z.innerHTML) { z.innerHTML = ''; z.dataset.cle = ''; } return; }
+  const t = texteBoost(b), texte = `<strong>${esc(t.titre)}</strong> · ${esc(t.phrase)}`;
+  const html = `<span class="bh-eclair" aria-hidden="true">⚡</span><p class="bh-fenetre" style="margin:0"><span class="sr-only">${esc(t.titre + ' · ' + t.phrase)}</span><span class="bh-piste" aria-hidden="true"><span class="bh-texte">${texte}</span><span class="bh-texte">${texte}</span></span></p>`;
+  if (z.dataset.cle !== html) { z.innerHTML = html; z.dataset.cle = html; z.style.setProperty('--duree', Math.max(24, Math.round((t.titre + t.phrase).length * 0.3)) + 's'); }
+  z.hidden = false;
 }
 /* Défi d'équipe du mois (point 19) : résultats par site seulement, jamais de nom */
 function blocDefiEquipe() {
@@ -5867,12 +5870,13 @@ function blocWebinaire(w, complet) {
 }
 const SANS_WEBINAIRE = 'Aucun webinaire prévu pour le moment. On te prévient dans <span style="white-space:nowrap">#kerogo-tools</span> dès qu’un nouveau est programmé.';   /* HTML : le nom du canal ne se coupe pas au tiret */
 /* Accueil : le prochain webinaire en haut, comme une affiche (retours du 22 novembre 2026) */
-function carteWebinaire() {
+function carteWebinaire(rienSiVide) {
   const l = listeWebinaires();
   // Pas encore de données (ou chargement raté) : l'affiche relance elle-même le chargement
   // (une seule demande à la fois ; une réponse incomplète ne redessine pas l'affiche, donc pas de boucle)
   if (!l) setTimeout(() => { chargerDonnees('webinaires', 'getWebinaires').then(() => { if (listeWebinaires()) majCarteWebinaire(); }).catch(() => {}); }, 0);
   if (!l) return '<section class="carte affiche-webinaire affiche-chargement" aria-busy="true"><span class="os" style="width:96px;height:96px;border-radius:22px"></span><span class="os" style="flex:1;height:72px"></span></section>';
+  if (!l.length && rienSiVide) return '';   /* 06/12 · 2 : accueil V3, pas de carte sans webinaire à venir */
   if (!l.length) return `<section class="carte entre affiche-webinaire affiche-vide"><div class="affiche-texte"><p class="surtitre">Webinaires</p><p class="doux">${SANS_WEBINAIRE}</p></div></section>`;
   const w = l[0], d = new Date(w.debut), jours = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 86400000);
   const quand = jours <= 0 ? 'aujourd’hui' : jours === 1 ? 'demain' : 'dans ' + jours + ' jours';
@@ -5884,27 +5888,7 @@ function carteWebinaire() {
       <div class="boutons" style="gap:12px">${boutonWebinaire(w, debutant())}<button type="button" class="lien-fort" data-aller="webinaires" style="border:0;background:none;padding:0;font-weight:700;text-decoration:underline">Tout le programme</button></div></div>
   </section>`;
 }
-function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(); majBandeauWebinaire(); }
-/* Bandeau du prochain webinaire, tout en haut de toutes les pages, au-dessus de l’en-tête (06/12 · 1, 27e message de Katia) :
-   couleurs et bouton de la carte webinaire (date, titre, « Je m’inscris ») ; le texte défile lentement, sauf si l’appareil demande
-   moins d’animations ; pas de webinaire à venir : pas de bandeau. Un clic sur le texte ouvre la page Webinaires. */
-let BANDEAU_WEBI_DEMANDE = false;
-function majBandeauWebinaire() {
-  const b = document.getElementById('bandeau-webinaire'); if (!b) return;
-  const l = ETAT ? listeWebinaires() : [];
-  if (!l) { if (!BANDEAU_WEBI_DEMANDE) { BANDEAU_WEBI_DEMANDE = true; setTimeout(() => chargerDonnees('webinaires', 'getWebinaires').then(() => { if (listeWebinaires()) majCarteWebinaire(); }).catch(() => {}), 0); } }
-  const w = l && l[0];
-  if (!w) { b.hidden = true; if (b.innerHTML) { b.innerHTML = ''; b.dataset.cle = ''; } return; }
-  const d = new Date(w.debut), jours = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 86400000);
-  const quand = jours <= 0 ? 'aujourd’hui' : jours === 1 ? 'demain' : 'dans ' + jours + ' jours';
-  const brut = 'Prochain webinaire · ' + quand + ' : ' + w.titre + ' · ' + dateWebinaire(w).jour + ', ' + heureFr(d) + ' · ' + nbr(w.duree) + ' min en direct' + (w.inscrits ? ' · ' + nbr(w.inscrits) + ' ' + accord(w.inscrits, 'inscrit', 'inscrits') : '') + ' · +30 XP';
-  const texte = `<span class="surtitre">Prochain webinaire · ${quand}</span><strong>${esc(w.titre)}</strong> · ${esc(dateWebinaire(w).jour)}, ${esc(heureFr(d))} · ${nbr(w.duree)} min en direct${w.inscrits ? ' · ' + nbr(w.inscrits) + ' ' + accord(w.inscrits, 'inscrit', 'inscrits') : ''} · +30 XP`;
-  const html = `<div class="bw-date" aria-hidden="true"><span class="bw-jour">${esc(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace(/^1 /, '1er '))}</span><span class="bw-heure">${esc(heureFr(d))}</span></div>
-    <button type="button" class="bw-fenetre" data-aller="webinaires" aria-label="${esc(brut)}. Voir le programme des webinaires" style="border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left"><span class="bw-piste" aria-hidden="true"><span class="bw-texte">${texte}</span><span class="bw-texte">${texte}</span></span></button>
-    <div class="bw-actions">${boutonWebinaire(w).replace('Déjà commencé : les inscriptions sont closes.', 'En cours · inscriptions closes')}<button type="button" class="bw-programme" data-aller="webinaires">Tout le programme</button></div>`;
-  if (b.dataset.cle !== html) { b.innerHTML = html; b.dataset.cle = html; b.style.setProperty('--duree', Math.max(24, Math.round(brut.length * 0.3)) + 's'); }
-  b.hidden = false;
-}
+function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(!!document.querySelector('.accueil-v3')); }
 async function rendreWebinaires(enAvant) {
   arreterMinuteur();
   navActive('webinaires');
