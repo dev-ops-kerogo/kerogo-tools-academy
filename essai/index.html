@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 05/12 · 1';
+var KTA_VERSION = 'hébergée 06/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -219,7 +219,7 @@ p{margin:0}
 [data-theme].clair-v2.piste-vif #vue .affiche-vide,[data-theme].clair-v2.piste-vif #vue .affiche-chargement{--icone:var(--i-video);--rubrique:var(--acc-bleu)}
 [data-theme].clair-v2.piste-vif #vue #nouveautes,[data-theme].clair-v2.piste-vif #vue .nouveautes,[data-theme].clair-v2.piste-vif #vue #bandeau-revoir{--icone:var(--i-annonce);--rubrique:var(--acc-rose)}
 [data-theme].clair-v2.piste-vif #vue #a-retenir-outils{--icone:var(--i-grille);--rubrique:var(--acc-bleu)}
-[data-theme].clair-v2.piste-vif #vue #permanence,[data-theme].clair-v2.piste-vif #vue #permanence-admin{--icone:var(--i-calendrier);--rubrique:var(--acc-violet)}
+[data-theme].clair-v2.piste-vif #vue #presences-admin{--icone:var(--i-calendrier);--rubrique:var(--acc-violet)}
 [data-theme].clair-v2.piste-vif #vue #fonctions,[data-theme].clair-v2.piste-vif #vue #variantes-admin{--icone:var(--i-reglages);--rubrique:var(--acc-violet)}
 [data-theme].clair-v2.piste-vif #vue #chercher-personne{--icone:var(--i-personne);--rubrique:var(--acc-violet)}
 [data-theme="jour"].clair-v2.piste-vif .pastille-badge{background-color:#F6C832;background-image:linear-gradient(100deg,#FFD95A,#F2B705);border:1.5px solid #8A5A00;color:#15142F;box-shadow:0 8px 18px -10px rgba(168,111,0,.7)}
@@ -568,7 +568,7 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px}
 .cas-consigne{line-height:1.55;font-size:15px}
 .squelette-lignes{display:flex;flex-direction:column;gap:10px}.squelette-lignes span{display:block;height:64px;border-radius:16px;background:linear-gradient(90deg,var(--surface),var(--piste),var(--surface));background-size:200% 100%;animation:reflet-squelette 1.2s linear infinite}
 @keyframes reflet-squelette{from{background-position:200% 0}to{background-position:-200% 0}}
-.carte-defi{border:2px solid var(--or)}.permanence{border:2px solid var(--citron)}
+.carte-defi{border:2px solid var(--or)}
 .consigne-metier{line-height:1.55;padding:10px 14px;border-radius:14px;background:var(--surface)}.ta-mission{color:var(--citron);font-weight:800}
 .choix-metier button{min-height:48px}
 .ch-annexes{display:flex;flex-direction:column;gap:10px;margin-top:18px}.ch-annexe{border:1px solid var(--ligne);border-radius:18px;background:var(--surface)}
@@ -713,7 +713,7 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px}
 @media (min-width:1024px){.bloc-prochaine{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:10px;align-items:end}.bloc-prochaine .progression-ligne{grid-column:1 / -1}.bloc-prochaine .boutons{margin-top:0;justify-content:flex-end}}
 @media (max-width:1023px){.accueil-haut{grid-template-columns:minmax(0,1fr)}}
 /* Téléphone (01/12 · 3) : la mission juste sous « Bonjour », avant le boost et la bannière */
-@media (max-width:720px){.accueil-v3:not(.accueil-debut)>.salut{order:-2}.accueil-v3:not(.accueil-debut)>.bloc-prochaine{order:-1}.bloc-prochaine .btn{flex:1 1 100%;justify-content:center}}
+@media (max-width:720px){.accueil-v3:not(.accueil-debut)>.banniere-v4{order:-3}.accueil-v3:not(.accueil-debut)>.salut{order:-2}.accueil-v3:not(.accueil-debut)>.bloc-prochaine{order:-1}.bloc-prochaine .btn{flex:1 1 100%;justify-content:center}}
 /* Pleine largeur (01/12 · 3, avec l'interrupteur « accueilV3 ») : toute la largeur des écrans de 1440 à 1920 px, marges latérales de 32 à 72 px ;
    les pages de lecture (missions, charte) gardent leur largeur de lecture ; téléphone inchangé */
 body.large .page,body.large .page:has(.cat-v3){max-width:none;padding-left:clamp(32px,4vw,72px);padding-right:clamp(32px,4vw,72px)}
@@ -1022,9 +1022,63 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
 #modale-site [hidden]{display:none !important}
 @media (max-width:480px){.entete .logo-btn{width:24px;flex:0 0 24px;overflow:hidden}.entete .logo{height:32px;width:auto;max-width:none}}   /* téléphone : seul le K du logo, pour que la maison tienne */
 .repere-etape{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+
+/* 06/12 · 1 (27e message de Katia) */
+/* Bandeau du prochain webinaire, tout en haut : couleurs de la carte webinaire (classe affiche-webinaire), texte qui défile lentement */
+#bandeau-webinaire{display:flex;flex-direction:row;align-items:center;gap:14px;padding:8px max(16px,calc((100vw - 1240px) / 2 + 32px));border-radius:0;min-height:56px;z-index:6}
+#bandeau-webinaire[hidden]{display:none}
+body.large #bandeau-webinaire{padding-left:clamp(32px,4vw,72px);padding-right:clamp(32px,4vw,72px)}
+@media (max-width:720px){body.large #bandeau-webinaire{padding:8px 16px}}
+#bandeau-webinaire::after{display:none}
+#bandeau-webinaire .bw-date{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.14);line-height:1.1;text-align:center}
+#bandeau-webinaire .bw-jour{font-weight:800;font-size:15px}#bandeau-webinaire .bw-heure{font-size:12px;font-weight:700;color:var(--citron,#BBE756)}
+#bandeau-webinaire .bw-fenetre{flex:1 1 auto;min-width:0;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+#bandeau-webinaire .bw-piste{display:flex;width:max-content;animation:bw-defile var(--duree,40s) linear infinite}
+#bandeau-webinaire:hover .bw-piste,#bandeau-webinaire:focus-within .bw-piste{animation-play-state:paused}
+#bandeau-webinaire .bw-texte{white-space:nowrap;padding-right:64px;font-size:15px;line-height:1.4}
+#bandeau-webinaire .bw-texte .surtitre{font-size:13px;margin-right:6px}#bandeau-webinaire .bw-texte strong{font-weight:800}
+@keyframes bw-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#bandeau-webinaire .bw-piste{animation:none}#bandeau-webinaire .bw-texte+.bw-texte{display:none}#bandeau-webinaire .bw-texte{overflow:hidden;text-overflow:ellipsis;max-width:100%}#bandeau-webinaire .bw-piste{width:auto}}
+#bandeau-webinaire .bw-actions{flex:0 0 auto;display:flex;align-items:center;gap:12px}
+#bandeau-webinaire .bw-actions .btn{min-height:38px;padding:0 16px;font-size:14px}
+#bandeau-webinaire .bw-actions .webi-inscrit+.doux{display:none}
+#bandeau-webinaire .bw-actions .doux{color:#fff;font-weight:700;font-size:14px!important;white-space:nowrap}
+#bandeau-webinaire .bw-actions .webi-inscrit{font-weight:800;font-size:14px}
+#bandeau-webinaire .bw-programme{border:0;background:none;padding:0;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
+@media (max-width:720px){#bandeau-webinaire{gap:10px;padding:8px 12px}#bandeau-webinaire .bw-programme{display:none}#bandeau-webinaire .bw-date{min-width:54px;padding:4px 8px}#bandeau-webinaire .bw-texte{font-size:14px}}
+/* Menu rangé par thème, une icône par entrée, page en cours mise en évidence, Admin à part */
+.nav .nav-groupe{margin:14px 16px 2px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.nav .nav-groupe[hidden]{display:none}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:15.5px}
+.nav button .nav-icone{flex:0 0 20px;width:20px;height:20px;display:flex;color:var(--doux)}
+.nav button .nav-icone svg{width:20px;height:20px}
+.nav button[aria-current="page"]{box-shadow:inset 4px 0 0 var(--citron,#BBE756)}
+.nav button[aria-current="page"] .nav-icone{color:inherit}
+.nav .nav-admin{margin-top:auto;padding-top:10px;border-top:1px solid var(--ligne)}
+.nav .nav-admin[hidden]{display:none}
+/* Menu du profil (rond avec l'initiale) : Mon profil, Se déconnecter */
+.outils{position:relative}
+.avatar[aria-expanded="true"]{box-shadow:0 0 0 3px var(--citron,#BBE756)}
+.menu-profil{position:absolute;right:0;top:calc(100% + 10px);z-index:45;min-width:240px;max-width:min(320px,calc(100vw - 32px));display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:18px;background:var(--carte);border:1px solid var(--ligne);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.menu-profil[hidden]{display:none}
+.menu-profil .mp-qui{padding:6px 12px 10px;border-bottom:1px solid var(--ligne);margin-bottom:4px}
+.menu-profil .mp-nom{margin:0;font-weight:800}.menu-profil .mp-mail{margin:2px 0 0;font-size:13px;color:var(--doux);overflow-wrap:anywhere}
+.menu-profil button{display:flex;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--texte);cursor:pointer}
+.menu-profil button:hover,.menu-profil button:focus-visible{background:var(--surface)}
+.menu-profil button svg{flex:0 0 20px;color:var(--doux)}
+/* Compétence de la semaine (accueil) */
+.carte-competence{display:flex;flex-direction:column;gap:10px}
+.carte-competence .cc-nouveau{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--citron,#BBE756);color:#15142F;font-size:13px;font-weight:800;vertical-align:4px}
+[data-theme="jour"] .carte-competence .cc-nouveau{background:#557516;color:#fff}
+/* Présences à la main (Admin) */
+.presences-webi{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--ligne)}
+.presences-ligne{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.presences-ligne .nom{flex:1 1 200px;font-weight:700}
+.presences-ligne input{flex:1 1 240px;min-height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--ligne-forte);background:var(--surface);color:var(--texte);font:inherit;font-size:15px}
 </style>
 </head>
 <body>
+<div class="bandeau-webi affiche-webinaire" id="bandeau-webinaire" role="region" aria-label="Prochain webinaire" hidden></div>
 <div class="page">
   <header class="entete">
     <div class="marque">
@@ -1041,26 +1095,37 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
       <button type="button" class="aide" id="bouton-aide" data-aller="guide" aria-label="Comment ça marche">?</button>
       <button type="button" class="aide bouton-theme" id="bouton-theme" data-theme-choix="jour" aria-label="Passer en mode clair"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button type="button" class="bouton-admin" id="bouton-admin" data-aller="admin" aria-label="Espace admin" title="Espace admin" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg><span>Admin</span></button>
-      <button type="button" class="avatar" id="avatar" data-aller="profil" aria-label="Mon profil" title="Mon profil">·</button>
+      <button type="button" class="avatar" id="avatar" aria-haspopup="true" aria-expanded="false" aria-controls="menu-profil" aria-label="Mon compte" title="Mon compte">·</button>
+      <div class="menu-profil" id="menu-profil" hidden><div class="mp-qui"><p class="mp-nom" id="mp-nom"></p><p class="mp-mail" id="mp-mail"></p></div>
+        <button type="button" data-aller="profil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon profil</button>
+        <button type="button" id="se-deconnecter" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5"/><path d="M15 12H4"/></svg>Se déconnecter</button></div>
     </div>
   </header>
   <div class="volet-fond" id="volet-fond" hidden></div>
   <nav class="nav" id="volet" aria-label="Navigation principale">
     <p class="volet-titre">Kerogo Tools AcademIA</p>
-    <button type="button" data-aller="accueil" aria-current="page" hidden>Accueil</button>
-    <button type="button" data-aller="progression">Ma progression</button>
-    <button type="button" data-aller="pratique" id="nav-pratique" hidden>Pratique</button>
-    <button type="button" data-aller="atelier" id="nav-atelier" hidden>Atelier de pratique</button>
-    <button type="button" data-aller="catalogue">Catalogue Kerogo Tools</button>
-    <button type="button" data-aller="webinaires">Webinaires</button>
-    <button type="button" data-aller="classement">Classement</button>
-    <button type="button" data-aller="charte">Charte et lexique</button>
-    <button type="button" data-aller="equipe" id="nav-equipe" hidden>Mon équipe</button>
+    <button type="button" data-aller="accueil" aria-current="page"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v10h4.5v-6h3v6H18V10"/></svg></span>Accueil</button>
+    <p class="nav-groupe">Apprendre</p>
+    <button type="button" data-aller="progression"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Ma progression</button>
+    <button type="button" data-aller="charte"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>Charte et lexique</button>
+    <p class="nav-groupe">Pratiquer</p>
+    <button type="button" data-aller="pratique" id="nav-pratique" hidden><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Pratique</button>
+    <button type="button" data-aller="atelier" id="nav-atelier" hidden><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>Atelier de pratique</button>
+    <button type="button" data-aller="catalogue"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Catalogue Kerogo Tools</button>
+    <p class="nav-groupe">Communauté</p>
+    <button type="button" data-aller="webinaires"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>Webinaires</button>
+    <button type="button" data-aller="classement"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>Classement</button>
+    <button type="button" data-aller="equipe" id="nav-equipe" hidden><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.2 0 3.8 1.2 4.5 3.5"/></svg></span>Mon équipe</button>
+    <p class="nav-groupe">Mon compte</p>
+    <button type="button" data-aller="profil"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Mon profil</button>
+    <button type="button" data-aller="guide"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>Comment ça marche</button>
+    <div class="nav-admin" id="nav-admin" hidden><p class="nav-groupe">Administration</p>
+    <button type="button" data-aller="admin"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span>Admin AcademIA</button></div>
   </nav>
   <p class="bandeau-maj" id="bandeau-maj" role="status" hidden>Données en cours de mise à jour…</p>
   <main id="vue"><div class="pile squelette-accueil" aria-busy="true" aria-label="Chargement">
-    <section class="salut"><h1>Bonjour <span id="prenom-attente"></span></h1><span class="os" style="width:130px;height:36px;border-radius:999px"></span></section>
     <span class="os" style="width:100%;height:150px;border-radius:28px"></span>
+    <section class="salut"><h1>Bonjour <span id="prenom-attente"></span></h1><span class="os" style="width:130px;height:36px;border-radius:999px"></span></section>
     <div class="carte"><span class="os" style="width:100%;height:130px"></span></div>
     <div class="ligne-goat"><div class="carte"><span class="os" style="width:100%;height:190px"></span></div><div class="carte"><span class="os" style="width:100%;height:190px"></span></div></div>
     <span class="os" style="width:100%;height:140px;border-radius:28px"></span>
@@ -1094,7 +1159,7 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
 <div class="modale" id="modale-metier" hidden>
   <div class="carte entre" role="dialog" aria-modal="true" aria-labelledby="titre-metier">
     <p class="surtitre">Une dernière question</p>
-    <h2 class="titre" id="titre-metier" style="font-size:34px">Quel est ton métier ?</h2>
+    <h2 class="titre" id="titre-metier" style="font-size:34px">Quel est ton pôle ?</h2>
     <p class="doux" style="line-height:1.55">Il choisit ta mission du niveau 5, les exercices « À toi de jouer » et les outils proposés en premier dans le Catalogue. Tu pourras le changer dans Mon profil.</p>
     <div class="sites choix-metier" id="liste-postes"></div>
     <button type="button" class="btn btn-citron" id="valider-metier" disabled>Valider</button>
@@ -1113,7 +1178,7 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
     <div class="sites" id="liste-structures"></div>
     <p class="etape-site" id="etape-site" hidden>Ton site</p>
     <div class="sites" id="liste-cabinets" hidden></div>
-    <p class="etape-site" id="etape-metier" hidden>Ton métier <span class="doux" style="font-weight:600">(facultatif)</span></p>
+    <p class="etape-site" id="etape-metier" hidden>Ton pôle <span class="doux" style="font-weight:600">(facultatif)</span></p>
     <div class="sites choix-metier" id="liste-metiers" hidden></div>
     <p class="doux" id="site-verrou" style="font-size:14px;line-height:1.5"></p>
     <div class="boutons"><button type="button" class="btn btn-contour" id="retour-site" hidden>Retour</button>
@@ -1229,7 +1294,11 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
    et rend une session de l'API (« kta1. », 24 h, renouvelée sans clic) et un jeton Firebase (signInWithCustomToken).
    Sans MODE_JETON (retour en arrière) : ancienne connexion, le jeton Google est envoyé à chaque appel. */
 const MODE_JETON = KTA_CONFIG.JETON !== false;
-let JETON = null, ATTENTE_JETON = [], GIS_PRET = false, CONNEXION_FIREBASE = null, REFUS_GOOGLE = false;
+let JETON = null, ATTENTE_JETON = [], GIS_PRET = false, CONNEXION_FIREBASE = null, REFUS_GOOGLE = false, CONNEXION_EN_COURS = false;
+/* Déconnexion (06/12 · 1) : plus de connexion Google automatique tant que la personne n'a pas choisi un bouton */
+const deconnecte = () => { try { return localStorage.getItem('kta-deconnecte') === '1'; } catch (e) { return false; } };
+/* Fenêtre « Où travailles-tu ? » fermée si la connexion échoue (elle s'ouvre dès le début de la connexion, 06/12 · 1) */
+const fermerSiteSiEchec = () => { try { if (typeof fermerSitePrecoce === 'function') fermerSitePrecoce(); } catch (e) { } };
 function chargeJeton(j) {
   try {
     const p = JSON.parse(atob(String(j).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
@@ -1253,8 +1322,8 @@ function montrerErreurConnexion(texte) {
   e.textContent = texte || ''; e.hidden = !texte;
 }
 function accepterConnexion(r) {
-  JETON = r.session; CONNEXION_FIREBASE = r;
-  try { localStorage.setItem('kta-jeton', JETON); } catch (e) { }
+  JETON = r.session; CONNEXION_FIREBASE = r; CONNEXION_EN_COURS = false;
+  try { localStorage.setItem('kta-jeton', JETON); localStorage.removeItem('kta-deconnecte'); } catch (e) { }
   montrerErreurConnexion('');
   document.getElementById('connexion').hidden = true;
   const enAttente = ATTENTE_JETON; ATTENTE_JETON = [];
@@ -1277,7 +1346,21 @@ function retourSlack() {
 }
 let RETOUR_SLACK = MODE_JETON ? retourSlack() : null;
 if (RETOUR_SLACK) RETOUR_SLACK = RETOUR_SLACK.then((r) => { RETOUR_SLACK = null; return accepterConnexion(r); },
-  (e) => { RETOUR_SLACK = null; oublierJeton(); setTimeout(() => montrerErreurConnexion(e.message), 0); return attendreConnexion(); });
+  (e) => { RETOUR_SLACK = null; oublierJeton(); fermerSiteSiEchec(); setTimeout(() => montrerErreurConnexion(e.message), 0); return attendreConnexion(); });
+/* 06/12 · 1 : connexion en cours (retour de Slack, ou jeton Google reçu) : la page peut ouvrir « Où travailles-tu ? » sans attendre
+   la réponse du serveur (3 à 7 secondes mesurées sur la copie) */
+window.ktaConnexionEnCours = () => CONNEXION_EN_COURS || !!RETOUR_SLACK;
+/* « Se déconnecter » (menu du profil, 06/12 · 1) : la session de l'AcademIA est effacée de ce navigateur (jeton, compte Firebase),
+   plus de connexion Google automatique, puis retour à l'écran « Connecte-toi à l'AcademIA ». Les XP restent dans la fiche. */
+window.ktaDeconnecter = function () {
+  try { localStorage.setItem('kta-deconnecte', '1'); } catch (e) { }
+  oublierJeton();
+  try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) { }
+  let fait = false;
+  const fin = () => { if (fait) return; fait = true; location.replace(location.pathname); };
+  try { if (window.firebase && firebase.apps && firebase.apps.length) { firebase.auth().signOut().then(fin, fin); setTimeout(fin, 2000); return; } } catch (e) { }
+  fin();
+};
 function aleatoire() { const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, (b) => ('0' + b.toString(16)).slice(-2)).join(''); }
 /* Adresse de retour de Slack (4 décembre 2026) : vide ou différente de cette page, la connexion n'aboutirait pas
    (ou mènerait à une autre page de l'Académie) : message clair, on ne part pas chez Slack. Pages locales (http) : pas de contrôle. */
@@ -1322,7 +1405,9 @@ function recevoirJeton(rep) {
     return;
   }
   montrerErreurConnexion('');
+  CONNEXION_EN_COURS = true; document.getElementById('connexion').hidden = true;
   appelConnexion('connexionGoogle', rep.credential).then(accepterConnexion).catch((e) => {
+    CONNEXION_EN_COURS = false; fermerSiteSiEchec();
     /* Compte Google refusé (personnel, autre organisation…) : plus de connexion Google automatique, le message renvoie vers Slack */
     REFUS_GOOGLE = true;
     try { google.accounts.id.disableAutoSelect(); } catch (x) { }
@@ -1341,7 +1426,7 @@ function demanderConnexion() {
       google.accounts.id.initialize({ client_id: KTA_CONFIG.CLIENT_ID, callback: recevoirJeton, auto_select: true, cancel_on_tap_outside: false });
       GIS_PRET = true;
     }
-    if (!REFUS_GOOGLE) google.accounts.id.prompt();
+    if (!REFUS_GOOGLE && !deconnecte()) google.accounts.id.prompt();
     google.accounts.id.renderButton(document.getElementById('bouton-google'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'fr', width: 260 });
   };
   if (window.google && google.accounts && google.accounts.id) lancer();
@@ -1366,7 +1451,8 @@ const KTA_FS = (() => {
   const C = window.KTA_CONFIG || {};
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification'];
+  /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification'];
   const SIX_HEURES = 6 * 3600 * 1000;
   let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null;
   const PUB = {}, PROVISOIRES = [];
@@ -1628,7 +1714,7 @@ const KTA_FS = (() => {
   };
   F.choisirMetier = async (metier) => {
     await pret_();
-    if (['compta', 'social', 'juridique', 'client', 'autre'].indexOf(metier) === -1) throw new Error('Choisis ton métier dans la liste.');
+    if (['compta', 'social', 'juridique', 'client', 'autre'].indexOf(metier) === -1) throw new Error('Choisis ton pôle dans la liste.');
     await ecrire(() => ref().update({ metier: metier, maj: TS() }));
     FICHE.metier = metier;
     return etat();
@@ -1637,7 +1723,7 @@ const KTA_FS = (() => {
   F.choisirPoste = async (poste) => {
     await pret_();
     const P = PUB.parcours.d.postes || [], x = P.find((y) => y.id === poste);
-    if (!x) throw new Error('Choisis ton métier dans la liste.');
+    if (!x) throw new Error('Choisis ton pôle dans la liste.');
     await ecrire(() => ref().update({ poste: x.id, metier: x.metier, maj: TS() }));
     FICHE.poste = x.id; FICHE.metier = x.metier;
     return etat();
@@ -1990,7 +2076,7 @@ function precharger() {
     if (ETAT.admin && donneesVieilles('admin')) chargerDonnees('admin', 'getAdmin').catch(() => {});
     if (ETAT.admin && !statsConnues()) chargerStats();
     if (ETAT.quiz && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
-    if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').catch(() => {});
+    if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').then(() => majCompetenceSemaine()).catch(() => {});
     if (donneesVieilles('tickets')) chargerDonnees('tickets', 'getTicketsSupport').then((T) => { TICKETS = T; }).catch(() => {});
     if (donneesVieilles('charte')) chargerDonnees('charte', 'getCharte').catch(() => {});
     if (donneesVieilles('webinaires')) chargerDonnees('webinaires', 'getWebinaires').then(majCarteWebinaire).catch(() => {});
@@ -2006,6 +2092,10 @@ function majEntete() {
   const cle = cleEtatDurable();
   if (cle && !ETAT_PROVISOIRE) memoriser(cle, { t: Date.now(), v: KTA_VERSION, e: ETAT });
   document.getElementById('avatar').textContent = (ETAT.joueur.prenom || '?').charAt(0).toUpperCase();
+  const mpn = document.getElementById('mp-nom'); if (mpn) mpn.textContent = nomComplet(ETAT.joueur) || ETAT.joueur.prenom || '';
+  const mpm = document.getElementById('mp-mail'); if (mpm) mpm.textContent = ETAT.joueur.email || '';
+  const sd = document.getElementById('se-deconnecter'); if (sd) sd.hidden = typeof window.ktaDeconnecter !== 'function';
+  majBandeauWebinaire();
   const xp = document.getElementById('salut-xp');
   if (xp) xp.textContent = nbr(ETAT.joueur.xp) + ' XP';
 }
@@ -2019,7 +2109,9 @@ function navActive(nom, rubrique) {
   document.body.classList.toggle('large', !!(ETAT && fonction('accueilV3')));   /* pleine largeur (01/12 · 3) */
   if (vue) vue.dataset.rubrique = rubrique || nom || '';   /* icône et couleur de rubrique des cartes (thèmes, 29 novembre 2026) */
   if (nom === 'lexique') nom = 'charte';   /* le lexique est rangé avec la charte */
-  document.querySelectorAll('.nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.aller === nom ? 'page' : 'false'));
+  const courant = nom || (rubrique === 'profil' ? 'profil' : '');   /* 06/12 · 1 : « Mon profil » est aussi dans le menu */
+  document.querySelectorAll('.nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.aller === courant ? 'page' : 'false'));
+  fermerMenuProfil();
   const ba = document.getElementById('bouton-admin'); if (ba) ba.setAttribute('aria-current', nom === 'admin' ? 'page' : 'false');
   const bm = document.getElementById('bouton-maison'); if (bm) bm.setAttribute('aria-current', nom === 'accueil' ? 'page' : 'false');   /* 05/12 · 1 */
   CARROUSEL_POS = {};   /* 05/12 · 1 : une nouvelle page repart de la première question */
@@ -2320,9 +2412,12 @@ function blocProchaine(n, p, d) {
 }
 function accueilV3(j, n, p, d) {
   /* 05/12 · 1 (25e message de Katia) : bannière et « Deviens un as de l’IA » en un seul bloc ; sous la prochaine mission, une ligne avec
-     le carrousel (classement des sites, quiz du mois, défi de la semaine) et la carte Kerogoat, fixe ; puis les webinaires */
+     le carrousel (classement des sites, quiz du mois, défi de la semaine) et la carte Kerogoat, fixe.
+     06/12 · 1 (27e message) : la bannière en premier (avant « Bonjour »), sur ordinateur comme sur téléphone ; le prochain webinaire passe
+     dans le bandeau du haut de page ; à sa place, la compétence de la semaine pour le pôle de la personne */
   const goat = carteKerogoat('accueil');
   return `<div class="pile accueil-v3${d ? ' accueil-debut' : ''}">
+    ${banniereAccueil()}
     <section class="salut entre">
       <h1>Bonjour ${esc(j.prenom || '')}</h1>
       <span class="pastille-badge" title="Ton dernier badge"><i aria-hidden="true"></i>${esc(dernierBadge() || 'Nouvel arrivant')}</span>
@@ -2330,10 +2425,9 @@ function accueilV3(j, n, p, d) {
     </section>
     ${d ? carteDebut(p) + carteEtape0() : ''}
     ${bandeauBoost()}
-    ${banniereAccueil()}
     ${blocProchaine(n, p, d)}
     <div class="ligne-goat${goat ? '' : ' seul'}" id="ligne-goat">${carrouselAccueil()}${goat}</div>
-    <div id="carte-webinaire">${carteWebinaire()}</div>
+    <div id="competence-semaine">${carteCompetenceSemaine()}</div>
     ${rendreNouveautes()}
     ${carteRecertification()}
     ${d ? '' : carteEtape0()}
@@ -2351,8 +2445,9 @@ function banniereAccueil() {
         <p class="banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></div>
     </section>`;
 }
-/* Carrousel de l’accueil (05/12 · 1) : une carte à la fois, environ 7 secondes chacune, flèches, points et bouton pause ;
-   arrêt au survol, au toucher et au clavier, reprise ensuite ; aucun défilement automatique si l’appareil demande moins d’animations */
+/* Carrousel de l’accueil (05/12 · 1) : une carte à la fois, flèches et points ; aucun défilement automatique si l’appareil demande moins d’animations.
+   06/12 · 1 (27e message de Katia) : 3 secondes par carte ; plus d’arrêt au survol ni de bouton pause ; arrêt quand on le touche
+   (téléphone) ou qu’on y navigue au clavier, reprise 7 secondes après */
 function diapositivesAccueil() {
   const l = [];
   const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp)), rang = lignes.findIndex((x) => x.site === monSite()) + 1;
@@ -2376,7 +2471,8 @@ function diapositivesAccueil() {
   }
   return l;
 }
-let CA = { i: 0, minuteur: null, pause: false, arret: 0 };
+let CA = { i: 0, minuteur: null, arret: 0 };
+const CA_DUREE = 3000, CA_REPRISE = 7000;
 const moinsAnimations = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function carrouselAccueil() {
   const l = diapositivesAccueil();
@@ -2387,7 +2483,7 @@ function carrouselAccueil() {
     <div class="ca-commandes">
       <div>${fleche('prec', 'Carte précédente', 'M15 5l-7 7 7 7')}${fleche('suiv', 'Carte suivante', 'M9 5l7 7-7 7')}</div>
       <div class="ca-points">${l.map((x, k) => `<button type="button" data-ca-point="${k}" aria-label="Carte ${k + 1} : ${esc(x.nom)}" aria-current="${k === CA.i}"><i></i></button>`).join('')}</div>
-      ${moinsAnimations() ? '<span style="width:40px"></span>' : `<button type="button" class="ca-pause" id="ca-pause" aria-pressed="${CA.pause}" aria-label="${CA.pause ? 'Reprendre le défilement' : 'Mettre en pause le défilement'}">${CA.pause ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'}</button>`}
+      <span style="width:40px" aria-hidden="true"></span>
     </div></section>`;
 }
 function allerCarte(k) {
@@ -2402,29 +2498,76 @@ function brancherCarrousel() {
   const c = document.getElementById('carrousel-accueil');
   clearInterval(CA.minuteur); CA.minuteur = null;
   if (!c) return;
-  c.querySelectorAll('[data-ca]').forEach((b) => { b.onclick = () => { allerCarte(CA.i + (b.dataset.ca === 'suiv' ? 1 : -1)); }; });
-  c.querySelectorAll('[data-ca-point]').forEach((b) => { b.onclick = () => allerCarte(Number(b.dataset.caPoint)); });
-  const p = document.getElementById('ca-pause');
-  if (p) p.onclick = () => { CA.pause = !CA.pause; p.setAttribute('aria-pressed', String(CA.pause)); p.setAttribute('aria-label', CA.pause ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
-    p.innerHTML = CA.pause ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'; };
-  /* Arrêt : souris dessus, doigt posé, clavier dedans ; reprise 7 secondes après */
-  let survol = false, dedans = false, x0 = null;
-  c.onmouseenter = () => { survol = true; }; c.onmouseleave = () => { survol = false; CA.arret = Date.now(); };
-  c.addEventListener('focusin', () => { dedans = true; }); c.addEventListener('focusout', () => { dedans = c.matches(':focus-within'); CA.arret = Date.now(); });
+  c.querySelectorAll('[data-ca]').forEach((b) => { b.onclick = () => { CA.arret = Date.now(); allerCarte(CA.i + (b.dataset.ca === 'suiv' ? 1 : -1)); }; });
+  c.querySelectorAll('[data-ca-point]').forEach((b) => { b.onclick = () => { CA.arret = Date.now(); allerCarte(Number(b.dataset.caPoint)); }; });
+  /* Arrêt : doigt posé ou clavier dedans ; reprise 7 secondes après (06/12 · 1 : plus d'arrêt au survol de la souris) */
+  let dedans = false, x0 = null;
+  c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { dedans = true; CA.arret = Date.now(); } });
+  c.addEventListener('focusout', () => { dedans = c.matches(':focus-within'); CA.arret = Date.now(); });
   c.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; CA.arret = Date.now(); }, { passive: true });
   c.addEventListener('touchend', (e) => { CA.arret = Date.now(); if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) allerCarte(CA.i + (dx < 0 ? 1 : -1)); }, { passive: true });
   if (moinsAnimations() || c.querySelectorAll('.ca-diapo').length < 2) return;
   CA.minuteur = setInterval(() => {
     if (!document.body.contains(c)) { clearInterval(CA.minuteur); CA.minuteur = null; return; }
-    if (CA.pause || survol || dedans || document.hidden || Date.now() - CA.arret < 7000) return;
-    allerCarte(CA.i + 1); CA.arret = Date.now() - 1;
-  }, 7000);
+    if (dedans || document.hidden || (CA.arret && Date.now() - CA.arret < CA_REPRISE)) return;
+    allerCarte(CA.i + 1); CA.arret = 0;
+  }, CA_DUREE);
 }
+/* Compétence de la semaine (06/12 · 1, 27e message de Katia, règle validée par Katia le 6 décembre 2026) :
+   outils « En service » des services du pôle de la personne (SERVICES_POSTE, correspondance validée le 1er décembre, la même que
+   « Pour ton pôle » du Catalogue), ouverts à sa structure, rangés par ordre alphabétique ; le numéro de la semaine donne la position :
+   elle change chaque lundi et c’est la même pour tout un pôle et une structure. Un outil mis en service depuis moins de 30 jours
+   (date notée par le serveur : enServiceDepuis) passe en premier pour son pôle, puis la rotation reprend.
+   Aucun outil pour son pôle : « Propose une compétence pour faciliter la vie à ton équipe », avec le formulaire Kerogo Tools. */
+const numeroSemaine = (d) => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1970, 0, 5)) / 604800000);   /* 5 janvier 1970 : un lundi */
+function ouvertAStructure(o, cab) {
+  if (!cab || structureGroupe(cab)) return true;
+  const sur = cabinetsDe(o.enService), liste = sur.length ? sur : cabinetsDe(o.pourQui);
+  return !liste.length || /tous/i.test(String(o.enService || o.pourQui || '')) || liste.indexOf(cabinetActuelPage(cab)) !== -1;
+}
+function competenceSemaine(C, maintenant) {
+  const now = maintenant || new Date();
+  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
+  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
+  if (!services.length) return { sansPole: true };
+  const pole = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === ETAT.joueur.metier) || {}).titre || '';
+  const l = (C.outils || []).filter((o) => o.titre && o.statut === 'En service' && services.indexOf(o.service) !== -1 && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
+    .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
+  if (!l.length) return { pole, outil: null };
+  const sem = numeroSemaine(now);
+  const recents = l.filter((o) => o.enServiceDepuis && now - new Date(o.enServiceDepuis + 'T00:00:00') < 30 * 86400000)
+    .sort((a, b) => String(b.enServiceDepuis).localeCompare(String(a.enServiceDepuis)) || String(a.titre).localeCompare(String(b.titre), 'fr'));
+  const outil = recents.length ? recents[sem % recents.length] : l[sem % l.length];
+  return { pole, outil, nouveau: recents.indexOf(outil) !== -1 };
+}
+let COMPETENCE_DEMANDE = false;
+function carteCompetenceSemaine() {
+  const D = lireDonnees('catalogue'), C = D && D.d && Array.isArray(D.d.outils) ? D.d : null;
+  if (!C) {
+    if (!COMPETENCE_DEMANDE) { COMPETENCE_DEMANDE = true; setTimeout(() => chargerDonnees('catalogue', 'getCatalogue').then(() => { if ((lireDonnees('catalogue') || {}).d) majCompetenceSemaine(); }).catch(() => {}), 0); }
+    return '<section class="carte carte-competence" aria-busy="true"><span class="os" style="width:40%;height:16px"></span><span class="os" style="width:70%;height:28px"></span><span class="os" style="width:100%;height:16px"></span></section>';
+  }
+  const R = competenceSemaine(C);
+  if (R.sansPole) return `<section class="carte entre carte-competence" id="carte-competence"><p class="surtitre">Compétence de la semaine</p>
+    <h2 class="titre" style="font-size:24px">Indique ton pôle</h2><p class="doux" style="line-height:1.55">Chaque semaine, une compétence ou une automatisation du Catalogue Kerogo Tools choisie pour ton pôle.</p>
+    <div class="boutons"><button type="button" class="btn btn-contour" data-choisir-metier>Indiquer mon pôle</button></div></section>`;
+  if (!R.outil) return `<section class="carte entre carte-competence" id="carte-competence"><p class="surtitre">Compétence de la semaine${R.pole ? ' · ' + esc(R.pole) : ''}</p>
+    <h2 class="titre" style="font-size:24px">Propose une compétence pour faciliter la vie à ton équipe</h2>
+    <p class="doux" style="line-height:1.55">Aucune compétence ni automatisation n’est encore en service pour ton pôle. Une tâche répétitive, une idée ? Décris-la dans le formulaire Kerogo Tools.</p>
+    <div class="boutons">${fonction('formulaire') ? '<button type="button" class="btn btn-citron" data-aller="demande" data-formulaire>Proposer une compétence</button>' : `<a class="btn btn-citron" href="${LIEN_FORMULAIRE}" target="_blank" rel="noopener" data-formulaire>Proposer une compétence</a>`}</div></section>`;
+  const o = R.outil, auto = /automat/i.test(o.type || '');
+  return `<section class="carte entre carte-competence" id="carte-competence"><p class="surtitre">${auto ? 'Automatisation' : 'Compétence'} de la semaine · ${esc(R.pole)}</p>
+    <h2 class="titre" style="font-size:24px">${esc(titreOutil(o))}${R.nouveau ? '<span class="cc-nouveau">Nouveau</span>' : ''}</h2>
+    ${o.role ? `<p style="line-height:1.55">${esc(o.role)}</p>` : ''}
+    ${o.lancer ? `<p class="doux" style="font-size:14px;line-height:1.5"><strong>Comment la lancer :</strong> ${esc(o.lancer)}</p>` : ''}
+    <div class="boutons"><button type="button" class="btn btn-citron" data-competence-outil="${esc(o.id)}">Voir dans le Catalogue</button></div></section>`;
+}
+function majCompetenceSemaine() { const z = document.getElementById('competence-semaine'); if (z) z.innerHTML = carteCompetenceSemaine(); }
 /* Bandeau défilant (01/12 · 3, interrupteur « accueilV3 ») : le défi de la semaine, le quiz du mois et les nouveautés dans une seule bande.
    Un clic ouvre la page de l’élément (défi, quiz, lien de la nouveauté). « fixe » : les éléments côte à côte, sans défilement (Atelier). */
 function elementsDefilants(sansQuiz) {
   const l = [], D = defiPerso();
-  if (fonction('defi') && D && D.titre && !debutant()) {
+  if (!sansQuiz && fonction('defi') && D && D.titre && !debutant()) {   /* 06/12 · 1 : plus de défi dans l’Atelier (il reste dans le carrousel de l’accueil) */
     const fait = !!(ETAT.pratique || {})['defi-' + D.semaine];
     l.push(`<button type="button" class="defile-item${fait ? ' defile-fait' : ''}" data-aller="defi"><span class="surtitre">Défi de la semaine · +20 XP</span>
       <span class="defile-titre">Défi : ${esc(D.titre)}</span><span class="defile-detail">${fait ? '✓ Défi relevé' : '5 minutes · le relever'}</span></button>`);
@@ -2441,7 +2584,7 @@ function elementsDefilants(sansQuiz) {
   return l;
 }
 function bandeauDefilant(fixe) {
-  const l = elementsDefilants(fixe);   /* 05/12 · 1 : le bandeau fixe de l’Atelier n’a plus le quiz du mois */
+  const l = elementsDefilants(fixe);   /* 05/12 · 1 et 06/12 · 1 : le bandeau fixe de l’Atelier n’a plus ni le quiz du mois ni le défi */
   if (!l.length) return '';
   /* Boucle continue : chaque moitié de la bande contient au moins 6 éléments (répétitions masquées aux lecteurs d’écran et au clavier) */
   const muet = (x) => '<li aria-hidden="true">' + x.replace(/^<(button|a|div) /, '<$1 tabindex="-1" ') + '</li>';
@@ -2631,7 +2774,7 @@ function blocNiveau(n, i) {
   return `<section class="carte entre" id="niveau-${n.num}">
     <div class="niveau-entete"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Niveau ${n.num}${n.missions[0] && n.missions[0].ouvreLe ? ' · s’ouvre le ' + dateOuverture(n.missions[0].ouvreLe) : ''}</p><h2 class="titre" style="font-size:30px">${esc(n.titre)}</h2></div>
       <div class="niveau-avance"><span class="barre" aria-hidden="true"><i style="width:${pourcent(Math.min(n.faites, n.requis || n.missions.length), n.requis || n.missions.length)}%"></i></span><span>${n.requis ? Math.min(n.faites, n.requis) + '/' + n.requis + ' à valider' : n.faites + '/' + n.missions.length + ' validées'}</span></div></div>
-    ${n.requis ? `<p class="consigne-metier">${n.missionMetier ? '<strong>Ta mission</strong> (ton métier) <strong>+ une au choix</strong> : 2 missions sur 4, dans l’ordre que tu veux.' : 'Deux missions au choix sur 4. <button type="button" class="lien-discret" data-choisir-metier>Indique ton métier</button> : sa mission passera en premier.'}</p>` : ''}
+    ${n.requis ? `<p class="consigne-metier">${n.missionMetier ? '<strong>Ta mission</strong> (ton pôle) <strong>+ une au choix</strong> : 2 missions sur 4, dans l’ordre que tu veux.' : 'Deux missions au choix sur 4. <button type="button" class="lien-discret" data-choisir-metier>Indique ton pôle</button> : sa mission passera en premier.'}</p>` : ''}
     <ol class="parcours">${n.missions.map((m) => { const st = statutMission(m); return `<li class="mission-carte statut-${st.cle}">
       <div class="mission-haut"><span class="mission-num">Mission ${m.numero || m.id}${m.tienne ? ' · <span class="ta-mission">★ Ta mission</span>' : n.requis && !m.reussie && !m.optionnelle ? ' · au choix' : ''}</span><span class="pastille-statut">${st.libelle}</span></div>
       <p class="titre mission-titre">${esc(m.titre)}</p>
@@ -2905,7 +3048,6 @@ function rendreProfil() {
         <div class="theme" role="group" aria-label="Thème" style="display:flex">
           <button type="button" data-theme-choix="sombre" aria-pressed="${j.theme !== 'jour'}" aria-label="Mode sombre">☾</button><button type="button" data-theme-choix="jour" aria-pressed="${j.theme === 'jour'}" aria-label="Mode mi-journée">☀</button></div></div>
     </section>
-    ${blocMetier()}
     <div class="grille-2">
       <section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
         <h2 class="titre" style="font-size:24px">Mes XP</h2>
@@ -2918,6 +3060,7 @@ function rendreProfil() {
         ${(ETAT.badgesSpeciaux || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.map((b) => `<span class="badge-special">🧪 ${esc(b)}<span class="doux" style="font-weight:600">Merci pour tes retours pendant la bêta</span></span>`).join('')}</div>` : ''}
       </section>
     </div>
+    ${blocMetier()}
     <section class="carte entre" style="display:flex;flex-direction:column;gap:14px">
       <h2 class="titre" style="font-size:24px">Missions validées</h2>
       ${faites.length ? `<ul class="liste-simple">${faites.map((m) => `<li><span><strong>Mission ${esc(String(m.numero || m.id))}</strong> · ${esc(m.titre)}</span><span class="doux">${dateCourte(m.reussieLe)}</span></li>`).join('')}</ul>` : '<p class="vide">Aucune mission validée pour l’instant. La première prend 5 minutes.</p>'}
@@ -3350,23 +3493,8 @@ function brancherCasUsage() {
   };
 }
 
-/* Permanence IA (page Webinaires) : date, jour et heures repris de la prochaine invitation de l'agenda (04/12 · 3) */
+/* 06/12 · 1 : la carte « Permanence IA » est retirée de la page Webinaires et de l'Admin (27e message de Katia) */
 const heureFr = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ 00$/, '').replace(/^0/, '');
-function blocPermanence() {
-  const d = lireDonnees('webinaires'), P = d && d.d && d.d.permanence;
-  if (!fonction('permanence') || !P) return '';
-  if (!P.prochaine || !P.prochaine.fin) return `<section class="carte entre permanence" id="permanence" style="display:flex;flex-direction:column;gap:10px">
-    <p class="surtitre">Permanence IA · sans inscription</p>
-    <p class="doux" style="line-height:1.55">Pas de permanence prévue pour le moment. On te prévient dans <span style="white-space:nowrap">#kerogo-tools</span> dès que la prochaine est fixée.</p>
-  </section>`;
-  const jour = new Date(P.prochaine.debut).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (x) => x.toUpperCase()).replace(/ 1 /, ' 1er ');
-  return `<section class="carte entre permanence" id="permanence" style="display:flex;flex-direction:column;gap:10px">
-    <p class="surtitre">Permanence IA · sans inscription</p>
-    <h2 class="titre" style="font-size:26px">${esc(jour)}, ${heureFr(P.prochaine.debut)} – ${heureFr(P.prochaine.fin)}</h2>
-    <p style="line-height:1.55">Une question sur Slackbot, une compétence ou la charte ? Passe nous voir${P.animateur ? ', avec ' + esc(P.animateur) : ''}.</p>
-    ${P.lien ? `<a class="btn btn-citron" href="${esc(P.lien)}" target="_blank" rel="noopener" style="align-self:flex-start">Rejoindre</a>` : '<p class="doux" style="font-size:14px">Le lien pour rejoindre apparaît ici 2 heures avant.</p>'}
-  </section>`;
-}
 
 /* Ton métier (interrupteur « metierNiveau ») : sert au niveau 5, à « À toi de jouer » et aux cas d'usage ; modifiable à tout moment */
 function choixMetiers(actuel, attr) {
@@ -3374,12 +3502,12 @@ function choixMetiers(actuel, attr) {
 }
 function blocMetier() {
   if (metierListe()) return `<section class="carte entre" id="bloc-metier" style="display:flex;flex-direction:column;gap:12px">
-    <h2 class="titre" style="font-size:24px">Ton métier</h2>
+    <h2 class="titre" style="font-size:24px">Ton pôle</h2>
     <p class="doux" style="line-height:1.55">Il choisit ta mission du niveau 5, les exercices « À toi de jouer » et les outils proposés en premier dans le Catalogue.</p>
     <div class="sites choix-metier">${choixPostes(ETAT.joueur.poste, 'data-poste')}</div></section>`;
   if (!fonction('metierNiveau') || !(ETAT.metiers || []).length) return '';
   return `<section class="carte entre" id="bloc-metier" style="display:flex;flex-direction:column;gap:12px">
-    <h2 class="titre" style="font-size:24px">Ton métier</h2>
+    <h2 class="titre" style="font-size:24px">Ton pôle</h2>
     <p class="doux" style="line-height:1.55">Il choisit ta mission du niveau 5, les exercices « À toi de jouer » et les cas d’usage proposés en premier.</p>
     <div class="sites choix-metier">${choixMetiers(ETAT.joueur.metier, 'data-metier')}</div></section>`;
 }
@@ -3389,9 +3517,9 @@ function choisirMetierPage(metier) {
   ETAT.joueur.metier = metier; regleMetier();
   document.body.classList.add('sans-anim');
   if (document.querySelector('.profil-entete')) rendreProfil(); else if (pageAffichee('progression')) rendreProgression();
-  toast('Métier enregistré', 'Ta mission du niveau 5 passe en premier.');
+  toast('Pôle enregistré', 'Ta mission du niveau 5 passe en premier.');
   ecrireServeur('choisirMetier', [metier], nouvelleCle('metier'), (frais) => { if (frais && frais.joueur) { ETAT = frais; majEntete(); } }, (e) => {
-    ETAT.joueur.metier = avant; regleMetier(); toast('Métier non enregistré', messageErreur(e));
+    ETAT.joueur.metier = avant; regleMetier(); toast('Pôle non enregistré', messageErreur(e));
     if (document.querySelector('.profil-entete')) rendreProfil();
   });
 }
@@ -3594,7 +3722,7 @@ async function telechargerEquipe(liste, bouton) {
     };
     doc.autoTable({
       startY: 29, margin: { top: 29, left: 14, right: 14, bottom: 16 },
-      head: [['Prénom et nom', 'Structure', 'Site', 'Poste', 'Charte lue le', 'Missions validées', 'Dernière mission validée', 'XP', 'Dernière visite']],
+      head: [['Prénom et nom', 'Structure', 'Site', 'Pôle', 'Charte lue le', 'Missions validées', 'Dernière mission validée', 'XP', 'Dernière visite']],
       body: liste.map((x) => [propre(nomComplet(x)), propre(nomStructure(x.cabinet, x.site)), propre(x.inscrit ? nomSite(x.site) : 'Pas encore inscrit'), propre(x.poste),
         x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' (v' + x.charteVersion + ')' : '') : '', x.inscrit ? String(x.missions.length) : '',
         propre(x.inscrit ? derniere(x) : ''), x.inscrit ? nbr(x.xp).replace(/\s/g, ' ') : '', x.visite ? dateCourte(x.visite) : '']),
@@ -5578,9 +5706,9 @@ function dessinerOutilsV3() {
   const ordreStatut = (o) => ['En service', 'Pilote', 'Bientôt'].indexOf(o.statut);
   let pourMetier = C.outils.filter((o) => services.indexOf(o.service) !== -1 && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || services.indexOf(a.service) - services.indexOf(b.service));
   pourMetier = pourMetier.slice(0, 6);
-  const blocMetier = !metier ? `<section class="pile" style="gap:10px"><h2 class="titre" style="font-size:22px">Pour ton métier</h2>
-      <div class="cat-v3-suggestion"><p>Indique ton métier : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon métier</button></div></section>`
-    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier"><h2 class="titre" style="font-size:22px">Pour ton métier <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span></h2>
+  const blocMetier = !metier ? `<section class="pile" style="gap:10px"><h2 class="titre" style="font-size:22px">Pour ton pôle</h2>
+      <div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></section>`
+    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier"><h2 class="titre" style="font-size:22px">Pour ton pôle <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span></h2>
       <div class="cat-v3-metier">${pourMetier.map(carteOutil).join('')}</div></section>` : '';
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
@@ -5756,7 +5884,27 @@ function carteWebinaire() {
       <div class="boutons" style="gap:12px">${boutonWebinaire(w, debutant())}<button type="button" class="lien-fort" data-aller="webinaires" style="border:0;background:none;padding:0;font-weight:700;text-decoration:underline">Tout le programme</button></div></div>
   </section>`;
 }
-function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(); }
+function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(); majBandeauWebinaire(); }
+/* Bandeau du prochain webinaire, tout en haut de toutes les pages, au-dessus de l’en-tête (06/12 · 1, 27e message de Katia) :
+   couleurs et bouton de la carte webinaire (date, titre, « Je m’inscris ») ; le texte défile lentement, sauf si l’appareil demande
+   moins d’animations ; pas de webinaire à venir : pas de bandeau. Un clic sur le texte ouvre la page Webinaires. */
+let BANDEAU_WEBI_DEMANDE = false;
+function majBandeauWebinaire() {
+  const b = document.getElementById('bandeau-webinaire'); if (!b) return;
+  const l = ETAT ? listeWebinaires() : [];
+  if (!l) { if (!BANDEAU_WEBI_DEMANDE) { BANDEAU_WEBI_DEMANDE = true; setTimeout(() => chargerDonnees('webinaires', 'getWebinaires').then(() => { if (listeWebinaires()) majCarteWebinaire(); }).catch(() => {}), 0); } }
+  const w = l && l[0];
+  if (!w) { b.hidden = true; if (b.innerHTML) { b.innerHTML = ''; b.dataset.cle = ''; } return; }
+  const d = new Date(w.debut), jours = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 86400000);
+  const quand = jours <= 0 ? 'aujourd’hui' : jours === 1 ? 'demain' : 'dans ' + jours + ' jours';
+  const brut = 'Prochain webinaire · ' + quand + ' : ' + w.titre + ' · ' + dateWebinaire(w).jour + ', ' + heureFr(d) + ' · ' + nbr(w.duree) + ' min en direct' + (w.inscrits ? ' · ' + nbr(w.inscrits) + ' ' + accord(w.inscrits, 'inscrit', 'inscrits') : '') + ' · +30 XP';
+  const texte = `<span class="surtitre">Prochain webinaire · ${quand}</span><strong>${esc(w.titre)}</strong> · ${esc(dateWebinaire(w).jour)}, ${esc(heureFr(d))} · ${nbr(w.duree)} min en direct${w.inscrits ? ' · ' + nbr(w.inscrits) + ' ' + accord(w.inscrits, 'inscrit', 'inscrits') : ''} · +30 XP`;
+  const html = `<div class="bw-date" aria-hidden="true"><span class="bw-jour">${esc(d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace(/^1 /, '1er '))}</span><span class="bw-heure">${esc(heureFr(d))}</span></div>
+    <button type="button" class="bw-fenetre" data-aller="webinaires" aria-label="${esc(brut)}. Voir le programme des webinaires" style="border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left"><span class="bw-piste" aria-hidden="true"><span class="bw-texte">${texte}</span><span class="bw-texte">${texte}</span></span></button>
+    <div class="bw-actions">${boutonWebinaire(w).replace('Déjà commencé : les inscriptions sont closes.', 'En cours · inscriptions closes')}<button type="button" class="bw-programme" data-aller="webinaires">Tout le programme</button></div>`;
+  if (b.dataset.cle !== html) { b.innerHTML = html; b.dataset.cle = html; b.style.setProperty('--duree', Math.max(24, Math.round(brut.length * 0.3)) + 's'); }
+  b.hidden = false;
+}
 async function rendreWebinaires(enAvant) {
   arreterMinuteur();
   navActive('webinaires');
@@ -5768,7 +5916,6 @@ function dessinerWebinaires() {
   vue.innerHTML = `<div class="pile" style="max-width:980px;margin:0 auto">
     <section class="carte entre" style="display:flex;flex-direction:column;gap:8px"><p class="surtitre">En direct</p><h1 class="titre" style="font-size:40px">Kerogo Tools webinars</h1>
       <p class="doux" style="line-height:1.6">Une démonstration en direct et tes questions. +30 XP quand tu y assistes. Le lien pour rejoindre apparaît ici 2 heures avant le début.</p></section>
-    ${blocPermanence()}
     ${l.length ? l.map((w) => blocWebinaire(w, true)).join('') : `<section class="carte"><p>${SANS_WEBINAIRE}</p></section>`}
     ${blocReplays()}
   </div>`;
@@ -6462,7 +6609,7 @@ const SECTIONS_ADMIN = [['tableau', 'Tableau de bord', [['tableau', 'Tableau de 
   ['statistiques', 'Statistiques', [['vue', 'Vue d’ensemble']]], ['reglages', 'Réglages', [['reglages', 'Réglages']]]];
 const ICONES_ADMIN = { tableau: '▦', personnes: '👥', resultats: '🧭', contenus: '📚', publications: '📣', webinaires: '🎥', catalogue: '🧰', statistiques: '📊', reglages: '⚙️' };
 /* Sections Webinaires et Catalogue de la nouvelle Admin (maquette du 26 novembre, terminées le 28 novembre) */
-function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocPermanenceAdmin(A)}`; }
+function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocPresencesManuelles()}`; }
 function ticketsAdmin() { const D = lireDonnees('tickets'); return D && D.d ? (D.d.tickets || []) : null; }
 function adminCatalogueV2(A) {
   const T = ticketsAdmin();
@@ -6946,19 +7093,45 @@ function blocCasUsageAdmin(A) {
       <div class="boutons"><button type="button" class="btn btn-citron" data-publier-cas="${esc(String(c.ligne))}" style="min-height:40px">Publier</button><button type="button" class="btn btn-contour" data-ecarter-cas="${esc(String(c.ligne))}" style="min-height:40px">Écarter</button></div></div>`).join('')}</div>` : '<p class="doux">Aucun cas en attente.</p>'}
   </section>`;
 }
-/* Permanence IA : le créneau vient de l'agenda (événement « Permanence IA … »), l'Admin ne règle que l'animateur (04/12 · 3) */
-function blocPermanenceAdmin(A) {
-  if (!fonctionAdmin(A, 'permanence')) return '';
-  const P = A.permanence || {}, X = P.prochaine;
-  const etat = P.erreur ? `Agenda illisible : ${esc(P.erreur)}` : X ? `Prochaine : <strong>${esc(new Date(X.debut).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}, ${heureFr(X.debut)} – ${heureFr(X.fin)}</strong> (« ${esc(X.titre)} »)${X.lien ? '' : ' · <strong>sans lien Meet</strong> dans l’invitation'}` : 'Aucune permanence dans les 45 prochains jours : la page Webinaires affiche « Pas de permanence prévue pour le moment ».';
-  return `<section class="carte" id="permanence-admin" style="display:flex;flex-direction:column;gap:12px">
-    <h2 class="sous-titre-admin">Permanence IA</h2>
-    <p class="doux" style="font-size:14px;line-height:1.55">Affichée en haut de la page Webinaires, sans inscription. Le jour, les heures et le lien Meet viennent de la prochaine invitation de ton agenda dont le titre commence par « ${esc(P.titre || 'Permanence IA')} ». Le lien apparaît 2 heures avant.</p>
-    <p style="font-size:14px;line-height:1.55">${etat}</p>
-    <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
-      <label class="champ" style="flex:1 1 260px">Animée par (facultatif)<input type="text" id="perm-animateur" value="${esc(P.animateur || '')}"></label>
-      <button type="button" class="btn btn-contour" id="definir-permanence" style="min-height:46px">Enregistrer</button></div>
+/* Présences sans compte Google (06/12 · 1, 27e message de Katia) : noms de la feuille de présence Meet sans adresse ;
+   l'administrateur choisit l'adresse de la personne : +30 XP, une seule fois par webinaire, noté dans le journal (serveur : attribuerPresence) */
+function blocPresencesManuelles() {
+  return `<section class="carte" id="presences-admin" style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="sous-titre-admin">Présences sans compte Google</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55">Webinaires créés à la main dans ton agenda, 30 derniers jours. La feuille de présence de Meet donne seulement le nom des personnes venues sans compte Google : choisis l’adresse de chacune. Elle reçoit +30 XP, une seule fois par webinaire, et c’est noté dans le journal.</p>
+    <div id="presences-liste"><button type="button" class="btn btn-contour" id="charger-presences" style="align-self:flex-start">Afficher les présences</button></div>
   </section>`;
+}
+let PRESENCES_ADMIN = null;
+function dessinerPresencesAdmin() {
+  const z = document.getElementById('presences-liste'); if (!z) return;
+  const L = PRESENCES_ADMIN || [];
+  const adresses = [...new Set(((ADMIN && ADMIN.collaborateurs) || []).map((c) => c.email).filter(Boolean))];
+  z.innerHTML = (adresses.length ? `<datalist id="presences-adresses">${adresses.map((a) => `<option value="${esc(a)}">`).join('')}</datalist>` : '')
+    + (L.length ? L.map((w, k) => `<div class="presences-webi"><p style="margin:0"><strong>${esc(w.titre)}</strong> <span class="doux">· ${w.debut ? esc(new Date(w.debut).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) : ''}</span></p>
+      ${w.erreur ? `<p class="doux" style="font-size:14px">${esc(w.erreur)}</p>` : !w.feuille ? '<p class="doux" style="font-size:14px">Pas encore de feuille de présence jointe à l’événement (le suivi des présences doit être activé dans les options de Meet).</p>'
+        : !w.noms.length ? '<p class="doux" style="font-size:14px">Toutes les personnes présentes avaient une adresse : leurs XP sont donnés automatiquement.</p>'
+        : w.noms.map((x, i) => `<div class="presences-ligne"><span class="nom">${esc(x.nom)}</span>${x.email ? `<span class="fait-ok">✓ ${esc(x.email)}</span>`
+          : `<input type="email" list="presences-adresses" aria-label="Adresse de ${esc(x.nom)}" placeholder="adresse@cabinet.fr" data-presence-adresse="${k}-${i}"><button type="button" class="btn btn-citron" data-presence="${k}-${i}" style="min-height:42px;padding:0 16px;font-size:14px">Attribuer +30 XP</button>`}</div>`).join('')}</div>`).join('')
+      : '<p class="doux">Aucun webinaire créé à la main ces 30 derniers jours.</p>')
+    + '<button type="button" class="lien-discret" id="charger-presences" style="align-self:flex-start;margin-top:8px">Actualiser</button>';
+  brancherPresencesAdmin();
+}
+function brancherPresencesAdmin() {
+  const c = document.getElementById('charger-presences');
+  if (c) c.onclick = () => {
+    c.disabled = true; c.textContent = 'Lecture des feuilles de présence…';
+    appel('getPresencesManuelles').then((L) => { PRESENCES_ADMIN = L || []; dessinerPresencesAdmin(); })
+      .catch((e) => { c.disabled = false; c.textContent = 'Afficher les présences'; toast('Présences illisibles', messageErreur(e)); });
+  };
+  document.querySelectorAll('[data-presence]').forEach((b) => { b.onclick = () => {
+    const [k, i] = b.dataset.presence.split('-').map(Number), w = PRESENCES_ADMIN[k], x = w.noms[i];
+    const champ = document.querySelector('[data-presence-adresse="' + b.dataset.presence + '"]'), adresse = String(champ ? champ.value : '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse)) { toast('Adresse manquante', 'Indique l’adresse de ' + x.nom + '.'); if (champ) champ.focus(); return; }
+    b.disabled = true; b.textContent = 'Envoi…';
+    appel('attribuerPresence', w.id, x.nom, adresse).then(() => { x.email = adresse; dessinerPresencesAdmin(); toast('Présence attribuée ✓', x.nom + ' : +30 XP pour ' + adresse + '. C’est noté dans le journal.'); })
+      .catch((e) => { b.disabled = false; b.textContent = 'Attribuer +30 XP'; toast('Présence non attribuée', messageErreur(e)); });
+  }; });
 }
 /* Réglages relus dans l'API Meet (pas ceux demandés) : enregistrement, transcription, rapport de présence */
 function reglagesWebinaire(w) {
@@ -7109,7 +7282,7 @@ function adminPublications(A) {
       <h3 class="titre" style="font-size:18px">Déjà publiées</h3>
       <div class="liste-admin">${A.publies.length ? A.publies.map((x) => `<div class="item-admin"><span class="quand">${x.publie ? new Date(x.publie).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : ''}</span><span><span class="doux" style="font-size:13px;font-weight:700">${esc(x.type)}</span><br>${esc(x.titre)}</span></div>`).join('') : '<p class="vide">Aucune publication pour l’instant.</p>'}</div>
     </section>
-    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocPermanenceAdmin(A)}`;
+    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocPresencesManuelles()}`;
 }
 
 /* ---------- Quiz du mois ---------- */
@@ -7812,7 +7985,7 @@ function brancherAdmin(A) {
     deciderAdmin(ev.currentTarget, 'relireCasUsage', [/^base-/.test(l) ? l : Number(l), true], (A) => { A.casUsage = (A.casUsage || []).filter((c) => String(c.ligne) !== l); }, ['Cas publié', 'Il apparaît dans le Catalogue.']); }; });
   document.querySelectorAll('[data-ecarter-cas]').forEach((b) => { b.onclick = (ev) => { const l = b.dataset.ecarterCas;
     deciderAdmin(ev.currentTarget, 'relireCasUsage', [/^base-/.test(l) ? l : Number(l), false], (A) => { A.casUsage = (A.casUsage || []).filter((c) => String(c.ligne) !== l); }, ['Cas écarté', '']); }; });
-  const dp = $('definir-permanence'); if (dp) dp.onclick = (ev) => agirAdmin(ev.currentTarget, 'definirPermanence', [{ animateur: $('perm-animateur').value }], ['Permanence enregistrée', '']);
+  if (document.getElementById('presences-admin')) { if (PRESENCES_ADMIN) dessinerPresencesAdmin(); else brancherPresencesAdmin(); }
   document.querySelectorAll('[data-supprimer-webinaire]').forEach((b) => { b.onclick = (ev) => {
     if (!confirm('Supprimer le webinaire « ' + b.dataset.titre + ' » ?\n\nL’événement est retiré de l’agenda : chaque inscrit reçoit l’annulation par e-mail (Google Agenda) et un message Slack. L’annonce de #kerogo-tools reçoit une réponse « annulé » en fil.')) return;
     agirAdmin(ev.currentTarget, 'supprimerWebinaire', [b.dataset.supprimerWebinaire], ['Webinaire supprimé', 'Les inscrits sont prévenus.']); }; });
@@ -7867,11 +8040,14 @@ function ouvrirSitePrecoce() {
     let connecte = true;
     const c = document.getElementById('connexion');
     if (c) { let j = null; try { j = localStorage.getItem('kta-jeton'); } catch (e) { j = null; } connecte = c.hidden && !!j && (typeof jetonValide !== 'function' || jetonValide(j)); }
+    /* 06/12 · 1 : la connexion vient de commencer (retour de Slack, jeton Google reçu) dans un navigateur qui n'a jamais connu personne :
+       la fenêtre s'ouvre sans attendre la réponse du serveur (3 à 7 secondes). Si la connexion échoue, elle se ferme (page GitHub). */
+    if (!connecte && typeof window.ktaConnexionEnCours === 'function' && window.ktaConnexionEnCours()) { let connu = null; try { connu = relire(CLE_UTILISATEUR); } catch (e) { connu = null; } connecte = !connu; }
     const m = document.getElementById('modale-site');
-    if (connecte && m && m.hidden) { SITE_PRECOCE = true; ouvrirModaleSite(); return; }
+    if (connecte && m && m.hidden) { SITE_PRECOCE = true; noterMesure('site-precoce', maintenantMs()); ouvrirModaleSite(); return; }
     setTimeout(essai, 250);
   };
-  setTimeout(essai, 0);
+  essai();
 }
 function fermerSitePrecoce() {
   if (!SITE_PRECOCE) return;
@@ -7900,7 +8076,7 @@ function ouvrirModaleSite(cible) {
   document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : 'Où travailles-tu ?';
   document.getElementById('etape-structure').textContent = cible ? 'Structure' : 'Ta structure';
   document.getElementById('etape-site').textContent = cible ? 'Site' : 'Ton site';
-  document.getElementById('etape-metier').innerHTML = avecPoste || !ETAT ? 'Ton métier' : 'Ton métier <span class="doux" style="font-weight:600">(facultatif)</span>';
+  document.getElementById('etape-metier').innerHTML = avecPoste || !ETAT ? 'Ton pôle' : 'Ton pôle <span class="doux" style="font-weight:600">(facultatif)</span>';
   const fr = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
   const structures = [...new Set(imp.map((x) => x.structure))].sort((a, b) => (a === 'Kerogo' ? -1 : b === 'Kerogo' ? 1 : fr(a, b)));
   const dessinerMetier = () => {
@@ -7917,7 +8093,7 @@ function ouvrirModaleSite(cible) {
     repere.hidden = !deuxEtapes; repere.textContent = 'Étape ' + etape + ' sur 2';
     document.getElementById('site-intro').hidden = !!cible || !un;
     document.getElementById('site-a-preciser').hidden = !!cible || !un || !E.joueur.siteAPreciser;
-    document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : un ? 'Où travailles-tu ?' : 'Quel est ton métier\u00a0?';
+    document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : un ? 'Où travailles-tu ?' : 'Quel est ton pôle\u00a0?';
     document.getElementById('etape-structure').hidden = zoneS.hidden = !un;
     zoneS.innerHTML = (verrou ? [structure] : structures).map((st) => `<button type="button" aria-pressed="${st === structure}"${verrou ? ' disabled' : ''} data-structure="${esc(st)}"><b class="structure">${esc(st)}</b></button>`).join('');
     zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => { if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; } sauver(); dessiner(); }; });
@@ -8073,9 +8249,9 @@ function choisirPostePage(poste) {
   ETAT.joueur.poste = poste; ETAT.joueur.metier = P.metier; regleMetier();
   document.body.classList.add('sans-anim');
   if (document.querySelector('.profil-entete')) rendreProfil(); else if (pageAffichee('progression')) rendreProgression(); else if (pageAffichee('accueil')) rendreAccueil();
-  toast('Métier enregistré', P.titre + (P.metier !== 'autre' ? ' : ta mission du niveau 5 passe en premier.' : '.'));
+  toast('Pôle enregistré', P.titre + (P.metier !== 'autre' ? ' : ta mission du niveau 5 passe en premier.' : '.'));
   ecrireServeur('choisirPoste', [poste], nouvelleCle('poste'), (frais) => { if (frais && frais.joueur) { ETAT = frais; majEntete(); } }, (e) => {
-    ETAT.joueur.poste = avant.poste; ETAT.joueur.metier = avant.metier; regleMetier(); toast('Métier non enregistré', messageErreur(e));
+    ETAT.joueur.poste = avant.poste; ETAT.joueur.metier = avant.metier; regleMetier(); toast('Pôle non enregistré', messageErreur(e));
     if (document.querySelector('.profil-entete')) rendreProfil();
   });
 }
@@ -8108,6 +8284,9 @@ function messageErreur(e) {
 }
 
 document.addEventListener('click', (ev) => {
+  if (ev.target.closest('#avatar')) { basculerMenuProfil(); return; }
+  if (ev.target.closest('#se-deconnecter')) { seDeconnecter(); return; }
+  if (!ev.target.closest('#menu-profil')) fermerMenuProfil();
   if (ev.target.closest('#visite')) {
     if (ev.target.closest('#visite-suiv')) { if (VISITE.i < VISITE.etapes.length - 1) { VISITE.i++; montrerEtape(); } else finirVisite(); }
     else if (ev.target.closest('#visite-prec')) { VISITE.i = Math.max(0, VISITE.i - 1); montrerEtape(); }
@@ -8122,6 +8301,7 @@ document.addEventListener('click', (ev) => {
     SESSION = null;
     PRATIQUE_MODE = false;
     fermerMenu();
+    fermerMenuProfil();
     arreterMinuteur();
     document.body.classList.remove('sans-anim');
     if (aller.dataset.aller === 'retour') { retourPage(); return; }
@@ -8163,6 +8343,7 @@ document.addEventListener('click', (ev) => {
   const go = ev.target.closest('[data-guide-outil]'); if (go && ETAT) { ouvrirGuide(go); return; }
   const mt = ev.target.closest('[data-metier]'); if (mt) { choisirMetierPage(mt.dataset.metier); return; }
   const po = ev.target.closest('[data-poste]'); if (po) { choisirPostePage(po.dataset.poste); return; }
+  const co = ev.target.closest('[data-competence-outil]'); if (co && ETAT) { CAT.onglet = 'outils'; CAT.choisi = co.dataset.competenceOutil; CAT.recherche = ''; rendreCatalogue(); window.scrollTo(0, 0); return; }
   const cv = ev.target.closest('[data-cat-vue]'); if (cv) { choisirVueCatalogue(cv.dataset.catVue); return; }
   if (ev.target.closest('[data-choisir-metier]')) { rendreProfil(); setTimeout(() => { const b = document.getElementById('bloc-metier'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); return; }
   if (ev.target.closest('[data-astuce-vote],[data-astuce-anonyme],[data-astuce-proposer]')) { agirAstuce(ev.target); return; }
@@ -8184,6 +8365,27 @@ document.addEventListener('click', (ev) => {
   }
 });
 
+/* Menu du profil (06/12 · 1) : le rond avec l'initiale ouvre « Mon profil » et « Se déconnecter » */
+function basculerMenuProfil() {
+  const m = document.getElementById('menu-profil'), a = document.getElementById('avatar');
+  if (!m || !a) return;
+  if (!m.hidden) { fermerMenuProfil(); return; }
+  fermerMenu();
+  m.hidden = false; a.setAttribute('aria-expanded', 'true');
+  const b = m.querySelector('button:not([hidden])'); if (b) b.focus();
+}
+function fermerMenuProfil(focus) {
+  const m = document.getElementById('menu-profil'), a = document.getElementById('avatar');
+  if (!m || m.hidden) return;
+  m.hidden = true; if (a) { a.setAttribute('aria-expanded', 'false'); if (focus) a.focus(); }
+}
+function seDeconnecter() {
+  fermerMenuProfil();
+  if (typeof window.ktaDeconnecter !== 'function') return;
+  document.body.classList.add('sans-anim');
+  vue.innerHTML = '<div class="pile"><section class="carte"><p class="titre" style="font-size:22px">Déconnexion…</p></section></div>';
+  window.ktaDeconnecter();
+}
 function ouvrirMenu() {
   const nav = document.getElementById('volet');
   if (nav.classList.contains('ouverte')) { fermerMenu(); return; }
@@ -8200,6 +8402,7 @@ function fermerMenu() {
 document.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Escape') return;
   fermerMenu();
+  fermerMenuProfil(true);
   if (CAT.choisi && pageAffichee('catalogue')) { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); }
   const m = document.getElementById('modale-site'), a = document.getElementById('annuler-site');
   if (m && !m.hidden && a && !a.hidden) m.hidden = true;
@@ -8252,6 +8455,7 @@ function installerEtat(premierAffichage) {
   document.getElementById('nav-equipe').hidden = !ETAT.manager;
   document.getElementById('nav-pratique').hidden = !fonction('pratique');
   document.getElementById('nav-atelier').hidden = !fonction('atelier');
+  const na = document.getElementById('nav-admin'); if (na) na.hidden = !ETAT.admin;
   majEntete();
   if (premierAffichage) rendreAccueil();
 }
