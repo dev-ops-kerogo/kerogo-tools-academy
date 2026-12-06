@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 5';
+var KTA_VERSION = 'hébergée 06/12 · 6';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -809,6 +809,37 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .retour-mission{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--surface)}
 .choix-ligne{display:flex;flex-wrap:wrap;gap:8px}
 .encadre-meet{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:2px solid var(--citron,#BBE756);background:rgba(187,231,86,.12);font-size:15px;font-weight:600;line-height:1.5;color:inherit}
+.nav-haut{display:none}
+@media (min-width:1100px){.nav-haut:not([hidden]){display:flex;gap:4px;margin:0 auto;align-items:center}.nav-haut button{border:0;background:none;color:var(--doux);font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;min-height:42px}.nav-haut button:hover{color:var(--texte)}.nav-haut button[aria-current="page"]{color:var(--texte);background:var(--surface)}.nav-haut button[hidden]{display:none}}
+.accueil-vitrine{gap:48px}
+.vt-banniere{display:flex;flex-direction:column;gap:10px;padding:8px 4px}
+.vt-banniere-nom{font-family:var(--titre);font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.02em}.vt-banniere-nom span{color:var(--citron)}[data-theme="jour"] .vt-banniere-nom span{color:#4B1FD1}
+.vt-banniere-sig{font-family:var(--titre);font-weight:700;font-size:clamp(20px,2.4vw,28px)}.vt-banniere-phrase{color:var(--doux);font-size:17px;line-height:1.5}
+.vt-heros{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+.vt-heros-texte{background:var(--carte);border:1px solid var(--ligne);border-radius:32px;padding:56px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.vt-h1{font-family:var(--titre);font-weight:800;font-size:clamp(40px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em}
+.vt-mission{font-size:20px;line-height:1.5}.vt-meta{color:var(--doux);font-size:16px}
+.btn.vt-gros{min-height:58px;padding:0 30px;font-size:17px}
+.vt-visuel{border-radius:32px;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#fff;background:radial-gradient(circle at 80% 15%,rgba(187,231,86,.35),transparent 45%),linear-gradient(140deg,#6345F0,#2A1F8F 70%,#15142F)}
+.vt-visuel .surtitre{color:var(--citron,#BBE756)}.vt-niveau{font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.15}.vt-niveau-sous{opacity:.85;margin-top:6px}
+.vt-anneau{width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--citron,#BBE756) 0 var(--pc),rgba(255,255,255,.18) var(--pc) 100%);display:grid;place-items:center;align-self:center}
+.vt-anneau>div{width:142px;height:142px;border-radius:50%;background:#241B7A;display:grid;place-items:center;align-content:center;text-align:center}.vt-anneau b{font-family:var(--titre);font-size:42px;line-height:1}.vt-anneau small{font-size:14px;font-weight:600;opacity:.85}
+.vt-h2{font-family:var(--titre);font-weight:800;font-size:clamp(28px,3vw,38px);margin-bottom:22px}
+.vt-vitrine{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.vt-tuile{background:var(--carte);border:1px solid var(--ligne);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.vt-image{height:150px;display:grid;place-items:center;font-size:60px}
+.vt-t1 .vt-image{background:linear-gradient(135deg,#BBE756,#7FB53A)}.vt-t2 .vt-image{background:linear-gradient(135deg,#F6C832,#E8913A)}.vt-t3 .vt-image{background:linear-gradient(135deg,#37CEEF,#6345F0)}
+.vt-corps{padding:26px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}.vt-corps .carte-competence{gap:12px;flex:1}.vt-corps .boutons{margin-top:auto}
+.vt-h3,.vt-corps .ca-titre{font-family:var(--titre);font-weight:800;font-size:24px;line-height:1.2}
+.vt-deux{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.vt-deux>*{margin:0}
+.vt-bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px}
+.vt-site{display:flex;align-items:center;gap:12px;font-weight:700}.vt-site.moi .vt-site-nom{color:var(--surtitre)}
+.vt-rang{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:14px}.vt-rang.or{background:var(--soleil);color:var(--encre)}
+.vt-site-nom{flex:0 1 200px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vt-site .barre{flex:1 1 60px}.vt-xp{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.vt-bas{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+@media (max-width:760px){.accueil-vitrine{gap:32px}.vt-heros{grid-template-columns:1fr}.vt-heros-texte{padding:28px 22px;border-radius:26px}.vt-heros-texte .btn{width:100%;justify-content:center}.vt-cache-tel{display:none}
+  .vt-visuel{flex-direction:row;align-items:center;padding:22px;border-radius:26px}.vt-anneau{width:104px;height:104px;flex:0 0 104px}.vt-anneau>div{width:82px;height:82px}.vt-anneau b{font-size:24px}.vt-anneau small{font-size:11px}.vt-niveau{font-size:21px}
+  .vt-image{height:110px;font-size:44px}.vt-deux{grid-template-columns:1fr}.vt-bloc{padding:24px}.vt-site-nom{flex:1 1 auto}.vt-site .barre{flex:0 0 56px}}
 @keyframes pulsation-douce{0%,100%{box-shadow:0 0 0 0 rgba(187,231,86,.55)}50%{box-shadow:0 0 0 9px rgba(187,231,86,0)}}
 @keyframes etoile-douce{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.18)}}
 .btn.cc-pulse{animation:pulsation-douce 2.8s ease-in-out infinite}.cc-etoile{display:inline-block;color:var(--soleil,#F6C832)}.cc-etoile.cc-pulse{animation:etoile-douce 2.8s ease-in-out infinite}
@@ -1087,6 +1118,9 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
       <button type="button" class="aide bouton-maison" id="bouton-maison" data-aller="accueil" aria-label="Accueil" title="Accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v10h4.5v-6h3v6H18V10"/></svg></button>
       <button type="button" class="aide bouton-retour" id="bouton-retour" data-aller="retour" aria-label="Revenir à la page précédente" title="Revenir à la page précédente" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
+    <nav class="nav-haut" id="nav-haut" aria-label="Rubriques" hidden>
+      <button type="button" data-aller="accueil">Accueil</button><button type="button" data-aller="progression">Mon parcours</button><button type="button" data-aller="atelier" data-si="atelier">Atelier</button><button type="button" data-aller="catalogue">Catalogue</button><button type="button" data-aller="webinaires">Webinaires</button><button type="button" data-aller="classement">Classement</button>
+    </nav>
     <div class="outils">
       <button type="button" class="bouton-retour-beta" id="bouton-retour-beta" aria-label="Un retour sur la bêta ?" title="Un retour sur la bêta ?" hidden><span aria-hidden="true">💬</span><span class="libelle-retour">Un retour sur la bêta ?</span></button>
       <button type="button" class="aide" id="bouton-aide" data-aller="guide" aria-label="Comment ça marche">?</button>
@@ -2113,7 +2147,9 @@ function navActive(nom, rubrique) {
   if (vue) vue.dataset.rubrique = rubrique || nom || '';   /* icône et couleur de rubrique des cartes (thèmes, 29 novembre 2026) */
   if (nom === 'lexique') nom = 'charte';   /* le lexique est rangé avec la charte */
   const courant = nom || (rubrique === 'profil' ? 'profil' : '');   /* 06/12 · 1 : « Mon profil » est aussi dans le menu */
-  document.querySelectorAll('.nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.aller === courant ? 'page' : 'false'));
+  document.querySelectorAll('.nav button, .nav-haut button').forEach((b) => b.setAttribute('aria-current', b.dataset.aller === courant ? 'page' : 'false'));
+  const nh = document.getElementById('nav-haut');   /* 06/12 · 6 : navigation horizontale de l’accueil vitrine (ordinateur) */
+  if (nh) { nh.hidden = !accueilVitrine(); nh.querySelectorAll('[data-si]').forEach((b) => { b.hidden = !fonction(b.dataset.si); }); }
   fermerMenuProfil();
   const ba = document.getElementById('bouton-admin'); if (ba) ba.setAttribute('aria-current', nom === 'admin' ? 'page' : 'false');
   const bm = document.getElementById('bouton-maison'); if (bm) bm.setAttribute('aria-current', nom === 'accueil' ? 'page' : 'false');   /* 05/12 · 1 */
@@ -2346,6 +2382,7 @@ function rendreAccueil(ancre) {
   arreterMinuteur();
   navActive('accueil');
   const j = ETAT.joueur, n = niveauCourantObj(), p = ETAT.prochaine, d = debutant() && !!p;
+  if (accueilVitrine()) { vue.innerHTML = accueilVitrineHtml(j, n, p); return; }
   if (fonction('accueilV3')) { vue.innerHTML = accueilV3(j, n, p, d); brancherCarrousel(); return; }
   vue.innerHTML = `
   <div class="pile${d ? ' accueil-debut' : ''}">
@@ -2458,6 +2495,93 @@ function accueilV3(j, n, p, d) {
     ${carteRecertification()}
     ${carteDocuments()}
     ${carteBadges()}
+    ${PIED_ACCUEIL()}
+  </div>`;
+}
+/* ======================= Accueil vitrine (06/12 · 6, 31e et 32e messages de Katia, interrupteur « accueilVitrine ») =======================
+   Grands blocs et beaucoup d’air, une seule action principale par bloc. Rien de nouveau côté serveur : chaque tuile s’appuie sur ce qui
+   existe (compétence de la semaine, catalogue, quiz du mois, webinaires, classement, Kerogoat) et se masque s’il n’y a rien à montrer.
+   - Bannière (gros titre, sans image) tant qu’aucune mission n’est validée ;
+   - grand bloc : « Commence par la charte » (aucune version signée, missions verrouillées) ou « Ta prochaine mission t’attend. » ;
+   - « À faire cette semaine » : compétence de la semaine, dernière nouveauté du Catalogue, quiz du mois ;
+   - prochain webinaire, puis classement des sites et Kerogoat côte à côte (l’un sous l’autre sur téléphone).
+   Les badges et les nouveautés quittent l’accueil (badges et pôle dans Mon profil). */
+const accueilVitrine = () => !!(ETAT && fonction('accueilVitrine') && fonction('accueilV3'));
+function vtAnneau(n) {
+  const fait = n ? (n.faites || 0) : 0, total = n ? n.missions.length : 0, pc = total ? Math.round(100 * fait / total) : 0;
+  return `<div class="vt-anneau" style="--pc:${pc}%" role="img" aria-label="${fait} missions validées sur ${total}"><div><b>${fait}/${total}</b><small>missions</small></div></div>`;
+}
+function vtHeros(j, n, p) {
+  const visuel = `<div class="vt-visuel"><div><p class="surtitre">Ton niveau</p><p class="vt-niveau">Niveau ${esc(String(n.num))} · ${esc(n.titre || '')}</p>
+      <p class="vt-niveau-sous">${n.badge ? 'Badge « ' + esc(n.badge) + ' » au bout' : ''}</p></div>${vtAnneau(n)}</div>`;
+  if (charteBloque()) return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
+      <p class="surtitre">Bonjour ${esc(j.prenom || '')} · ${nbr(j.xp)} XP</p>
+      <h1 class="vt-h1">Commence par la charte</h1>
+      <p class="vt-mission">La charte d’utilisation de l’IA fixe les règles du groupe. <b>Signe-la pour débloquer tes missions.</b></p>
+      <p class="vt-meta">Environ ${minutesCharte()} min · une seule fois · en plusieurs fois si besoin</p>
+      <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-aller="etape0">Lire la charte</button></div></div>${visuel}</section>`;
+  const suivante = !p && toutesMissions().find((m) => !m.reussie);
+  return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
+      <p class="surtitre">Bonjour ${esc(j.prenom || '')} · ${nbr(j.xp)} XP</p>
+      <h1 class="vt-h1">${p ? 'Ta prochaine mission t’attend.' : suivante ? 'Bravo, tout est validé.' : 'Parcours terminé. Bravo !'}</h1>
+      ${p ? `<p class="vt-mission"><b>Mission ${esc(String(placeMission(p.id).numero))} · ${esc(p.titre)}</b>${p.objectif ? '<br>' + esc(p.objectif) : ''}</p>
+      <p class="vt-meta">${p.minutes} min · +50 XP · ta progression est gardée</p>
+      <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-mission="${p.id}">Commencer ma mission <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" class="btn btn-contour vt-cache-tel" data-aller="progression">Voir mon parcours</button></div>`
+      : `<p class="vt-mission">${suivante ? 'La mission ' + esc(String(suivante.numero || suivante.id)) + ' · ' + esc(suivante.titre) + ' arrive bientôt.' : 'Tu as validé toutes les missions de l’AcademIA.'}</p>
+      <div class="boutons"><button type="button" class="btn btn-contour" data-aller="progression">Voir mon parcours</button></div>`}</div>${visuel}</section>`;
+}
+function vtBanniere() {
+  return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">Kerogo Tools <span>AcademIA</span></p>
+    <p class="vt-banniere-sig">Deviens <span class="surligne">un as</span> de l’IA, 5 minutes par jour</p>
+    <p class="vt-banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></section>`;
+}
+/* Dernière nouveauté du Catalogue : l’outil passé « En service » le plus récemment (date notée par le serveur, enServiceDepuis) */
+function tuileNouveaute() {
+  const D = lireDonnees('catalogue'), l = D && D.d && Array.isArray(D.d.outils) ? D.d.outils : [];
+  const cs = D && D.d && Array.isArray(D.d.outils) ? (competenceSemaine(D.d).outil || {}).id : '';   /* pas deux fois le même outil */
+  const o = l.filter((x) => x.titre && x.statut === 'En service' && x.id !== cs && x.enServiceDepuis && ouvertAStructure(x, ETAT.joueur.cabinet || ''))
+    .sort((a, b) => String(b.enServiceDepuis).localeCompare(String(a.enServiceDepuis)))[0];
+  if (!o) return '<div id="tuile-nouveaute" hidden></div>';
+  const lien = lienCompetence(o);
+  return `<article class="vt-tuile vt-t2" id="tuile-nouveaute"><div class="vt-image" aria-hidden="true">✨</div><div class="vt-corps">
+    <p class="surtitre">Nouveau dans le Catalogue · ${esc(dateCourte(o.enServiceDepuis))}</p><h3 class="vt-h3">${esc(titreOutil(o))}</h3>
+    ${o.role ? `<p class="doux">${esc(o.role)}</p>` : ''}
+    <div class="boutons">${lien ? `<a class="btn btn-contour" href="${esc(lien)}" target="_blank" rel="noopener">Découvrir</a>` : `<button type="button" class="btn btn-contour" data-competence-outil="${esc(o.id)}">Voir sa fiche</button>`}</div></div></article>`;
+}
+function tuileQuiz() {
+  const q = quizDuMois();
+  if (!q) return '';
+  return `<article class="vt-tuile vt-t3" id="tuile-quiz"><div class="vt-image" aria-hidden="true">🧠</div><div class="vt-corps">
+    <p class="surtitre">Quiz du mois ${esc(deMois(q.libelle))}</p><h3 class="vt-h3">${q.fait ? 'Ton score : ' + q.score + '/' + q.nb : q.nb + ' ' + accord(q.nb, 'question', 'questions') + ' sur nos compétences'}</h3>
+    <p class="doux">${q.fait ? 'Tu peux le refaire pour t’entraîner ; seule ta première tentative compte pour les XP.' : 'Jusqu’à +' + q.xpMax + ' XP pour toi et pour ton site, à ta première tentative.'}</p>
+    <div class="boutons"><button type="button" class="btn btn-contour" data-aller="quiz">${q.fait ? 'Refaire le quiz' : 'Faire le quiz'}</button></div></div></article>`;
+}
+function vtClassement() {
+  const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp)), moi = monSite(), rang = lignes.findIndex((x) => x.site === moi);
+  const montre = lignes.slice(0, 3).map((x, i) => [x, i]);
+  if (rang > 2) montre.push([lignes[rang], rang]);
+  return `<section class="vt-bloc entre" id="vt-classement"><p class="surtitre">Classement des sites · cette semaine</p>
+    ${montre.map(([x, i]) => `<div class="vt-site${x.site === moi ? ' moi' : ''}"><span class="vt-rang${i < 3 && x.xp ? ' or' : ''}">${i + 1}</span><span class="vt-site-nom" title="${esc(x.site)}">${lieuHtml(x.site)}</span>
+      <span class="barre"><i style="width:${pourcent(x.xp, max)}%;background:${x.site === moi && i > 2 ? 'var(--violet)' : 'var(--soleil)'}"></i></span><span class="vt-xp">${nbr(x.xp)} XP</span></div>`).join('')}
+    <div class="vt-bas"><span class="doux">Repart à zéro chaque lundi.</span><button type="button" class="lien-discret" data-aller="classement">Voir le classement</button></div></section>`;
+}
+function accueilVitrineHtml(j, n, p) {
+  const nouveau = !toutesMissions().some((m) => m.reussie);
+  return `<div class="pile accueil-vitrine">
+    ${nouveau ? vtBanniere() : ''}
+    ${charteBloque() ? '' : carteEtape0()}
+    ${vtHeros(j, n, p)}
+    <section class="vt-semaine"><h2 class="vt-h2">À faire cette semaine</h2>
+      <div class="vt-vitrine">
+        <article class="vt-tuile vt-t1"><div class="vt-image" aria-hidden="true">🧩</div><div class="vt-corps" id="competence-semaine">${carteCompetenceSemaine()}</div></article>
+        ${tuileNouveaute()}
+        ${tuileQuiz()}
+      </div></section>
+    <div id="carte-webinaire">${carteWebinaire(true)}</div>
+    <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
+    ${carteRecertification()}
+    ${carteDocuments()}
     ${PIED_ACCUEIL()}
   </div>`;
 }
@@ -2589,13 +2713,16 @@ function carteCompetenceSemaine() {
     <p class="doux" style="line-height:1.5">Aucune compétence validée Kerogo Tools n’est encore en service pour ton pôle. Une tâche répétitive, une idée ? Décris-la dans le formulaire Kerogo Tools.</p>
     <div class="boutons">${fonction('formulaire') ? '<button type="button" class="btn btn-citron" data-aller="demande" data-formulaire>Proposer une compétence</button>' : `<a class="btn btn-citron" href="${LIEN_FORMULAIRE}" target="_blank" rel="noopener" data-formulaire>Proposer une compétence</a>`}</div></div>`;
   const o = R.outil, auto = /automat/i.test(o.type || ''), lien = lienCompetence(o);
-  return `<div class="carte-competence" id="carte-competence"><p class="surtitre"><span class="cc-etoile cc-pulse" aria-hidden="true">★</span> ${auto ? 'Automatisation' : 'Compétence'} de la semaine · ${esc(R.pole)}</p>
+  return `<div class="carte-competence" id="carte-competence"><p class="surtitre"><span class="cc-etoile cc-pulse" aria-hidden="true">★</span> Compétence de la semaine · ${esc(R.pole)}</p>
     <p class="ca-titre">${esc(titreOutil(o))}${R.nouveau ? '<span class="cc-nouveau">Nouveau</span>' : ''}</p>
     ${o.role ? `<p class="doux" style="line-height:1.5">${esc(o.role)}</p>` : ''}
-    <div class="boutons">${lien ? `<a class="btn btn-citron cc-pulse" href="${esc(lien)}" target="_blank" rel="noopener" data-competence-lien="${esc(o.id)}">${auto ? 'Découvrir l’automatisation' : 'Ouvrir la compétence'}</a>`
+    <div class="boutons">${lien ? `<a class="btn btn-citron cc-pulse" href="${esc(lien)}" target="_blank" rel="noopener" data-competence-lien="${esc(o.id)}">Ouvrir la compétence</a>`
       : `<button type="button" class="btn btn-citron cc-pulse" data-competence-outil="${esc(o.id)}">Voir sa fiche</button>`}</div></div>`;
 }
-function majCompetenceSemaine() { const z = document.getElementById('competence-semaine'); if (z) z.innerHTML = carteCompetenceSemaine(); }
+function majCompetenceSemaine() {
+  const z = document.getElementById('competence-semaine'); if (z) z.innerHTML = carteCompetenceSemaine();
+  const t = document.getElementById('tuile-nouveaute'); if (t) t.outerHTML = tuileNouveaute();
+}
 /* Bandeau défilant (01/12 · 3, interrupteur « accueilV3 ») : le défi de la semaine, le quiz du mois et les nouveautés dans une seule bande.
    Un clic ouvre la page de l’élément (défi, quiz, lien de la nouveauté). « fixe » : les éléments côte à côte, sans défilement (Atelier). */
 function elementsDefilants(sansQuiz) {
@@ -3141,7 +3268,7 @@ const ATELIER_CAS = {
     situation: 'Le client fictif Transports Vidal (12 salariés) n’a pas encore envoyé les éléments variables de paie du mois : heures supplémentaires, absences et primes. La paie doit partir dans cinq jours.',
     objectif: 'Obtenir de l’IA un mail court et précis qui demande les éléments variables, avec la liste de ce qu’il faut et la date limite.' },
   social3: { titre: 'La première embauche',
-    situation: 'La gérante fictive de la boutique Les Bougies d’Anna va embaucher sa première salariée en CDI à temps partiel. Elle ne sait pas par où commencer.',
+    situation: 'La gérante fictive de la boutique La Bougie Dorée va embaucher sa première salariée en CDI à temps partiel. Elle ne sait pas par où commencer.',
     objectif: 'Obtenir de l’IA un résumé des étapes d’une embauche, dans l’ordre, que le gestionnaire de paie pourra relire avant de l’envoyer.' },
   juridique2: { titre: 'Le procès-verbal d’assemblée',
     situation: 'Le dirigeant fictif de la SARL Imprimerie Morel demande à quoi sert le procès-verbal d’assemblée générale qu’on lui fait signer chaque année, et ce qui se passe s’il ne le signe pas.',
@@ -3296,8 +3423,8 @@ function exerciceJouer(id) {
 const JOUER = {};
 /* Exercice pratique (06/12 · 5, 31e message de Katia) : où il se fait, et ce qu'on attend, en une phrase pour un débutant */
 const ouJouer = (outil) => ({ Slackbot: 'dans Slackbot', Catalogue: 'dans le Catalogue', Formulaire: 'avec le formulaire' })[outil] || 'dans ' + outil;
-const attenduJouer = (v) => v.auto === 'fiche' ? 'Fais l’exercice ci-dessous dans le vrai Catalogue Kerogo Tools : 3 minutes, sur une tâche de ton métier.'
-  : v.auto === 'demande' ? 'Fais l’exercice ci-dessous avec le vrai formulaire Kerogo Tools : 3 minutes, sur une tâche de ton métier.'
+const attenduJouer = (v) => v.auto === 'fiche' ? 'Fais l’exercice ci-dessous dans le vrai Catalogue Kerogo Tools : 3 minutes, sur une tâche de ton pôle.'
+  : v.auto === 'demande' ? 'Fais l’exercice ci-dessous avec le vrai formulaire Kerogo Tools : 3 minutes, sur une tâche de ton pôle.'
   : 'Ouvre Slackbot dans Slack, fais la demande ci-dessous sur une vraie tâche de ta journée, puis reviens ici répondre à la question : tu gagnes 10 XP.';
 function blocAToiDeJouer(id) {
   if (!fonction('aToiDeJouer')) return '';
@@ -3305,11 +3432,11 @@ function blocAToiDeJouer(id) {
   const v = e.validation, pret = v.auto ? true : st.rep !== undefined;
   return `<section class="carte a-toi-de-jouer" id="jouer-${id}" style="display:flex;flex-direction:column;gap:12px">
     <p class="surtitre">Exercice pratique · ${esc(ouJouer(e.outil))} · 3 min · +10 XP</p>
-    <h2 class="titre" style="font-size:22px">Mets-le en pratique sur ton travail</h2>
+    <h2 class="titre" style="font-size:22px">${v.auto === 'fiche' ? 'Trouve-le dans le Catalogue' : 'Mets-le en pratique sur ton travail'}</h2>
     <p class="doux" style="line-height:1.55">${esc(attenduJouer(v))}</p>
     <p style="line-height:1.6"><strong>Ce que tu fais :</strong> ${esc(e.consigne)}</p>
-    ${ETAT.joueur.metier && ETAT.joueur.metier !== 'autre' ? `<p class="doux" style="font-size:14px">Exemple choisi pour ton métier : ${esc(nomMetierJouer())}.</p>` : ''}
-    <p class="doux" style="font-size:14px">Rappel : le nom ou le SIREN du client si besoin, rien sur les personnes, seulement le strict nécessaire.</p>
+    ${ETAT.joueur.metier && ETAT.joueur.metier !== 'autre' ? `<p class="doux" style="font-size:14px">Exemple choisi pour ton pôle : ${esc(nomMetierJouer())}.</p>` : ''}
+    ${e.outil === 'Slackbot' ? '<p class="doux" style="font-size:14px">Rappel : le nom ou le SIREN du client si besoin, rien sur les personnes, seulement le strict nécessaire.</p>' : ''}
     ${!ETAT.joueur.metier && fonction('metierNiveau') ? '<p class="doux" style="font-size:14px">Exercice de la comptabilité par défaut : indique ton métier dans Mon profil pour qu’il porte sur tes tâches.</p>' : ''}
     ${fait ? '<p class="fait-ok">✓ Fait : +10 XP gagnés. Tu peux recommencer quand tu veux.</p>' + (e.apres ? `<p class="explication" style="line-height:1.55">${esc(e.apres)}</p>` : '') + blocPartageAstuce(id) : `
       ${v.auto === 'fiche' ? `<p class="doux" style="font-size:14px;line-height:1.5">✓ L’AcademIA le voit dès que tu ouvres la fiche d’un outil dans le Catalogue. Pas de case à cocher.</p>
