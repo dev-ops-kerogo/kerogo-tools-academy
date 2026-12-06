@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 8';
+var KTA_VERSION = 'hébergée 06/12 · 9';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1112,6 +1112,81 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .presences-ligne{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .presences-ligne .nom{flex:1 1 200px;font-weight:700}
 .presences-ligne input{flex:1 1 240px;min-height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--ligne-forte);background:var(--surface);color:var(--texte);font:inherit;font-size:15px}
+/* 06/12 · 9 (35e message de Katia) : mise en page seulement.
+   Accueil vitrine : grand bloc, « Commence par la charte » et « Ton niveau » environ un tiers plus bas ; sur téléphone, bannière, grand bloc et haut de « Ton niveau » sans défiler.
+   Catalogue : « Pour ton pôle » dans la même grille que « Tous les outils » ; filtres sur une ligne ; 3 colonnes à 1440 px, 4 à 1920 px, fiches de même hauteur ; onglets sur plusieurs lignes au téléphone */
+.accueil-vitrine{gap:36px}
+.vt-banniere{gap:6px;padding:0 4px}
+.vt-banniere-nom{font-size:clamp(26px,3.3vw,40px)}
+.vt-banniere-sig{font-size:clamp(17px,1.7vw,21px)}
+.vt-banniere-phrase{font-size:15px}
+.vt-heros{gap:20px}
+.vt-heros-texte{padding:30px 36px;gap:12px;border-radius:26px}
+.vt-h1{font-size:clamp(28px,3vw,42px);line-height:1.08;margin:0}
+.vt-heros-texte>p,.vt-visuel p{margin:0}
+.vt-mission{font-size:17px;line-height:1.45}
+.vt-meta{font-size:14px}
+.vt-gros{min-height:50px;padding:0 26px;font-size:16px}
+.vt-visuel{padding:26px 30px;gap:16px;border-radius:26px}
+.vt-niveau{font-size:21px}
+.vt-anneau{width:124px;height:124px}
+.vt-anneau>div{width:98px;height:98px}
+.vt-anneau b{font-size:30px}
+.vt-anneau small{font-size:12px}
+@media (max-width:760px){
+  .accueil-vitrine{gap:18px}
+  .vt-banniere{gap:2px}
+  .vt-banniere-nom{font-size:24px}
+  .vt-banniere-sig{font-size:15px}
+  .vt-banniere-phrase{font-size:13px;line-height:1.4}
+  .vt-heros{gap:12px}
+  .vt-heros-texte{padding:16px 18px;gap:7px;border-radius:20px}
+  .vt-h1{font-size:24px}
+  .vt-mission{font-size:15px;line-height:1.4}
+  .vt-meta{font-size:13px}
+  .vt-gros{min-height:46px;font-size:16px}
+  .vt-heros-texte .boutons{margin-top:2px}
+  .vt-visuel{padding:14px 18px;gap:14px;border-radius:20px}
+  .vt-visuel .surtitre{margin:0}
+  .vt-niveau{font-size:17px}
+  .vt-niveau-sous{margin-top:2px;font-size:13px}
+  .vt-anneau{width:76px;height:76px;flex:0 0 76px}
+  .vt-anneau>div{width:60px;height:60px}
+  .vt-anneau b{font-size:19px}
+  .vt-anneau small{font-size:10px}
+}
+.cat-grille,body.large .cat-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1800px){.cat-grille,body.large .cat-grille{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:899px){.cat-grille,body.large .cat-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.cat-grille,body.large .cat-grille{grid-template-columns:1fr}}
+.cat-corps.avec-panneau .cat-grille{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.cat-grille>.cat-carte-outil,.cat-grille>*>.cat-carte-outil{height:100%}
+.cat-grille{grid-auto-rows:1fr}
+.cat-v3-metier.cat-grille{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;padding-bottom:0}
+.cat-filtres-ligne{display:flex;align-items:center;gap:10px 16px;min-width:0}
+.cat-filtres-ligne .cat-services{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
+.cat-filtres-ligne .cat-services::-webkit-scrollbar{display:none}
+.cat-filtres-ligne .cat-services .pastille-filtre{flex:0 0 auto}
+.cat-filtres-ligne .cat-v3-filtres{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
+.cat-filtres-ligne .cat-v3-filtres label{flex:0 0 auto;max-width:210px}
+.cat-filtres-ligne .cat-v3-filtres select{padding:8px 10px;font-size:14px;border-radius:10px}
+.cat-filtres-ligne .cat-v3-filtres .note-structure{flex:0 1 260px;font-size:13px;line-height:1.35}
+@media (max-width:899px){
+  .cat-filtres-ligne{flex-direction:column;align-items:stretch}
+  .cat-filtres-ligne .cat-v3-filtres{flex-wrap:wrap}
+  .cat-filtres-ligne .cat-v3-filtres label{flex:1 1 calc(50% - 4px);max-width:none}
+  .cat-filtres-ligne .cat-v3-filtres label:has(#cat-structure){flex-basis:100%}
+  .cat-filtres-ligne .cat-v3-filtres .note-structure{flex:1 1 100%}
+}
+@media (max-width:720px){
+  .cat-onglets,.cat-vues .cat-onglets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:44px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 calc(100% - 56px),rgba(0,0,0,.15))}
+  .cat-onglets::-webkit-scrollbar{display:none}
+  .cat-onglets.fin,.cat-vues .cat-onglets.fin{-webkit-mask-image:none;mask-image:none}
+  .cat-onglets button,.cat-vues .cat-onglets button{flex:0 0 auto;padding:9px 13px;font-size:15px}
+  .cat-onglets-indice{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:-8px;font-size:13px;font-weight:700;color:var(--doux)}
+  .cat-onglets.fin+.cat-onglets-indice{visibility:hidden}
+}
+@media (min-width:721px){.cat-onglets-indice{display:none}}
 </style>
 </head>
 <body>
@@ -2577,16 +2652,16 @@ function accueilVitrineHtml(j, n, p) {
     ${nouveau ? vtBanniere() : ''}
     ${charteBloque() ? '' : carteEtape0()}
     ${vtHeros(j, n, p)}
+    <div id="carte-webinaire">${carteWebinaire(true)}</div>
+    <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
+    ${carteRecertification()}
+    ${carteDocuments()}
     <section class="vt-semaine"><h2 class="vt-h2">À faire cette semaine</h2>
       <div class="vt-vitrine">
         <article class="vt-tuile vt-t1"><div class="vt-image" aria-hidden="true">🧩</div><div class="vt-corps" id="competence-semaine">${carteCompetenceSemaine()}</div></article>
         ${tuileNouveaute()}
         ${tuileQuiz()}
       </div></section>
-    <div id="carte-webinaire">${carteWebinaire(true)}</div>
-    <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
-    ${carteRecertification()}
-    ${carteDocuments()}
     ${PIED_ACCUEIL()}
   </div>`;
 }
@@ -2628,6 +2703,7 @@ function diapositivesAccueil() {
 }
 let CA = { i: 0, minuteur: null, arret: 0 };
 const CA_DUREE = 3000, CA_REPRISE = 7000;
+document.addEventListener('scroll', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('cat-onglets')) t.classList.toggle('fin', t.scrollLeft + t.clientWidth >= t.scrollWidth - 6); }, true);
 const moinsAnimations = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function carrouselAccueil() {
   const l = diapositivesAccueil();
@@ -5850,7 +5926,7 @@ function dessinerCatalogue(garderFocus) {
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p></div>
         ${boutonFormulaire()}</div>
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
-        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div>
+        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       ${CAT.onglet === 'outils' && fonction('assistant') ? blocAssistant() : ''}
       <label class="champ">Rechercher<input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="${CAT.onglet === 'outils' ? 'Un outil, une tâche, un mot…' : CAT.onglet === 'demandes' ? 'Une demande, une personne, une structure…' : 'Un ticket, un outil…'}" autocomplete="off"></label>
@@ -5925,7 +6001,7 @@ function dessinerOutilsV3() {
   const liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
     && (!cherche || sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
   const valeurs = (k) => [...new Set(C.outils.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const choix = (cle, titre, tous, vals) => `<label>${titre}<select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
+  const choix = (cle, titre, tous, vals) => `<label><span class="sr-only">${titre}</span><select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   /* Pour ton métier : 4 à 6 outils des services du métier, ouverts à la structure, en service d'abord */
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
   const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', services = P ? SERVICES_POSTE[P.id] || [] : SERVICES_METIER[metier] || [];
@@ -5936,7 +6012,7 @@ function dessinerOutilsV3() {
   const blocMetier = !metier ? `<section class="pile" style="gap:10px"><h2 class="titre" style="font-size:22px">Pour ton pôle</h2>
       <div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></section>`
     : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier"><h2 class="titre" style="font-size:22px">Pour ton pôle <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span></h2>
-      <div class="cat-v3-metier">${pourMetier.map(carteOutil).join('')}</div></section>` : '';
+      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list">${pourMetier.map(carteOutil).join('')}</div></section>` : '';
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
   if ((CAT.vueTableau && ETAT.admin && !fonction('catalogueVues')) || vueCatalogue('outils') === 'table') {
@@ -5958,14 +6034,14 @@ function dessinerOutilsV3() {
   const choisi = liste.concat(pourMetier).find((x) => x.id === CAT.choisi) || C.outils.find((x) => x.id === CAT.choisi) || null;
   const maj = fonction('catalogueMinute') && C.majLe ? `Mis à jour ${ilYA(C.majLe)}` : (C.prepareLe ? `Mis à jour ${ilYA(C.prepareLe)}` : '');
   const structure = !cab ? '' : vueGroupe ? `<p class="note-structure">Chez ${esc(nomStructure(cab))}, tu as accès à tous les outils du groupe.</p>`
-    : `<label>Ma structure<select id="cat-structure"><option value="moi" ${CAT.monCabinet ? 'selected' : ''}>Ouverts à ${esc(nomStructure(cab))}</option><option value="tous" ${CAT.monCabinet ? '' : 'selected'}>Tous les outils du groupe</option></select></label>`;
+    : `<label><span class="sr-only">Ma structure</span><select id="cat-structure"><option value="moi" ${CAT.monCabinet ? 'selected' : ''}>Ouverts à ${esc(nomStructure(cab))}</option><option value="tous" ${CAT.monCabinet ? '' : 'selected'}>Tous les outils du groupe</option></select></label>`;
   vue.innerHTML = `<div class="pile cat-v3${fonction('catalogueVues') ? ' cat-vues' : ''}">
     <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
       <div class="carte-titre" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Les outils du groupe</p><h1 class="titre" style="font-size:40px">Catalogue Kerogo Tools</h1>
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p>${maj ? `<p class="cat-maj">${maj}${fonction('catalogueMinute') ? ' · vérifié chaque minute' : ''}</p>` : ''}</div>
         ${boutonFormulaire()}</div>
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
-        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div>
+        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ta tâche ou cherche un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ta tâche ou cherche un outil" autocomplete="off"></label>
@@ -5975,9 +6051,9 @@ function dessinerOutilsV3() {
     ${blocMetier}
     <section class="pile" style="gap:12px">
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2 class="titre" style="font-size:22px">Tous les outils</h2><p class="doux" id="cat-explication" style="font-weight:700">${nbr(liste.length)} ${accord(liste.length, 'outil', 'outils')}${cherche ? ' pour « ' + esc(CAT.recherche.trim()) + ' »' : ''}. Clique sur un outil pour voir le détail.</p></div>
-      <div class="cat-services" role="tablist" aria-label="Services">${[''].concat(valeurs('service')).map((v) => `<button type="button" class="pastille-filtre" data-cat-service="${esc(v)}" aria-pressed="${(CAT.service || '') === v}">${v ? esc(v) : 'Tous'}<span class="cat-nb">${nbr(v ? C.outils.filter((o) => o.service === v && dispoPourMoi(o)).length : C.outils.filter(dispoPourMoi).length)}</span></button>`).join('')}</div>
+      <div class="cat-filtres-ligne"><div class="cat-services" role="tablist" aria-label="Services">${[''].concat(valeurs('service')).map((v) => `<button type="button" class="pastille-filtre" data-cat-service="${esc(v)}" aria-pressed="${(CAT.service || '') === v}">${v ? esc(v) : 'Tous'}<span class="cat-nb">${nbr(v ? C.outils.filter((o) => o.service === v && dispoPourMoi(o)).length : C.outils.filter(dispoPourMoi).length)}</span></button>`).join('')}</div>
       <div class="cat-v3-filtres">${choix('type', 'Type', 'Tous les types', valeurs('type'))}${choix('statut', 'Statut', 'Tous les statuts', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}${structure}
-        ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div>
+        ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div></div>
       <div class="cat-corps${choisi ? ' avec-panneau' : ''}">
         <div style="min-width:0">${corps || `<p class="vide" style="padding:24px">Aucun outil ne correspond${CAT.monCabinet && cab && !vueGroupe ? ' pour ta structure. Choisis « Tous les outils du groupe » pour tout voir.' : '.'}</p>`}</div>
         ${choisi ? `<aside class="carte cat-panneau" aria-label="Détail">${panneauCatalogue(choisi, C)}</aside>` : ''}
@@ -5998,7 +6074,7 @@ function dessinerOutilsV3() {
   const st = document.getElementById('cat-structure');
   if (st) st.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = st.value === 'moi'; CAT.choisi = ''; dessinerCatalogue(); };
   document.querySelectorAll('[data-cat-service]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.service = b.dataset.catService; CAT.page = 1; CAT.choisi = ''; dessinerCatalogue(); }; });
-  document.querySelectorAll('[data-cat-page]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.page = Number(b.dataset.catPage); CAT.choisi = ''; dessinerCatalogue(); const g = document.querySelector('.cat-grille'); if (g) g.scrollIntoView({ block: 'start' }); }; });
+  document.querySelectorAll('[data-cat-page]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.page = Number(b.dataset.catPage); CAT.choisi = ''; dessinerCatalogue(); const g = document.querySelector('.cat-corps .cat-grille'); if (g) g.scrollIntoView({ block: 'start' }); }; });
   const vp = document.getElementById('cat-voir-plus');
   if (vp) vp.onclick = () => { document.body.classList.add('sans-anim'); CAT.plus += 20; dessinerCatalogue(); };
   const vt = document.getElementById('cat-vue-tableau');
