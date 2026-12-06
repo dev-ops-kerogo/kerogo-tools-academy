@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 6';
+var KTA_VERSION = 'hébergée 06/12 · 7';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -3259,19 +3259,19 @@ const ATELIER_CAS = {
     situation: 'Ton équipe fictive a tenu une réunion de 45 minutes sur l’organisation des congés d’été : trois décisions ont été prises, deux points restent ouverts, et une personne doit envoyer le planning vendredi.',
     objectif: 'Obtenir de l’IA un compte rendu clair pour les absents, avec les décisions, les points ouverts et qui fait quoi.' },
   compta2: { titre: 'La TVA qui a augmenté',
-    situation: 'Le dirigeant fictif de la société Garage Leroux (entretien automobile, 4 salariés) s’étonne : sa TVA à payer a nettement augmenté ce trimestre. Ses ventes ont progressé et il a acheté moins de pièces que d’habitude.',
+    situation: 'Le dirigeant fictif de la société Garage du Centre (entretien automobile, 4 salariés) s’étonne : sa TVA à payer a nettement augmenté ce trimestre. Ses ventes ont progressé et il a acheté moins de pièces que d’habitude.',
     objectif: 'Obtenir de l’IA une explication courte et sans jargon, à envoyer au dirigeant, qui montre pourquoi sa TVA a augmenté.' },
   compta3: { titre: 'Les pièces manquantes avant la révision',
     situation: 'Tu prépares la révision annuelle de la société fictive Café des Arts (restaurant, 8 salariés). Il te manque les factures d’achat de mars, le contrat de prêt du nouveau four et le relevé de caisse de décembre.',
     objectif: 'Obtenir de l’IA une liste claire des pièces manquantes, rangée par priorité, à envoyer au gérant avec une date limite.' },
   social2: { titre: 'Les variables de paie du mois',
-    situation: 'Le client fictif Transports Vidal (12 salariés) n’a pas encore envoyé les éléments variables de paie du mois : heures supplémentaires, absences et primes. La paie doit partir dans cinq jours.',
+    situation: 'Le client fictif Transports de l’Ouest (12 salariés) n’a pas encore envoyé les éléments variables de paie du mois : heures supplémentaires, absences et primes. La paie doit partir dans cinq jours.',
     objectif: 'Obtenir de l’IA un mail court et précis qui demande les éléments variables, avec la liste de ce qu’il faut et la date limite.' },
   social3: { titre: 'La première embauche',
     situation: 'La gérante fictive de la boutique La Bougie Dorée va embaucher sa première salariée en CDI à temps partiel. Elle ne sait pas par où commencer.',
     objectif: 'Obtenir de l’IA un résumé des étapes d’une embauche, dans l’ordre, que le gestionnaire de paie pourra relire avant de l’envoyer.' },
   juridique2: { titre: 'Le procès-verbal d’assemblée',
-    situation: 'Le dirigeant fictif de la SARL Imprimerie Morel demande à quoi sert le procès-verbal d’assemblée générale qu’on lui fait signer chaque année, et ce qui se passe s’il ne le signe pas.',
+    situation: 'Le dirigeant fictif de la SARL Imprimerie du Port demande à quoi sert le procès-verbal d’assemblée générale qu’on lui fait signer chaque année, et ce qui se passe s’il ne le signe pas.',
     objectif: 'Obtenir de l’IA une explication simple du procès-verbal d’AG, en quelques lignes, à vérifier ensuite dans une source officielle.' },
   juridique3: { titre: 'Le transfert de siège',
     situation: 'La SAS fictive Atelier Bleu déménage dans une autre ville le mois prochain. La dirigeante veut savoir quelles pièces préparer pour le transfert de siège social.',
@@ -6075,9 +6075,8 @@ function boutonWebinaire(w, secondaire) {
 /* Comment rejoindre le Meet, selon la connexion (3 décembre 2026) : la page GitHub dit si la personne est venue par Slack
    (window.ktaFournisseur) ; sans compte Google, on rejoint depuis le navigateur (webinaires réglés sur « Ouvrir » : entrée directe, 4 décembre 2026) */
 const fournisseurConnexion = () => { try { return (typeof window.ktaFournisseur === 'function' && window.ktaFournisseur()) || 'google'; } catch (e) { return 'google'; } };
-const texteMeet = () => fournisseurConnexion() === 'slack'
-  ? 'Avec ton <strong>compte Google professionnel</strong> si ton cabinet en a un. Sinon, ouvre le lien dans ton navigateur et saisis ton prénom et ton nom comme dans Slack.'
-  : 'Connecte-toi avec ton <strong>compte professionnel</strong>.';
+/* 06/12 · 7 (33e message de Katia) : le même texte complet partout, quelle que soit la connexion (des cabinets n’ont pas Google) */
+const texteMeet = () => 'Avec ton <strong>compte Google professionnel</strong> si ton cabinet en a un. Sinon, ouvre le lien dans ton navigateur et saisis ton prénom et ton nom comme dans Slack.';
 /* 06/12 · 5 : la consigne de connexion en encadré, avec une icône (31e message de Katia) */
 const encadreMeet = () => `<p class="encadre-meet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>${texteMeet()}</span></p>`;
 function blocWebinaire(w, complet) {
