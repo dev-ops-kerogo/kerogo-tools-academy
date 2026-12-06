@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 9';
+var KTA_VERSION = 'hébergée 06/12 · 10';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1187,6 +1187,42 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
   .cat-onglets.fin+.cat-onglets-indice{visibility:hidden}
 }
 @media (min-width:721px){.cat-onglets-indice{display:none}}
+/* 06/12 · 10 (36e message de Katia) : mise en page seulement */
+.vt-ligne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.vt-ligne:has(#carte-webinaire:empty){grid-template-columns:1fr}
+.vt-ligne>#carte-webinaire{display:flex;min-width:0}
+.vt-ligne>#carte-webinaire>.affiche-webinaire{flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:16px;padding:26px 28px}
+.vt-ligne .affiche-webinaire .affiche-date{flex-direction:row;align-items:baseline;gap:8px;width:auto;height:auto;padding:8px 14px}
+.vt-ligne .affiche-webinaire .affiche-titre{font-size:24px}
+.vt-ligne .vt-heros{display:flex;grid-template-columns:none}
+.vt-ligne .vt-heros-texte{flex:1}
+.vt-visuel-integre{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:14px 18px;border-radius:20px;margin-top:6px}
+.vt-visuel-integre .vt-niveau{font-size:18px}
+.vt-visuel-integre .vt-niveau-sous{font-size:13px}
+.vt-visuel-integre .vt-anneau{width:84px;height:84px;flex:0 0 84px}
+.vt-visuel-integre .vt-anneau>div{width:66px;height:66px}
+.vt-visuel-integre .vt-anneau b{font-size:21px}
+.vt-visuel-integre .vt-anneau small{font-size:10px}
+.vt-bonjour{margin:0;font-family:var(--titre);font-weight:800;font-size:19px;line-height:1.3;color:var(--texte)}
+.vt-bonjour span{color:var(--citron,#BBE756)}
+[data-theme="jour"] .vt-bonjour{color:#1B1A4A}
+[data-theme="jour"] .vt-bonjour span{color:#4B1FD1}
+.site-attente{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--texte)}
+.site-attente .roue{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:3px solid var(--ligne-forte);border-top-color:var(--citron,#BBE756);animation:roue-site 1s linear infinite}
+@keyframes roue-site{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.site-attente .roue{animation:none}}
+.cat-services .pastille-filtre{white-space:nowrap;flex-shrink:0}
+.cat-services .pastille-filtre .cat-nb{display:inline-block;flex:0 0 auto;min-width:1.5em;text-align:center;line-height:1.4;padding:0 2px;margin-left:6px;border-radius:999px}
+@media (max-width:900px){.vt-ligne{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .vt-bonjour{font-size:17px}
+  .vt-visuel-integre{padding:10px 14px;gap:12px}
+  .vt-visuel-integre .vt-anneau{width:64px;height:64px;flex:0 0 64px}
+  .vt-visuel-integre .vt-anneau>div{width:50px;height:50px}
+  .vt-visuel-integre .vt-anneau b{font-size:16px}
+  .vt-visuel-integre .vt-niveau{font-size:15px}
+  .vt-ligne>#carte-webinaire>.affiche-webinaire{padding:20px}
+}
 </style>
 </head>
 <body>
@@ -2592,24 +2628,26 @@ function vtAnneau(n) {
   return `<div class="vt-anneau" style="--pc:${pc}%" role="img" aria-label="${fait} missions validées sur ${total}"><div><b>${fait}/${total}</b><small>missions</small></div></div>`;
 }
 function vtHeros(j, n, p) {
-  const visuel = `<div class="vt-visuel"><div><p class="surtitre">Ton niveau</p><p class="vt-niveau">Niveau ${esc(String(n.num))} · ${esc(n.titre || '')}</p>
-      <p class="vt-niveau-sous">${n.badge ? 'Badge « ' + esc(n.badge) + ' » au bout' : ''}</p></div>${vtAnneau(n)}</div>`;
+  /* 06/12 · 10 (36e message de Katia) : « Ton niveau » dans le même bloc que la mission (anneau à droite du texte) */
+  const visuel = `<div class="vt-visuel vt-visuel-integre">${vtAnneau(n)}<div><p class="surtitre">Ton niveau</p><p class="vt-niveau">Niveau ${esc(String(n.num))} · ${esc(n.titre || '')}</p>
+      <p class="vt-niveau-sous">${n.badge ? 'Badge « ' + esc(n.badge) + ' » au bout' : ''}</p></div></div>`;
+  const bonjour = `<p class="vt-bonjour">Bonjour ${esc(j.prenom || '')} · <span>${nbr(j.xp)} XP</span></p>`;
   if (charteBloque()) return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
-      <p class="surtitre">Bonjour ${esc(j.prenom || '')} · ${nbr(j.xp)} XP</p>
+      ${bonjour}
       <h1 class="vt-h1">Commence par la charte</h1>
       <p class="vt-mission">La charte d’utilisation de l’IA fixe les règles du groupe. <b>Signe-la pour débloquer tes missions.</b></p>
       <p class="vt-meta">Environ ${minutesCharte()} min · une seule fois · en plusieurs fois si besoin</p>
-      <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-aller="etape0">Lire la charte</button></div></div>${visuel}</section>`;
+      <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-aller="etape0">Lire la charte</button></div>${visuel}</div></section>`;
   const suivante = !p && toutesMissions().find((m) => !m.reussie);
   return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
-      <p class="surtitre">Bonjour ${esc(j.prenom || '')} · ${nbr(j.xp)} XP</p>
+      ${bonjour}
       <h1 class="vt-h1">${p ? 'Ta prochaine mission t’attend.' : suivante ? 'Bravo, tout est validé.' : 'Parcours terminé. Bravo !'}</h1>
       ${p ? `<p class="vt-mission"><b>Mission ${esc(String(placeMission(p.id).numero))} · ${esc(p.titre)}</b>${p.objectif ? '<br>' + esc(p.objectif) : ''}</p>
       <p class="vt-meta">${p.minutes} min · +50 XP · ta progression est gardée</p>
       <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-mission="${p.id}">Commencer ma mission <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
         <button type="button" class="btn btn-contour vt-cache-tel" data-aller="progression">Voir mon parcours</button></div>`
       : `<p class="vt-mission">${suivante ? 'La mission ' + esc(String(suivante.numero || suivante.id)) + ' · ' + esc(suivante.titre) + ' arrive bientôt.' : 'Tu as validé toutes les missions de l’AcademIA.'}</p>
-      <div class="boutons"><button type="button" class="btn btn-contour" data-aller="progression">Voir mon parcours</button></div>`}</div>${visuel}</section>`;
+      <div class="boutons"><button type="button" class="btn btn-contour" data-aller="progression">Voir mon parcours</button></div>`}${visuel}</div></section>`;
 }
 function vtBanniere() {
   return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">Kerogo Tools <span>AcademIA</span></p>
@@ -2647,12 +2685,11 @@ function vtClassement() {
     <div class="vt-bas"><span class="doux">Repart à zéro chaque lundi.</span><button type="button" class="lien-discret" data-aller="classement">Voir le classement</button></div></section>`;
 }
 function accueilVitrineHtml(j, n, p) {
-  const nouveau = !toutesMissions().some((m) => m.reussie);
+  /* 06/12 · 10 : bannière pour tout le monde ; le prochain webinaire à droite du grand bloc (en dessous sur téléphone) */
   return `<div class="pile accueil-vitrine">
-    ${nouveau ? vtBanniere() : ''}
+    ${vtBanniere()}
     ${charteBloque() ? '' : carteEtape0()}
-    ${vtHeros(j, n, p)}
-    <div id="carte-webinaire">${carteWebinaire(true)}</div>
+    <div class="vt-ligne">${vtHeros(j, n, p)}<div id="carte-webinaire">${carteWebinaire(true)}</div></div>
     <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
     ${carteRecertification()}
     ${carteDocuments()}
@@ -6151,7 +6188,7 @@ function boutonWebinaire(w, secondaire) {
   if (w.inscrit && ouvertAuxInscrits(w)) return `<button type="button" class="btn btn-citron" data-webinaire-rejoindre="${esc(w.id)}" style="align-self:flex-start">Rejoindre</button>`;
   if (w.inscrit) return `<span class="webi-inscrit">Inscrit ✓</span>${w.demande ? '<span class="doux" style="font-size:14px">Confirmation sur Slack d’ici une à deux minutes.</span>' : ''}`;
   if (Date.now() >= new Date(w.debut).getTime()) return '<span class="doux" style="font-size:14px">Déjà commencé : les inscriptions sont closes.</span>';   /* 04/12 · 3 : plus d'inscription une fois le webinaire commencé */
-  return `<button type="button" class="btn ${secondaire ? 'btn-contour' : 'btn-citron'}" data-webinaire-inscrire="${esc(w.id)}" style="align-self:flex-start">Je m’inscris</button>`;
+  return `<button type="button" class="btn btn-citron" data-webinaire-inscrire="${esc(w.id)}" style="align-self:flex-start">Je m’inscris</button>`;
 }
 /* Comment rejoindre le Meet, selon la connexion (3 décembre 2026) : la page GitHub dit si la personne est venue par Slack
    (window.ktaFournisseur) ; sans compte Google, on rejoint depuis le navigateur (webinaires réglés sur « Ouvrir » : entrée directe, 4 décembre 2026) */
@@ -6189,7 +6226,7 @@ function carteWebinaire(rienSiVide) {
       <div class="boutons" style="gap:12px">${boutonWebinaire(w, debutant())}<button type="button" class="lien-fort" data-aller="webinaires" style="border:0;background:none;padding:0;font-weight:700;text-decoration:underline">Tout le programme</button></div></div>
   </section>`;
 }
-function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(!!document.querySelector('.accueil-v3')); }
+function majCarteWebinaire() { const z = document.getElementById('carte-webinaire'); if (z) z.innerHTML = carteWebinaire(!!document.querySelector('.accueil-v3, .accueil-vitrine')); }
 async function rendreWebinaires(enAvant) {
   arreterMinuteur();
   navActive('webinaires');
@@ -8397,7 +8434,8 @@ function ouvrirModaleSite(cible) {
     retour.hidden = un;
     const suivant = un && deuxEtapes;
     const attend = suivant && !ETAT && CHOIX_SITE && CHOIX_SITE.attente;
-    valider.textContent = attend ? 'Un instant…' : suivant ? 'Suivant' : 'Valider';
+    valider.textContent = attend ? 'Enregistrement…' : suivant ? 'Suivant' : 'Valider';
+    if (attend) document.getElementById('site-verrou').innerHTML = '<span class="site-attente" role="status"><span class="roue" aria-hidden="true"></span>On enregistre ton site… quelques secondes.</span>';
     valider.disabled = suivant ? (!(site && cabinet) || !!attend)
       : !(site && cabinet) || (!!cible && site === cible.site && cabinet === cible.cabinet) || (!cible && avecPoste && !(poste || E.joueur.poste));
   };
@@ -8877,7 +8915,8 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
     catch (e) { ETAT = null; ETAT_PROVISOIRE = false; vueAccueil = false; memoriser(cleEtat, null); }
   }
   setTimeout(envoyerMesures, 45000);
-  if (!vueAccueil) ouvrirSitePrecoce();   /* 05/12 · 1 : première visite, « Où travailles-tu ? » sans attendre les données */
+  /* 06/12 · 10 (36e message de Katia) : plus de « Où travailles-tu ? » avant la lecture du profil (il s’affichait 2 secondes à une personne
+     dont le site est déjà enregistré, dans un navigateur sans données gardées) : l’écran d’attente reste jusqu’à la réponse ; ouvrirSitePrecoce est gardée */
   const debutFrais = maintenantMs();
   try {
     // 2. Données fraîches en arrière-plan ; l'accueil est redessiné sans animation s'il a changé. Le serveur ne répond pas :
