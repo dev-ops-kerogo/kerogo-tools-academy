@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 07/12 · 1';
+var KTA_VERSION = 'hébergée 07/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1228,6 +1228,9 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .video-ouvrir .doux{font-size:14px}
 .cadre-video{max-width:100%;-webkit-transform:translateZ(0)}
 @media (max-width:760px){.video-ouvrir .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}.video-ouvrir .doux{width:100%;text-align:center}}
+/* 07/12 · 2 : bouton « Recharger » du chargement */
+.bandeau-maj{max-width:min(100%,640px);flex-wrap:wrap;justify-content:center;text-align:center}
+.bandeau-maj-recharger{border:0;background:var(--violet,#4B1FD1);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2114,6 +2117,12 @@ function bandeauMaj(etat, quand) {
   const b = document.getElementById('bandeau-maj'); if (!b) return;
   if (!etat) { b.hidden = true; return; }
   b.hidden = false;
+  /* 07/12 · 2 : premier chargement sans données (écran gris) : un message clair et un bouton pour recharger */
+  if (etat === 'charge' && !ETAT) {
+    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, recharge la page.</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
+    b.querySelector('button').onclick = () => location.reload();
+    return;
+  }
   b.textContent = etat === 'ancien' && quand ? 'Données de ta dernière visite (' + new Date(quand).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ') : mise à jour en cours…' : 'Données en cours de mise à jour…';
 }
 
@@ -6706,7 +6715,7 @@ function dessinerCharte(C, lecture) {
       <p class="surtitre">${lecture ? 'Étape 0 · Lire et signer la charte' : 'Groupe Kerogo Finance'}</p>
       <h1 class="grand" style="font-size:clamp(38px,6vw,60px)">Charte d’utilisation de l’IA</h1>
       <p class="ch-version">${enVigueurDepuis(C)}</p>
-      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu as pris le temps de la lire.</p>` : ''}
+      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu la parcours ; tu peux signer une fois arrivé en bas.</p>` : ''}
       ${blocsCharte(C.preambule || [])}
       <nav class="ch-sommaire" aria-label="Sommaire de la charte">${C.sections.map((x) => `<button type="button" data-ancre="ch-s${x.num}" data-sommaire="${x.num}">${numSommaire(x)} ${esc(titreCharte(x.titre))}</button>`).join('')}
         ${C.annexe ? '<button type="button" data-ancre="ch-annexe">Lexique</button>' : ''}</nav>
@@ -6751,30 +6760,26 @@ function demarrerLecture(C) {
     if (etat.annexes[n]) d.classList.add('ouverte-une-fois');
     d.addEventListener('toggle', () => { if (d.open && !etat.annexes[n]) { etat.annexes[n] = true; d.classList.add('ouverte-une-fois'); memoriser(cle, etat); majLecture(); } });
   });
-  let actif = Date.now();
-  const bouger = () => { actif = Date.now(); };
-  const evenements = ['scroll', 'mousemove', 'keydown', 'touchstart', 'wheel', 'pointerdown'];
-  evenements.forEach((e) => window.addEventListener(e, bouger, { passive: true }));
-  const aLecran = new Set();
-  const obs = new IntersectionObserver((v) => v.forEach((en) => { if (en.isIntersecting) aLecran.add(en.target); else aLecran.delete(en.target); }), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
-  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
-  const tic = setInterval(() => {
-    if (document.visibilityState !== 'visible' || Date.now() - actif > 45000) return;
-    let meilleure = null, plus = 0;
-    aLecran.forEach((el) => {
-      const r = el.getBoundingClientRect(), h = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
-      if ((h >= 0.4 * r.height || h >= 0.6 * window.innerHeight) && h > plus) { plus = h; meilleure = el.dataset.section; }
+  /* 07/12 · 2 (Katia) : plus de durée minimale. Une section se coche dès qu'elle passe à l'écran ; arrivé en bas de la charte
+     (case d'engagement visible), toutes les sections sont lues. Les annexes 1, 2 et 3 restent à ouvrir. */
+  const toutLu = () => { Object.keys(minimum).forEach((n) => { etat.lus[n] = minimum[n]; }); };
+  const obs = new IntersectionObserver((v) => {
+    let change = false;
+    v.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const n = en.target.dataset.section;
+      if (n !== undefined && minimum[n] && (etat.lus[n] || 0) < minimum[n]) { etat.lus[n] = minimum[n]; change = true; }
+      if (en.target.id === 'engagement' && !etat.bas) { etat.bas = true; toutLu(); change = true; }
     });
-    if (!meilleure) return;
-    etat.lus[meilleure] = (etat.lus[meilleure] || 0) + 1;
-    etat.secondes++;
-    memoriser(cle, etat);
-    majLecture();
-  }, 1000);
-  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { clearInterval(tic); obs.disconnect(); evenements.forEach((e) => window.removeEventListener(e, bouger)); } };
+    if (change) { memoriser(cle, etat); majLecture(); }
+  }, { threshold: 0 });
+  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
+  const fin = document.getElementById('engagement'); if (fin) obs.observe(fin);
+  if (etat.bas) toutLu();
+  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { obs.disconnect(); } };
   majLecture();
   const caseSigne = document.getElementById('charte-signe'), bouton = document.getElementById('signer-charte');
-  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % : défiler jusqu’en bas ne suffit pas */
+  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % (07/12 · 2 : arrivé en bas de la charte) et que les annexes 1, 2 et 3 ne sont pas ouvertes */
   caseSigne.onchange = () => { bouton.disabled = !(caseSigne.checked && etatLecture().pret); };
   bouton.onclick = () => { if (LECTURE && etatLecture().pret && caseSigne.checked) signerCharte(C); };
 }
@@ -6790,7 +6795,7 @@ function majLecture() {
   if (!LECTURE) return;
   const e = etatLecture();
   const t = document.getElementById('lecture-texte'), j = document.getElementById('lecture-jauge');
-  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.reste > 0 ? ' · environ ' + e.reste + ' min ' + (e.reste > 1 ? 'restantes' : 'restante') : ' · terminée');
+  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.pct < 100 ? ' · descends jusqu’en bas pour signer' : ' · terminée');
   if (j) j.style.width = e.pct + '%';
   document.querySelectorAll('[data-sommaire]').forEach((b) => b.classList.toggle('lu', e.lues.indexOf(b.dataset.sommaire) !== -1));
   const c = document.getElementById('charte-signe');
@@ -8931,7 +8936,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
   try {
     // 2. Données fraîches en arrière-plan ; l'accueil est redessiné sans animation s'il a changé. Le serveur ne répond pas :
     //    nouvel essai toutes les 30 secondes, le bandeau reste affiché, les administrateurs sont prévenus (echec:getEtat)
-    let frais = null;
+    let frais = null, echecsChargement = 0;
     while (!frais) {
       try { frais = await envoyerAvecReprise('getEtat', []); }   /* serveur occupé : nouvelles tentatives espacées */
       catch (e) {
@@ -8939,7 +8944,8 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
         noterMesure('echec:getEtat', maintenantMs() - debutFrais);
         envoyerEchecs();
         bandeauMaj(vueAccueil ? 'ancien' : 'charge', garde && garde.t);
-        await new Promise((ok) => setTimeout(ok, 30000));
+        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 */
+        await new Promise((ok) => setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]));
       }
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
