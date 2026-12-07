@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 07/12 · 4';
+var KTA_VERSION = 'hébergée 07/12 · 5';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -6881,7 +6881,9 @@ function blocDocuments() {
     <h2 class="titre" style="font-size:24px">Mes documents</h2>
     ${docs.length ? `<ul class="liste-simple">${docs.map((d) => `<li><span><strong>${esc(NOM_DOCUMENT[d.type] || d.type)}</strong>${d.type === 'accuse' ? ' · version ' + esc(d.version) : ' · charte ' + esc(d.version)}<br><span class="doux" style="font-size:13px">${d.date ? dateCourte(d.date) : ''}</span></span>
       <button type="button" class="btn btn-contour" data-document="${esc(d.type)}" data-version="${esc(d.version)}" style="min-height:42px;padding:0 16px;font-size:14px">Télécharger</button></li>`).join('')}</ul>`
+      : charteSignee() ? '<p class="vide">Ton attestation d’acceptation de la charte est en préparation : elle apparaît ici dans les 15 minutes, en général.</p>'
       : '<p class="vide">Tes documents apparaîtront ici : l’attestation d’acceptation de la charte quand tu l’auras signée (étape 0), puis la certification du niveau 1.</p>'}
+    ${docs.length && charteSignee() && !docs.some((d) => d.type === 'accuse') ? '<p class="doux" style="line-height:1.55">Ton attestation d’acceptation de la charte est en préparation : elle apparaît ici dans les 15 minutes, en général.</p>' : ''}
     ${certificationEnAttente() ? '<p class="doux" style="line-height:1.55">Ton niveau 1 est terminé : <button type="button" class="lien-texte" data-aller="etape0">signe la charte</button> pour obtenir ta certification.</p>' : ''}
   </section>`;
 }
@@ -8164,7 +8166,7 @@ function ancienReglages(A) {
     <h2 class="sous-titre-admin">Envois Slack</h2>
     <div class="alerte" style="background:${A.modeTest ? 'var(--faux)' : 'var(--bon)'}">
       <div style="display:flex;flex-direction:column;gap:4px;flex:1 1 420px"><p style="font-weight:800">${A.modeTest ? 'Mode test actif' : 'Envois ouverts à tout le monde'}</p>
-        <p style="font-size:14px;line-height:1.5">${A.modeTest ? 'Relances, invitations, publications et annonces partent uniquement vers ' + esc(A.emailTest) + ', en message privé.' : 'Les relances partent aux collaborateurs et les publications dans #kerogo-tools.'}</p></div>
+        <p style="font-size:14px;line-height:1.5">${A.modeTest ? 'Relances, invitations et annonces partent uniquement vers ' + esc(A.emailTest) + ', en message privé. « Publier maintenant » envoie un essai en privé à la personne qui publie, sans rien publier.' + (A.beta && A.beta.canal && (ETAT.fonctions || {}).beta ? ' Mode bêta : les publications programmées partent dans le canal bêta.' : '') : 'Les relances partent aux collaborateurs et les publications dans #kerogo-tools.'}</p></div>
       <button type="button" class="btn ${A.modeTest ? 'btn-citron' : 'btn-contour'}" id="basculer-test">${A.modeTest ? 'Ouvrir les envois à tout le monde' : 'Repasser en mode test'}</button></div>
     ${(() => { const o = (A.acces || {}).organigramme || {}, m = o.methodes || {};
       return `<h2 class="sous-titre-admin">Organigramme</h2><div class="item-admin" style="flex-wrap:wrap;align-items:flex-start"><span style="flex:1 1 320px;min-width:0;line-height:1.55"><strong>Organigramme</strong><br>
@@ -8260,7 +8262,7 @@ function brancherAdmin(A) {
   const note = $('ajouter-note'); if (note) note.onclick = (ev) => { const t = $('nouvelle-note').value.trim(); if (t) agirAdmin(ev.currentTarget, 'ajouterNote', [t], ['Note ajoutée', 'Elle sera prise en compte à la prochaine rédaction.']); };
   const lire = () => ({ date: document.querySelector('.c-jour').value, heure: document.querySelector('.c-heure').value, type: $('c-type').value, titre: $('c-titre').value.trim(), texte: $('c-texte').value.trim(), lien: $('c-lien').value.trim() });
   const prog = $('programmer'); if (prog) prog.onclick = (ev) => { const c = lire(); if (!c.titre || !c.date) { toast('Il manque des informations', 'Indique au moins une date et un titre.'); return; } agirAdmin(ev.currentTarget, 'ajouterContenu', [c], ['Publication programmée', '']); };
-  const pub = $('publier'); if (pub) pub.onclick = (ev) => { const c = lire(); if (!c.titre) { toast('Il manque un titre', ''); return; } if (confirm(A.modeTest ? 'Mode test : le message te sera envoyé en privé. Continuer ?' : 'Publier maintenant dans #kerogo-tools ?')) agirAdmin(ev.currentTarget, 'publierMaintenant', [c], ['Publication envoyée', '']); };
+  const pub = $('publier'); if (pub) pub.onclick = (ev) => { const c = lire(); if (!c.titre) { toast('Il manque un titre', ''); return; } if (confirm(A.modeTest ? 'Mode test : le message t’est envoyé en privé, et à personne d’autre. Rien n’est publié. Continuer ?' : 'Publier maintenant dans #kerogo-tools ?')) agirAdmin(ev.currentTarget, 'publierMaintenant', [c], A.modeTest ? ['Essai envoyé', 'Regarde tes messages privés Slack : rien n’est publié.'] : ['Publication envoyée', '']); };
   // Quiz
   on('[data-mois-quiz]', (b) => { MOIS_QUIZ_ADMIN = Number(b.dataset.moisQuiz); dessinerAdmin(ADMIN, true); });
   const tq = $('tester-quiz'); if (tq) tq.onclick = () => rendreQuizMois(A.quiz[MOIS_QUIZ_ADMIN].mois);
