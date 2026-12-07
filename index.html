@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 07/12 · 1';
+var KTA_VERSION = 'hébergée 07/12 · 5';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1210,6 +1210,9 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .video-ouvrir .doux{font-size:14px}
 .cadre-video{max-width:100%;-webkit-transform:translateZ(0)}
 @media (max-width:760px){.video-ouvrir .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}.video-ouvrir .doux{width:100%;text-align:center}}
+/* 07/12 · 2 : bouton « Recharger » du chargement */
+.bandeau-maj{max-width:min(100%,640px);flex-wrap:wrap;justify-content:center;text-align:center}
+.bandeau-maj-recharger{border:0;background:var(--violet,#4B1FD1);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1429,6 +1432,24 @@ const boutonQuitter = '<button type="button" class="retour" data-aller="accueil"
 const vue = document.getElementById('vue');
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* 07/12 · 3 : titre d’une publication Slack (À la une) → HTML sûr : *gras*, _italique_, ~barré~, :emoji: ; liens Slack réduits à leur texte, mentions retirées */
+const EMOJIS_SLACK = { tada: '🎉', rocket: '🚀', sparkles: '✨', wave: '👋', white_check_mark: '✅', heavy_check_mark: '✔️', point_right: '👉', point_down: '👇', bulb: '💡', warning: '⚠️', mega: '📣', loudspeaker: '📢',
+  calendar: '📅', date: '📅', spiral_calendar_pad: '🗓️', star: '⭐', star2: '🌟', fire: '🔥', clap: '👏', heart: '❤️', eyes: '👀', memo: '📝', pencil: '📝', books: '📚', book: '📖', mortar_board: '🎓', robot_face: '🤖', link: '🔗',
+  pushpin: '📌', trophy: '🏆', muscle: '💪', smile: '😄', blush: '😊', slightly_smiling_face: '🙂', raised_hands: '🙌', gift: '🎁', new: '🆕', zap: '⚡', rotating_light: '🚨', information_source: 'ℹ️', question: '❓',
+  exclamation: '❗', arrow_right: '➡️', checkered_flag: '🏁', dart: '🎯', brain: '🧠', goat: '🐐', partying_face: '🥳', confetti_ball: '🎊', hourglass_flowing_sand: '⏳', sos: '🆘', speech_balloon: '💬', thumbsup: '👍', '+1': '👍',
+  large_green_circle: '🟢', red_circle: '🔴', large_blue_circle: '🔵', jigsaw: '🧩', video_camera: '📹', movie_camera: '🎥', headphones: '🎧', computer: '💻', calendar_spiral: '🗓️', seedling: '🌱', test_tube: '🧪' };
+function titreSlack(t) {
+  const sans = String(t == null ? '' : t)
+    .replace(/<([^<>|]+)\|([^<>]+)>/g, '$2')        /* <adresse|texte> → texte */
+    .replace(/<[!@#][^<>]*>/g, '')                   /* <!here>, <@U…>, <#C…> */
+    .replace(/<([^<>]+)>/g, '$1')                    /* <adresse> → adresse */
+    .replace(/:([a-z0-9_+\-]+):/g, (m, n) => EMOJIS_SLACK[n] || '');
+  return esc(sans)
+    .replace(/(^|[^\w*])\*(?!\s)([^*\n]*?[^\s*])\*(?!\w)/g, '$1<strong>$2</strong>')
+    .replace(/(^|[^\w_])_(?!\s)([^_\n]*?[^\s_])_(?!\w)/g, '$1<em>$2</em>')
+    .replace(/(^|[^\w~])~(?!\s)([^~\n]*?[^\s~])~(?!\w)/g, '$1<s>$2</s>')
+    .replace(/\s{2,}/g, ' ').trim();
+}
 /* ---------- Connexion (3 décembre 2026) ----------
    MODE_JETON : la page envoie le jeton Google (bouton Google) ou le code de Slack (bouton Slack) au serveur, qui vérifie la personne
    et rend une session de l'API (« kta1. », 24 h, renouvelée sans clic) et un jeton Firebase (signInWithCustomToken).
@@ -2096,6 +2117,12 @@ function bandeauMaj(etat, quand) {
   const b = document.getElementById('bandeau-maj'); if (!b) return;
   if (!etat) { b.hidden = true; return; }
   b.hidden = false;
+  /* 07/12 · 2 : premier chargement sans données (écran gris) : un message clair et un bouton pour recharger */
+  if (etat === 'charge' && !ETAT) {
+    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, recharge la page.</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
+    b.querySelector('button').onclick = () => location.reload();
+    return;
+  }
   b.textContent = etat === 'ancien' && quand ? 'Données de ta dernière visite (' + new Date(quand).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ') : mise à jour en cours…' : 'Données en cours de mise à jour…';
 }
 
@@ -2843,7 +2870,7 @@ function elementsDefilants(sansQuiz) {
       <span class="defile-detail">${q.fait ? 'Le refaire pour t’entraîner' : 'Jusqu’à +' + q.xpMax + ' XP'}</span></button>`
     : `<div class="defile-item"><span class="surtitre">Quiz du mois</span><span class="defile-titre"><strong>Le quiz du mois arrive bientôt.</strong></span></div>`);
   (ETAT.aLaUne || []).slice(0, 3).forEach((a) => {
-    const corps = `<span class="surtitre">${esc(a.type || 'Nouveau')}</span><span class="defile-titre">${esc(a.titre)}</span>`;
+    const corps = `<span class="surtitre">${esc(a.type || 'Nouveau')}</span><span class="defile-titre">${titreSlack(a.titre)}</span>`;
     l.push(a.lien ? `<a class="defile-item" href="${esc(a.lien)}" target="_blank" rel="noopener">${corps}<span class="defile-detail">Ouvrir ↗</span></a>` : `<div class="defile-item">${corps}</div>`);
   });
   return l;
@@ -2946,7 +2973,7 @@ function rendreNouveautes(sansFocus) {
   if (!L.length) return '';
   return `<section class="carte entre" style="display:flex;flex-direction:column;gap:16px" id="nouveautes-accueil"><h2 class="titre" style="font-size:24px">Les nouveautés</h2>
     <div class="regles">${L.slice(0, 3).map((a) => `<article class="regle"><p class="surtitre">${esc(a.type || 'Nouveau')}</p>
-      <p class="titre" style="font-size:18px">${esc(a.titre)}</p>${a.lien ? `<a href="${esc(a.lien)}" target="_blank" rel="noopener" style="font-weight:700">Ouvrir</a>` : ''}</article>`).join('')}</div></section>`;
+      <p class="titre" style="font-size:18px">${titreSlack(a.titre)}</p>${a.lien ? `<a href="${esc(a.lien)}" target="_blank" rel="noopener" style="font-weight:700">Ouvrir</a>` : ''}</article>`).join('')}</div></section>`;
 }
 
 /* ------------------------------ Ma progression ------------------------------ */
@@ -6688,7 +6715,7 @@ function dessinerCharte(C, lecture) {
       <p class="surtitre">${lecture ? 'Étape 0 · Lire et signer la charte' : 'Groupe Kerogo Finance'}</p>
       <h1 class="grand" style="font-size:clamp(38px,6vw,60px)">Charte d’utilisation de l’IA</h1>
       <p class="ch-version">${enVigueurDepuis(C)}</p>
-      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu as pris le temps de la lire.</p>` : ''}
+      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu la parcours ; tu peux signer une fois arrivé en bas.</p>` : ''}
       ${blocsCharte(C.preambule || [])}
       <nav class="ch-sommaire" aria-label="Sommaire de la charte">${C.sections.map((x) => `<button type="button" data-ancre="ch-s${x.num}" data-sommaire="${x.num}">${numSommaire(x)} ${esc(titreCharte(x.titre))}</button>`).join('')}
         ${C.annexe ? '<button type="button" data-ancre="ch-annexe">Lexique</button>' : ''}</nav>
@@ -6733,30 +6760,26 @@ function demarrerLecture(C) {
     if (etat.annexes[n]) d.classList.add('ouverte-une-fois');
     d.addEventListener('toggle', () => { if (d.open && !etat.annexes[n]) { etat.annexes[n] = true; d.classList.add('ouverte-une-fois'); memoriser(cle, etat); majLecture(); } });
   });
-  let actif = Date.now();
-  const bouger = () => { actif = Date.now(); };
-  const evenements = ['scroll', 'mousemove', 'keydown', 'touchstart', 'wheel', 'pointerdown'];
-  evenements.forEach((e) => window.addEventListener(e, bouger, { passive: true }));
-  const aLecran = new Set();
-  const obs = new IntersectionObserver((v) => v.forEach((en) => { if (en.isIntersecting) aLecran.add(en.target); else aLecran.delete(en.target); }), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
-  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
-  const tic = setInterval(() => {
-    if (document.visibilityState !== 'visible' || Date.now() - actif > 45000) return;
-    let meilleure = null, plus = 0;
-    aLecran.forEach((el) => {
-      const r = el.getBoundingClientRect(), h = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
-      if ((h >= 0.4 * r.height || h >= 0.6 * window.innerHeight) && h > plus) { plus = h; meilleure = el.dataset.section; }
+  /* 07/12 · 2 (Katia) : plus de durée minimale. Une section se coche dès qu'elle passe à l'écran ; arrivé en bas de la charte
+     (case d'engagement visible), toutes les sections sont lues. Les annexes 1, 2 et 3 restent à ouvrir. */
+  const toutLu = () => { Object.keys(minimum).forEach((n) => { etat.lus[n] = minimum[n]; }); };
+  const obs = new IntersectionObserver((v) => {
+    let change = false;
+    v.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const n = en.target.dataset.section;
+      if (n !== undefined && minimum[n] && (etat.lus[n] || 0) < minimum[n]) { etat.lus[n] = minimum[n]; change = true; }
+      if (en.target.id === 'engagement' && !etat.bas) { etat.bas = true; toutLu(); change = true; }
     });
-    if (!meilleure) return;
-    etat.lus[meilleure] = (etat.lus[meilleure] || 0) + 1;
-    etat.secondes++;
-    memoriser(cle, etat);
-    majLecture();
-  }, 1000);
-  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { clearInterval(tic); obs.disconnect(); evenements.forEach((e) => window.removeEventListener(e, bouger)); } };
+    if (change) { memoriser(cle, etat); majLecture(); }
+  }, { threshold: 0 });
+  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
+  const fin = document.getElementById('engagement'); if (fin) obs.observe(fin);
+  if (etat.bas) toutLu();
+  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { obs.disconnect(); } };
   majLecture();
   const caseSigne = document.getElementById('charte-signe'), bouton = document.getElementById('signer-charte');
-  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % : défiler jusqu’en bas ne suffit pas */
+  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % (07/12 · 2 : arrivé en bas de la charte) et que les annexes 1, 2 et 3 ne sont pas ouvertes */
   caseSigne.onchange = () => { bouton.disabled = !(caseSigne.checked && etatLecture().pret); };
   bouton.onclick = () => { if (LECTURE && etatLecture().pret && caseSigne.checked) signerCharte(C); };
 }
@@ -6772,7 +6795,7 @@ function majLecture() {
   if (!LECTURE) return;
   const e = etatLecture();
   const t = document.getElementById('lecture-texte'), j = document.getElementById('lecture-jauge');
-  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.reste > 0 ? ' · environ ' + e.reste + ' min ' + (e.reste > 1 ? 'restantes' : 'restante') : ' · terminée');
+  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.pct < 100 ? ' · descends jusqu’en bas pour signer' : ' · terminée');
   if (j) j.style.width = e.pct + '%';
   document.querySelectorAll('[data-sommaire]').forEach((b) => b.classList.toggle('lu', e.lues.indexOf(b.dataset.sommaire) !== -1));
   const c = document.getElementById('charte-signe');
@@ -6840,7 +6863,9 @@ function blocDocuments() {
     <h2 class="titre" style="font-size:24px">Mes documents</h2>
     ${docs.length ? `<ul class="liste-simple">${docs.map((d) => `<li><span><strong>${esc(NOM_DOCUMENT[d.type] || d.type)}</strong>${d.type === 'accuse' ? ' · version ' + esc(d.version) : ' · charte ' + esc(d.version)}<br><span class="doux" style="font-size:13px">${d.date ? dateCourte(d.date) : ''}</span></span>
       <button type="button" class="btn btn-contour" data-document="${esc(d.type)}" data-version="${esc(d.version)}" style="min-height:42px;padding:0 16px;font-size:14px">Télécharger</button></li>`).join('')}</ul>`
+      : charteSignee() ? '<p class="vide">Ton attestation d’acceptation de la charte est en préparation : elle apparaît ici dans les 15 minutes, en général.</p>'
       : '<p class="vide">Tes documents apparaîtront ici : l’attestation d’acceptation de la charte quand tu l’auras signée (étape 0), puis la certification du niveau 1.</p>'}
+    ${docs.length && charteSignee() && !docs.some((d) => d.type === 'accuse') ? '<p class="doux" style="line-height:1.55">Ton attestation d’acceptation de la charte est en préparation : elle apparaît ici dans les 15 minutes, en général.</p>' : ''}
     ${certificationEnAttente() ? '<p class="doux" style="line-height:1.55">Ton niveau 1 est terminé : <button type="button" class="lien-texte" data-aller="etape0">signe la charte</button> pour obtenir ta certification.</p>' : ''}
   </section>`;
 }
@@ -8123,7 +8148,7 @@ function ancienReglages(A) {
     <h2 class="sous-titre-admin">Envois Slack</h2>
     <div class="alerte" style="background:${A.modeTest ? 'var(--faux)' : 'var(--bon)'}">
       <div style="display:flex;flex-direction:column;gap:4px;flex:1 1 420px"><p style="font-weight:800">${A.modeTest ? 'Mode test actif' : 'Envois ouverts à tout le monde'}</p>
-        <p style="font-size:14px;line-height:1.5">${A.modeTest ? 'Relances, invitations, publications et annonces partent uniquement vers ' + esc(A.emailTest) + ', en message privé.' : 'Les relances partent aux collaborateurs et les publications dans #kerogo-tools.'}</p></div>
+        <p style="font-size:14px;line-height:1.5">${A.modeTest ? 'Relances, invitations et annonces partent uniquement vers ' + esc(A.emailTest) + ', en message privé. « Publier maintenant » envoie un essai en privé à la personne qui publie, sans rien publier.' + (A.beta && A.beta.canal && (ETAT.fonctions || {}).beta ? ' Mode bêta : les publications programmées partent dans le canal bêta.' : '') : 'Les relances partent aux collaborateurs et les publications dans #kerogo-tools.'}</p></div>
       <button type="button" class="btn ${A.modeTest ? 'btn-citron' : 'btn-contour'}" id="basculer-test">${A.modeTest ? 'Ouvrir les envois à tout le monde' : 'Repasser en mode test'}</button></div>
     ${(() => { const o = (A.acces || {}).organigramme || {}, m = o.methodes || {};
       return `<h2 class="sous-titre-admin">Organigramme</h2><div class="item-admin" style="flex-wrap:wrap;align-items:flex-start"><span style="flex:1 1 320px;min-width:0;line-height:1.55"><strong>Organigramme</strong><br>
@@ -8219,7 +8244,7 @@ function brancherAdmin(A) {
   const note = $('ajouter-note'); if (note) note.onclick = (ev) => { const t = $('nouvelle-note').value.trim(); if (t) agirAdmin(ev.currentTarget, 'ajouterNote', [t], ['Note ajoutée', 'Elle sera prise en compte à la prochaine rédaction.']); };
   const lire = () => ({ date: document.querySelector('.c-jour').value, heure: document.querySelector('.c-heure').value, type: $('c-type').value, titre: $('c-titre').value.trim(), texte: $('c-texte').value.trim(), lien: $('c-lien').value.trim() });
   const prog = $('programmer'); if (prog) prog.onclick = (ev) => { const c = lire(); if (!c.titre || !c.date) { toast('Il manque des informations', 'Indique au moins une date et un titre.'); return; } agirAdmin(ev.currentTarget, 'ajouterContenu', [c], ['Publication programmée', '']); };
-  const pub = $('publier'); if (pub) pub.onclick = (ev) => { const c = lire(); if (!c.titre) { toast('Il manque un titre', ''); return; } if (confirm(A.modeTest ? 'Mode test : le message te sera envoyé en privé. Continuer ?' : 'Publier maintenant dans #kerogo-tools ?')) agirAdmin(ev.currentTarget, 'publierMaintenant', [c], ['Publication envoyée', '']); };
+  const pub = $('publier'); if (pub) pub.onclick = (ev) => { const c = lire(); if (!c.titre) { toast('Il manque un titre', ''); return; } if (confirm(A.modeTest ? 'Mode test : le message t’est envoyé en privé, et à personne d’autre. Rien n’est publié. Continuer ?' : 'Publier maintenant dans #kerogo-tools ?')) agirAdmin(ev.currentTarget, 'publierMaintenant', [c], A.modeTest ? ['Essai envoyé', 'Regarde tes messages privés Slack : rien n’est publié.'] : ['Publication envoyée', '']); };
   // Quiz
   on('[data-mois-quiz]', (b) => { MOIS_QUIZ_ADMIN = Number(b.dataset.moisQuiz); dessinerAdmin(ADMIN, true); });
   const tq = $('tester-quiz'); if (tq) tq.onclick = () => rendreQuizMois(A.quiz[MOIS_QUIZ_ADMIN].mois);
@@ -8392,7 +8417,8 @@ function ouvrirModaleSite(cible) {
   document.getElementById('etape-site').textContent = cible ? 'Site' : 'Ton site';
   document.getElementById('etape-metier').innerHTML = avecPoste || !ETAT ? 'Ton pôle' : 'Ton pôle <span class="doux" style="font-weight:600">(facultatif)</span>';
   const fr = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
-  const structures = [...new Set(imp.map((x) => x.structure))].sort((a, b) => (a === 'Kerogo' ? -1 : b === 'Kerogo' ? 1 : fr(a, b)));
+  /* 07/12 · 4 (décision de Katia) : ordre alphabétique, Kerogo compris (avant : Kerogo toujours en premier) */
+  const structures = [...new Set(imp.map((x) => x.structure))].sort(fr);
   const dessinerMetier = () => {
     if (avecPoste) {
       zoneM.innerHTML = choixPostes(poste, 'data-poste-site');
@@ -8913,7 +8939,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
   try {
     // 2. Données fraîches en arrière-plan ; l'accueil est redessiné sans animation s'il a changé. Le serveur ne répond pas :
     //    nouvel essai toutes les 30 secondes, le bandeau reste affiché, les administrateurs sont prévenus (echec:getEtat)
-    let frais = null;
+    let frais = null, echecsChargement = 0;
     while (!frais) {
       try { frais = await envoyerAvecReprise('getEtat', []); }   /* serveur occupé : nouvelles tentatives espacées */
       catch (e) {
@@ -8921,7 +8947,8 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
         noterMesure('echec:getEtat', maintenantMs() - debutFrais);
         envoyerEchecs();
         bandeauMaj(vueAccueil ? 'ancien' : 'charge', garde && garde.t);
-        await new Promise((ok) => setTimeout(ok, 30000));
+        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 */
+        await new Promise((ok) => setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]));
       }
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
