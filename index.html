@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 06/12 · 10';
+var KTA_VERSION = 'hébergée 07/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1205,6 +1205,11 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
   .vt-visuel-integre .vt-niveau{font-size:15px}
   .vt-ligne>#carte-webinaire>.affiche-webinaire{padding:20px}
 }
+/* 07/12 · 1 : vidéo des missions sur téléphone */
+.video-ouvrir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.video-ouvrir .doux{font-size:14px}
+.cadre-video{max-width:100%;-webkit-transform:translateZ(0)}
+@media (max-width:760px){.video-ouvrir .btn{width:100%;justify-content:center;min-height:50px;font-size:16px}.video-ouvrir .doux{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -4292,7 +4297,10 @@ function revoirCapsule(id, juste) {
 function lecteurVideo(id) {
   const v = ETAT.videos && ETAT.videos[id];
   if (!v) return '';
-  return `<section class="carte" style="padding:16px"><div class="cadre-video" data-video="${esc(v)}" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000"></div></section>`;
+  /* 07/12 · 1 : bouton « Ouvrir la vidéo » sous le lecteur (le lecteur Drive s'affiche mal dans Safari sur iPhone) */
+  const lien = 'https:' + '/' + '/drive.google.com/file/d/' + encodeURIComponent(v) + '/view';
+  return `<section class="carte" style="padding:16px"><div class="cadre-video" data-video="${esc(v)}" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000"></div>
+    <div class="video-ouvrir"><a class="btn btn-contour" href="${esc(lien)}" target="_blank" rel="noopener">Ouvrir la vidéo <span aria-hidden="true">↗</span></a><span class="doux">Si la vidéo s’affiche mal, ouvre-la dans Drive.</span></div></section>`;
 }
 
 /* Aperçu (point 14 du 25 novembre 2026, interrupteur « videoApercu ») : une image d'aperçu et un bouton ; le lecteur Drive
@@ -4313,7 +4321,9 @@ function monterLecteur(cadre) {
     lecteur.title = 'Vidéo de la mission';
     lecteur.allow = 'autoplay; fullscreen';
     lecteur.setAttribute('allowfullscreen', '');
-    lecteur.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    /* 07/12 · 1 : Safari sur iPhone élargit un cadre intégré à la taille de son contenu ; width:1px + min-width:100% le garde à la largeur du bloc */
+    lecteur.setAttribute('scrolling', 'no');
+    lecteur.style.cssText = 'position:absolute;top:0;left:0;width:1px;min-width:100%;height:100%;border:0;display:block';
     cadre.appendChild(lecteur);
 }
 function monterVideos() {
