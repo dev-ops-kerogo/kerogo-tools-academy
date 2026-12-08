@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 07/12 · 5';
+var KTA_VERSION = 'hébergée 07/12 · 6';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -490,6 +490,7 @@ p{margin:0}
 .structure{color:#3B2DB0;font-weight:800}[data-theme="sombre"] .structure{color:#D9D1FF}
 .etape-site{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);margin-top:4px}
 #liste-structures button[disabled]{opacity:1;cursor:default}
+.pays-groupe{flex:1 0 100%;margin:6px 0 -2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}.pays-groupe:first-child{margin-top:0}
 .rang{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--titre);font-weight:800;background:var(--piste)}
 .barre{flex:1 1 80px;min-width:60px;height:10px;border-radius:5px;background:var(--piste);overflow:hidden}
 .barre i{display:block;height:10px;border-radius:5px;transform-origin:left;animation:remplit .15s ease-out both}
@@ -910,6 +911,8 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .hbarre .piste i{display:block;height:10px;border-radius:5px;background:var(--violet)}
 .tableau-defilant{overflow-x:auto}
 .chips-sites{display:flex;flex-wrap:wrap;gap:8px}
+.table-personnes td{vertical-align:top}.choix-pole{max-width:200px;min-height:36px;padding:4px 10px;border-radius:10px;border:1.5px solid var(--ligne-forte);background:var(--surface);color:inherit;font:inherit;font-size:13px;font-weight:600}
+.pays-titre-admin{margin:4px 0 -4px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.pays-titre-admin small{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
 .chip-site{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--ligne);font-weight:700;font-size:14px}
 .chip-site small{color:var(--doux);font-weight:600}
 .chip-site button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;font-size:14px;color:var(--doux)}
@@ -2272,6 +2275,7 @@ function precharger() {
 
 function majEntete() {
   retenirUtilisateur(ETAT.joueur.email);
+  noterGainSite();
   majBoutonRetourBeta();
   appliquerPiste();
   const cle = cleEtatDurable();
@@ -2462,6 +2466,10 @@ const NOMS_SITES = { 'Kerogo Tunis': 'Tunis', 'Kerogo Nabeul': 'Nabeul', 'Kerogo
 const nomSite = (site) => NOMS_SITES[site] || site || '';
 /* Seulement la structure choisie, jamais déduite du site : une fiche sans structure rouvre « Où travailles-tu ? » */
 const nomStructure = (cabinet) => NOMS_STRUCTURES[cabinet] || cabinet || '';
+/* Pays d'une structure, déduit de son nom (lot 2, décision de Katia du 7 décembre 2026 ; même règle que paysDuCabinet_ du serveur) */
+const PAYS = { FR: 'France', MU: 'Île Maurice', MG: 'Madagascar', TN: 'Tunisie' }, ORDRE_PAYS = ['FR', 'MU', 'MG', 'TN'];
+const paysStructure = (cabinet) => { const c = cabinetActuelPage(cabinet); if (!c) return ''; const n = (c + ' ' + nomStructure(c)).toLowerCase();
+  return /tunisie/.test(n) ? 'TN' : /madagascar/.test(n) ? 'MG' : /keorise/.test(n) ? 'MU' : 'FR'; };
 const siteCab = (site, cabinet) => { if (!site) return ''; const s = nomStructure(cabinet, site); return s ? (s.endsWith(' ' + nomSite(site)) ? s : s + ' · ' + nomSite(site)) : nomSite(site); };
 /* Le même texte, avec le nom de la structure en violet et en gras */
 const lieuHtml = (texte) => { const t = String(texte || ''), i = t.lastIndexOf(' · '); return i === -1 ? esc(t) : '<b class="structure">' + esc(t.slice(0, i)) + '</b> · ' + esc(t.slice(i + 3)); };
@@ -2714,7 +2722,7 @@ function vtClassement() {
   return `<section class="vt-bloc entre" id="vt-classement"><p class="surtitre">Classement des sites · cette semaine</p>
     ${montre.map(([x, i]) => `<div class="vt-site${x.site === moi ? ' moi' : ''}"><span class="vt-rang${i < 3 && x.xp ? ' or' : ''}">${i + 1}</span><span class="vt-site-nom" title="${esc(x.site)}">${lieuHtml(x.site)}</span>
       <span class="barre"><i style="width:${pourcent(x.xp, max)}%;background:${x.site === moi && i > 2 ? 'var(--violet)' : 'var(--soleil)'}"></i></span><span class="vt-xp">${nbr(x.xp)} XP</span></div>`).join('')}
-    <div class="vt-bas"><span class="doux">Repart à zéro chaque lundi.</span><button type="button" class="lien-discret" data-aller="classement">Voir le classement</button></div></section>`;
+    <div class="vt-bas"><span class="doux">Repart à zéro chaque lundi · mis à jour toutes les 5 minutes.</span><button type="button" class="lien-discret" data-aller="classement">Voir le classement</button></div></section>`;
 }
 function accueilVitrineHtml(j, n, p) {
   /* 06/12 · 10 : bannière pour tout le monde ; le prochain webinaire à droite du grand bloc (en dessous sur téléphone) */
@@ -2970,10 +2978,34 @@ function carteBadges() {
       <span>${esc(n.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(n) ? 'Obtenu' : (n.complet ? 'Charte à signer' : n.faites + '/' + n.missions.length)}</span></div>`).join('')}</div></section>`;
 }
 
+/* Point 5 (lot 2, 7 décembre 2026) : le classement des sites se recalcule à chaque consolidation (toutes les 5 minutes).
+   Les XP que la personne vient de gagner s'ajoutent tout de suite au total de son site, dans sa page seulement : on garde
+   le total du site connu au premier gain (« base ») et la somme des gains ; le site affiche le plus grand des deux nombres,
+   base + gains ou total du serveur. Quand la consolidation a compté les gains, le serveur rattrape : rien n'est compté deux fois. */
+let XP_VU = null;
+function lireGainsSite() {
+  const cle = cleLocale('gains-site'); if (!cle) return null;
+  try { const g = JSON.parse(localStorage.getItem(cle) || 'null'); return g && g.semaine === (ETAT.finSemaine || '') && g.site === monSite() ? g : null; } catch (e) { return null; }
+}
+function noterGainSite() {
+  if (!ETAT || !ETAT.joueur) return;
+  const xp = Number(ETAT.joueur.xp) || 0, email = ETAT.joueur.email;
+  if (!XP_VU || XP_VU.email !== email) { XP_VU = { email, xp }; return; }
+  const d = xp - XP_VU.xp; XP_VU.xp = xp;
+  const site = monSite(), cle = cleLocale('gains-site');
+  if (d <= 0 || d > 2000 || !site || !cle) return;
+  const serveur = ((ETAT.ligue || []).find((x) => x.site === site) || {}).xp || 0;
+  let g = lireGainsSite();
+  if (!g || serveur >= g.base + g.xp) g = { site, semaine: ETAT.finSemaine || '', base: serveur, xp: 0 };   /* le serveur a tout compté : on repart de son total */
+  g.xp += d;
+  try { localStorage.setItem(cle, JSON.stringify(g)); } catch (e) { }
+}
+const xpSiteAffiche = (site, serveur) => { const g = lireGainsSite(); return g && g.site === site ? Math.max(serveur, g.base + g.xp) : serveur; };
 function lignesClassement() {
   /* Sites qui ont gagné des XP cette semaine, et le sien (même à 0) ; chaque site français est compté par cabinet */
   const l = (ETAT.ligue || []).map((x) => ({ site: x.site, xp: x.xp || 0 })), moi = monSite();
   if (moi && !l.some((x) => x.site === moi)) l.push({ site: moi, xp: 0 });
+  l.forEach((x) => { if (x.site === moi) x.xp = xpSiteAffiche(moi, x.xp); });
   return l.sort((a, b) => b.xp - a.xp || a.site.localeCompare(b.site));
 }
 
@@ -2983,6 +3015,7 @@ function carteClassementMini() {
   return `<section id="classement-mini" class="carte entre" style="display:flex;flex-direction:column;gap:14px;align-self:${fonction('accueilV3') ? 'stretch' : 'start'}">
     <div class="carte-titre"><h2 class="titre" style="font-size:24px">Classement des sites</h2><button type="button" class="lien-discret" data-aller="classement">Voir le classement</button></div>
     <p class="doux" style="font-size:14px">XP gagnés cette semaine${rang ? ' · ton site est ' + rang + (rang === 1 ? 'er' : 'e') : ''}</p>
+    <p class="doux maj-classement" style="font-size:13px;margin-top:-8px">Mis à jour toutes les 5 minutes ; tes derniers XP sont déjà comptés pour ton site.</p>
     ${graphBarres(lignes.slice(0, 3).map((x, i) => ({ label: (i + 1) + '. ' + x.site, valeur: x.xp, max: max, couleur: i === 0 ? 'var(--soleil)' : '' })), ' XP')}</section>`;
 }
 
@@ -3253,6 +3286,7 @@ function rendreClassement() {
           <span style="flex:0 1 230px;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(x.site)}">${lieuHtml(x.site)}</span>
           <span class="barre"><i style="width:${pourcent(x.xp, max)}%;background:${i < 3 ? 'var(--soleil)' : 'var(--violet)'}"></i></span>
           <span style="flex:0 0 auto;text-align:right;font-weight:800;font-variant-numeric:tabular-nums">${nbr(x.xp)} XP</span></div>`).join('')}
+        <p class="doux maj-classement" style="font-size:13px;margin:4px 0 0">Mis à jour toutes les 5 minutes ; tes derniers XP sont déjà comptés pour ton site.</p>
       </section>
       <div class="pile" style="flex:1 1 320px;gap:28px">
         ${fonction('kerogoat') ? tableauHonneur() : `<section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
@@ -7218,7 +7252,7 @@ function adminVue(A) {
 }
 
 /* ---------- Statistiques sur une période : calculées par Apps Script depuis le tableur (jamais dans Firestore) ---------- */
-const PERIODE = { raccourci: 'lancement', debut: '', fin: '' };
+const PERIODE = { raccourci: 'lancement', debut: '', fin: '', pays: '' };
 window.PERIODE_ADMIN = PERIODE;
 const RACCOURCIS = [['7', '7 jours'], ['30', '30 jours'], ['mois', 'Mois en cours'], ['lancement', 'Depuis le lancement']];
 const jourLocal = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -7231,12 +7265,12 @@ function choisirRaccourci(r, P) {
   else if (r === 'mois') Object.assign(PERIODE, { debut: f.slice(0, 8) + '01', fin: f });
   else Object.assign(PERIODE, { debut: '', fin: '' });   /* le serveur part de la date de lancement */
 }
-const clePeriode = () => PERIODE.raccourci + '|' + PERIODE.debut + '|' + PERIODE.fin;
+const clePeriode = () => PERIODE.raccourci + '|' + PERIODE.debut + '|' + PERIODE.fin + '|' + (PERIODE.pays || '');
 function statsConnues() { const D = lireDonnees('stats'); return D && D.d && D.d.cle === clePeriode() ? D : null; }
 function chargerStats() {
   const cle = clePeriode();
   if (EN_COURS['stats|' + cle]) return EN_COURS['stats|' + cle];
-  return (EN_COURS['stats|' + cle] = appel('getStatistiques', PERIODE.debut, PERIODE.fin)
+  return (EN_COURS['stats|' + cle] = appel('getStatistiques', PERIODE.debut, PERIODE.fin, PERIODE.pays || '')
     .then((s) => { garderDonnees('stats', { cle: cle, s: s }); if (clePeriode() === cle && ADMIN_ONGLET === 'vue' && pageAffichee('admin')) { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); } return s; })
     .catch((e) => toast('Statistiques', messageErreur(e)))
     .finally(() => { delete EN_COURS['stats|' + cle]; }));
@@ -7249,6 +7283,7 @@ function blocStatistiques(c) {
       <div class="carte-titre"><h2 class="sous-titre-admin">Statistiques ${st ? 'du ' + esc(jourFr(st.debut)) + ' au ' + esc(jourFr(st.fin)) : ''}</h2>
         <button type="button" class="btn btn-contour" id="rapport-pdf" style="min-height:44px" ${st ? '' : 'disabled'}>Rapport (PDF)</button></div>
       <div class="cat-filtres"><span class="libelle">Période</span>${RACCOURCIS.map(([k, l]) => `<button type="button" class="pastille-filtre" data-periode="${k}" aria-pressed="${PERIODE.raccourci === k}">${l}</button>`).join('')}</div>
+      <div class="cat-filtres"><span class="libelle">Pays</span>${[['', 'Tous']].concat(ORDRE_PAYS.map((k) => [k, PAYS[k]])).map(([k, l]) => `<button type="button" class="pastille-filtre" data-stats-pays="${k}" aria-pressed="${(PERIODE.pays || '') === k}">${l}</button>`).join('')}</div>
       <div class="ligne-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
         <label class="champ" style="flex:0 1 180px">Du<input type="date" id="periode-debut" value="${esc(PERIODE.debut || (st ? st.debut : ''))}"></label>
         <label class="champ" style="flex:0 1 180px">Au<input type="date" id="periode-fin" value="${esc(PERIODE.fin || (st ? st.fin : ''))}"></label>
@@ -7273,7 +7308,8 @@ function blocStatistiques(c) {
       <div class="graphique"><h3>Par site</h3><div class="toile" style="height:${Math.max(220, 30 * st.parSite.length + 70)}px"><canvas id="g-sites" role="img" aria-label="Statistiques par site"></canvas></div></div>
     </div>
     <section class="carte" style="display:flex;flex-direction:column;gap:14px">
-      <h2 class="sous-titre-admin">Par structure</h2>${tableauStats(st.parCabinet, 'Structure')}
+      ${!st.pays && (st.parPays || []).length ? `<h2 class="sous-titre-admin">Par pays</h2>${tableauStats(st.parPays, 'Pays')}` : ''}
+      <h2 class="sous-titre-admin">Par structure${st.pays ? ' · ' + esc(PAYS[st.pays] || '') : ''}</h2>${tableauStats(st.parCabinet, 'Structure')}
       <h2 class="sous-titre-admin">Par site</h2>${tableauStats(st.parSite, 'Site')}
     </section>
     <section class="carte" style="display:flex;flex-direction:column;gap:16px">
@@ -7332,6 +7368,7 @@ async function dessinerGraphiquesStats() {
 }
 function brancherStatistiques() {
   document.querySelectorAll('[data-periode]').forEach((b) => { b.onclick = () => { choisirRaccourci(b.dataset.periode); document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); }; });
+  document.querySelectorAll('[data-stats-pays]').forEach((b) => { b.onclick = () => { PERIODE.pays = b.dataset.statsPays; document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); }; });
   const ap = document.getElementById('periode-appliquer');
   if (ap) ap.onclick = () => {
     const d = document.getElementById('periode-debut').value, f = document.getElementById('periode-fin').value;
@@ -7803,25 +7840,70 @@ function adminMissions(A) {
 let CORR_RECHERCHE = '';
 /* Admin : corriger la structure et le site de n'importe quel collaborateur (liste de tous les inscrits, celle de Mon équipe) */
 /* Chercher une personne (retours du 22 novembre 2026) : sa fiche (charte, XP, missions validées, dernière visite), et la correction de sa structure et de son site */
+/* Lot 2 (7 décembre 2026, point 7) : la liste complète des personnes inscrites, avec structure, site, pôle et pays ;
+   recherche par nom, filtres par pays, structure et site ; site (fenêtre de correction) et pôle (liste) modifiables dans la ligne.
+   Chaque modification est notée dans le « Journal des corrections » (qui, quand, ancienne et nouvelle valeur). */
+const PERS = { pays: '', structure: '', site: '', vues: 50 };
 function blocCorrections() {
   const D = lireDonnees('equipe');
   if (!D || donneesVieilles('equipe')) chargerDonnees('equipe', 'getEquipe').then(() => { if (pageAffichee('admin') && ADMIN_ONGLET === 'acces') { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); } }).catch(() => {});
+  const fr = (a, b) => String(a).localeCompare(String(b), 'fr', { sensitivity: 'base' });
   const q = sansAccents(CORR_RECHERCHE).trim();
-  const tous = collaborateursConnus().filter((x) => x.inscrit);
-  const trouves = q ? tous.filter((x) => sansAccents(nomComplet(x) + ' ' + x.email).indexOf(q) !== -1).slice(0, 12) : [];
-  const titreMission = (id) => { const m = toutesMissions().find((x) => x.id === id); return m ? 'Mission ' + numeroAdmin(id) + ' · ' + m.titre : 'Mission ' + id; };
-  const fiche = (x) => { const ms = (Array.isArray(x.missions) ? x.missions : String(x.missions || '').split(',')).filter(Boolean);
-    return `<article class="fiche-personne"><div class="fiche-haut"><span style="flex:1 1 auto;min-width:0"><strong>${esc(nomComplet(x) || x.email)}</strong><br><span class="doux" style="font-size:13px">${esc(x.email)} · ${lieuHtml(siteCab(x.site, x.cabinet)) || 'structure et site à choisir'}</span></span>
-      <button type="button" class="btn btn-contour" style="min-height:40px;padding:0 14px;font-size:14px" data-corriger="${esc(x.email)}">Corriger structure et site</button></div>
-      <p class="fiche-chiffres"><span><strong>${nbr(Number(x.xp) || 0)}</strong> XP</span><span>${x.charte ? 'Charte ' + esc(x.charteVersion || '') + ' signée le ' + dateCourte(x.charte) : '<strong>Charte non signée</strong>'}</span><span>${ms.length} ${accord(ms.length, 'mission validée', 'missions validées')}</span>${x.visite ? '<span>Dernière visite : ' + dateCourte(x.visite) + '</span>' : ''}</p>
-      ${ms.length ? `<details><summary style="cursor:pointer;font-weight:700;font-size:14px">Voir ses missions</summary><ul class="liste-simple" style="margin-top:8px">${ms.map((id) => `<li><span>${esc(titreMission(id))}</span></li>`).join('')}</ul></details>` : ''}</article>`; };
+  /* Sa propre ligne : la charte et le pôle de l'état de la page, à jour tout de suite (07/12 · 6 : « Charte non signée » juste après
+     une signature, le temps que la consolidation recopie la fiche dans le tableur) */
+  const tous = collaborateursConnus().filter((x) => x.inscrit).map((x) => String(x.email).toLowerCase() !== String(ETAT.joueur.email).toLowerCase() ? x
+    : Object.assign({}, x, ETAT.joueur.charte ? { charte: x.charte || ETAT.joueur.charteLe || new Date().toISOString(), charteVersion: ETAT.joueur.charteVersion || x.charteVersion } : {}, ETAT.joueur.poste ? { pole: ETAT.joueur.poste } : {}));
+  const postes = (ADMIN && ADMIN.postes) || ETAT.postes || [];
+  const titrePole = (id) => (postes.find((p) => p.id === id) || {}).titre || '';
+  const paysDe = (x) => x.cabinet ? paysStructure(x.cabinet) : '';
+  const structures = [...new Set(tous.filter((x) => !PERS.pays || paysDe(x) === PERS.pays).map((x) => nomStructure(x.cabinet)).filter(Boolean))].sort(fr);
+  if (PERS.structure && !structures.includes(PERS.structure)) PERS.structure = '';
+  const sitesListe = [...new Set(tous.filter((x) => (!PERS.pays || paysDe(x) === PERS.pays) && (!PERS.structure || nomStructure(x.cabinet) === PERS.structure)).map((x) => nomSite(x.site)).filter(Boolean))].sort(fr);
+  if (PERS.site && !sitesListe.includes(PERS.site)) PERS.site = '';
+  const liste = tous.filter((x) => (!q || sansAccents(nomComplet(x) + ' ' + x.email).indexOf(q) !== -1)
+      && (!PERS.pays || paysDe(x) === PERS.pays) && (!PERS.structure || nomStructure(x.cabinet) === PERS.structure) && (!PERS.site || nomSite(x.site) === PERS.site))
+    .sort((a, b) => fr(nomComplet(a) || a.email, nomComplet(b) || b.email));
+  const choix = (id, libelle, valeur, options) => `<label class="champ" style="flex:1 1 170px">${libelle}<select id="${id}"><option value="">Tous</option>${options.map(([v, t]) => `<option value="${esc(v)}"${v === valeur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  const ligne = (x) => `<tr class="ligne-personne"><td><strong>${esc(nomComplet(x) || x.email)}</strong><br><span class="doux" style="font-size:12px">${esc(x.email)}</span></td>
+      <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}<br><button type="button" class="btn-mini" data-corriger="${esc(x.email)}" aria-label="Changer la structure et le site de ${esc(nomComplet(x) || x.email)}">Changer</button></td>
+      <td><select data-pole="${esc(x.email)}" aria-label="Pôle de ${esc(nomComplet(x) || x.email)}" class="choix-pole"><option value=""${x.pole ? '' : ' selected'} disabled>${x.pole ? '' : 'Pas choisi'}</option>${postes.map((p) => `<option value="${esc(p.id)}"${p.id === x.pole ? ' selected' : ''}>${esc(p.titre)}</option>`).join('')}</select></td>
+      <td>${esc(PAYS[paysDe(x)] || '—')}</td><td>${nbr(Number(x.xp) || 0)}</td>
+      <td>${x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' <span class="doux">(v' + esc(x.charteVersion) + ')</span>' : '') : '<span class="doux">Non signée</span>'}</td></tr>`;
+  const vues = liste.slice(0, PERS.vues);
   return `<section class="carte" id="chercher-personne" style="display:flex;flex-direction:column;gap:14px">
-      <h2 class="sous-titre-admin">Chercher une personne</h2>
-      <p class="doux" style="font-size:14px;line-height:1.55">Par son nom ou son adresse : sa charte, ses XP, ses missions validées, et la correction de sa structure et de son site (un collaborateur ne peut plus les changer après son premier choix ; chaque correction est notée dans le journal).</p>
-      <label class="champ" style="max-width:460px">Nom ou adresse<input type="search" id="recherche-personne" value="${esc(CORR_RECHERCHE)}" placeholder="Par exemple : Claire, morel, @keobiz.fr" autocomplete="off"></label>
-      <div id="resultats-personne">${D ? (q ? (trouves.map(fiche).join('') || '<p class="vide">Aucun collaborateur inscrit ne correspond.</p>') : '')
-        : (q ? '<div class="squelette-lignes"><span></span><span></span></div>' : '')}</div>
+      <h2 class="sous-titre-admin">Personnes</h2>
+      <p class="doux" style="font-size:14px;line-height:1.55">Toutes les personnes inscrites, avec leur structure, leur site, leur pôle et leur pays. Un collaborateur ne peut plus changer sa structure ni son site après son premier choix : corrige-les ici (« Changer »), ainsi que son pôle. Chaque correction est notée dans le journal des corrections, avec ton nom, la date, l’ancienne et la nouvelle valeur.</p>
+      <p class="doux" style="font-size:13px;line-height:1.5;margin-top:-6px">La liste suit le tableur, mis à jour toutes les 5 minutes : une signature ou un choix fait à l’instant peut mettre jusqu’à 10 minutes à y apparaître.</p>
+      <div class="ligne-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+        <label class="champ" style="flex:2 1 240px">Nom ou adresse<input type="search" id="recherche-personne" value="${esc(CORR_RECHERCHE)}" placeholder="Par exemple : Claire, morel, @keobiz.fr" autocomplete="off"></label>
+        ${choix('personnes-pays', 'Pays', PERS.pays, ORDRE_PAYS.map((k) => [k, PAYS[k]]))}
+        ${choix('personnes-structure', 'Structure', PERS.structure, structures.map((x) => [x, x]))}
+        ${choix('personnes-site', 'Site', PERS.site, sitesListe.map((x) => [x, x]))}
+      </div>
+      <div id="resultats-personne">${D ? `<p class="doux" style="font-size:13px;margin:0 0 8px">${nbr(liste.length)} ${accord(liste.length, 'personne', 'personnes')}${liste.length !== tous.length ? ' sur ' + nbr(tous.length) : ''}</p>
+        ${liste.length ? `<div class="tableau-defilant"><table class="table-admin table-personnes"><thead><tr><th>Personne</th><th>Structure · site</th><th>Pôle</th><th>Pays</th><th>XP</th><th>Charte</th></tr></thead><tbody>${vues.map(ligne).join('')}</tbody></table></div>
+        ${liste.length > vues.length ? `<button type="button" class="btn btn-contour" id="personnes-suite" style="min-height:42px;margin-top:10px">Afficher ${nbr(Math.min(50, liste.length - vues.length))} de plus</button>` : ''}` : '<p class="vide">Aucun collaborateur inscrit ne correspond.</p>'}`
+        : '<div class="squelette-lignes"><span></span><span></span><span></span></div>'}</div>
     </section>`;
+}
+/* Pôle corrigé dans la ligne : la liste change tout de suite, le serveur confirme ; refus : l'ancien pôle revient */
+function corrigerPolePage(select) {
+  const email = select.dataset.pole, poste = select.value, postes = (ADMIN && ADMIN.postes) || ETAT.postes || [];
+  const memeEmail = (e) => String(e).toLowerCase() === String(email).toLowerCase();
+  const D = lireDonnees('equipe');
+  const appliquer = (v) => { if (!D || !D.d || !D.d.collaborateurs) return; const t = D.d.collaborateurs;
+    if (Array.isArray(t)) t.forEach((c) => { if (memeEmail(c.email)) c.pole = v; });   /* liste d'objets */
+    else if (t.colonnes) { const iE = t.colonnes.indexOf('email'), iP = t.colonnes.indexOf('pole'); if (iP !== -1) t.lignes.forEach((l) => { if (memeEmail(l[iE])) l[iP] = v; }); }   /* tableau compact du serveur */
+    garderDonnees('equipe', D.d); };
+  const x = collaborateursConnus().find((c) => memeEmail(c.email)), avant = x ? x.pole || '' : '', nom = x ? nomComplet(x) || email : email;
+  if (!poste || poste === avant) return;
+  const titre = (postes.find((p) => p.id === poste) || {}).titre || poste;
+  appliquer(poste);
+  toast('Enregistré ✓', nom + ' : ' + titre + '. La correction est notée dans le journal des corrections.');
+  appel('corrigerPoste', email, poste).catch((e) => {
+    appliquer(avant); select.value = avant;
+    toast('Correction non enregistrée', messageErreur(e));
+  });
 }
 function adminAcces(A) {
   const ac = A.acces || { admins: [], managers: {}, domaines: [] };
@@ -7867,14 +7949,25 @@ function adminAcces(A) {
     </section>`;
 }
 
-/* ---------- Sites (compact) ---------- */
+/* ---------- Sites : chaque site rattaché à sa structure, rangés par pays (lot 2, 7 décembre 2026) ---------- */
 function adminSites(A) {
-  return `<section class="carte" style="display:flex;flex-direction:column;gap:14px">
-    <p class="doux" style="font-size:14px">La liste proposée aux collaborateurs à leur première visite. Renommer un site met à jour ses collaborateurs et le classement.</p>
-    <div class="chips-sites">${A.sites.map((x) => `<span class="chip-site">${esc(x.nom)} <small>${x.joueurs}</small>
-      <button type="button" title="Renommer" aria-label="Renommer ${esc(x.nom)}" data-renommer="${esc(x.nom)}">✎</button>
-      <button type="button" title="${x.joueurs ? 'Des collaborateurs y sont rattachés' : 'Supprimer'}" aria-label="Supprimer ${esc(x.nom)}" data-supprimer-site="${esc(x.nom)}" ${x.joueurs ? 'disabled' : ''}>✕</button></span>`).join('')}</div>
-    <div class="ligne-form"><label class="champ">Nouveau site<input type="text" id="nouveau-site" maxlength="60" placeholder="Ex. Lyon"></label><button type="button" class="btn btn-contour" id="ajouter-site" style="min-height:46px">Ajouter</button></div>
+  const fr = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
+  const imp = A.implantations || [], structures = (A.structures || []).slice().sort((a, b) => fr(a.nom, b.nom));
+  const ordre = (A.pays || ORDRE_PAYS.map((k) => ({ code: k, nom: PAYS[k] })));
+  const puce = (x) => `<span class="chip-site" title="${esc(x.nomPays)}">${lieuHtml(siteCab(x.site, x.cabinet))} <small>${x.joueurs}</small>
+      ${x.depart ? '' : `<button type="button" title="Renommer" aria-label="Renommer ${esc(x.site)}" data-renommer="${esc(x.site)}">✎</button>
+      <button type="button" title="${x.joueurs ? 'Des collaborateurs y sont rattachés' : 'Retirer'}" aria-label="Retirer ${esc(siteCab(x.site, x.cabinet))}" data-supprimer-site="${esc(x.site)}" data-cabinet="${esc(x.cabinet)}" ${x.joueurs ? 'disabled' : ''}>✕</button>`}</span>`;
+  const groupes = ordre.map((p) => { const l = imp.filter((x) => x.pays === p.code).sort((a, b) => fr(a.structure, b.structure) || fr(a.lieu, b.lieu));
+    return l.length ? `<h3 class="pays-titre-admin">${esc(p.nom)} <small class="doux">${l.length} ${accord(l.length, 'site', 'sites')}</small></h3><div class="chips-sites">${l.map(puce).join('')}</div>` : ''; }).join('');
+  return `<section class="carte" id="admin-sites" style="display:flex;flex-direction:column;gap:14px">
+    <p class="doux" style="font-size:14px;line-height:1.55">Les sites proposés dans « Où travailles-tu ? », rangés par pays. Chaque site est rattaché à une structure et prend le pays de cette structure. Le chiffre indique le nombre de collaborateurs rattachés.</p>
+    <p class="doux" style="font-size:14px;line-height:1.55">Un site ajouté ici apparaît dans « Où travailles-tu ? » et dans la correction du site dans les 5 minutes. Il se renomme ou se retire tant que personne n’y est rattaché. Les sites de la liste de départ (sans crayon) sont écrits dans le code : pour les changer, passe par l’équipe Dev Ops.</p>
+    ${groupes}
+    <div class="ligne-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+      <label class="champ" style="flex:1 1 220px">Nouveau site<input type="text" id="nouveau-site" maxlength="60" placeholder="Ex. Lyon"></label>
+      <label class="champ" style="flex:1 1 220px">Structure <span class="doux">(obligatoire)</span><select id="nouveau-site-structure"><option value="">Choisir la structure…</option>${structures.map((x) => `<option value="${esc(x.cabinet)}">${esc(x.nom)} · ${esc(x.nomPays)}</option>`).join('')}</select></label>
+      <button type="button" class="btn btn-contour" id="ajouter-site" style="min-height:46px">Ajouter</button></div>
+    <p class="doux" id="nouveau-site-pays" style="font-size:13px;margin:-4px 0 0" aria-live="polite"></p>
   </section>`;
 }
 
@@ -8241,8 +8334,19 @@ function brancherAdmin(A) {
     const pos = c.selectionStart, h = z.querySelector('h2'), replie = z.classList.contains('section-repliable');
     z.outerHTML = blocCorrections();
     const nz = document.getElementById('chercher-personne'); if (replie) { nz.classList.add('section-repliable'); const nh = nz.querySelector('h2'); nh.setAttribute('role', 'button'); nh.onclick = h.onclick; }
+    brancherPersonnes();
     const n = $('recherche-personne'); if (n) { n.focus(); n.setSelectionRange(pos, pos); n.oninput = chercher; } };
   const cr = $('recherche-personne'); if (cr) cr.oninput = chercher;
+  const redessinerPersonnes = () => { const z = document.getElementById('chercher-personne'); if (!z) return; const replie = z.classList.contains('section-repliable'), h = z.querySelector('h2');
+    z.outerHTML = blocCorrections(); const nz = document.getElementById('chercher-personne'); if (replie) { nz.classList.add('section-repliable'); const nh = nz.querySelector('h2'); nh.setAttribute('role', 'button'); nh.onclick = h.onclick; }
+    brancherPersonnes(); };
+  const brancherPersonnes = () => {
+    const n = $('recherche-personne'); if (n) n.oninput = chercher;
+    [['personnes-pays', 'pays'], ['personnes-structure', 'structure'], ['personnes-site', 'site']].forEach(([id, k]) => { const e = $(id); if (e) e.onchange = () => { PERS[k] = e.value; PERS.vues = 50; redessinerPersonnes(); }; });
+    const suite = $('personnes-suite'); if (suite) suite.onclick = () => { PERS.vues += 50; redessinerPersonnes(); };
+    document.querySelectorAll('[data-pole]').forEach((e) => { e.onchange = () => corrigerPolePage(e); });
+  };
+  brancherPersonnes();
   // Publications
   const gen = $('generer');
   if (gen) gen.onclick = async () => {
@@ -8301,9 +8405,14 @@ function brancherAdmin(A) {
     agirAdmin(b, 'definirOuvertureDomaine', [d, j], [j ? 'Ouverture enregistrée' : 'Ouverture retirée', '']); });
   on('[data-retirer-domaine]', (b) => { if (confirm('Retirer ce domaine ? Ses collaborateurs ne pourront plus se connecter.')) agirAdmin(b, 'retirerDomaine', [b.dataset.retirerDomaine], ['Domaine retiré', '']); });
   // Sites
-  const as = $('ajouter-site'); if (as) as.onclick = (ev) => { const nom = $('nouveau-site').value.trim(); if (nom) agirAdmin(ev.currentTarget, 'ajouterSite', [nom], ['Site ajouté', nom]); };
+  const ss = $('nouveau-site-structure'), sp = $('nouveau-site-pays');
+  if (ss && sp) ss.onchange = () => { const x = (ADMIN.structures || []).find((y) => y.cabinet === ss.value); sp.textContent = x ? 'Pays : ' + x.nomPays + ' (celui de la structure).' : ''; };
+  const as = $('ajouter-site'); if (as) as.onclick = (ev) => { const nom = $('nouveau-site').value.trim(), cab = ss ? ss.value : '';
+    if (!nom) { toast('Nouveau site', 'Indique le nom du site.'); return; }
+    if (!cab) { toast('Nouveau site', 'Choisis la structure du site : elle est obligatoire.'); if (ss) ss.focus(); return; }
+    agirAdmin(ev.currentTarget, 'ajouterSite', [nom, cab], ['Site ajouté', siteCab(nom, cab)]); };
   on('[data-renommer]', (b) => { const ancien = b.dataset.renommer, nouveau = prompt('Nouveau nom pour « ' + ancien + ' » :', ancien); if (nouveau && nouveau.trim() !== ancien) agirAdmin(b, 'renommerSite', [ancien, nouveau.trim()], ['Site renommé', '']); });
-  on('[data-supprimer-site]', (b) => { if (confirm('Supprimer le site « ' + b.dataset.supprimerSite + ' » ?')) agirAdmin(b, 'supprimerSite', [b.dataset.supprimerSite], ['Site supprimé', '']); });
+  on('[data-supprimer-site]', (b) => { const t = siteCab(b.dataset.supprimerSite, b.dataset.cabinet || ''); if (confirm('Retirer « ' + t + ' » de la liste des sites ?')) agirAdmin(b, 'supprimerSite', [b.dataset.supprimerSite, b.dataset.cabinet || ''], ['Site retiré', t]); });
   // Réglages
   brancherAttestations();
   on('[data-relancer-charte]', (b) => agirAdmin(b, 'relancerCharte', [b.dataset.relancerCharte], ['Relance envoyée', 'À la personne et à son manager.']));
@@ -8387,7 +8496,8 @@ function brancherAdmin(A) {
    servent en attendant ; « Suivant » attend les données (quelques secondes au plus), puis la fenêtre se redessine avec les choix gardés. */
 const IMPLANTATIONS_PAGE = [['Paris', 'Keobiz'], ['Rouen', 'Keobiz'], ['Sélestat', 'Audit Conseils'], ['Mulhouse', 'Audit Conseils'], ['Strasbourg', 'Audit Conseils'],
   ['Douai - Waziers', 'Cabinet Joël Pruvost'], ['Courbevoie', 'ECLA · EXA alliance'], ['Paris', 'Cabinet Experfinance'], ['Paris', 'Cabinet Jacques Rozenbaum'],
-  ['Nantes', 'Ozeo'], ['Saint-Etienne', 'Tamet'], ['Marseille', 'Cabinet Arditti (AHA)'],
+  ['Nantes', 'Ozeo'], ['Saint-Sébastien-sur-Loire', 'Ozeo'], ['Ancenis', 'Ozeo'], ['La Rochelle', 'Ozeo'], ['Orvault', 'Ozeo'],
+  ['Saint-Etienne', 'Tamet'], ['Marseille', 'Cabinet Arditti (AHA)'],
   ['Kerogo Tunis', 'Tunisie'], ['Kerogo Nabeul', 'Tunisie'], ['Kerogo Bizerte', 'Tunisie'], ['Kerogo Madagascar', 'Karlit (Madagascar)'], ['Keorise', 'Keorise (Maurice)'],
   ['Paris', 'Kerogo']];
 let CHOIX_SITE = null, SITE_PRECOCE = false;
@@ -8435,8 +8545,13 @@ function ouvrirModaleSite(cible) {
   document.getElementById('etape-site').textContent = cible ? 'Site' : 'Ton site';
   document.getElementById('etape-metier').innerHTML = avecPoste || !ETAT ? 'Ton pôle' : 'Ton pôle <span class="doux" style="font-weight:600">(facultatif)</span>';
   const fr = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' });
-  /* 07/12 · 4 (décision de Katia) : ordre alphabétique, Kerogo compris (avant : Kerogo toujours en premier) */
+  /* 07/12 · 4 (décision de Katia) : ordre alphabétique, Kerogo compris (avant : Kerogo toujours en premier) ;
+     lot 2 : regroupées par pays (France, Île Maurice, Madagascar, Tunisie), ordre alphabétique dans chaque pays */
   const structures = [...new Set(imp.map((x) => x.structure))].sort(fr);
+  const paysDe = (st) => { const x = imp.find((y) => y.structure === st); return x ? paysStructure(x.cabinet) : 'FR'; };
+  const boutonStructure = (st) => `<button type="button" aria-pressed="${st === structure}"${verrou ? ' disabled' : ''} data-structure="${esc(st)}"><b class="structure">${esc(st)}</b></button>`;
+  const structuresHtml = () => verrou ? boutonStructure(structure)
+    : ORDRE_PAYS.map((k) => { const l = structures.filter((st) => paysDe(st) === k); return l.length ? `<p class="pays-groupe">${PAYS[k]}</p>` + l.map(boutonStructure).join('') : ''; }).join('');
   const dessinerMetier = () => {
     if (avecPoste) {
       zoneM.innerHTML = choixPostes(poste, 'data-poste-site');
@@ -8453,7 +8568,7 @@ function ouvrirModaleSite(cible) {
     document.getElementById('site-a-preciser').hidden = !!cible || !un || !E.joueur.siteAPreciser;
     document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : un ? 'Où travailles-tu ?' : 'Quel est ton pôle\u00a0?';
     document.getElementById('etape-structure').hidden = zoneS.hidden = !un;
-    zoneS.innerHTML = (verrou ? [structure] : structures).map((st) => `<button type="button" aria-pressed="${st === structure}"${verrou ? ' disabled' : ''} data-structure="${esc(st)}"><b class="structure">${esc(st)}</b></button>`).join('');
+    zoneS.innerHTML = structuresHtml();
     zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => { if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; } sauver(); dessiner(); }; });
     /* Sites d'une structure : par cabinet dans l'ordre des implantations, puis par nom (Kerogo : Bizerte, Nabeul, Tunis, puis Madagascar) */
     const liste = structure ? imp.filter((x) => x.structure === structure && (!verrou || x.cabinet === verrou)).sort((a, b) => ordreCab(a.cabinet) - ordreCab(b.cabinet) || fr(a.lieu, b.lieu)) : [];
