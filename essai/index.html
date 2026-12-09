@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 08/12 · 2';
+var KTA_VERSION = 'hébergée 09/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -8306,7 +8306,7 @@ function noterRatees(id, d, etat) {
 
 /* Réglages en sous-onglets (28 novembre 2026) : les sections d'ancienReglages sont rangées par leur titre ; recherche dans tous les sous-onglets */
 const SOUS_REGLAGES = [['general', 'Général'], ['beta', 'Bêta'], ['fonctions', 'Fonctions'], ['relances', 'Relances'], ['webinaires', 'Webinaires'], ['slack', 'Slack et Dust']];
-const RANGEMENT_REGLAGES = [[/^Nouvelles fonctions/, 'fonctions'], [/^Bêta/, 'beta'], [/^Replays/, 'webinaires'], [/^(Envois Slack|Formulaire Kerogo Tools|Formulaire de demande|Dust|Identifiants et clés|Propriétés du projet)/, 'slack'], [/^(Lancement|Relances|Boosts)/, 'relances']];
+const RANGEMENT_REGLAGES = [[/^Nouvelles fonctions/, 'fonctions'], [/^Bêta/, 'beta'], [/^Replays/, 'webinaires'], [/^(Envois Slack|Formulaire Kerogo Tools|Formulaire de demande|Dust|Comptes Slack désactivés|Identifiants et clés|Propriétés du projet)/, 'slack'], [/^(Lancement|Relances|Boosts)/, 'relances']];
 let REGLAGES_SOUS = (() => { try { return localStorage.getItem('kta-reglages-sous') || 'general'; } catch (e) { return 'general'; } })();
 let REGLAGES_RECHERCHE = '';
 function adminReglages(A) {
@@ -8327,6 +8327,32 @@ function adminReglages(A) {
     </section>
     ${SOUS_REGLAGES.map(([id, nom]) => `<div class="pile reglages-panneau" data-panneau="${id}" data-nom="${nom}">${groupes.filter((g) => sous(g.titre) === id).map((g) =>
       `<section class="carte" style="display:flex;flex-direction:column;gap:14px" data-reglage="${esc(sansAccents(g.titre))}"${id === 'fonctions' && /^Nouvelles fonctions/.test(g.titre) ? ' id="fonctions"' : ''}>${g.html.join('')}</section>`).join('')}</div>`).join('')}`;
+}
+/* 09/12 · 1 : état de la relecture horaire des comptes Slack désactivés (faille du secours), sans chercher de propriété */
+function blocComptesDesactives(C) {
+  if (!C) return '<p class="doux" style="font-size:14px">État indisponible : recharge l’Admin.</p>';
+  const quand = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ') : '';
+  const lignes = [];
+  if (C.reussi) lignes.push(`<strong>Dernière lecture réussie : ${esc(quand(C.reussi))}.</strong> ${C.nombre === null ? '' : nbr(C.nombre) + ' compte' + (C.nombre > 1 ? 's' : '') + ' désactivé' + (C.nombre > 1 ? 's' : '') + ' depuis moins de ' + C.jours + ' jours'}${C.membres ? ', sur ' + nbr(C.membres) + ' comptes lus (' + nbr(C.desactives) + ' désactivés en tout)' : ''}.${C.sansAdresse ? ' ' + nbr(C.sansAdresse) + ' compte(s) désactivé(s) sans adresse visible : ils ne peuvent pas être reconnus.' : ''}`);
+  else lignes.push('<strong>⚠️ Aucune lecture réussie pour l’instant.</strong> Tant que la liste n’a pas été lue, un compte Slack désactivé peut encore se connecter par le secours.');
+  if (C.erreur) lignes.push(`<strong>⚠️ Dernière erreur (${esc(quand(C.erreurLe))}) :</strong> ${esc(C.erreur)}. La liste précédente reste appliquée.`);
+  if (C.declencheur === false) lignes.push('<strong>⚠️ La relecture horaire n’est pas installée.</strong> Elle se pose toute seule dans l’heure ; pour aller plus vite, lance <code>installerComptesDesactives</code> dans l’éditeur.');
+  return `<div class="item-admin" style="flex-wrap:wrap;align-items:center;gap:12px">
+      <p class="doux" style="flex:1 1 420px;font-size:14px;line-height:1.55;margin:0">${lignes.join('<br>')}</p>
+      <button type="button" class="btn btn-contour" id="relire-desactives" style="min-height:46px">Relire maintenant</button></div>
+    <p class="doux" style="font-size:13px;line-height:1.5;margin:0">La liste des membres de Slack est relue chaque heure. Un compte désactivé ne peut plus ni se connecter par le secours, ni renouveler sa session, ni se connecter avec Google. Seule une empreinte de chaque adresse est gardée. Sans lecture réussie pendant 3 heures, les administrateurs reçoivent un message privé.</p>`;
+}
+function brancherRelireDesactives() {
+  const rd = document.getElementById('relire-desactives');
+  if (rd) rd.onclick = async () => {
+    rd.disabled = true; rd.textContent = 'Lecture…';
+    try {
+      const C = await appel('relireComptesDesactivesAdmin');
+      if (ADMIN) ADMIN.comptesDesactives = C;
+      const z = document.getElementById('etat-desactives'); if (z) { z.innerHTML = blocComptesDesactives(C); brancherRelireDesactives(); }
+      toast(C.erreur ? 'Lecture en échec' : 'Liste relue', C.erreur || (C.nombre + ' compte(s) désactivé(s) trouvé(s).'));
+    } catch (e) { rd.disabled = false; rd.textContent = 'Relire maintenant'; toast('Lecture impossible', messageErreur(e)); }
+  };
 }
 /* Identifiants et clés (28 novembre 2026, point 8) : plus de 50 propriétés, la liste de l'éditeur est en lecture seule.
    Identifiants : valeur affichée et modifiable. Secrets : écriture seule, la page ne reçoit que « renseigné » ou « manquant ». */
@@ -8428,6 +8454,8 @@ function ancienReglages(A) {
     <p class="doux" style="font-size:14px;line-height:1.55">${(A.demandes || {}).liste ? 'Les demandes arrivent dans la liste ' + esc(A.demandes.liste) + '.' : 'Copie de test sans liste d’essai : aucune demande n’est créée (propriété LISTE_DEMANDES).'} ${(A.demandes || {}).canal ? 'Annonce à l’équipe dans le canal ' + esc(A.demandes.canal) + '.' : 'Aucun canal d’annonce.'} Interrupteur « Formulaire Kerogo Tools dans l’AcademIA » (onglet Fonctions). Autorisations Slack : lists:write et canvases:write. Depuis l’éditeur : verifierFormulaireDemande.</p>
     <h2 class="sous-titre-admin">Dust</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">${(A.dust || {}).configure ? 'Espace Dust branché (région ' + esc(A.dust.region || '?') + ').' : 'Espace Dust non branché : propriétés DUST_WORKSPACE_ID, DUST_API_KEY et DUST_REGION.'} Agent « kta-contenus » : ${(A.dust || {}).contenus ? 'oui' : 'non'} (DUST_AGENT_ID). Agent « kerogo-tools-academy-atelier » de l’atelier de pratique : ${(A.dust || {}).atelier ? 'oui' : 'non'} (DUST_AGENT_ATELIER).</p>
+    <h2 class="sous-titre-admin">Comptes Slack désactivés</h2>
+    <div id="etat-desactives">${blocComptesDesactives(A.comptesDesactives)}</div>
     <h2 class="sous-titre-admin">Identifiants et clés</h2>
     <div id="reglages-proprietes">${blocIdentifiants()}</div>
     <h2 class="sous-titre-admin">Propriétés du projet</h2>
@@ -8610,6 +8638,7 @@ function brancherAdmin(A) {
     toast('Mise à jour lancée', 'Le catalogue à jour sera visible d’ici une minute.');
     appel('mettreAJourCatalogue').then(() => { setTimeout(() => oublierDonnees('catalogue'), 70000); }).catch((e) => toast('Mise à jour impossible', messageErreur(e)));
   };
+  brancherRelireDesactives();
   const ro2 = $('rafraichir-organigramme'); if (ro2) ro2.onclick = (ev) => agirAdmin(ev.currentTarget, 'rafraichirOrganigramme', [], ['Organigramme relu', '']);
   const dch = $('definir-changements'); if (dch) dch.onclick = (ev) => agirAdmin(ev.currentTarget, 'definirChangementsCharte', [$('charte-changements').value], ['Changements enregistrés', 'Ils figureront dans l’annonce de la nouvelle version.']);
   const rc = $('relire-charte'); if (rc) rc.onclick = (ev) => { oublierDonnees('charte'); agirAdmin(ev.currentTarget, 'relireCharte', [], ['Charte relue', 'Les collaborateurs voient la version à jour.']); };
