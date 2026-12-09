@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 07/12 · 6';
+var KTA_VERSION = 'hébergée 09/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -149,6 +149,9 @@ p{margin:0}
 [data-theme].clair-v2.piste-vif #vue section.carte > h2.titre::before,[data-theme].clair-v2.piste-vif #vue section.carte > .carte-titre > h2.titre::before,[data-theme].clair-v2.piste-vif #vue section.carte > p.surtitre:first-child::before{content:'';display:inline-block;vertical-align:-6px;width:30px;height:30px;margin-right:12px;border-radius:10px;background:var(--icone) center/18px no-repeat,var(--rubrique);box-shadow:0 6px 14px -6px var(--rubrique)}
 [data-theme].clair-v2.piste-vif #vue section.carte > p.surtitre:first-child::before{width:22px;height:22px;border-radius:7px;background-size:13px;vertical-align:-6px;margin-right:9px}
 [data-theme].clair-v2.piste-vif #vue section.carte:has(> p.surtitre:first-child) > h2.titre::before{display:none}
+/* 08/12 · 1 (point 6.3 de Katia) : l’icône de la rubrique aussi sur les cartes dont le titre est rangé un niveau plus bas (en-têtes du Catalogue, de Mon équipe et de l’Admin, défi d’équipe, classement de l’accueil, blocs de l’Admin) */
+[data-theme].clair-v2.piste-vif #vue section.carte > .carte-titre > div:first-child > h1.titre:only-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > div:first-child > h2.titre:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > h2.sous-titre-admin:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > div:first-child > h2.sous-titre-admin:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > .carte-titre > h2.sous-titre-admin:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > .carte-titre > div:first-child > p.surtitre:first-child::before,[data-theme].clair-v2.piste-vif #vue section.vt-bloc > p.surtitre:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > label.champ:first-child > .champ-titre::before{content:'';display:inline-block;vertical-align:-6px;width:30px;height:30px;margin-right:12px;border-radius:10px;background:var(--icone) center/18px no-repeat,var(--rubrique);box-shadow:0 6px 14px -6px var(--rubrique)}
+[data-theme].clair-v2.piste-vif #vue section.carte > .carte-titre > div:first-child > p.surtitre:first-child::before,[data-theme].clair-v2.piste-vif #vue section.vt-bloc > p.surtitre:first-child::before,[data-theme].clair-v2.piste-vif #vue section.carte > label.champ:first-child > .champ-titre::before{width:22px;height:22px;border-radius:7px;background-size:13px;vertical-align:-6px;margin-right:9px}
 [data-theme="jour"].clair-v2.piste-vif #vue .carte:not(.affiche-webinaire:not(.affiche-vide):not(.affiche-chargement)):not(.carte-goat):not(.banniere) .surtitre{color:#4B1FD1}
 [data-theme="jour"].clair-v2.piste-vif .surligne{-webkit-text-fill-color:#15142F}
 [data-theme="jour"].clair-v2.piste-vif .affiche-webinaire:not(.affiche-vide):not(.affiche-chargement){background:linear-gradient(115deg,#4A22C9 0%,#2445C2 55%,#A3155F 100%);box-shadow:0 26px 50px -26px rgba(91,46,232,.8)}
@@ -305,7 +308,7 @@ p{margin:0}
 .couronne{margin-bottom:-2px}
 @media (max-width:520px){.podium{gap:8px}.podium-site{font-size:13px}.premier .podium-marche{height:104px}.deuxieme .podium-marche{height:76px}.troisieme .podium-marche{height:58px}.podium-marche{font-size:26px}}
 .apercu-video{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:radial-gradient(120% 120% at 20% 10%,#6345F0 0%,#2A286B 55%,#12112A 100%);color:#fff;display:grid;place-items:center}
-.apercu-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.apercu-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}a.apercu-video{text-decoration:none}
 .apercu-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,42,.05),rgba(18,17,42,.55))}
 .apercu-lecture{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--citron);color:var(--encre);box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:transform .15s}
 .apercu-video:hover .apercu-lecture,.apercu-video:focus-visible .apercu-lecture{transform:scale(1.07)}
@@ -366,7 +369,7 @@ p{margin:0}
 .cat-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cat-service{font-size:13px;font-weight:700;color:var(--doux)}
 .cat-statut{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--encre)}
-.cat-statut.en-service{background:var(--citron)}.cat-statut.pilote{background:var(--soleil)}.cat-statut.bientot{background:var(--piste);color:var(--texte)}
+.cat-statut.en-service{background:var(--citron)}.cat-statut.pilote{background:var(--soleil)}.cat-statut.bientot{background:var(--piste);color:var(--texte);border:1px solid rgba(255,255,255,.55);padding:3px 9px}[data-theme="jour"] .cat-statut.bientot{border-color:rgba(20,18,46,.5)}
 .cat-lancer{padding:12px 14px;border-radius:14px;background:var(--surface);font-size:14px;line-height:1.5}
 .cat-lancer strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux);margin-bottom:4px}
 .cat-reserve{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px dashed var(--ligne);border-radius:12px;font-size:14px;font-weight:700;color:var(--doux)}
@@ -375,7 +378,7 @@ p{margin:0}
 .relances-equipe{display:flex;flex-direction:column;gap:8px}
 .cat-fiche{align-self:flex-start;font-weight:700;font-size:14px;color:var(--texte);text-decoration:underline;text-underline-offset:3px}
 .cat-boutons .btn{min-height:44px;padding:0 18px;font-size:14px;border-radius:14px}
-.webi-carte{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;background:var(--carte);border:1px solid var(--ligne)}
+.webi-carte{display:flex;flex-direction:column;gap:18px;padding:32px 32px 34px;border-radius:24px;background:var(--carte);border:1px solid var(--ligne)}
 .webi-carte.en-avant{border-color:var(--citron);box-shadow:0 0 0 3px color-mix(in srgb,var(--citron) 40%,transparent)}
 .webi-date{display:flex;flex-wrap:wrap;gap:8px 14px;font-weight:700;color:var(--doux);font-size:14px}
 .webi-carte h3{font-family:var(--titre);font-size:22px;line-height:1.2;font-weight:800}
@@ -469,8 +472,9 @@ p{margin:0}
 .btn-mini{margin-top:6px;min-height:30px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ligne);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .btn-mini:hover,.btn-mini:focus-visible{border-color:var(--violet)}
 .site-intro p{margin:0}.site-intro ul{margin:6px 0 8px;padding-left:22px;display:flex;flex-direction:column;gap:4px}
-.structure{color:#3B2DB0;font-weight:800}[data-theme="sombre"] .structure{color:#D9D1FF}
-.etape-site{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);margin-top:4px}
+.structure{color:#2E2296;font-weight:800}[data-theme="sombre"] .structure{color:#C7BCFF}
+.etape-site{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);margin-top:4px}.site-rappel{margin:0;padding:12px 14px;border-radius:14px;background:var(--surface);font-size:15px;line-height:1.5}.site-rappel b{font-weight:800}
+.etape-site.etape-question{font-size:17px;letter-spacing:0;text-transform:none;color:inherit}
 #liste-structures button[disabled]{opacity:1;cursor:default}
 .pays-groupe{flex:1 0 100%;margin:6px 0 -2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}.pays-groupe:first-child{margin-top:0}
 .rang{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--titre);font-weight:800;background:var(--piste)}
@@ -819,7 +823,8 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .vt-t1 .vt-image{background:linear-gradient(135deg,#BBE756,#7FB53A)}.vt-t2 .vt-image{background:linear-gradient(135deg,#F6C832,#E8913A)}.vt-t3 .vt-image{background:linear-gradient(135deg,#37CEEF,#6345F0)}
 .vt-corps{padding:26px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}.vt-corps .carte-competence{gap:12px;flex:1}.vt-corps .boutons{margin-top:auto}
 .vt-h3,.vt-corps .ca-titre{font-family:var(--titre);font-weight:800;font-size:24px;line-height:1.2}
-.vt-deux{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.vt-deux>*{margin:0}
+/* 08/12 · 1 (point 6.2) : mêmes colonnes et même espacement que la ligne du haut (bords alignés d’une ligne à l’autre) ; minmax(0,…) : une carte ne déborde plus sur téléphone */
+.vt-deux{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch}.vt-deux>*{margin:0;min-width:0}
 .vt-bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px}
 .vt-site{display:flex;align-items:center;gap:12px;font-weight:700}.vt-site.moi .vt-site-nom{color:var(--surtitre)}
 .vt-rang{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:14px}.vt-rang.or{background:var(--soleil);color:var(--encre)}
@@ -827,7 +832,7 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .vt-bas{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:4px}
 @media (max-width:760px){.accueil-vitrine{gap:32px}.vt-heros{grid-template-columns:1fr}.vt-heros-texte{padding:28px 22px;border-radius:26px}.vt-heros-texte .btn{width:100%;justify-content:center}.vt-cache-tel{display:none}
   .vt-visuel{flex-direction:row;align-items:center;padding:22px;border-radius:26px}.vt-anneau{width:104px;height:104px;flex:0 0 104px}.vt-anneau>div{width:82px;height:82px}.vt-anneau b{font-size:24px}.vt-anneau small{font-size:11px}.vt-niveau{font-size:21px}
-  .vt-image{height:110px;font-size:44px}.vt-deux{grid-template-columns:1fr}.vt-bloc{padding:24px}.vt-site-nom{flex:1 1 auto}.vt-site .barre{flex:0 0 56px}}
+  .vt-image{height:110px;font-size:44px}.vt-deux{grid-template-columns:minmax(0,1fr)}.vt-bloc{padding:24px}.vt-site-nom{flex:1 1 auto}.vt-site .barre{flex:0 0 56px}}
 @keyframes pulsation-douce{0%,100%{box-shadow:0 0 0 0 rgba(187,231,86,.55)}50%{box-shadow:0 0 0 9px rgba(187,231,86,0)}}
 @keyframes etoile-douce{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.18)}}
 .btn.cc-pulse{animation:pulsation-douce 2.8s ease-in-out infinite}.cc-etoile{display:inline-block;color:var(--soleil,#F6C832)}.cc-etoile.cc-pulse{animation:etoile-douce 2.8s ease-in-out infinite}
@@ -1173,10 +1178,13 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 }
 @media (min-width:721px){.cat-onglets-indice{display:none}}
 /* 06/12 · 10 (36e message de Katia) : mise en page seulement */
-.vt-ligne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.vt-ligne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch}
 .vt-ligne:has(#carte-webinaire:empty){grid-template-columns:1fr}
 .vt-ligne>#carte-webinaire{display:flex;min-width:0}
-.vt-ligne>#carte-webinaire>.affiche-webinaire{flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:16px;padding:26px 28px}
+.vt-ligne>#carte-webinaire>.affiche-webinaire{flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:22px;padding:34px 34px 36px}
+/* 08/12 · 1 (point 6.1) : plus d’espace entre la date, le titre, l’encadré et « Je m’inscris » ; date en toutes lettres (« mardi 8 décembre · 11 h 30 ») */
+.vt-ligne .affiche-webinaire .affiche-texte{gap:12px}.vt-ligne .affiche-webinaire .encadre-meet{margin:6px 0}.vt-ligne .affiche-webinaire .boutons{margin-top:4px}
+.affiche-date-longue{display:none}.vt-ligne .affiche-date .affiche-jour,.vt-ligne .affiche-date .affiche-mois,.vt-ligne .affiche-date .affiche-heure{display:none}.vt-ligne .affiche-date .affiche-date-longue{display:inline;font-weight:800;font-size:16px;line-height:1.3}
 .vt-ligne .affiche-webinaire .affiche-date{flex-direction:row;align-items:baseline;gap:8px;width:auto;height:auto;padding:8px 14px}
 .vt-ligne .affiche-webinaire .affiche-titre{font-size:24px}
 .vt-ligne .vt-heros{display:flex;grid-template-columns:none}
@@ -1206,7 +1214,7 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
   .vt-visuel-integre .vt-anneau>div{width:50px;height:50px}
   .vt-visuel-integre .vt-anneau b{font-size:16px}
   .vt-visuel-integre .vt-niveau{font-size:15px}
-  .vt-ligne>#carte-webinaire>.affiche-webinaire{padding:20px}
+  .vt-ligne>#carte-webinaire>.affiche-webinaire{padding:24px 22px 26px;gap:18px}
 }
 /* 07/12 · 1 : vidéo des missions sur téléphone */
 .video-ouvrir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
@@ -1314,10 +1322,13 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
     <p class="surtitre" id="surtitre-site">Bienvenue</p>
     <p class="repere-etape" id="repere-etape-site" hidden>Étape 1 sur 2</p>
     <h2 class="titre" id="titre-site" style="font-size:34px">Où travailles-tu ?</h2>
+    <p class="site-rappel" id="site-rappel" hidden></p>
     <div class="doux site-intro" id="site-intro" style="line-height:1.55"><p>Indique ta structure et ton site. Cela te permet :</p>
       <ul><li>de voir en premier, dans le catalogue, les outils disponibles pour ta structure ;</li><li>de faire gagner des points à ton site dans le classement de la semaine.</li></ul>
       <p>En cas d’erreur ou de changement de poste, ton manager ou l’équipe Dev Ops pourra le modifier.</p></div>
     <p class="doux" id="site-a-preciser" style="line-height:1.55;font-weight:700" hidden>Le site Tunisie est maintenant séparé en trois : Tunis, Nabeul et Bizerte. Choisis le tien.</p>
+    <p class="etape-site etape-question" id="etape-pays" hidden>Dans quel pays travailles-tu&nbsp;?</p>
+    <div class="sites" id="liste-pays" hidden></div>
     <p class="etape-site" id="etape-structure">Ta structure</p>
     <div class="sites" id="liste-structures"></div>
     <p class="etape-site" id="etape-site" hidden>Ton site</p>
@@ -1616,9 +1627,9 @@ const KTA_FS = (() => {
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
   /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification'];
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage'];
   const SIX_HEURES = 6 * 3600 * 1000;
-  let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null;
+  let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null, BETA_VU = '', REPRENDRE = false;
   const PUB = {}, PROVISOIRES = [];
 
   /* ---------- Démarrage et connexion ---------- */
@@ -1629,6 +1640,40 @@ const KTA_FS = (() => {
     document.head.appendChild(s);
   });
   const sdk = (nom) => 'https:' + '/' + '/www.gstatic.com/firebasejs/' + VERSION_SDK + '/firebase-' + nom + '-compat.js';
+  /* 08/12 · 1 (bloc E) : durée de chaque étape de la connexion, envoyée avec les autres Temps réels (Admin › Tableau de bord), sans rien sur la personne */
+  const etape = async (nom, f) => {
+    const t = performance.now();
+    try { const r = await f(); if (typeof noterMesure === 'function') noterMesure('cx:' + nom, performance.now() - t); return r; }
+    catch (e) { if (typeof noterMesure === 'function') noterMesure('cx:' + nom + ':erreur', performance.now() - t); throw e; }
+  };
+  /* 08/12 · 2 (bloc E, piste 2) : chaque étape a son délai. Sans réponse au bout de 8 secondes (15 pour le chargement des outils
+     Firebase), l'étape est relancée une fois ; au second échec, le chargement s'arrête là (code delai-firestore) et la page réessaie
+     plus tard en reprenant à cette étape : ce qui a déjà réussi (outils, connexion, version, parcours, liste bêta) n'est pas refait.
+     « Recharger » (bandeau du chargement) relance tout de suite l'étape en cours, sans recharger la page. */
+  const DELAI_ETAPE_MS = { sdk: 15000, renouvellement: 15000 };
+  let relanceEtape = null, ETAPE_EN_COURS = '';
+  const avecDelai = (nom, f) => new Promise((ok, non) => {
+    let fini = false;
+    const finir = (e, r) => { if (fini) return; fini = true; clearTimeout(t); relanceEtape = null; if (e) non(e); else ok(r); };
+    const bloque = (pourquoi) => { const e = new Error('Pas de réponse (' + nom + ').'); e.code = 'delai-etape'; e.relance = pourquoi === 'relance'; finir(e); };
+    const t = setTimeout(() => bloque('delai'), DELAI_ETAPE_MS[nom] || 8000);
+    relanceEtape = () => bloque('relance');
+    Promise.resolve().then(f).then((r) => finir(null, r), (e) => finir(e));
+  });
+  const etapeBornee = async (nom, f) => {
+    ETAPE_EN_COURS = nom;
+    for (let essai = 0; ; essai++) {
+      try { const r = await etape(nom, () => avecDelai(nom, f)); ETAPE_EN_COURS = ''; return r; }
+      catch (e) {
+        if (!(e && e.code === 'delai-etape') || (essai >= 1 && !e.relance)) {
+          ETAPE_EN_COURS = '';
+          if (e && e.code === 'delai-etape') { const x = new Error('Pas de réponse de Firestore (étape « ' + nom + ' »).'); x.code = 'delai-firestore'; x.etape = nom; throw x; }
+          throw e;
+        }
+        if (typeof noterMesure === 'function') noterMesure('cx:' + nom + ':nouvel-essai', 0);
+      }
+    }
+  };
   function demarrer() {
     if (pret) return pret;
     pret = charger(sdk('app')).then(() => Promise.all([charger(sdk('auth')), charger(sdk('firestore'))])).then(() => {
@@ -1650,23 +1695,43 @@ const KTA_FS = (() => {
     const u = auth.currentUser;
     let bon = !!u && u.uid === 'a:' + email;
     if (bon) { try { const t = await u.getIdTokenResult(); bon = Number(t.claims.jusqua) > Date.now() / 1000 + 300; } catch (e) { bon = false; } }
-    if (bon) return email;
+    if (bon) { renouvelerEnFond(jeton, u); return email; }
     let r = CONNEXION_FIREBASE && CONNEXION_FIREBASE.adresse === email ? CONNEXION_FIREBASE : null;
     if (!r) {
-      try { r = await appelConnexion('renouvelerConnexion', jeton); accepterConnexion(r); }
+      try { r = await etapeBornee('renouvellement', () => appelConnexion('renouvelerConnexion', jeton)); accepterConnexion(r); }
       catch (e) { oublierJeton(); jeton = await attendreConnexion(); email = emailDuJeton(jeton); r = CONNEXION_FIREBASE; }
     }
-    try { await auth.signInWithCustomToken(r.jetonFirebase); }
-    catch (e) { oublierJeton(); throw new Error('Session expirée : reconnecte-toi.'); }
+    try { await etapeBornee('firebase', () => auth.signInWithCustomToken(r.jetonFirebase)); }
+    catch (e) { if (e && e.code === 'delai-firestore') throw e; oublierJeton(); throw new Error('Session expirée : reconnecte-toi.'); }
     CONNEXION_FIREBASE = null;
     if (r.nom && auth.currentUser.displayName !== r.nom) { try { await auth.currentUser.updateProfile({ displayName: r.nom }); } catch (e) { } }
     return email;
   }
+  /* 08/12 · 2 (bloc E, piste 1) : la connexion dure 24 heures. Quand elle a plus de 6 heures, elle est renouvelée en arrière-plan,
+     5 secondes après l'ouverture (même fonction du serveur, mêmes contrôles) : la personne qui revient dans la journée n'attend plus
+     Apps Script. Échec sans conséquence : la connexion actuelle reste valable jusqu'à son terme. */
+  const RENOUVELER_APRES_S = 6 * 3600, DUREE_CONNEXION_S = 24 * 3600;
+  let renouvellementLance = false;
+  function renouvelerEnFond(jeton, u) {
+    if (renouvellementLance || !/^kta1[.]/.test(String(jeton || ''))) return;
+    u.getIdTokenResult().then((t) => {
+      const reste = Number(t.claims.jusqua) - Date.now() / 1000;
+      if (!(reste < DUREE_CONNEXION_S - RENOUVELER_APRES_S)) return;
+      renouvellementLance = true;
+      setTimeout(() => {
+        etape('renouvellement-fond', () => appelConnexion('renouvelerConnexion', jeton))
+          .then((r) => { accepterConnexion(r); return auth.signInWithCustomToken(r.jetonFirebase); })
+          .then(() => { CONNEXION_FIREBASE = null; })
+          .catch(() => { });
+      }, 5000);
+    }).catch(() => { });
+  }
   async function connecter() {
-    await demarrer();
-    const jeton = await obtenirJeton();
+    if (REPRENDRE && EMAIL && auth && auth.currentUser) return;   /* reprise après une étape bloquée : déjà connecté */
+    await etapeBornee('sdk', demarrer);
+    const jeton = await etape('jeton', obtenirJeton);   /* pas de délai : peut attendre le clic sur « Se connecter » */
     let email = emailDuJeton(jeton);
-    await new Promise((ok) => { const fin = auth.onAuthStateChanged(() => { fin(); ok(); }); });   /* session gardée par Firebase */
+    await etapeBornee('session', () => new Promise((ok) => { const fin = auth.onAuthStateChanged(() => { fin(); ok(); }); }));   /* session gardée par Firebase */
     if (MODE_JETON) { EMAIL = await connecterJeton(jeton); return; }
     if (!auth.currentUser || String(auth.currentUser.email || '').toLowerCase() !== email) {
       try { await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(jeton)); }
@@ -1739,13 +1804,17 @@ const KTA_FS = (() => {
   }
   async function pret_() {
     if (FICHE) return;
-    if (!chargement) chargement = (async () => {
-      await connecter(); await lireVersions();
+    if (!chargement) chargement = etape('total', async () => {
+      await connecter();
+      if (!VERSIONS) await etapeBornee('version', lireVersions);
       /* Mode bêta (22 novembre 2026) : réservé aux personnes de betaTesteurs/{adresse}, écrites par Apps Script ; les règles le vérifient aussi */
-      const P = await commun('parcours');
-      if (P.fonctions && P.fonctions.beta && !(await db.doc('betaTesteurs/' + EMAIL).get()).exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
-      await Promise.all([commun('classement'), chargerFiche()]);
-    })()
+      const P = await etapeBornee('parcours', () => commun('parcours'));
+      if (P.fonctions && P.fonctions.beta && BETA_VU !== EMAIL) {
+        if (!(await etapeBornee('beta', () => db.doc('betaTesteurs/' + EMAIL).get())).exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
+        BETA_VU = EMAIL;
+      }
+      await etapeBornee('fiche', () => Promise.all([commun('classement'), chargerFiche()]));
+    })
       .catch((e) => { chargement = null; throw e; });
     await chargement;
   }
@@ -1835,14 +1904,28 @@ const KTA_FS = (() => {
   /* Limite de 20 secondes (30 novembre 2026, 12e message de Katia) : si Firestore ne répond jamais, la lecture de l'état est abandonnée.
      La page la note alors comme échec (echec:getEtat), l'envoie aux administrateurs (« 🐢 Chargements difficiles ») et réessaie toutes
      les 30 secondes, comme en mode Apps Script. Le message n'est pas « passager » : pas de nouvelles tentatives rapprochées, l'échec est noté tout de suite. */
-  const DELAI_ETAT_MS = 20000;
+  /* 08/12 · 2 (bloc E, piste 2) : plus de limite globale de 20 secondes ; chaque étape a son délai (etapeBornee). Après un chargement
+     réussi, getEtat relit tout (version, fiche) ; après un échec, il reprend à l'étape qui a bloqué (REPRENDRE). */
   F.getEtat = async () => {
-    FICHE = null; VERSIONS = null; chargement = null;
-    let minuterie = null;
-    const delai = new Promise((ok, non) => { minuterie = setTimeout(() => { chargement = null; const e = new Error('Pas de réponse de Firestore en 20 secondes.'); e.code = 'delai-firestore'; non(e); }, DELAI_ETAT_MS); });
-    try { await Promise.race([pret_(), delai]); } finally { clearTimeout(minuterie); }
+    if (!REPRENDRE) { FICHE = null; VERSIONS = null; }
+    chargement = null;
+    try { await pret_(); REPRENDRE = false; }
+    catch (e) { REPRENDRE = true; throw e; }
     F.noterVisite().catch(() => { });
     return etat();
+  };
+  /* Cas d'usage (08/12 · 2, piste 3) : publiés dans Firestore (public/cas) et filtrés ici par structure ; les administrateurs (brouillons
+     à relire) et une publication pas encore faite passent par Apps Script, comme avant */
+  F.getCasUsage = async () => {
+    await pret_();
+    const E = etat();
+    if (E.admin) return appelApi('getCasUsage');
+    let d;
+    try { d = await commun('cas'); } catch (e) { return appelApi('getCasUsage'); }
+    if (!E.fonctions.casUsage) throw new Error('Les cas d’usage ne sont pas encore ouverts.');
+    const cab = FICHE.cabinet || '';
+    const champion = (E.niveaux || []).some((n) => n.num === 7 && n.complet);
+    return { cas: (d.cas || []).filter((c) => !c.pour || c.pour.indexOf(cab) !== -1).map((c) => { const o = Object.assign({}, c); delete o.pour; return o; }), metiers: d.metiers || [], peutProposer: champion };
   };
   F.noterVisite = async () => {
     await pret_();
@@ -2043,6 +2126,9 @@ const KTA_FS = (() => {
   };
 
   return {
+    /* « Recharger » du bandeau de chargement : relance l'étape en cours ; renvoie false s'il n'y a rien à relancer */
+    relancer: () => { if (relanceEtape) { relanceEtape(); return true; } return false; },
+    etapeEnCours: () => ETAPE_EN_COURS,
     prend: (fn) => PRISES.indexOf(fn) !== -1,
     appel: (fn, args) => F[fn](...args).catch((e) => { throw traduire(e); })
   };
@@ -2122,11 +2208,27 @@ function bandeauMaj(etat, quand) {
   b.hidden = false;
   /* 07/12 · 2 : premier chargement sans données (écran gris) : un message clair et un bouton pour recharger */
   if (etat === 'charge' && !ETAT) {
-    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, recharge la page.</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
-    b.querySelector('button').onclick = () => location.reload();
+    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, touche « Recharger ».</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
+    b.querySelector('button').onclick = (ev) => relancerChargement(ev.currentTarget);
     return;
   }
   b.textContent = etat === 'ancien' && quand ? 'Données de ta dernière visite (' + new Date(quand).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ') : mise à jour en cours…' : 'Données en cours de mise à jour…';
+  /* 08/12 · 2 : « Recharger » aussi quand l'ancien état est affiché et que la mise à jour échoue */
+  if (etat === 'ancien' && ECHECS_CHARGEMENT) {
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'bandeau-maj-recharger'; r.textContent = 'Recharger';
+    r.onclick = (ev) => relancerChargement(ev.currentTarget); b.appendChild(r);
+  }
+}
+/* 08/12 · 2 (Katia) : « Recharger » relance seulement l'étape bloquée (page GitHub : outils, connexion, version, parcours, liste bêta
+   ou fiche), sans recharger la page ni refaire ce qui a déjà réussi. Entre deux essais, il relance tout de suite le chargement au lieu
+   d'attendre 3, 10 ou 30 secondes. Page Apps Script, ou rien à relancer : rechargement de la page, comme avant. */
+let REVEIL_CHARGEMENT = null, ECHECS_CHARGEMENT = 0;
+function relancerChargement(bouton) {
+  const fs = typeof KTA_FS !== 'undefined' && KTA_FS ? KTA_FS : null;
+  const fait = (fs && fs.relancer && fs.relancer()) || (REVEIL_CHARGEMENT ? (REVEIL_CHARGEMENT(), true) : false);
+  if (!fait) { location.reload(); return; }
+  noterMesure('relance:chargement', 0);
+  if (bouton) { bouton.disabled = true; bouton.textContent = 'Relancé…'; setTimeout(() => { bouton.disabled = false; bouton.textContent = 'Recharger'; }, 4000); }
 }
 
 function memoriser(cle, valeur) { try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { } }
@@ -2245,9 +2347,9 @@ function precharger() {
     if (ETAT.manager && !statsEquipeConnues()) chargerStatsEquipe();
     if (ETAT.admin && donneesVieilles('admin')) chargerDonnees('admin', 'getAdmin').catch(() => {});
     if (ETAT.admin && !statsConnues()) chargerStats();
-    if (ETAT.quiz && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
+    if (ETAT.quiz && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
     if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').then(() => majCompetenceSemaine()).catch(() => {});
-    if (donneesVieilles('tickets')) chargerDonnees('tickets', 'getTicketsSupport').then((T) => { TICKETS = T; }).catch(() => {});
+    /* 08/12 · 2 (bloc E, piste 3) : plus de tickets à chaque visite (un appel Apps Script de 3 à 7 s par visite) : lus à l'ouverture du Catalogue (ticketsSiBesoin) */
     if (donneesVieilles('charte')) chargerDonnees('charte', 'getCharte').catch(() => {});
     if (donneesVieilles('webinaires')) chargerDonnees('webinaires', 'getWebinaires').then(majCarteWebinaire).catch(() => {});
     if (fonction('casUsage') && donneesVieilles('cas')) chargerDonnees('cas', 'getCasUsage').catch(() => {});
@@ -3458,6 +3560,12 @@ const ATELIER_CAS = {
 const ATELIER_5C = [['Contexte', 'la situation et qui tu es'], ['Consigne', 'ce que tu attends, avec un verbe d’action'], ['Cible', 'pour qui est le résultat'], ['Contraintes', 'longueur, ton, ce qu’il faut éviter'], ['Canevas', 'la forme : mail, liste, tableau']];
 let ATELIER = { metier: '', demande: '', envoi: false, resultat: null, erreur: '', essais: 0 };
 /* Cinq pastilles : pleines pour les C présents, vides pour les C manquants (« presents » donné par l'agent) ; sans la liste, seul le nombre s'affiche */
+/* 08/12 · 2 (consigne ajoutée par Katia à l'agent) : avec les 5 C présents, « manque » contient au plus une suggestion facultative qui
+   commence par « Pour aller plus loin : ». Elle s'affiche dans son propre bloc, sans ce début, et « Ce qui manque » dit « Rien d'important ». */
+function manqueAtelier(coach) {
+  const plus = /^\s*pour aller plus loin\s*:?\s*/i, l = Array.isArray(coach && coach.manque) ? coach.manque : [];
+  return { manque: l.filter((x) => !plus.test(x)), plus: l.filter((x) => plus.test(x)).map((x) => { const t = String(x).replace(plus, ''); return t.charAt(0).toUpperCase() + t.slice(1); }).filter(Boolean) };
+}
 function pastillesCinqC(coach) {
   const p = Array.isArray(coach.presents) ? coach.presents : null;
   if (!p) return '';
@@ -3505,7 +3613,7 @@ function dessinerAtelier() {
         <ul style="line-height:1.6;margin:8px 0 0">${ATELIER_5C.map(([c, d]) => `<li><strong>${c}</strong> : ${esc(d)}</li>`).join('')}</ul></details>
     </section>
     <section class="carte pile" style="gap:12px">
-      <label class="champ">Ta demande<textarea id="atelier-demande" rows="6" maxlength="2000" placeholder="Écris ta demande comme tu l’écrirais dans Slackbot…">${esc(ATELIER.demande)}</textarea></label>
+      <label class="champ"><span class="champ-titre">Ta demande</span><textarea id="atelier-demande" rows="6" maxlength="2000" placeholder="Écris ta demande comme tu l’écrirais dans Slackbot…">${esc(ATELIER.demande)}</textarea></label>
       <p class="doux" style="font-size:14px">Cas fictif : n’ajoute aucune donnée réelle (nom de client, adresse, numéro).</p>
       ${ATELIER.erreur ? `<p role="alert" style="line-height:1.5;font-weight:700">⚠️ ${esc(ATELIER.erreur)}</p>` : ''}
       <button type="button" class="btn btn-citron" id="atelier-envoyer" style="align-self:flex-start" ${ATELIER.envoi ? 'disabled' : ''}>${ATELIER.envoi ? 'Réponse en cours…' : R ? 'Réessayer avec cette demande' : 'Envoyer'}</button>
@@ -3519,7 +3627,8 @@ function dessinerAtelier() {
       <p class="surtitre">Le coach</p>
       <p style="font-weight:700;font-size:18px;margin:0">Ta demande contient ${coach.note} des 5 C</p>
       ${pastillesCinqC(coach)}
-      <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui manque</h3><ul style="line-height:1.6;margin:0">${coach.manque.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Rien d’important : bravo.</li>'}</ul></div>
+      <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui manque</h3><ul style="line-height:1.6;margin:0">${manqueAtelier(coach).manque.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Rien d’important : bravo.</li>'}</ul></div>
+      ${manqueAtelier(coach).plus.length ? `<div class="pile" style="gap:6px" id="atelier-plus-loin"><h3 style="margin:0;font-size:18px">Pour aller plus loin</h3><ul style="line-height:1.6;margin:0">${manqueAtelier(coach).plus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui est bien</h3><ul style="line-height:1.6;margin:0">${coach.bien.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       ${coach.amelioree ? `<div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Une version améliorée</h3><blockquote style="margin:0;padding:12px 16px;border-left:4px solid var(--citron);line-height:1.6;white-space:pre-wrap">${esc(coach.amelioree)}</blockquote></div>` : ''}
       <p class="doux" style="font-size:14px">À toi : reprends ta demande ci-dessus avec ces conseils, puis réessaie. ${R.restants != null ? 'Essais restants aujourd’hui : ' + R.restants + '.' : ''}</p>
@@ -4387,10 +4496,23 @@ function monterLecteur(cadre) {
     lecteur.style.cssText = 'position:absolute;top:0;left:0;width:1px;min-width:100%;height:100%;border:0;display:block';
     cadre.appendChild(lecteur);
 }
+/* 08/12 · 1 (point 6.4 de Katia) : sur téléphone, une vignette à la place du lecteur Drive (il ne s’affiche pas dans Safari sur iPhone) ;
+   un toucher ouvre la vidéo dans Drive, comme le bouton « Ouvrir la vidéo ↗ » gardé dessous */
+const videoTelephone = () => !!(window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
+function vignetteTelephone(cadre) {
+  const id = encodeURIComponent(cadre.dataset.video);
+  const a = document.createElement('a');
+  a.className = 'apercu-video vignette-telephone'; a.href = 'https:' + '/' + '/drive.google.com/file/d/' + id + '/view'; a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('aria-label', 'Regarder la capsule dans Drive');
+  a.innerHTML = '<img alt="" loading="lazy" src="https:' + '/' + '/drive.google.com/thumbnail?id=' + id + '&sz=w800" onerror="this.remove()"><span class="apercu-voile"></span>'
+    + '<span class="apercu-lecture"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="apercu-texte">Regarder la capsule</span>';
+  cadre.setAttribute('data-apercu', '1');
+  cadre.appendChild(a);
+}
 function monterVideos() {
   document.querySelectorAll('.cadre-video:not([data-monte])').forEach((cadre) => {
     cadre.setAttribute('data-monte', '1');
-    if (fonction('videoApercu')) apercuVideo(cadre); else monterLecteur(cadre);
+    if (videoTelephone()) vignetteTelephone(cadre); else if (fonction('videoApercu')) apercuVideo(cadre); else monterLecteur(cadre);
   });
 }
 new MutationObserver(monterVideos).observe(document.getElementById('vue'), { childList: true, subtree: true });
@@ -5895,8 +6017,30 @@ const pastilleEtat = (t) => t ? `<span class="cat-statut ${CLASSE_ETAT[t] || cla
 const dateFr = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString('fr-FR') : esc(d || '');
 function chargerTickets() {
   if (EN_COURS.tickets) return EN_COURS.tickets;
-  return chargerDonnees('tickets', 'getTicketsSupport').then((T) => { TICKETS = T; if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); } return T; })
+  return chargerDonnees('tickets', 'getTicketsSupport').then((T) => {
+    TICKETS = T;
+    if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); }
+    else if (pageAffichee('catalogue')) majNombreTickets();   /* autre onglet : seul le chiffre de l'onglet change (la recherche en cours n'est pas redessinée) */
+    return T;
+  })
     .catch((e) => { if (pageAffichee('catalogue') && CAT.onglet === 'tickets') toast('Tickets support', messageErreur(e)); });
+}
+/* 08/12 · 2 (bloc E, piste 3) : tickets lus à l'ouverture du Catalogue et gardés 30 minutes (avant : à chaque visite) ; une tentative par minute au plus */
+let TICKETS_ESSAI = 0;
+function ticketsSiBesoin() {
+  const D = lireDonnees('tickets');
+  if (D && Date.now() - D.t < 30 * 60000) return;
+  if (EN_COURS.tickets || Date.now() - TICKETS_ESSAI < 60000) return;
+  TICKETS_ESSAI = Date.now();
+  chargerTickets();
+}
+function majNombreTickets() {
+  const b = document.querySelector('[data-cat-onglet="tickets"]');
+  if (!b || !TICKETS) return;
+  const n = (TICKETS.tickets || []).length;
+  let s = b.querySelector('.cat-nb');
+  if (!s) { s = document.createElement('span'); s.className = 'cat-nb'; b.appendChild(s); }
+  s.textContent = nbr(n);
 }
 /* Assistant « Quelle compétence ? » (interrupteur « assistant ») : en haut de l'onglet Outils */
 const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
@@ -5968,7 +6112,7 @@ function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
-  if (CAT.onglet === 'outils' && fonction('catalogueV3')) return dessinerOutilsV3();
+  if (CAT.onglet === 'outils' && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '';
   /* Kerogo (le groupe) : « Ma structure seulement » montre tous les outils, quelle que soit la colonne « Pour qui » */
   const vueGroupe = structureGroupe(cab);
@@ -5976,7 +6120,7 @@ function dessinerCatalogue(garderFocus) {
   const trouve = (x) => !cherche || sansAccents(Object.values(x).filter((v) => typeof v === 'string').join(' ')).indexOf(cherche) !== -1;
   const D = lireDonnees('tickets');
   if (!TICKETS && D) TICKETS = D.d;
-  if (CAT.onglet === 'tickets' && (!D || donneesVieilles('tickets'))) chargerTickets();
+  if (CAT.onglet === 'tickets' && (!D || donneesVieilles('tickets'))) chargerTickets(); else ticketsSiBesoin();
   const demandes = C.demandes || [], tickets = (TICKETS && TICKETS.tickets) || [];
   let liste, colonnes, filtres = '';
   const pastilles = (cle, titre, valeurs) => valeurs.length < 2 ? '' : `<div class="cat-filtres"><span class="libelle">${titre}</span>
@@ -6236,6 +6380,8 @@ const dateWebinaire = (w) => {
   return { jour: d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (x) => x.toUpperCase()).replace(/ 1 /, ' 1er '),
     heure: heureFr(d) };
 };
+/* 08/12 · 1 (point 6.1) : « Mardi 8 décembre · 11 h 30 » (accueil et page Webinaires) ; majuscule : la date commence toujours la ligne */
+const dateLongueWebinaire = (w) => { const d = dateWebinaire(w); return d.jour + ' · ' + d.heure; };
 const ouvertAuxInscrits = (w) => Date.now() >= new Date(w.debut).getTime() - 2 * 3600000 && Date.now() <= finWebinaire(w);
 function boutonWebinaire(w, secondaire) {
   if (w.inscrit && ouvertAuxInscrits(w)) return `<button type="button" class="btn btn-citron" data-webinaire-rejoindre="${esc(w.id)}" style="align-self:flex-start">Rejoindre</button>`;
@@ -6253,7 +6399,7 @@ const encadreMeet = () => `<p class="encadre-meet"><svg width="22" height="22" v
 function blocWebinaire(w, complet) {
   const d = dateWebinaire(w);
   return `<article class="webi-carte${WEBINAIRE_EN_AVANT === w.id ? ' en-avant' : ''}" id="webinaire-${esc(w.id)}">
-    <div class="webi-date"><span>${esc(d.jour)}</span><span>${esc(d.heure)}</span><span>${nbr(w.duree)} min</span>${w.inscrits ? `<span>${nbr(w.inscrits)} ${accord(w.inscrits, 'inscrit', 'inscrits')}</span>` : ''}</div>
+    <div class="webi-date"><span>${esc(dateLongueWebinaire(w))}</span><span>${nbr(w.duree)} min</span>${w.inscrits ? `<span>${nbr(w.inscrits)} ${accord(w.inscrits, 'inscrit', 'inscrits')}</span>` : ''}</div>
     <h3>${esc(w.titre)}</h3>
     ${complet && w.description ? `<p class="webi-description">${esc(w.description)}</p>` : ''}
     ${encadreMeet()}
@@ -6272,7 +6418,7 @@ function carteWebinaire(rienSiVide) {
   const w = l[0], d = new Date(w.debut), jours = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 86400000);
   const quand = jours <= 0 ? 'aujourd’hui' : jours === 1 ? 'demain' : 'dans ' + jours + ' jours';
   return `<section class="carte entre affiche-webinaire" id="webinaire-${esc(w.id)}">
-    <div class="affiche-date" aria-hidden="true"><span class="affiche-jour">${d.getDate()}</span><span class="affiche-mois">${d.toLocaleDateString('fr-FR', { month: 'short' })}</span><span class="affiche-heure">${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ 00$/, '')}</span></div>
+    <div class="affiche-date" aria-hidden="true"><span class="affiche-jour">${d.getDate()}</span><span class="affiche-mois">${d.toLocaleDateString('fr-FR', { month: 'short' })}</span><span class="affiche-heure">${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ 00$/, '')}</span><span class="affiche-date-longue">${esc(dateLongueWebinaire(w))}</span></div>
     <div class="affiche-texte"><p class="surtitre">Prochain webinaire · ${quand}</p><h2 class="titre affiche-titre">${esc(w.titre)}</h2>
       <p class="doux">${nbr(w.duree)} min en direct${w.inscrits ? ' · ' + nbr(w.inscrits) + ' ' + accord(w.inscrits, 'inscrit', 'inscrits') : ''} · +30 XP</p>
       ${encadreMeet()}
@@ -6749,13 +6895,12 @@ function dessinerCharte(C, lecture) {
       <p class="surtitre">${lecture ? 'Étape 0 · Lire et signer la charte' : 'Groupe Kerogo Finance'}</p>
       <h1 class="grand" style="font-size:clamp(38px,6vw,60px)">Charte d’utilisation de l’IA</h1>
       <p class="ch-version">${enVigueurDepuis(C)}</p>
-      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu la parcours ; tu peux signer une fois arrivé en bas.</p>` : ''}
+      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes. Lis la charte, ouvre les annexes 1, 2 et 3, puis signe en bas de la page.</p>` : ''}
       ${blocsCharte(C.preambule || [])}
       <nav class="ch-sommaire" aria-label="Sommaire de la charte">${C.sections.map((x) => `<button type="button" data-ancre="ch-s${x.num}" data-sommaire="${x.num}">${numSommaire(x)} ${esc(titreCharte(x.titre))}</button>`).join('')}
         ${C.annexe ? '<button type="button" data-ancre="ch-annexe">Lexique</button>' : ''}</nav>
       ${lecture ? '' : '<div class="boutons"><button type="button" class="btn btn-contour" data-aller="lexique">Ouvrir le lexique illustré</button></div>'}
     </section>
-    ${lecture && !signee ? `<div class="lecture-barre" id="lecture-barre"><strong id="lecture-texte">Lecture : 0 %</strong><span class="barre" style="height:10px;border-radius:5px;background:var(--piste);overflow:hidden"><i id="lecture-jauge" style="display:block;height:10px;width:0;background:var(--citron);animation:none"></i></span></div>` : ''}
     <div class="carte ch-corps">
       ${C.sections.filter((x) => !x.annexe).map((x) => `<section id="ch-s${x.num}" class="ch-section" data-section="${x.num}"><p class="surtitre">${nomPartie(C, x)}</p>
         <h2 class="titre ch-h2">${esc(titreCharte(x.titre))}</h2>${blocsCharte(x.blocs)}</section>`).join('')}
@@ -6769,23 +6914,21 @@ function dessinerCharte(C, lecture) {
         <div id="engagements-9-1" style="display:flex;flex-direction:column;gap:10px"><p style="font-weight:700">En signant, tu attestes que tu :</p>
           <ul class="ch-liste">${ENGAGEMENTS_9_1.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><p class="doux" style="font-size:13px">${esc(majuscule(refCharte(C, 'engagement', 'l’article 9.1')))} de la charte · ces engagements figurent aussi sur ton attestation d’acceptation.</p></div>
         <label class="engagement" id="engagement"><input type="checkbox" id="charte-signe" disabled><strong>J’ai lu la charte et je prends ces quatre engagements</strong></label>
-        <p class="doux" id="engagement-aide" style="font-size:14px">La case et le bouton se débloquent quand la lecture atteint 100 % : chaque section compte quand elle est restée affichée le temps de sa lecture. Les annexes 1, 2 et 3 sont repliées : ouvre-les avant de signer. Le lexique reste facultatif.</p>
+        <p class="doux" id="engagement-aide" style="font-size:14px">Ouvre les annexes 1, 2 et 3 (plus haut, sous la dernière section) pour pouvoir signer. Le lexique reste facultatif.</p>
         <button type="button" class="btn btn-citron" id="signer-charte" disabled style="align-self:flex-start">Signer la charte</button></section>`
       : `<section class="carte etape0"><p style="font-weight:700">${ETAT.joueur.charte ? 'La charte a changé (version ' + esc(ETAT.charteEnVigueur ? ETAT.charteEnVigueur.version : '') + ') : relis-la et signe la nouvelle version, comme le prévoit ' + esc(refCharte(C, 'nouvelleVersion', 'l’article 8.3')) + ' de la charte.' : 'Prêt à la signer ? C’est l’étape 0, environ ' + minutesCharte() + ' minutes.'}</p><button type="button" class="btn btn-citron" data-aller="etape0">Commencer l’étape 0</button></section>`}
   </div>`;
   if (lecture && !signee) demarrerLecture(C);
 }
 
-/* Lecture vérifiée : le temps d'une section ne compte que si elle est à l'écran (40 % d'elle, ou 60 % de la hauteur
-   de l'écran), que l'onglet est actif et que la personne a bougé dans les 45 dernières secondes. */
+/* 08/12 · 2 (Katia) : plus de barre de lecture ni de coches au sommaire (elles suivaient le défilement, pas la lecture) ; plus aucune
+   condition de défilement ni de temps. Pour signer : avoir ouvert les annexes 1, 2 et 3, puis cocher la case. Les annexes ouvertes
+   sont gardées dans le navigateur (par personne et par version de la charte) : acquises après un rafraîchissement. Le serveur ne
+   contrôle pas la lecture : signature, attestation et archivage ne changent pas. */
 function demarrerLecture(C) {
   arreterLecture();
   const cle = 'kta-lecture-' + (utilisateurConnu() || 'inconnu') + '-' + C.version;
-  const etat = Object.assign({ lus: {}, secondes: 0 }, relire(cle) || {});
-  const minimum = {};
-  /* Les annexes s'ouvrent à la demande (retours du 22 novembre 2026) : elles ne comptent pas dans la lecture obligatoire, comme le lexique */
-  C.sections.filter((x) => !x.annexe).forEach((x) => { minimum[x.num] = secondesSection(x.mots); });
-  /* Décision de Katia (22 novembre 2026, soir) : les annexes 1, 2 et 3 restent repliées, mais il faut les avoir ouvertes pour signer (le lexique reste facultatif) */
+  const etat = Object.assign({ annexes: {} }, relire(cle) || {});
   etat.annexes = etat.annexes || {};
   const annexesRequises = C.sections.filter((x) => x.annexe && ['1', '2', '3'].indexOf(String(x.num).replace(/^A/, '')) !== -1).map((x) => String(x.num));
   annexesRequises.forEach((n) => {
@@ -6794,55 +6937,34 @@ function demarrerLecture(C) {
     if (etat.annexes[n]) d.classList.add('ouverte-une-fois');
     d.addEventListener('toggle', () => { if (d.open && !etat.annexes[n]) { etat.annexes[n] = true; d.classList.add('ouverte-une-fois'); memoriser(cle, etat); majLecture(); } });
   });
-  /* 07/12 · 2 (Katia) : plus de durée minimale. Une section se coche dès qu'elle passe à l'écran ; arrivé en bas de la charte
-     (case d'engagement visible), toutes les sections sont lues. Les annexes 1, 2 et 3 restent à ouvrir. */
-  const toutLu = () => { Object.keys(minimum).forEach((n) => { etat.lus[n] = minimum[n]; }); };
-  const obs = new IntersectionObserver((v) => {
-    let change = false;
-    v.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const n = en.target.dataset.section;
-      if (n !== undefined && minimum[n] && (etat.lus[n] || 0) < minimum[n]) { etat.lus[n] = minimum[n]; change = true; }
-      if (en.target.id === 'engagement' && !etat.bas) { etat.bas = true; toutLu(); change = true; }
-    });
-    if (change) { memoriser(cle, etat); majLecture(); }
-  }, { threshold: 0 });
-  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
-  const fin = document.getElementById('engagement'); if (fin) obs.observe(fin);
-  if (etat.bas) toutLu();
-  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { obs.disconnect(); } };
+  LECTURE = { C, cle, etat, annexesRequises, arreter: () => { } };
   majLecture();
   const caseSigne = document.getElementById('charte-signe'), bouton = document.getElementById('signer-charte');
-  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % (07/12 · 2 : arrivé en bas de la charte) et que les annexes 1, 2 et 3 ne sont pas ouvertes */
   caseSigne.onchange = () => { bouton.disabled = !(caseSigne.checked && etatLecture().pret); };
   bouton.onclick = () => { if (LECTURE && etatLecture().pret && caseSigne.checked) signerCharte(C); };
 }
 function arreterLecture() { if (LECTURE) { LECTURE.arreter(); LECTURE = null; } }
 function etatLecture() {
-  const L = LECTURE, nums = Object.keys(L.minimum);
-  const total = nums.reduce((a, n) => a + L.minimum[n], 0), fait = nums.reduce((a, n) => a + Math.min(L.minimum[n], L.etat.lus[n] || 0), 0);
-  const lues = nums.filter((n) => (L.etat.lus[n] || 0) >= L.minimum[n]), pct = total ? Math.floor(100 * fait / total) : 100;
+  const L = LECTURE;
   const annexesAOuvrir = (L.annexesRequises || []).filter((n) => !(L.etat.annexes || {})[n]);
-  return { lues, toutes: nums.length, pct, reste: Math.ceil((total - fait) / 60), annexesAOuvrir, pret: lues.length === nums.length && pct === 100 && !annexesAOuvrir.length };
+  return { annexesAOuvrir, pret: !annexesAOuvrir.length };
 }
+const listeAnnexes = (l) => l.map((n) => 'l’annexe ' + n.replace(/^A/, '')).join(', ').replace(/, ([^,]*)$/, ' et $1');
 function majLecture() {
   if (!LECTURE) return;
   const e = etatLecture();
-  const t = document.getElementById('lecture-texte'), j = document.getElementById('lecture-jauge');
-  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.pct < 100 ? ' · descends jusqu’en bas pour signer' : ' · terminée');
-  if (j) j.style.width = e.pct + '%';
-  document.querySelectorAll('[data-sommaire]').forEach((b) => b.classList.toggle('lu', e.lues.indexOf(b.dataset.sommaire) !== -1));
   const c = document.getElementById('charte-signe');
-  if (c) {
-    const tout = e.pret;
-    c.disabled = !tout;
-    if (!tout) c.checked = false;
-    const b = document.getElementById('signer-charte');
-    if (b) b.disabled = !(tout && c.checked);
-    const aide = document.getElementById('engagement-aide');
-    if (aide && tout) aide.textContent = 'Toutes les sections sont lues et les annexes 1, 2 et 3 ouvertes. Tu peux signer.';
-    else if (aide && e.lues.length === e.toutes && e.pct === 100) aide.textContent = 'Lecture terminée. Pour signer, ouvre encore ' + e.annexesAOuvrir.map((n) => 'l’annexe ' + n.replace(/^A/, '')).join(', ').replace(/, ([^,]*)$/, ' et $1') + ' (plus bas, sous la dernière section).';
-  }
+  if (!c) return;
+  c.disabled = !e.pret;
+  if (!e.pret) c.checked = false;
+  const b = document.getElementById('signer-charte');
+  if (b) b.disabled = !(e.pret && c.checked);
+  const aide = document.getElementById('engagement-aide');
+  if (!aide) return;
+  const ouvertes = (LECTURE.annexesRequises || []).length - e.annexesAOuvrir.length;
+  aide.textContent = e.pret ? 'Les annexes 1, 2 et 3 sont ouvertes. Tu peux signer.'
+    : ouvertes ? 'Pour signer, ouvre encore ' + listeAnnexes(e.annexesAOuvrir) + ' (plus haut, sous la dernière section). Le lexique reste facultatif.'
+    : 'Ouvre les annexes 1, 2 et 3 (plus haut, sous la dernière section) pour pouvoir signer. Le lexique reste facultatif.';
 }
 /* Signature : affichée tout de suite, enregistrée en arrière-plan */
 function signerCharte(C) {
@@ -7199,16 +7321,26 @@ function blocImpact(A) {
   </section>`;
 }
 /* Temps réels mesurés chez les collaborateurs (point 3 du 28 novembre 2026) : médiane et pire cas par action */
-const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'echec:getEtat': 'Chargement sans réponse du serveur' };
+const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'echec:getEtat': 'Chargement sans réponse du serveur',
+  /* 08/12 · 1 (bloc E) : étapes de la connexion de la page GitHub, mesurées par page-firestore.js */
+  'cx:sdk': 'Connexion 1 · outils Firebase', 'cx:jeton': 'Connexion 2 · identité (avec la connexion Google ou Slack s’il faut cliquer)', 'cx:session': 'Connexion 3 · session gardée',
+  'cx:renouvellement': 'Connexion 4 · renouvellement par Apps Script', 'cx:renouvellement:erreur': 'Connexion 4 · renouvellement refusé', 'cx:firebase': 'Connexion 5 · jeton Firebase',
+  'cx:version': 'Connexion 6 · public/version', 'cx:parcours': 'Connexion 7 · parcours', 'cx:beta': 'Connexion 8 · liste bêta', 'cx:fiche': 'Connexion 9 · fiche et classement',
+  'cx:total': 'Connexion · total', 'cx:total:erreur': 'Connexion · total (en erreur)',
+  /* 08/12 · 2 (bloc E) : renouvellement en arrière-plan (piste 1), nouveaux essais d'une étape (piste 2), « Recharger » */
+  'cx:renouvellement-fond': 'Connexion · renouvellement en arrière-plan', 'cx:renouvellement-fond:erreur': 'Connexion · renouvellement en arrière-plan (en erreur)',
+  'relance:chargement': '« Recharger » pendant le chargement' };
 function nomMesure(a) {
   if (NOMS_MESURES[a]) return NOMS_MESURES[a];
+  if (/^cx:.*:nouvel-essai$/.test(a)) return nomMesure(a.replace(/:nouvel-essai$/, '')) + ' : nouvel essai après 8 s';
+  if (/^cx:.*:erreur$/.test(a) && NOMS_MESURES[a.replace(/:erreur$/, '')]) return NOMS_MESURES[a.replace(/:erreur$/, '')] + ' (en erreur ou sans réponse)';
   if (/^page:/.test(a)) return 'Ouvrir la page « ' + a.slice(5) + ' »';
   if (/^appel:/.test(a)) return 'Appel au serveur : ' + a.slice(6).replace(/:erreur$/, ' (en erreur)');
   return a;
 }
 const dureeMs = (ms) => ms < 1000 ? nbr(ms) + ' ms' : String(Math.round(ms / 100) / 10).replace('.', ',') + ' s';
 function blocTempsReels(A, court) {
-  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|echec)/.test(y.action) - /^(premier|page-complete|echec)/.test(x.action)) || y.pire - x.pire);
+  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|echec)/.test(y.action) - /^(premier|page-complete|echec)/.test(x.action)) || (/^cx:/.test(y.action) - /^cx:/.test(x.action)) || (/^cx:/.test(x.action) ? (nomMesure(x.action) < nomMesure(y.action) ? -1 : 1) : y.pire - x.pire));   /* 08/12 · 1 : étapes de la connexion groupées, dans l’ordre */
   return `<section class="carte pile" style="gap:12px" id="temps-reels">
     <h2 class="sous-titre-admin">Temps réels chez les collaborateurs</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">Mesurés dans le navigateur de chacun, sans rien sur la personne : les 120 derniers temps de chaque action. Médiane : la moitié des cas va plus vite. Pire cas : le plus long observé.</p>
@@ -8156,7 +8288,7 @@ function noterRatees(id, d, etat) {
 
 /* Réglages en sous-onglets (28 novembre 2026) : les sections d'ancienReglages sont rangées par leur titre ; recherche dans tous les sous-onglets */
 const SOUS_REGLAGES = [['general', 'Général'], ['beta', 'Bêta'], ['fonctions', 'Fonctions'], ['relances', 'Relances'], ['webinaires', 'Webinaires'], ['slack', 'Slack et Dust']];
-const RANGEMENT_REGLAGES = [[/^Nouvelles fonctions/, 'fonctions'], [/^Bêta/, 'beta'], [/^Replays/, 'webinaires'], [/^(Envois Slack|Formulaire Kerogo Tools|Formulaire de demande|Dust|Identifiants et clés|Propriétés du projet)/, 'slack'], [/^(Lancement|Relances|Boosts)/, 'relances']];
+const RANGEMENT_REGLAGES = [[/^Nouvelles fonctions/, 'fonctions'], [/^Bêta/, 'beta'], [/^Replays/, 'webinaires'], [/^(Envois Slack|Formulaire Kerogo Tools|Formulaire de demande|Dust|Comptes Slack désactivés|Identifiants et clés|Propriétés du projet)/, 'slack'], [/^(Lancement|Relances|Boosts)/, 'relances']];
 let REGLAGES_SOUS = (() => { try { return localStorage.getItem('kta-reglages-sous') || 'general'; } catch (e) { return 'general'; } })();
 let REGLAGES_RECHERCHE = '';
 function adminReglages(A) {
@@ -8177,6 +8309,32 @@ function adminReglages(A) {
     </section>
     ${SOUS_REGLAGES.map(([id, nom]) => `<div class="pile reglages-panneau" data-panneau="${id}" data-nom="${nom}">${groupes.filter((g) => sous(g.titre) === id).map((g) =>
       `<section class="carte" style="display:flex;flex-direction:column;gap:14px" data-reglage="${esc(sansAccents(g.titre))}"${id === 'fonctions' && /^Nouvelles fonctions/.test(g.titre) ? ' id="fonctions"' : ''}>${g.html.join('')}</section>`).join('')}</div>`).join('')}`;
+}
+/* 09/12 · 1 : état de la relecture horaire des comptes Slack désactivés (faille du secours), sans chercher de propriété */
+function blocComptesDesactives(C) {
+  if (!C) return '<p class="doux" style="font-size:14px">État indisponible : recharge l’Admin.</p>';
+  const quand = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ') : '';
+  const lignes = [];
+  if (C.reussi) lignes.push(`<strong>Dernière lecture réussie : ${esc(quand(C.reussi))}.</strong> ${C.nombre === null ? '' : nbr(C.nombre) + ' compte' + (C.nombre > 1 ? 's' : '') + ' désactivé' + (C.nombre > 1 ? 's' : '') + ' depuis moins de ' + C.jours + ' jours'}${C.membres ? ', sur ' + nbr(C.membres) + ' comptes lus (' + nbr(C.desactives) + ' désactivés en tout)' : ''}.${C.sansAdresse ? ' ' + nbr(C.sansAdresse) + ' compte(s) désactivé(s) sans adresse visible : ils ne peuvent pas être reconnus.' : ''}`);
+  else lignes.push('<strong>⚠️ Aucune lecture réussie pour l’instant.</strong> Tant que la liste n’a pas été lue, un compte Slack désactivé peut encore se connecter par le secours.');
+  if (C.erreur) lignes.push(`<strong>⚠️ Dernière erreur (${esc(quand(C.erreurLe))}) :</strong> ${esc(C.erreur)}. La liste précédente reste appliquée.`);
+  if (C.declencheur === false) lignes.push('<strong>⚠️ La relecture horaire n’est pas installée.</strong> Elle se pose toute seule dans l’heure ; pour aller plus vite, lance <code>installerComptesDesactives</code> dans l’éditeur.');
+  return `<div class="item-admin" style="flex-wrap:wrap;align-items:center;gap:12px">
+      <p class="doux" style="flex:1 1 420px;font-size:14px;line-height:1.55;margin:0">${lignes.join('<br>')}</p>
+      <button type="button" class="btn btn-contour" id="relire-desactives" style="min-height:46px">Relire maintenant</button></div>
+    <p class="doux" style="font-size:13px;line-height:1.5;margin:0">La liste des membres de Slack est relue chaque heure. Un compte désactivé ne peut plus ni se connecter par le secours, ni renouveler sa session, ni se connecter avec Google. Seule une empreinte de chaque adresse est gardée. Sans lecture réussie pendant 3 heures, les administrateurs reçoivent un message privé.</p>`;
+}
+function brancherRelireDesactives() {
+  const rd = document.getElementById('relire-desactives');
+  if (rd) rd.onclick = async () => {
+    rd.disabled = true; rd.textContent = 'Lecture…';
+    try {
+      const C = await appel('relireComptesDesactivesAdmin');
+      if (ADMIN) ADMIN.comptesDesactives = C;
+      const z = document.getElementById('etat-desactives'); if (z) { z.innerHTML = blocComptesDesactives(C); brancherRelireDesactives(); }
+      toast(C.erreur ? 'Lecture en échec' : 'Liste relue', C.erreur || (C.nombre + ' compte(s) désactivé(s) trouvé(s).'));
+    } catch (e) { rd.disabled = false; rd.textContent = 'Relire maintenant'; toast('Lecture impossible', messageErreur(e)); }
+  };
 }
 /* Identifiants et clés (28 novembre 2026, point 8) : plus de 50 propriétés, la liste de l'éditeur est en lecture seule.
    Identifiants : valeur affichée et modifiable. Secrets : écriture seule, la page ne reçoit que « renseigné » ou « manquant ». */
@@ -8278,6 +8436,8 @@ function ancienReglages(A) {
     <p class="doux" style="font-size:14px;line-height:1.55">${(A.demandes || {}).liste ? 'Les demandes arrivent dans la liste ' + esc(A.demandes.liste) + '.' : 'Copie de test sans liste d’essai : aucune demande n’est créée (propriété LISTE_DEMANDES).'} ${(A.demandes || {}).canal ? 'Annonce à l’équipe dans le canal ' + esc(A.demandes.canal) + '.' : 'Aucun canal d’annonce.'} Interrupteur « Formulaire Kerogo Tools dans l’AcademIA » (onglet Fonctions). Autorisations Slack : lists:write et canvases:write. Depuis l’éditeur : verifierFormulaireDemande.</p>
     <h2 class="sous-titre-admin">Dust</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">${(A.dust || {}).configure ? 'Espace Dust branché (région ' + esc(A.dust.region || '?') + ').' : 'Espace Dust non branché : propriétés DUST_WORKSPACE_ID, DUST_API_KEY et DUST_REGION.'} Agent « kta-contenus » : ${(A.dust || {}).contenus ? 'oui' : 'non'} (DUST_AGENT_ID). Agent « kerogo-tools-academy-atelier » de l’atelier de pratique : ${(A.dust || {}).atelier ? 'oui' : 'non'} (DUST_AGENT_ATELIER).</p>
+    <h2 class="sous-titre-admin">Comptes Slack désactivés</h2>
+    <div id="etat-desactives">${blocComptesDesactives(A.comptesDesactives)}</div>
     <h2 class="sous-titre-admin">Identifiants et clés</h2>
     <div id="reglages-proprietes">${blocIdentifiants()}</div>
     <h2 class="sous-titre-admin">Propriétés du projet</h2>
@@ -8460,6 +8620,7 @@ function brancherAdmin(A) {
     toast('Mise à jour lancée', 'Le catalogue à jour sera visible d’ici une minute.');
     appel('mettreAJourCatalogue').then(() => { setTimeout(() => oublierDonnees('catalogue'), 70000); }).catch((e) => toast('Mise à jour impossible', messageErreur(e)));
   };
+  brancherRelireDesactives();
   const ro2 = $('rafraichir-organigramme'); if (ro2) ro2.onclick = (ev) => agirAdmin(ev.currentTarget, 'rafraichirOrganigramme', [], ['Organigramme relu', '']);
   const dch = $('definir-changements'); if (dch) dch.onclick = (ev) => agirAdmin(ev.currentTarget, 'definirChangementsCharte', [$('charte-changements').value], ['Changements enregistrés', 'Ils figureront dans l’annonce de la nouvelle version.']);
   const rc = $('relire-charte'); if (rc) rc.onclick = (ev) => { oublierDonnees('charte'); agirAdmin(ev.currentTarget, 'relireCharte', [], ['Charte relue', 'Les collaborateurs voient la version à jour.']); };
@@ -8520,7 +8681,7 @@ function ouvrirModaleSite(cible) {
   const deuxEtapes = !cible && (!ETAT || avecMetier || avecPoste);   /* sans données, on prévoit la deuxième étape */
   let etape = garde && garde.etape === 2 && (avecMetier || avecPoste) ? 2 : 1;
   if (garde && garde.attente && ETAT && site && cabinet && (avecMetier || avecPoste)) etape = 2;
-  const sauver = (attente) => { if (!cible) CHOIX_SITE = { structure, site, cabinet, metier, poste, etape, attente: !!attente }; };
+  const sauver = (attente) => { if (!cible) CHOIX_SITE = { structure, site, cabinet, metier, poste, etape, pays, sous, attente: !!attente }; };
   document.getElementById('surtitre-site').textContent = cible ? (cible.admin ? 'Admin · correction' : 'Mon équipe · correction') : 'Bienvenue';
   document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : 'Où travailles-tu ?';
   document.getElementById('etape-structure').textContent = cible ? 'Structure' : 'Ta structure';
@@ -8531,8 +8692,28 @@ function ouvrirModaleSite(cible) {
      lot 2 : regroupées par pays (France, Île Maurice, Madagascar, Tunisie), ordre alphabétique dans chaque pays */
   const structures = [...new Set(imp.map((x) => x.structure))].sort(fr);
   const paysDe = (st) => { const x = imp.find((y) => y.structure === st); return x ? paysStructure(x.cabinet) : 'FR'; };
+  /* 08/12 · 1 (retour de Katia) : pour soi, d'abord le pays, puis la structure de ce pays, puis le site de cette structure (sous-étapes de l'étape 1).
+     Un pays à une seule structure la choisit tout seul, une structure à un seul site aussi (Île Maurice, Madagascar). Rien ne change dans les données :
+     le pays reste déduit de la structure. Correction par un manager ou un administrateur (cible) et structure déjà enregistrée (verrou) : comme avant. */
+  const parPays = !cible && !verrou;
+  const structuresDuPays = (k) => structures.filter((st) => paysDe(st) === k);
+  let pays = garde && garde.pays ? garde.pays : (structure ? paysDe(structure) : '');
+  let sous = !parPays ? 'site' : (garde && garde.sous ? garde.sous : (structure ? 'site' : 'pays'));
+  const zoneP = document.getElementById('liste-pays');
+  /* 08/12 · 2 (Katia) : passage au clic sur le pays, la structure et le site, sans « Suivant » ; « Valider » seulement sur le dernier écran
+     (le pôle, ou le site s'il n'y a pas d'écran du pôle), avec le rappel du choix. Rien n'est enregistré avant ce « Valider ». */
+  const auto = !cible && deuxEtapes;
+  const sitesDe = (st) => imp.filter((x) => x.structure === st && (!verrou || x.cabinet === verrou));
+  /* Écran à rouvrir par « Retour » depuis le pôle : le site, sauf structure à un seul site (la structure, ou le pays s'il n'en a qu'une) */
+  const ecranAvantPole = () => !parPays ? 'site' : sitesDe(structure).length > 1 ? 'site' : structuresDuPays(pays).length > 1 ? 'structure' : 'pays';
+  const versPole = () => {
+    if (!ETAT) { sauver(true); dessiner(); return; }   /* les données arrivent : la fenêtre passera seule à l'écran du pôle */
+    etape = 2; sauver(); dessiner(); auPremier();
+  };
+  const auPremier = () => { modale.scrollTop = 0; const c = modale.querySelector('.carte'); if (c) c.scrollTop = 0; };   /* sous-étape suivante : en haut de la fenêtre (téléphone) */
   const boutonStructure = (st) => `<button type="button" aria-pressed="${st === structure}"${verrou ? ' disabled' : ''} data-structure="${esc(st)}"><b class="structure">${esc(st)}</b></button>`;
   const structuresHtml = () => verrou ? boutonStructure(structure)
+    : parPays ? structuresDuPays(pays).map(boutonStructure).join('')
     : ORDRE_PAYS.map((k) => { const l = structures.filter((st) => paysDe(st) === k); return l.length ? `<p class="pays-groupe">${PAYS[k]}</p>` + l.map(boutonStructure).join('') : ''; }).join('');
   const dessinerMetier = () => {
     if (avecPoste) {
@@ -8546,33 +8727,65 @@ function ouvrirModaleSite(cible) {
     const un = etape === 1;
     const repere = document.getElementById('repere-etape-site');
     repere.hidden = !deuxEtapes; repere.textContent = 'Étape ' + etape + ' sur 2';
-    document.getElementById('site-intro').hidden = !!cible || !un;
+    const voirPays = un && parPays && sous === 'pays', voirStructures = un && (!parPays || sous === 'structure'), voirSites = un && !!structure && (!parPays || sous === 'site');
+    document.getElementById('site-intro').hidden = !!cible || !un || (parPays && sous !== 'pays');
+    document.getElementById('etape-pays').hidden = zoneP.hidden = !voirPays;
+    zoneP.innerHTML = voirPays ? ORDRE_PAYS.filter((k) => structuresDuPays(k).length).map((k) => `<button type="button" aria-pressed="${k === pays}" data-pays="${k}">${esc(PAYS[k])}</button>`).join('') : '';
+    zoneP.querySelectorAll('button').forEach((b) => { b.onclick = () => {
+      pays = b.dataset.pays; const l = structuresDuPays(pays);
+      if (l.indexOf(structure) === -1) { structure = l.length === 1 ? l[0] : null; site = null; cabinet = null; }
+      sous = l.length === 1 ? 'site' : 'structure';
+      if (auto && structure && sitesDe(structure).length === 1) { const x = sitesDe(structure)[0]; site = x.site; cabinet = x.cabinet; versPole(); return; }
+      sauver(); dessiner(); auPremier(sous === 'site' ? zone : zoneS);
+    }; });
+    const eS = document.getElementById('etape-structure'), eT = document.getElementById('etape-site');
+    eS.classList.toggle('etape-question', parPays); eT.classList.toggle('etape-question', parPays);
+    if (parPays) { eS.textContent = 'Quelle est ta structure\u00a0?'; eT.textContent = 'Quel est ton site\u00a0?'; }
     document.getElementById('site-a-preciser').hidden = !!cible || !un || !E.joueur.siteAPreciser;
     document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : un ? 'Où travailles-tu ?' : 'Quel est ton pôle\u00a0?';
-    document.getElementById('etape-structure').hidden = zoneS.hidden = !un;
+    document.getElementById('etape-structure').hidden = zoneS.hidden = !voirStructures;
     zoneS.innerHTML = structuresHtml();
-    zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => { if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; } sauver(); dessiner(); }; });
+    zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => {
+      if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; }
+      if (parPays) sous = 'site';
+      if (auto && sitesDe(structure).length === 1) { const x = sitesDe(structure)[0]; site = x.site; cabinet = x.cabinet; versPole(); return; }
+      sauver(); dessiner(); if (parPays) auPremier(zone);
+    }; });
     /* Sites d'une structure : par cabinet dans l'ordre des implantations, puis par nom (Kerogo : Bizerte, Nabeul, Tunis, puis Madagascar) */
     const liste = structure ? imp.filter((x) => x.structure === structure && (!verrou || x.cabinet === verrou)).sort((a, b) => ordreCab(a.cabinet) - ordreCab(b.cabinet) || fr(a.lieu, b.lieu)) : [];
     if (liste.length === 1) { site = liste[0].site; cabinet = liste[0].cabinet; }
     if (!liste.some((x) => x.site === site && x.cabinet === cabinet)) { site = null; cabinet = verrou || null; }
-    document.getElementById('etape-site').hidden = zone.hidden = !structure || !un;
+    document.getElementById('etape-site').hidden = zone.hidden = !voirSites;
     zone.innerHTML = liste.map((x) => `<button type="button" aria-pressed="${x.site === site && x.cabinet === cabinet}" data-valeur="${esc(x.site + '|' + x.cabinet)}"><b class="structure">${esc(x.structure)}</b> · ${esc(x.lieu)}</button>`).join('');
-    zone.querySelectorAll('button').forEach((b) => { b.onclick = () => { [site, cabinet] = b.dataset.valeur.split('|'); sauver(); dessiner(); }; });
+    zone.querySelectorAll('button').forEach((b) => { b.onclick = () => { [site, cabinet] = b.dataset.valeur.split('|'); if (auto) { versPole(); return; } sauver(); dessiner(); }; });
     document.getElementById('etape-metier').hidden = zoneM.hidden = un;
     if (!un) dessinerMetier();
     document.getElementById('site-verrou').textContent = cible ? 'La correction est notée dans le journal des corrections, avec ton nom, la date, l’ancien et le nouveau choix.'
       : !un ? (avecPoste ? 'Il choisit ta mission du niveau 5, les exercices « À toi de jouer » et les outils proposés en premier dans le Catalogue. Tu pourras le changer dans Mon profil.' : 'Facultatif : tu pourras le choisir plus tard dans Mon profil.')
       : verrou ? 'Ta structure est déjà enregistrée : choisis ton site.' : 'Ta structure et ton site ne se changent plus ensuite.';
-    retour.hidden = un;
+    retour.hidden = un && !(parPays && sous !== 'pays');
     const suivant = un && deuxEtapes;
     const attend = suivant && !ETAT && CHOIX_SITE && CHOIX_SITE.attente;
     valider.textContent = attend ? 'Enregistrement…' : suivant ? 'Suivant' : 'Valider';
-    if (attend) document.getElementById('site-verrou').innerHTML = '<span class="site-attente" role="status"><span class="roue" aria-hidden="true"></span>On enregistre ton site… quelques secondes.</span>';
-    valider.disabled = suivant ? (!(site && cabinet) || !!attend)
+    valider.hidden = auto && un;   /* 08/12 · 2 : plus de « Suivant », le clic suffit */
+    if (attend) document.getElementById('site-verrou').innerHTML = '<span class="site-attente" role="status"><span class="roue" aria-hidden="true"></span>On prépare la suite… quelques secondes.</span>';
+    /* Dernier écran (pôle, ou site sans écran du pôle) : rappel du choix, juste avant « Valider » */
+    const rappel = document.getElementById('site-rappel'), dernier = !cible && (!un || !deuxEtapes) && !!(site && cabinet);
+    rappel.hidden = !dernier;
+    if (dernier) {
+      const x = imp.find((y) => y.site === site && y.cabinet === cabinet);
+      rappel.innerHTML = 'Ton choix : <b>' + esc(x ? x.structure + ' · ' + x.lieu : nomStructure(cabinet) + ' · ' + nomSite(site)) + '</b><br>Ta structure et ton site ne se changent plus ensuite.';
+      if (un) document.getElementById('site-verrou').textContent = '';
+    }
+    valider.disabled = (un && parPays && sous !== 'site') ? true : suivant ? (!(site && cabinet) || !!attend)
       : !(site && cabinet) || (!!cible && site === cible.site && cabinet === cible.cabinet) || (!cible && avecPoste && !(poste || E.joueur.poste));
   };
-  retour.onclick = () => { etape = 1; sauver(); dessiner(); };
+  retour.onclick = () => {
+    if (etape === 2) { etape = 1; if (auto) sous = ecranAvantPole(); }
+    else if (sous === 'site') sous = structuresDuPays(pays).length === 1 ? 'pays' : 'structure';
+    else sous = 'pays';
+    sauver(); dessiner(); auPremier(sous === 'pays' ? zoneP : sous === 'structure' ? zoneS : zone);
+  };
   valider.onclick = () => {
     if (cible) { enregistrerCorrection(cible, site, cabinet); return; }
     if (etape === 1 && deuxEtapes) {
@@ -8625,7 +8838,7 @@ function enregistrerCorrection(cible, site, cabinet) {
   };
   modale.hidden = true;
   appliquer(site, cabinet);
-  toast('Enregistré ✓', cible.nom + ' : ' + siteCab(site, cabinet) + '. La correction est notée dans le journal des corrections.');
+  toast('Enregistré ✓', cible.nom + ' : ' + siteCab(site, cabinet) + '. Classement mis à jour dans quelques minutes. La correction est notée dans le journal des corrections.');   /* 08/12 · 1 : recalcul à la consolidation suivante */
   const t0 = performance.now();
   appel('corrigerSite', cible.email, site, cabinet).then((r) => {
     const total = Math.round(performance.now() - t0), serveur = r && r.duree != null ? r.duree : null;
@@ -9061,9 +9274,11 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
         if (estRefusBeta(e) || /Session expirée|Connexion requise|Jeton non reconnu|pas autoris|Accès réservé|pas encore accès/i.test(String((e && e.message) || e))) throw e;   /* un refus n'est pas un chargement sans réponse */
         noterMesure('echec:getEtat', maintenantMs() - debutFrais);
         envoyerEchecs();
+        ECHECS_CHARGEMENT++;
         bandeauMaj(vueAccueil ? 'ancien' : 'charge', garde && garde.t);
-        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 */
-        await new Promise((ok) => setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]));
+        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 ; « Recharger » l'avance (08/12 · 2) */
+        await new Promise((ok) => { REVEIL_CHARGEMENT = ok; setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]); });
+        REVEIL_CHARGEMENT = null;
       }
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
