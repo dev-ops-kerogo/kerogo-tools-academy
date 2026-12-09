@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 08/12 · 1';
+var KTA_VERSION = 'hébergée 08/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -387,7 +387,7 @@ p{margin:0}
 .cat-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cat-service{font-size:13px;font-weight:700;color:var(--doux)}
 .cat-statut{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--encre)}
-.cat-statut.en-service{background:var(--citron)}.cat-statut.pilote{background:var(--soleil)}.cat-statut.bientot{background:var(--piste);color:var(--texte)}
+.cat-statut.en-service{background:var(--citron)}.cat-statut.pilote{background:var(--soleil)}.cat-statut.bientot{background:var(--piste);color:var(--texte);border:1px solid rgba(255,255,255,.55);padding:3px 9px}[data-theme="jour"] .cat-statut.bientot{border-color:rgba(20,18,46,.5)}
 .cat-lancer{padding:12px 14px;border-radius:14px;background:var(--surface);font-size:14px;line-height:1.5}
 .cat-lancer strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux);margin-bottom:4px}
 .cat-reserve{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px dashed var(--ligne);border-radius:12px;font-size:14px;font-weight:700;color:var(--doux)}
@@ -491,7 +491,8 @@ p{margin:0}
 .btn-mini:hover,.btn-mini:focus-visible{border-color:var(--violet)}
 .site-intro p{margin:0}.site-intro ul{margin:6px 0 8px;padding-left:22px;display:flex;flex-direction:column;gap:4px}
 .structure{color:#2E2296;font-weight:800}[data-theme="sombre"] .structure{color:#C7BCFF}
-.etape-site{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);margin-top:4px}.etape-site.etape-question{font-size:17px;letter-spacing:0;text-transform:none;color:inherit}
+.etape-site{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);margin-top:4px}.site-rappel{margin:0;padding:12px 14px;border-radius:14px;background:var(--surface);font-size:15px;line-height:1.5}.site-rappel b{font-weight:800}
+.etape-site.etape-question{font-size:17px;letter-spacing:0;text-transform:none;color:inherit}
 #liste-structures button[disabled]{opacity:1;cursor:default}
 .pays-groupe{flex:1 0 100%;margin:6px 0 -2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}.pays-groupe:first-child{margin-top:0}
 .rang{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--titre);font-weight:800;background:var(--piste)}
@@ -1339,6 +1340,7 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
     <p class="surtitre" id="surtitre-site">Bienvenue</p>
     <p class="repere-etape" id="repere-etape-site" hidden>Étape 1 sur 2</p>
     <h2 class="titre" id="titre-site" style="font-size:34px">Où travailles-tu ?</h2>
+    <p class="site-rappel" id="site-rappel" hidden></p>
     <div class="doux site-intro" id="site-intro" style="line-height:1.55"><p>Indique ta structure et ton site. Cela te permet :</p>
       <ul><li>de voir en premier, dans le catalogue, les outils disponibles pour ta structure ;</li><li>de faire gagner des points à ton site dans le classement de la semaine.</li></ul>
       <p>En cas d’erreur ou de changement de poste, ton manager ou l’équipe Dev Ops pourra le modifier.</p></div>
@@ -1643,9 +1645,9 @@ const KTA_FS = (() => {
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
   /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification'];
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage'];
   const SIX_HEURES = 6 * 3600 * 1000;
-  let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null;
+  let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null, BETA_VU = '', REPRENDRE = false;
   const PUB = {}, PROVISOIRES = [];
 
   /* ---------- Démarrage et connexion ---------- */
@@ -1661,6 +1663,34 @@ const KTA_FS = (() => {
     const t = performance.now();
     try { const r = await f(); if (typeof noterMesure === 'function') noterMesure('cx:' + nom, performance.now() - t); return r; }
     catch (e) { if (typeof noterMesure === 'function') noterMesure('cx:' + nom + ':erreur', performance.now() - t); throw e; }
+  };
+  /* 08/12 · 2 (bloc E, piste 2) : chaque étape a son délai. Sans réponse au bout de 8 secondes (15 pour le chargement des outils
+     Firebase), l'étape est relancée une fois ; au second échec, le chargement s'arrête là (code delai-firestore) et la page réessaie
+     plus tard en reprenant à cette étape : ce qui a déjà réussi (outils, connexion, version, parcours, liste bêta) n'est pas refait.
+     « Recharger » (bandeau du chargement) relance tout de suite l'étape en cours, sans recharger la page. */
+  const DELAI_ETAPE_MS = { sdk: 15000, renouvellement: 15000 };
+  let relanceEtape = null, ETAPE_EN_COURS = '';
+  const avecDelai = (nom, f) => new Promise((ok, non) => {
+    let fini = false;
+    const finir = (e, r) => { if (fini) return; fini = true; clearTimeout(t); relanceEtape = null; if (e) non(e); else ok(r); };
+    const bloque = (pourquoi) => { const e = new Error('Pas de réponse (' + nom + ').'); e.code = 'delai-etape'; e.relance = pourquoi === 'relance'; finir(e); };
+    const t = setTimeout(() => bloque('delai'), DELAI_ETAPE_MS[nom] || 8000);
+    relanceEtape = () => bloque('relance');
+    Promise.resolve().then(f).then((r) => finir(null, r), (e) => finir(e));
+  });
+  const etapeBornee = async (nom, f) => {
+    ETAPE_EN_COURS = nom;
+    for (let essai = 0; ; essai++) {
+      try { const r = await etape(nom, () => avecDelai(nom, f)); ETAPE_EN_COURS = ''; return r; }
+      catch (e) {
+        if (!(e && e.code === 'delai-etape') || (essai >= 1 && !e.relance)) {
+          ETAPE_EN_COURS = '';
+          if (e && e.code === 'delai-etape') { const x = new Error('Pas de réponse de Firestore (étape « ' + nom + ' »).'); x.code = 'delai-firestore'; x.etape = nom; throw x; }
+          throw e;
+        }
+        if (typeof noterMesure === 'function') noterMesure('cx:' + nom + ':nouvel-essai', 0);
+      }
+    }
   };
   function demarrer() {
     if (pret) return pret;
@@ -1683,23 +1713,43 @@ const KTA_FS = (() => {
     const u = auth.currentUser;
     let bon = !!u && u.uid === 'a:' + email;
     if (bon) { try { const t = await u.getIdTokenResult(); bon = Number(t.claims.jusqua) > Date.now() / 1000 + 300; } catch (e) { bon = false; } }
-    if (bon) return email;
+    if (bon) { renouvelerEnFond(jeton, u); return email; }
     let r = CONNEXION_FIREBASE && CONNEXION_FIREBASE.adresse === email ? CONNEXION_FIREBASE : null;
     if (!r) {
-      try { r = await etape('renouvellement', () => appelConnexion('renouvelerConnexion', jeton)); accepterConnexion(r); }
+      try { r = await etapeBornee('renouvellement', () => appelConnexion('renouvelerConnexion', jeton)); accepterConnexion(r); }
       catch (e) { oublierJeton(); jeton = await attendreConnexion(); email = emailDuJeton(jeton); r = CONNEXION_FIREBASE; }
     }
-    try { await etape('firebase', () => auth.signInWithCustomToken(r.jetonFirebase)); }
-    catch (e) { oublierJeton(); throw new Error('Session expirée : reconnecte-toi.'); }
+    try { await etapeBornee('firebase', () => auth.signInWithCustomToken(r.jetonFirebase)); }
+    catch (e) { if (e && e.code === 'delai-firestore') throw e; oublierJeton(); throw new Error('Session expirée : reconnecte-toi.'); }
     CONNEXION_FIREBASE = null;
     if (r.nom && auth.currentUser.displayName !== r.nom) { try { await auth.currentUser.updateProfile({ displayName: r.nom }); } catch (e) { } }
     return email;
   }
+  /* 08/12 · 2 (bloc E, piste 1) : la connexion dure 24 heures. Quand elle a plus de 6 heures, elle est renouvelée en arrière-plan,
+     5 secondes après l'ouverture (même fonction du serveur, mêmes contrôles) : la personne qui revient dans la journée n'attend plus
+     Apps Script. Échec sans conséquence : la connexion actuelle reste valable jusqu'à son terme. */
+  const RENOUVELER_APRES_S = 6 * 3600, DUREE_CONNEXION_S = 24 * 3600;
+  let renouvellementLance = false;
+  function renouvelerEnFond(jeton, u) {
+    if (renouvellementLance || !/^kta1[.]/.test(String(jeton || ''))) return;
+    u.getIdTokenResult().then((t) => {
+      const reste = Number(t.claims.jusqua) - Date.now() / 1000;
+      if (!(reste < DUREE_CONNEXION_S - RENOUVELER_APRES_S)) return;
+      renouvellementLance = true;
+      setTimeout(() => {
+        etape('renouvellement-fond', () => appelConnexion('renouvelerConnexion', jeton))
+          .then((r) => { accepterConnexion(r); return auth.signInWithCustomToken(r.jetonFirebase); })
+          .then(() => { CONNEXION_FIREBASE = null; })
+          .catch(() => { });
+      }, 5000);
+    }).catch(() => { });
+  }
   async function connecter() {
-    await etape('sdk', demarrer);
-    const jeton = await etape('jeton', obtenirJeton);
+    if (REPRENDRE && EMAIL && auth && auth.currentUser) return;   /* reprise après une étape bloquée : déjà connecté */
+    await etapeBornee('sdk', demarrer);
+    const jeton = await etape('jeton', obtenirJeton);   /* pas de délai : peut attendre le clic sur « Se connecter » */
     let email = emailDuJeton(jeton);
-    await etape('session', () => new Promise((ok) => { const fin = auth.onAuthStateChanged(() => { fin(); ok(); }); }));   /* session gardée par Firebase */
+    await etapeBornee('session', () => new Promise((ok) => { const fin = auth.onAuthStateChanged(() => { fin(); ok(); }); }));   /* session gardée par Firebase */
     if (MODE_JETON) { EMAIL = await connecterJeton(jeton); return; }
     if (!auth.currentUser || String(auth.currentUser.email || '').toLowerCase() !== email) {
       try { await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(jeton)); }
@@ -1773,11 +1823,15 @@ const KTA_FS = (() => {
   async function pret_() {
     if (FICHE) return;
     if (!chargement) chargement = etape('total', async () => {
-      await connecter(); await etape('version', lireVersions);
+      await connecter();
+      if (!VERSIONS) await etapeBornee('version', lireVersions);
       /* Mode bêta (22 novembre 2026) : réservé aux personnes de betaTesteurs/{adresse}, écrites par Apps Script ; les règles le vérifient aussi */
-      const P = await etape('parcours', () => commun('parcours'));
-      if (P.fonctions && P.fonctions.beta && !(await etape('beta', () => db.doc('betaTesteurs/' + EMAIL).get())).exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
-      await etape('fiche', () => Promise.all([commun('classement'), chargerFiche()]));
+      const P = await etapeBornee('parcours', () => commun('parcours'));
+      if (P.fonctions && P.fonctions.beta && BETA_VU !== EMAIL) {
+        if (!(await etapeBornee('beta', () => db.doc('betaTesteurs/' + EMAIL).get())).exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
+        BETA_VU = EMAIL;
+      }
+      await etapeBornee('fiche', () => Promise.all([commun('classement'), chargerFiche()]));
     })
       .catch((e) => { chargement = null; throw e; });
     await chargement;
@@ -1868,14 +1922,28 @@ const KTA_FS = (() => {
   /* Limite de 20 secondes (30 novembre 2026, 12e message de Katia) : si Firestore ne répond jamais, la lecture de l'état est abandonnée.
      La page la note alors comme échec (echec:getEtat), l'envoie aux administrateurs (« 🐢 Chargements difficiles ») et réessaie toutes
      les 30 secondes, comme en mode Apps Script. Le message n'est pas « passager » : pas de nouvelles tentatives rapprochées, l'échec est noté tout de suite. */
-  const DELAI_ETAT_MS = 20000;
+  /* 08/12 · 2 (bloc E, piste 2) : plus de limite globale de 20 secondes ; chaque étape a son délai (etapeBornee). Après un chargement
+     réussi, getEtat relit tout (version, fiche) ; après un échec, il reprend à l'étape qui a bloqué (REPRENDRE). */
   F.getEtat = async () => {
-    FICHE = null; VERSIONS = null; chargement = null;
-    let minuterie = null;
-    const delai = new Promise((ok, non) => { minuterie = setTimeout(() => { chargement = null; const e = new Error('Pas de réponse de Firestore en 20 secondes.'); e.code = 'delai-firestore'; non(e); }, DELAI_ETAT_MS); });
-    try { await Promise.race([pret_(), delai]); } finally { clearTimeout(minuterie); }
+    if (!REPRENDRE) { FICHE = null; VERSIONS = null; }
+    chargement = null;
+    try { await pret_(); REPRENDRE = false; }
+    catch (e) { REPRENDRE = true; throw e; }
     F.noterVisite().catch(() => { });
     return etat();
+  };
+  /* Cas d'usage (08/12 · 2, piste 3) : publiés dans Firestore (public/cas) et filtrés ici par structure ; les administrateurs (brouillons
+     à relire) et une publication pas encore faite passent par Apps Script, comme avant */
+  F.getCasUsage = async () => {
+    await pret_();
+    const E = etat();
+    if (E.admin) return appelApi('getCasUsage');
+    let d;
+    try { d = await commun('cas'); } catch (e) { return appelApi('getCasUsage'); }
+    if (!E.fonctions.casUsage) throw new Error('Les cas d’usage ne sont pas encore ouverts.');
+    const cab = FICHE.cabinet || '';
+    const champion = (E.niveaux || []).some((n) => n.num === 7 && n.complet);
+    return { cas: (d.cas || []).filter((c) => !c.pour || c.pour.indexOf(cab) !== -1).map((c) => { const o = Object.assign({}, c); delete o.pour; return o; }), metiers: d.metiers || [], peutProposer: champion };
   };
   F.noterVisite = async () => {
     await pret_();
@@ -2076,6 +2144,9 @@ const KTA_FS = (() => {
   };
 
   return {
+    /* « Recharger » du bandeau de chargement : relance l'étape en cours ; renvoie false s'il n'y a rien à relancer */
+    relancer: () => { if (relanceEtape) { relanceEtape(); return true; } return false; },
+    etapeEnCours: () => ETAPE_EN_COURS,
     prend: (fn) => PRISES.indexOf(fn) !== -1,
     appel: (fn, args) => F[fn](...args).catch((e) => { throw traduire(e); })
   };
@@ -2155,11 +2226,27 @@ function bandeauMaj(etat, quand) {
   b.hidden = false;
   /* 07/12 · 2 : premier chargement sans données (écran gris) : un message clair et un bouton pour recharger */
   if (etat === 'charge' && !ETAT) {
-    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, recharge la page.</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
-    b.querySelector('button').onclick = () => location.reload();
+    b.innerHTML = '<span>Chargement… Si rien ne bouge dans 10 secondes, touche « Recharger ».</span><button type="button" class="bandeau-maj-recharger">Recharger</button>';
+    b.querySelector('button').onclick = (ev) => relancerChargement(ev.currentTarget);
     return;
   }
   b.textContent = etat === 'ancien' && quand ? 'Données de ta dernière visite (' + new Date(quand).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ') : mise à jour en cours…' : 'Données en cours de mise à jour…';
+  /* 08/12 · 2 : « Recharger » aussi quand l'ancien état est affiché et que la mise à jour échoue */
+  if (etat === 'ancien' && ECHECS_CHARGEMENT) {
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'bandeau-maj-recharger'; r.textContent = 'Recharger';
+    r.onclick = (ev) => relancerChargement(ev.currentTarget); b.appendChild(r);
+  }
+}
+/* 08/12 · 2 (Katia) : « Recharger » relance seulement l'étape bloquée (page GitHub : outils, connexion, version, parcours, liste bêta
+   ou fiche), sans recharger la page ni refaire ce qui a déjà réussi. Entre deux essais, il relance tout de suite le chargement au lieu
+   d'attendre 3, 10 ou 30 secondes. Page Apps Script, ou rien à relancer : rechargement de la page, comme avant. */
+let REVEIL_CHARGEMENT = null, ECHECS_CHARGEMENT = 0;
+function relancerChargement(bouton) {
+  const fs = typeof KTA_FS !== 'undefined' && KTA_FS ? KTA_FS : null;
+  const fait = (fs && fs.relancer && fs.relancer()) || (REVEIL_CHARGEMENT ? (REVEIL_CHARGEMENT(), true) : false);
+  if (!fait) { location.reload(); return; }
+  noterMesure('relance:chargement', 0);
+  if (bouton) { bouton.disabled = true; bouton.textContent = 'Relancé…'; setTimeout(() => { bouton.disabled = false; bouton.textContent = 'Recharger'; }, 4000); }
 }
 
 function memoriser(cle, valeur) { try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { } }
@@ -2278,9 +2365,9 @@ function precharger() {
     if (ETAT.manager && !statsEquipeConnues()) chargerStatsEquipe();
     if (ETAT.admin && donneesVieilles('admin')) chargerDonnees('admin', 'getAdmin').catch(() => {});
     if (ETAT.admin && !statsConnues()) chargerStats();
-    if (ETAT.quiz && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
+    if (ETAT.quiz && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
     if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').then(() => majCompetenceSemaine()).catch(() => {});
-    if (donneesVieilles('tickets')) chargerDonnees('tickets', 'getTicketsSupport').then((T) => { TICKETS = T; }).catch(() => {});
+    /* 08/12 · 2 (bloc E, piste 3) : plus de tickets à chaque visite (un appel Apps Script de 3 à 7 s par visite) : lus à l'ouverture du Catalogue (ticketsSiBesoin) */
     if (donneesVieilles('charte')) chargerDonnees('charte', 'getCharte').catch(() => {});
     if (donneesVieilles('webinaires')) chargerDonnees('webinaires', 'getWebinaires').then(majCarteWebinaire).catch(() => {});
     if (fonction('casUsage') && donneesVieilles('cas')) chargerDonnees('cas', 'getCasUsage').catch(() => {});
@@ -3491,6 +3578,12 @@ const ATELIER_CAS = {
 const ATELIER_5C = [['Contexte', 'la situation et qui tu es'], ['Consigne', 'ce que tu attends, avec un verbe d’action'], ['Cible', 'pour qui est le résultat'], ['Contraintes', 'longueur, ton, ce qu’il faut éviter'], ['Canevas', 'la forme : mail, liste, tableau']];
 let ATELIER = { metier: '', demande: '', envoi: false, resultat: null, erreur: '', essais: 0 };
 /* Cinq pastilles : pleines pour les C présents, vides pour les C manquants (« presents » donné par l'agent) ; sans la liste, seul le nombre s'affiche */
+/* 08/12 · 2 (consigne ajoutée par Katia à l'agent) : avec les 5 C présents, « manque » contient au plus une suggestion facultative qui
+   commence par « Pour aller plus loin : ». Elle s'affiche dans son propre bloc, sans ce début, et « Ce qui manque » dit « Rien d'important ». */
+function manqueAtelier(coach) {
+  const plus = /^\s*pour aller plus loin\s*:?\s*/i, l = Array.isArray(coach && coach.manque) ? coach.manque : [];
+  return { manque: l.filter((x) => !plus.test(x)), plus: l.filter((x) => plus.test(x)).map((x) => { const t = String(x).replace(plus, ''); return t.charAt(0).toUpperCase() + t.slice(1); }).filter(Boolean) };
+}
 function pastillesCinqC(coach) {
   const p = Array.isArray(coach.presents) ? coach.presents : null;
   if (!p) return '';
@@ -3552,7 +3645,8 @@ function dessinerAtelier() {
       <p class="surtitre">Le coach</p>
       <p style="font-weight:700;font-size:18px;margin:0">Ta demande contient ${coach.note} des 5 C</p>
       ${pastillesCinqC(coach)}
-      <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui manque</h3><ul style="line-height:1.6;margin:0">${coach.manque.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Rien d’important : bravo.</li>'}</ul></div>
+      <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui manque</h3><ul style="line-height:1.6;margin:0">${manqueAtelier(coach).manque.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Rien d’important : bravo.</li>'}</ul></div>
+      ${manqueAtelier(coach).plus.length ? `<div class="pile" style="gap:6px" id="atelier-plus-loin"><h3 style="margin:0;font-size:18px">Pour aller plus loin</h3><ul style="line-height:1.6;margin:0">${manqueAtelier(coach).plus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Ce qui est bien</h3><ul style="line-height:1.6;margin:0">${coach.bien.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       ${coach.amelioree ? `<div class="pile" style="gap:6px"><h3 style="margin:0;font-size:18px">Une version améliorée</h3><blockquote style="margin:0;padding:12px 16px;border-left:4px solid var(--citron);line-height:1.6;white-space:pre-wrap">${esc(coach.amelioree)}</blockquote></div>` : ''}
       <p class="doux" style="font-size:14px">À toi : reprends ta demande ci-dessus avec ces conseils, puis réessaie. ${R.restants != null ? 'Essais restants aujourd’hui : ' + R.restants + '.' : ''}</p>
@@ -5941,8 +6035,30 @@ const pastilleEtat = (t) => t ? `<span class="cat-statut ${CLASSE_ETAT[t] || cla
 const dateFr = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString('fr-FR') : esc(d || '');
 function chargerTickets() {
   if (EN_COURS.tickets) return EN_COURS.tickets;
-  return chargerDonnees('tickets', 'getTicketsSupport').then((T) => { TICKETS = T; if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); } return T; })
+  return chargerDonnees('tickets', 'getTicketsSupport').then((T) => {
+    TICKETS = T;
+    if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); }
+    else if (pageAffichee('catalogue')) majNombreTickets();   /* autre onglet : seul le chiffre de l'onglet change (la recherche en cours n'est pas redessinée) */
+    return T;
+  })
     .catch((e) => { if (pageAffichee('catalogue') && CAT.onglet === 'tickets') toast('Tickets support', messageErreur(e)); });
+}
+/* 08/12 · 2 (bloc E, piste 3) : tickets lus à l'ouverture du Catalogue et gardés 30 minutes (avant : à chaque visite) ; une tentative par minute au plus */
+let TICKETS_ESSAI = 0;
+function ticketsSiBesoin() {
+  const D = lireDonnees('tickets');
+  if (D && Date.now() - D.t < 30 * 60000) return;
+  if (EN_COURS.tickets || Date.now() - TICKETS_ESSAI < 60000) return;
+  TICKETS_ESSAI = Date.now();
+  chargerTickets();
+}
+function majNombreTickets() {
+  const b = document.querySelector('[data-cat-onglet="tickets"]');
+  if (!b || !TICKETS) return;
+  const n = (TICKETS.tickets || []).length;
+  let s = b.querySelector('.cat-nb');
+  if (!s) { s = document.createElement('span'); s.className = 'cat-nb'; b.appendChild(s); }
+  s.textContent = nbr(n);
 }
 /* Assistant « Quelle compétence ? » (interrupteur « assistant ») : en haut de l'onglet Outils */
 const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
@@ -6014,7 +6130,7 @@ function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
-  if (CAT.onglet === 'outils' && fonction('catalogueV3')) return dessinerOutilsV3();
+  if (CAT.onglet === 'outils' && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '';
   /* Kerogo (le groupe) : « Ma structure seulement » montre tous les outils, quelle que soit la colonne « Pour qui » */
   const vueGroupe = structureGroupe(cab);
@@ -6022,7 +6138,7 @@ function dessinerCatalogue(garderFocus) {
   const trouve = (x) => !cherche || sansAccents(Object.values(x).filter((v) => typeof v === 'string').join(' ')).indexOf(cherche) !== -1;
   const D = lireDonnees('tickets');
   if (!TICKETS && D) TICKETS = D.d;
-  if (CAT.onglet === 'tickets' && (!D || donneesVieilles('tickets'))) chargerTickets();
+  if (CAT.onglet === 'tickets' && (!D || donneesVieilles('tickets'))) chargerTickets(); else ticketsSiBesoin();
   const demandes = C.demandes || [], tickets = (TICKETS && TICKETS.tickets) || [];
   let liste, colonnes, filtres = '';
   const pastilles = (cle, titre, valeurs) => valeurs.length < 2 ? '' : `<div class="cat-filtres"><span class="libelle">${titre}</span>
@@ -6797,13 +6913,12 @@ function dessinerCharte(C, lecture) {
       <p class="surtitre">${lecture ? 'Étape 0 · Lire et signer la charte' : 'Groupe Kerogo Finance'}</p>
       <h1 class="grand" style="font-size:clamp(38px,6vw,60px)">Charte d’utilisation de l’IA</h1>
       <p class="ch-version">${enVigueurDepuis(C)}</p>
-      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes, une seule fois, en plusieurs fois si besoin : ta lecture est gardée. Chaque section se coche quand tu la parcours ; tu peux signer une fois arrivé en bas.</p>` : ''}
+      ${lecture ? `<p class="chapo" style="max-width:760px">Environ ${minutesCharte()} minutes. Lis la charte, ouvre les annexes 1, 2 et 3, puis signe en bas de la page.</p>` : ''}
       ${blocsCharte(C.preambule || [])}
       <nav class="ch-sommaire" aria-label="Sommaire de la charte">${C.sections.map((x) => `<button type="button" data-ancre="ch-s${x.num}" data-sommaire="${x.num}">${numSommaire(x)} ${esc(titreCharte(x.titre))}</button>`).join('')}
         ${C.annexe ? '<button type="button" data-ancre="ch-annexe">Lexique</button>' : ''}</nav>
       ${lecture ? '' : '<div class="boutons"><button type="button" class="btn btn-contour" data-aller="lexique">Ouvrir le lexique illustré</button></div>'}
     </section>
-    ${lecture && !signee ? `<div class="lecture-barre" id="lecture-barre"><strong id="lecture-texte">Lecture : 0 %</strong><span class="barre" style="height:10px;border-radius:5px;background:var(--piste);overflow:hidden"><i id="lecture-jauge" style="display:block;height:10px;width:0;background:var(--citron);animation:none"></i></span></div>` : ''}
     <div class="carte ch-corps">
       ${C.sections.filter((x) => !x.annexe).map((x) => `<section id="ch-s${x.num}" class="ch-section" data-section="${x.num}"><p class="surtitre">${nomPartie(C, x)}</p>
         <h2 class="titre ch-h2">${esc(titreCharte(x.titre))}</h2>${blocsCharte(x.blocs)}</section>`).join('')}
@@ -6817,23 +6932,21 @@ function dessinerCharte(C, lecture) {
         <div id="engagements-9-1" style="display:flex;flex-direction:column;gap:10px"><p style="font-weight:700">En signant, tu attestes que tu :</p>
           <ul class="ch-liste">${ENGAGEMENTS_9_1.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><p class="doux" style="font-size:13px">${esc(majuscule(refCharte(C, 'engagement', 'l’article 9.1')))} de la charte · ces engagements figurent aussi sur ton attestation d’acceptation.</p></div>
         <label class="engagement" id="engagement"><input type="checkbox" id="charte-signe" disabled><strong>J’ai lu la charte et je prends ces quatre engagements</strong></label>
-        <p class="doux" id="engagement-aide" style="font-size:14px">La case et le bouton se débloquent quand la lecture atteint 100 % : chaque section compte quand elle est restée affichée le temps de sa lecture. Les annexes 1, 2 et 3 sont repliées : ouvre-les avant de signer. Le lexique reste facultatif.</p>
+        <p class="doux" id="engagement-aide" style="font-size:14px">Ouvre les annexes 1, 2 et 3 (plus haut, sous la dernière section) pour pouvoir signer. Le lexique reste facultatif.</p>
         <button type="button" class="btn btn-citron" id="signer-charte" disabled style="align-self:flex-start">Signer la charte</button></section>`
       : `<section class="carte etape0"><p style="font-weight:700">${ETAT.joueur.charte ? 'La charte a changé (version ' + esc(ETAT.charteEnVigueur ? ETAT.charteEnVigueur.version : '') + ') : relis-la et signe la nouvelle version, comme le prévoit ' + esc(refCharte(C, 'nouvelleVersion', 'l’article 8.3')) + ' de la charte.' : 'Prêt à la signer ? C’est l’étape 0, environ ' + minutesCharte() + ' minutes.'}</p><button type="button" class="btn btn-citron" data-aller="etape0">Commencer l’étape 0</button></section>`}
   </div>`;
   if (lecture && !signee) demarrerLecture(C);
 }
 
-/* Lecture vérifiée : le temps d'une section ne compte que si elle est à l'écran (40 % d'elle, ou 60 % de la hauteur
-   de l'écran), que l'onglet est actif et que la personne a bougé dans les 45 dernières secondes. */
+/* 08/12 · 2 (Katia) : plus de barre de lecture ni de coches au sommaire (elles suivaient le défilement, pas la lecture) ; plus aucune
+   condition de défilement ni de temps. Pour signer : avoir ouvert les annexes 1, 2 et 3, puis cocher la case. Les annexes ouvertes
+   sont gardées dans le navigateur (par personne et par version de la charte) : acquises après un rafraîchissement. Le serveur ne
+   contrôle pas la lecture : signature, attestation et archivage ne changent pas. */
 function demarrerLecture(C) {
   arreterLecture();
   const cle = 'kta-lecture-' + (utilisateurConnu() || 'inconnu') + '-' + C.version;
-  const etat = Object.assign({ lus: {}, secondes: 0 }, relire(cle) || {});
-  const minimum = {};
-  /* Les annexes s'ouvrent à la demande (retours du 22 novembre 2026) : elles ne comptent pas dans la lecture obligatoire, comme le lexique */
-  C.sections.filter((x) => !x.annexe).forEach((x) => { minimum[x.num] = secondesSection(x.mots); });
-  /* Décision de Katia (22 novembre 2026, soir) : les annexes 1, 2 et 3 restent repliées, mais il faut les avoir ouvertes pour signer (le lexique reste facultatif) */
+  const etat = Object.assign({ annexes: {} }, relire(cle) || {});
   etat.annexes = etat.annexes || {};
   const annexesRequises = C.sections.filter((x) => x.annexe && ['1', '2', '3'].indexOf(String(x.num).replace(/^A/, '')) !== -1).map((x) => String(x.num));
   annexesRequises.forEach((n) => {
@@ -6842,55 +6955,34 @@ function demarrerLecture(C) {
     if (etat.annexes[n]) d.classList.add('ouverte-une-fois');
     d.addEventListener('toggle', () => { if (d.open && !etat.annexes[n]) { etat.annexes[n] = true; d.classList.add('ouverte-une-fois'); memoriser(cle, etat); majLecture(); } });
   });
-  /* 07/12 · 2 (Katia) : plus de durée minimale. Une section se coche dès qu'elle passe à l'écran ; arrivé en bas de la charte
-     (case d'engagement visible), toutes les sections sont lues. Les annexes 1, 2 et 3 restent à ouvrir. */
-  const toutLu = () => { Object.keys(minimum).forEach((n) => { etat.lus[n] = minimum[n]; }); };
-  const obs = new IntersectionObserver((v) => {
-    let change = false;
-    v.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const n = en.target.dataset.section;
-      if (n !== undefined && minimum[n] && (etat.lus[n] || 0) < minimum[n]) { etat.lus[n] = minimum[n]; change = true; }
-      if (en.target.id === 'engagement' && !etat.bas) { etat.bas = true; toutLu(); change = true; }
-    });
-    if (change) { memoriser(cle, etat); majLecture(); }
-  }, { threshold: 0 });
-  document.querySelectorAll('[data-section]').forEach((x) => obs.observe(x));
-  const fin = document.getElementById('engagement'); if (fin) obs.observe(fin);
-  if (etat.bas) toutLu();
-  LECTURE = { C, cle, etat, minimum, annexesRequises, arreter: () => { obs.disconnect(); } };
+  LECTURE = { C, cle, etat, annexesRequises, arreter: () => { } };
   majLecture();
   const caseSigne = document.getElementById('charte-signe'), bouton = document.getElementById('signer-charte');
-  /* « Signer » reste verrouillé tant que la lecture n’atteint pas 100 % (07/12 · 2 : arrivé en bas de la charte) et que les annexes 1, 2 et 3 ne sont pas ouvertes */
   caseSigne.onchange = () => { bouton.disabled = !(caseSigne.checked && etatLecture().pret); };
   bouton.onclick = () => { if (LECTURE && etatLecture().pret && caseSigne.checked) signerCharte(C); };
 }
 function arreterLecture() { if (LECTURE) { LECTURE.arreter(); LECTURE = null; } }
 function etatLecture() {
-  const L = LECTURE, nums = Object.keys(L.minimum);
-  const total = nums.reduce((a, n) => a + L.minimum[n], 0), fait = nums.reduce((a, n) => a + Math.min(L.minimum[n], L.etat.lus[n] || 0), 0);
-  const lues = nums.filter((n) => (L.etat.lus[n] || 0) >= L.minimum[n]), pct = total ? Math.floor(100 * fait / total) : 100;
+  const L = LECTURE;
   const annexesAOuvrir = (L.annexesRequises || []).filter((n) => !(L.etat.annexes || {})[n]);
-  return { lues, toutes: nums.length, pct, reste: Math.ceil((total - fait) / 60), annexesAOuvrir, pret: lues.length === nums.length && pct === 100 && !annexesAOuvrir.length };
+  return { annexesAOuvrir, pret: !annexesAOuvrir.length };
 }
+const listeAnnexes = (l) => l.map((n) => 'l’annexe ' + n.replace(/^A/, '')).join(', ').replace(/, ([^,]*)$/, ' et $1');
 function majLecture() {
   if (!LECTURE) return;
   const e = etatLecture();
-  const t = document.getElementById('lecture-texte'), j = document.getElementById('lecture-jauge');
-  if (t) t.textContent = 'Lecture : ' + e.pct + ' %' + (e.pct < 100 ? ' · descends jusqu’en bas pour signer' : ' · terminée');
-  if (j) j.style.width = e.pct + '%';
-  document.querySelectorAll('[data-sommaire]').forEach((b) => b.classList.toggle('lu', e.lues.indexOf(b.dataset.sommaire) !== -1));
   const c = document.getElementById('charte-signe');
-  if (c) {
-    const tout = e.pret;
-    c.disabled = !tout;
-    if (!tout) c.checked = false;
-    const b = document.getElementById('signer-charte');
-    if (b) b.disabled = !(tout && c.checked);
-    const aide = document.getElementById('engagement-aide');
-    if (aide && tout) aide.textContent = 'Toutes les sections sont lues et les annexes 1, 2 et 3 ouvertes. Tu peux signer.';
-    else if (aide && e.lues.length === e.toutes && e.pct === 100) aide.textContent = 'Lecture terminée. Pour signer, ouvre encore ' + e.annexesAOuvrir.map((n) => 'l’annexe ' + n.replace(/^A/, '')).join(', ').replace(/, ([^,]*)$/, ' et $1') + ' (plus bas, sous la dernière section).';
-  }
+  if (!c) return;
+  c.disabled = !e.pret;
+  if (!e.pret) c.checked = false;
+  const b = document.getElementById('signer-charte');
+  if (b) b.disabled = !(e.pret && c.checked);
+  const aide = document.getElementById('engagement-aide');
+  if (!aide) return;
+  const ouvertes = (LECTURE.annexesRequises || []).length - e.annexesAOuvrir.length;
+  aide.textContent = e.pret ? 'Les annexes 1, 2 et 3 sont ouvertes. Tu peux signer.'
+    : ouvertes ? 'Pour signer, ouvre encore ' + listeAnnexes(e.annexesAOuvrir) + ' (plus haut, sous la dernière section). Le lexique reste facultatif.'
+    : 'Ouvre les annexes 1, 2 et 3 (plus haut, sous la dernière section) pour pouvoir signer. Le lexique reste facultatif.';
 }
 /* Signature : affichée tout de suite, enregistrée en arrière-plan */
 function signerCharte(C) {
@@ -7252,9 +7344,14 @@ const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete'
   'cx:sdk': 'Connexion 1 · outils Firebase', 'cx:jeton': 'Connexion 2 · identité (avec la connexion Google ou Slack s’il faut cliquer)', 'cx:session': 'Connexion 3 · session gardée',
   'cx:renouvellement': 'Connexion 4 · renouvellement par Apps Script', 'cx:renouvellement:erreur': 'Connexion 4 · renouvellement refusé', 'cx:firebase': 'Connexion 5 · jeton Firebase',
   'cx:version': 'Connexion 6 · public/version', 'cx:parcours': 'Connexion 7 · parcours', 'cx:beta': 'Connexion 8 · liste bêta', 'cx:fiche': 'Connexion 9 · fiche et classement',
-  'cx:total': 'Connexion · total', 'cx:total:erreur': 'Connexion · total (en erreur)' };
+  'cx:total': 'Connexion · total', 'cx:total:erreur': 'Connexion · total (en erreur)',
+  /* 08/12 · 2 (bloc E) : renouvellement en arrière-plan (piste 1), nouveaux essais d'une étape (piste 2), « Recharger » */
+  'cx:renouvellement-fond': 'Connexion · renouvellement en arrière-plan', 'cx:renouvellement-fond:erreur': 'Connexion · renouvellement en arrière-plan (en erreur)',
+  'relance:chargement': '« Recharger » pendant le chargement' };
 function nomMesure(a) {
   if (NOMS_MESURES[a]) return NOMS_MESURES[a];
+  if (/^cx:.*:nouvel-essai$/.test(a)) return nomMesure(a.replace(/:nouvel-essai$/, '')) + ' : nouvel essai après 8 s';
+  if (/^cx:.*:erreur$/.test(a) && NOMS_MESURES[a.replace(/:erreur$/, '')]) return NOMS_MESURES[a.replace(/:erreur$/, '')] + ' (en erreur ou sans réponse)';
   if (/^page:/.test(a)) return 'Ouvrir la page « ' + a.slice(5) + ' »';
   if (/^appel:/.test(a)) return 'Appel au serveur : ' + a.slice(6).replace(/:erreur$/, ' (en erreur)');
   return a;
@@ -8592,6 +8689,16 @@ function ouvrirModaleSite(cible) {
   let pays = garde && garde.pays ? garde.pays : (structure ? paysDe(structure) : '');
   let sous = !parPays ? 'site' : (garde && garde.sous ? garde.sous : (structure ? 'site' : 'pays'));
   const zoneP = document.getElementById('liste-pays');
+  /* 08/12 · 2 (Katia) : passage au clic sur le pays, la structure et le site, sans « Suivant » ; « Valider » seulement sur le dernier écran
+     (le pôle, ou le site s'il n'y a pas d'écran du pôle), avec le rappel du choix. Rien n'est enregistré avant ce « Valider ». */
+  const auto = !cible && deuxEtapes;
+  const sitesDe = (st) => imp.filter((x) => x.structure === st && (!verrou || x.cabinet === verrou));
+  /* Écran à rouvrir par « Retour » depuis le pôle : le site, sauf structure à un seul site (la structure, ou le pays s'il n'en a qu'une) */
+  const ecranAvantPole = () => !parPays ? 'site' : sitesDe(structure).length > 1 ? 'site' : structuresDuPays(pays).length > 1 ? 'structure' : 'pays';
+  const versPole = () => {
+    if (!ETAT) { sauver(true); dessiner(); return; }   /* les données arrivent : la fenêtre passera seule à l'écran du pôle */
+    etape = 2; sauver(); dessiner(); auPremier();
+  };
   const auPremier = () => { modale.scrollTop = 0; const c = modale.querySelector('.carte'); if (c) c.scrollTop = 0; };   /* sous-étape suivante : en haut de la fenêtre (téléphone) */
   const boutonStructure = (st) => `<button type="button" aria-pressed="${st === structure}"${verrou ? ' disabled' : ''} data-structure="${esc(st)}"><b class="structure">${esc(st)}</b></button>`;
   const structuresHtml = () => verrou ? boutonStructure(structure)
@@ -8616,7 +8723,9 @@ function ouvrirModaleSite(cible) {
     zoneP.querySelectorAll('button').forEach((b) => { b.onclick = () => {
       pays = b.dataset.pays; const l = structuresDuPays(pays);
       if (l.indexOf(structure) === -1) { structure = l.length === 1 ? l[0] : null; site = null; cabinet = null; }
-      sous = l.length === 1 ? 'site' : 'structure'; sauver(); dessiner(); auPremier(sous === 'site' ? zone : zoneS);
+      sous = l.length === 1 ? 'site' : 'structure';
+      if (auto && structure && sitesDe(structure).length === 1) { const x = sitesDe(structure)[0]; site = x.site; cabinet = x.cabinet; versPole(); return; }
+      sauver(); dessiner(); auPremier(sous === 'site' ? zone : zoneS);
     }; });
     const eS = document.getElementById('etape-structure'), eT = document.getElementById('etape-site');
     eS.classList.toggle('etape-question', parPays); eT.classList.toggle('etape-question', parPays);
@@ -8625,14 +8734,19 @@ function ouvrirModaleSite(cible) {
     document.getElementById('titre-site').textContent = cible ? 'Structure et site de ' + cible.nom : un ? 'Où travailles-tu ?' : 'Quel est ton pôle\u00a0?';
     document.getElementById('etape-structure').hidden = zoneS.hidden = !voirStructures;
     zoneS.innerHTML = structuresHtml();
-    zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => { if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; } if (parPays) sous = 'site'; sauver(); dessiner(); if (parPays) auPremier(zone); }; });
+    zoneS.querySelectorAll('button:not([disabled])').forEach((b) => { b.onclick = () => {
+      if (structure !== b.dataset.structure) { structure = b.dataset.structure; site = null; cabinet = null; }
+      if (parPays) sous = 'site';
+      if (auto && sitesDe(structure).length === 1) { const x = sitesDe(structure)[0]; site = x.site; cabinet = x.cabinet; versPole(); return; }
+      sauver(); dessiner(); if (parPays) auPremier(zone);
+    }; });
     /* Sites d'une structure : par cabinet dans l'ordre des implantations, puis par nom (Kerogo : Bizerte, Nabeul, Tunis, puis Madagascar) */
     const liste = structure ? imp.filter((x) => x.structure === structure && (!verrou || x.cabinet === verrou)).sort((a, b) => ordreCab(a.cabinet) - ordreCab(b.cabinet) || fr(a.lieu, b.lieu)) : [];
     if (liste.length === 1) { site = liste[0].site; cabinet = liste[0].cabinet; }
     if (!liste.some((x) => x.site === site && x.cabinet === cabinet)) { site = null; cabinet = verrou || null; }
     document.getElementById('etape-site').hidden = zone.hidden = !voirSites;
     zone.innerHTML = liste.map((x) => `<button type="button" aria-pressed="${x.site === site && x.cabinet === cabinet}" data-valeur="${esc(x.site + '|' + x.cabinet)}"><b class="structure">${esc(x.structure)}</b> · ${esc(x.lieu)}</button>`).join('');
-    zone.querySelectorAll('button').forEach((b) => { b.onclick = () => { [site, cabinet] = b.dataset.valeur.split('|'); sauver(); dessiner(); }; });
+    zone.querySelectorAll('button').forEach((b) => { b.onclick = () => { [site, cabinet] = b.dataset.valeur.split('|'); if (auto) { versPole(); return; } sauver(); dessiner(); }; });
     document.getElementById('etape-metier').hidden = zoneM.hidden = un;
     if (!un) dessinerMetier();
     document.getElementById('site-verrou').textContent = cible ? 'La correction est notée dans le journal des corrections, avec ton nom, la date, l’ancien et le nouveau choix.'
@@ -8642,12 +8756,21 @@ function ouvrirModaleSite(cible) {
     const suivant = un && deuxEtapes;
     const attend = suivant && !ETAT && CHOIX_SITE && CHOIX_SITE.attente;
     valider.textContent = attend ? 'Enregistrement…' : suivant ? 'Suivant' : 'Valider';
-    if (attend) document.getElementById('site-verrou').innerHTML = '<span class="site-attente" role="status"><span class="roue" aria-hidden="true"></span>On enregistre ton site… quelques secondes.</span>';
+    valider.hidden = auto && un;   /* 08/12 · 2 : plus de « Suivant », le clic suffit */
+    if (attend) document.getElementById('site-verrou').innerHTML = '<span class="site-attente" role="status"><span class="roue" aria-hidden="true"></span>On prépare la suite… quelques secondes.</span>';
+    /* Dernier écran (pôle, ou site sans écran du pôle) : rappel du choix, juste avant « Valider » */
+    const rappel = document.getElementById('site-rappel'), dernier = !cible && (!un || !deuxEtapes) && !!(site && cabinet);
+    rappel.hidden = !dernier;
+    if (dernier) {
+      const x = imp.find((y) => y.site === site && y.cabinet === cabinet);
+      rappel.innerHTML = 'Ton choix : <b>' + esc(x ? x.structure + ' · ' + x.lieu : nomStructure(cabinet) + ' · ' + nomSite(site)) + '</b><br>Ta structure et ton site ne se changent plus ensuite.';
+      if (un) document.getElementById('site-verrou').textContent = '';
+    }
     valider.disabled = (un && parPays && sous !== 'site') ? true : suivant ? (!(site && cabinet) || !!attend)
       : !(site && cabinet) || (!!cible && site === cible.site && cabinet === cible.cabinet) || (!cible && avecPoste && !(poste || E.joueur.poste));
   };
   retour.onclick = () => {
-    if (etape === 2) etape = 1;
+    if (etape === 2) { etape = 1; if (auto) sous = ecranAvantPole(); }
     else if (sous === 'site') sous = structuresDuPays(pays).length === 1 ? 'pays' : 'structure';
     else sous = 'pays';
     sauver(); dessiner(); auPremier(sous === 'pays' ? zoneP : sous === 'structure' ? zoneS : zone);
@@ -9140,9 +9263,11 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
         if (estRefusBeta(e) || /Session expirée|Connexion requise|Jeton non reconnu|pas autoris|Accès réservé|pas encore accès/i.test(String((e && e.message) || e))) throw e;   /* un refus n'est pas un chargement sans réponse */
         noterMesure('echec:getEtat', maintenantMs() - debutFrais);
         envoyerEchecs();
+        ECHECS_CHARGEMENT++;
         bandeauMaj(vueAccueil ? 'ancien' : 'charge', garde && garde.t);
-        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 */
-        await new Promise((ok) => setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]));
+        /* 07/12 · 2 (Katia) : nouvel essai au bout de 3 secondes au premier échec, puis 10, puis 30 ; « Recharger » l'avance (08/12 · 2) */
+        await new Promise((ok) => { REVEIL_CHARGEMENT = ok; setTimeout(ok, [3000, 10000, 30000][Math.min(echecsChargement++, 2)]); });
+        REVEIL_CHARGEMENT = null;
       }
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
