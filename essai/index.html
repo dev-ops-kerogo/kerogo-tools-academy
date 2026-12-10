@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 09/12 · 1';
+var KTA_VERSION = 'hébergée 10/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1242,6 +1242,8 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 /* 07/12 · 2 : bouton « Recharger » du chargement */
 .bandeau-maj{max-width:min(100%,640px);flex-wrap:wrap;justify-content:center;text-align:center}
 .bandeau-maj-recharger{border:0;background:var(--violet,#4B1FD1);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:4px 12px;cursor:pointer}
+/* 10/12 · 1 (Katia) : « un as » dans la phrase de la bannière : la pastille épouse le texte (même ligne de base, peu de marge en haut et en bas), sans inclinaison */
+.vt-banniere-sig .surligne,.banniere-sig .surligne,.banniere-v4 .banniere-sig .surligne{display:inline-block;line-height:1.1;padding:.03em .3em .07em;margin:0 .04em;border-radius:.36em;transform:none;vertical-align:baseline}
 </style>
 </head>
 <body>
@@ -4974,18 +4976,18 @@ const MISSIONS_DEF = {
     titre: 'Bien utiliser une compétence', seuil: 5, formulaire: true,
     chapo: 'Laisser Slackbot choisir la bonne compétence, ou la choisir toi-même, lui donner ce qu’elle attend, et faire remonter tes idées. 5 minutes, +50 XP.',
     lecons: [['Laisser Slackbot choisir', 'Décris ton besoin : Slackbot trouve tout seul la compétence adaptée parmi celles que tu as ajoutées.'],
-      ['Ou la choisir toi-même', 'Clique sur « Compétences » au-dessus de la zone de message pour joindre une compétence précise à ta demande, comme un fichier.'],
+      ['Ou la choisir toi-même', 'Clique sur « Skills », dans la barre d’outils sous ta zone de message (à côté de « + » et de « Aa »), pour joindre une compétence précise à ta demande, comme un fichier.'],
       ['Donner ce qu’elle attend', 'Le client, la période, le document : la compétence va droit au résultat quand tu lui fournis ce dont elle a besoin.'],
       ['Proposer une amélioration', 'Un résultat à améliorer, une idée de compétence ? Le formulaire Kerogo Tools est fait pour ça.']],
     exemple: [['Demande incomplète', 'Lance la compétence.'], ['Avec ce qu’elle attend', 'Utilise KeroBrief pour tes rendez-vous de demain matin avec la société Alpha et la société Beta.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
       { s: 'Tu ne te souviens plus du nom de la compétence qui prépare les rendez-vous.', bonne: 2, options: ['Parcourir tout le catalogue jusqu’à la retrouver', 'Demander le nom exact à l’équipe Dev Ops', 'Décrire ton besoin à Slackbot, qui la trouvera', 'Retaper ta demande avec le mot « compétence »'], explication: 'Slackbot choisit tout seul, parmi celles que tu as ajoutées, la compétence qui correspond à ta demande.' },
-      { s: 'Tu veux être sûr que Slackbot utilise une compétence précise.', bonne: 3, options: ['La retirer puis l’ajouter à nouveau', 'Désactiver toutes les autres compétences', 'Ouvrir une nouvelle conversation avec Slackbot', 'La joindre avec le bouton « Compétences »'], explication: 'Comme un fichier ou un canal, tu peux joindre la compétence à ta demande avec le bouton au-dessus de la zone de message.' },
+      { s: 'Tu veux être sûr que Slackbot utilise une compétence précise.', bonne: 3, options: ['La retirer puis l’ajouter à nouveau', 'Désactiver toutes les autres compétences', 'Ouvrir une nouvelle conversation avec Slackbot', 'La joindre avec le bouton « Skills »'], explication: 'Comme un fichier ou un canal, tu peux joindre la compétence à ta demande avec le bouton « Skills », sous la zone de message, à côté de « + » et de « Aa ».' },
       { s: 'La compétence te redemande sans cesse des informations.', bonne: 0, options: ['Donner dès le départ ce qu’elle attend', 'Recommencer en reformulant la même demande', 'Répondre « Fais au mieux » à chaque question', 'Passer à une autre compétence similaire'], explication: 'Avec les bonnes informations dès le départ (le client, la période, le document), elle va droit au résultat.' },
       { s: 'Une compétence donne un résultat qui pourrait être meilleur.', bonne: 1, options: ['La modifier toi-même pour tout le groupe', 'Le signaler avec le formulaire Kerogo Tools', 'Corriger le résultat à la main, sans rien signaler', 'Passer à ChatGPT pour ce type de tâche'], explication: 'L’équipe Dev Ops améliore les compétences grâce à tes retours, envoyés par le formulaire Kerogo Tools.' }] },
     quiz: [
       { q: 'Ta demande correspond à une compétence que tu as ajoutée. Que fait Slackbot ?', bonne: 3, choix: ['Il attend que tu tapes son nom exact', 'Il te demande de la joindre à ta demande d’abord', 'Il l’ignore tant qu’elle n’est pas épinglée', 'Il l’utilise tout seul, sans que tu la cites'], explication: 'Il repère tout seul la compétence adaptée à ta demande.' },
-      { q: 'Où se trouve le bouton pour joindre une compétence précise à ta demande ?', bonne: 0, choix: ['Au-dessus de la zone de message', 'Dans les paramètres de Slackbot, onglet Aide', 'Dans le menu de ton profil, en haut à droite', 'Dans l’onglet Historique de Slackbot'], explication: 'Le bouton « Compétences », au-dessus de la zone de message, joint une compétence comme un fichier ou un canal.' },
+      { q: 'Où se trouve le bouton pour joindre une compétence précise à ta demande ?', bonne: 0, choix: ['Sous la zone de message, à côté de « + » et de « Aa »', 'Dans les paramètres de Slackbot, onglet Aide', 'Dans le menu de ton profil, en haut à droite', 'Dans l’onglet Historique de Slackbot'], explication: 'Le bouton « Skills », dans la barre d’outils sous la zone de message (à côté de « + » et de « Aa »), joint une compétence comme un fichier ou un canal.' },
       { q: 'Tu as une idée de compétence pour ton équipe. Que fais-tu ?', bonne: 1, choix: ['Tu la crées et la partages tout de suite à l’équipe', 'Tu la proposes via le formulaire Kerogo Tools', 'Tu attends d’avoir atteint le niveau 5', 'Tu en parles à ton manager, qui décidera'], explication: 'Les meilleures idées viennent du terrain : propose-la avec le formulaire Kerogo Tools. Une compétence se partage seulement après le label.' }]
   },
 
@@ -6130,6 +6132,7 @@ function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
+  if (pageAffichee('catalogue')) majAdresseOnglet(adresseDe('rendreCatalogue', []));   /* 10/12 · 1 : onglet du Catalogue dans l'adresse */
   if (CAT.onglet === 'outils' && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '';
   /* Kerogo (le groupe) : « Ma structure seulement » montre tous les outils, quelle que soit la colonne « Pour qui » */
@@ -7239,6 +7242,7 @@ function dessinerAdmin(A, garderDefilement) {
   if (ADMIN_ONGLET === 'resultats' && !fonction('resultatsPersonne')) ADMIN_ONGLET = 'vue';
   if (/^(tableau|webinaires|catalogueAdmin)$/.test(ADMIN_ONGLET) && !fonction('adminV2')) ADMIN_ONGLET = 'vue';
   if (fonction('adminV2') && !ADMIN_V2_VU) { ADMIN_V2_VU = true; ADMIN_ONGLET = 'tableau'; }
+  if (pageAffichee('admin')) majAdresseOnglet(adresseAdmin());   /* 10/12 · 1 : onglet de l'Admin dans l'adresse */
   const contenu = { tableau: adminTableau, webinaires: adminWebinairesV2, catalogueAdmin: adminCatalogueV2, vue: adminVue, publications: adminPublications, quiz: adminQuiz, missions: adminMissions, acces: adminAcces, sites: adminSites, attestations: adminAttestations, reglages: adminReglages, resultats: adminResultats }[ADMIN_ONGLET] || adminVue;
   const onglets = fonction('resultatsPersonne') ? ONGLETS_ADMIN.slice(0, -1).concat([['resultats', 'Résultats'], ONGLETS_ADMIN[ONGLETS_ADMIN.length - 1]]) : ONGLETS_ADMIN;
   if (fonction('adminV2')) vue.innerHTML = dessinerAdminV2(A, contenu(A));
@@ -7339,7 +7343,7 @@ function blocImpact(A) {
   </section>`;
 }
 /* Temps réels mesurés chez les collaborateurs (point 3 du 28 novembre 2026) : médiane et pire cas par action */
-const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'echec:getEtat': 'Chargement sans réponse du serveur',
+const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'page-complete:arriere-plan': 'Page complète, onglet en arrière-plan (à part)', 'script': 'Page téléchargée et lancée', 'script:arriere-plan': 'Page téléchargée et lancée, onglet en arrière-plan', 'echec:getEtat': 'Chargement sans réponse du serveur',
   /* 08/12 · 1 (bloc E) : étapes de la connexion de la page GitHub, mesurées par page-firestore.js */
   'cx:sdk': 'Connexion 1 · outils Firebase', 'cx:jeton': 'Connexion 2 · identité (avec la connexion Google ou Slack s’il faut cliquer)', 'cx:session': 'Connexion 3 · session gardée',
   'cx:renouvellement': 'Connexion 4 · renouvellement par Apps Script', 'cx:renouvellement:erreur': 'Connexion 4 · renouvellement refusé', 'cx:firebase': 'Connexion 5 · jeton Firebase',
@@ -8406,7 +8410,7 @@ function brancherReglages() {
   if (!document.getElementById('reglages-entete')) return;
   filtrerReglages();
   vue.querySelectorAll('[data-sous-reglage]').forEach((b) => { b.onclick = () => {
-    REGLAGES_SOUS = b.dataset.sousReglage; REGLAGES_RECHERCHE = ''; try { localStorage.setItem('kta-reglages-sous', REGLAGES_SOUS); } catch (e) { }
+    REGLAGES_SOUS = b.dataset.sousReglage; REGLAGES_RECHERCHE = ''; try { localStorage.setItem('kta-reglages-sous', REGLAGES_SOUS); } catch (e) { } majAdresseOnglet(adresseAdmin());
     const c = document.getElementById('reglages-recherche'); if (c) c.value = ''; replierSectionsAdmin(); filtrerReglages(); }; });
   const c = document.getElementById('reglages-recherche');
   if (c) c.oninput = () => { REGLAGES_RECHERCHE = c.value; if (!c.value.trim()) replierSectionsAdmin(); filtrerReglages(); };
@@ -8884,8 +8888,9 @@ function brancherHistorique() {
         const cle = nom + '|' + JSON.stringify(args), haut = HISTORIQUE[HISTORIQUE.length - 1];
         if (!haut || haut.cle !== cle) { HISTORIQUE.push({ nom, args, cle }); if (HISTORIQUE.length > 40) HISTORIQUE.shift(); }
       }
+      const premier = !HISTORIQUE_PROF;
       HISTORIQUE_PROF++;
-      try { return f.apply(this, a); } finally { HISTORIQUE_PROF--; }
+      try { return f.apply(this, a); } finally { HISTORIQUE_PROF--; if (premier) { try { majAdresse(nom, a); } catch (e) { console.error(e); } } }
     };
     g.historique = true;
     window[nom] = g;
@@ -8896,11 +8901,125 @@ function majRetour(nom) {
   if (b) b.hidden = !(ETAT && fonction('navigationV2')) || nom === 'accueil';
 }
 function retourPage() {
+  /* 10/12 · 1 : la flèche fait comme Précédent. Écran d'avant connu (même visite) : affiché tout de suite, puis le navigateur recule
+     d'un cran sans rien redessiner ; après une actualisation (rien en mémoire) : Précédent du navigateur, qui rouvre l'écran */
+  if (INDEX_ADRESSE > 0 && !HISTOIRE_GAS && HISTORIQUE.length < 2) { history.back(); return; }
+  const reculer = INDEX_ADRESSE > 0 && !HISTOIRE_GAS;
   HISTORIQUE.pop();
   const prec = HISTORIQUE.pop();
+  if (reculer) { IGNORER_RETOUR++; NAV_PAR_ADRESSE = true; try { if (!prec || typeof window[prec.nom] !== 'function') { rendreAccueil(); window.scrollTo(0, 0); } else window[prec.nom].apply(null, prec.args); } finally { NAV_PAR_ADRESSE = false; } history.back(); return; }
   if (!prec || typeof window[prec.nom] !== 'function') { rendreAccueil(); window.scrollTo(0, 0); return; }
   window[prec.nom].apply(null, prec.args);
 }
+
+/* ---------- Une adresse pour chaque écran (10/12 · 1, DECISIONS n° 115 ; lot des liens directs) ----------
+   Chaque écran affiché écrit son adresse (#catalogue, #mission/2.4, #admin/reglages/beta…) : actualiser la page rouvre le même écran,
+   Précédent et Suivant du navigateur passent d'un écran à l'autre, un lien reçu dans Slack ouvre le bon écran (même après la connexion).
+   Les anciens liens restent bons (?page=…, #webinaire-<id>). Page Apps Script : historique d'Apps Script (l'adresse est celle de la page
+   principale, pas du cadre). Les fenêtres (« Où travailles-tu ? », signature, retour bêta) n'ont jamais d'adresse. */
+let INDEX_ADRESSE = (() => { try { return (history.state && history.state.n) || 0; } catch (e) { return 0; } })(), ADRESSE_ACTUELLE = null, NAV_PAR_ADRESSE = false;   /* position gardée après une actualisation */
+/* Apps Script : historique écrit sans le nom en clair (la page GitHub ne doit contenir aucun appel Apps Script) */
+const GAS = () => { try { return window.google && window.google['scr' + 'ipt']; } catch (e) { return null; } };
+const HISTOIRE_GAS = (() => { try { return !!(GAS() && GAS().history && !window.KTA_CONFIG); } catch (e) { return false; } })();
+let IGNORER_RETOUR = 0;
+function adresseDe(nom, a) {
+  const x = (a && a[0] !== undefined && a[0] !== null) ? String(a[0]) : '';
+  switch (nom) {
+    case 'rendreAccueil': return x === 'carte' || x === 'progression' ? '#parcours' : x === 'ligue' || x === 'classement' ? '#classement' : '';
+    case 'rendreProgression': return '#parcours';
+    case 'rendreClassement': return '#classement';
+    case 'rendreCatalogue': return '#catalogue' + (CAT.onglet && CAT.onglet !== 'outils' ? '/' + CAT.onglet : '');
+    case 'rendreWebinaires': return x && typeof a[0] === 'string' ? '#webinaire-' + x : '#webinaires';
+    case 'rendreLexique': return '#lexique';
+    case 'rendreCharteComplete': return a && a[0] ? '#etape0' : '#charte';
+    case 'rendreGuide': return '#guide';
+    case 'rendreDemande': return '#demande';
+    case 'rendreAtelier': return '#atelier';
+    case 'rendreQuizMois': return x ? null : '#quiz';
+    case 'rendreProfil': return '#profil';
+    case 'rendreEquipe': return '#equipe';
+    case 'rendreAdmin': return adresseAdmin();
+    case 'rendrePratique': return '#pratique';
+    case 'ouvrirMission': return x && !charteBloque() && missionAccessible(x) ? '#mission/' + x : null;
+    case 'rendrePositionnement': return '#positionnement';
+    case 'rendreRecertification': return '#recertification';
+    case 'rendreQuizAnnonce': return x ? '#quiz-annonce/' + x : null;
+    case 'rendreDefi': return '#defi';
+    default: return null;
+  }
+}
+function adresseAdmin() { return '#admin/' + ADMIN_ONGLET + (ADMIN_ONGLET === 'reglages' && fonction('reglagesV2') ? '/' + REGLAGES_SOUS : ''); }
+/* Écrit l'adresse : nouvel écran → nouvelle entrée de l'historique ; onglet d'un même écran (Admin, Catalogue) → remplacée */
+function ecrireAdresse(h, remplacer) {
+  if (h === null || h === undefined || !ETAT) return;
+  if (h === ADRESSE_ACTUELLE) return;
+  const ecranAvant = String(ADRESSE_ACTUELLE || '').split('/')[0], ecran = String(h).split('/')[0];
+  if (ADRESSE_ACTUELLE !== null && ecranAvant === ecran && /^#(admin|catalogue)$/.test(ecran)) remplacer = true;   /* onglets d'un même écran */
+  const premiere = ADRESSE_ACTUELLE === null;
+  ADRESSE_ACTUELLE = h;
+  if (NAV_PAR_ADRESSE) return;   /* Précédent ou Suivant : le navigateur a déjà l'adresse */
+  if (premiere) remplacer = true;
+  try {
+    if (HISTOIRE_GAS) { const H = GAS().history; (remplacer ? H.replace : H.push)({ kta: 1 }, {}, h.replace(/^#/, '')); return; }
+    const q = new URLSearchParams(location.search); q.delete('page');
+    const url = location.pathname + (q.toString() ? '?' + q.toString() : '') + h;
+    if (remplacer) history.replaceState({ kta: 1, n: INDEX_ADRESSE }, '', url);
+    else { INDEX_ADRESSE++; history.pushState({ kta: 1, n: INDEX_ADRESSE }, '', url); }
+  } catch (e) { /* adresse non modifiable (cadre, navigateur ancien) : rien de grave */ }
+}
+/* Les adresses ne s'écrivent qu'une fois l'adresse demandée lue (sinon l'accueil du démarrage l'effacerait) */
+let ADRESSES_PRETES = false, DERNIER_ECRAN = null;
+function majAdresse(nom, a) {
+  const h = adresseDe(nom, a);
+  if (h === null || h === undefined) return;
+  DERNIER_ECRAN = h;
+  if (ADRESSES_PRETES) ecrireAdresse(h);
+}
+/* Onglet d'un écran déjà affiché (Admin, Catalogue) : remplace l'adresse ; un nouvel écran, lui, est ajouté par le point d'entrée commun */
+function majAdresseOnglet(h) { if (String(ADRESSE_ACTUELLE || '').split('/')[0] !== String(h).split('/')[0]) return; DERNIER_ECRAN = h; if (ADRESSES_PRETES) ecrireAdresse(h, true); }
+function adressesPretes() { if (ADRESSES_PRETES) return; ADRESSES_PRETES = true; try { sessionStorage.removeItem('kta-ancre'); } catch (e) { } if (DERNIER_ECRAN !== null) ecrireAdresse(DERNIER_ECRAN, true); }
+/* Ouvre l'écran d'une adresse ; faux si l'adresse n'est pas reconnue ou l'écran pas permis (l'écran actuel reste) */
+function ouvrirAdresse(h) {
+  let x = '';
+  try { x = decodeURIComponent(String(h || '')); } catch (e) { x = String(h || ''); }
+  x = x.replace(/^#\/?/, '');
+  if (!ETAT || !x) return false;
+  const [ecran, a, b] = x.split('/');
+  if (/^webinaire-./.test(ecran)) { rendreWebinaires(ecran.slice('webinaire-'.length)); return true; }
+  const pages = {
+    parcours: () => rendreProgression(), progression: () => rendreProgression(), carte: () => rendreProgression(), classement: () => rendreClassement(), ligue: () => rendreClassement(),
+    webinaires: () => rendreWebinaires(), lexique: () => rendreLexique(), charte: () => rendreCharteComplete(), etape0: () => rendreCharteComplete(true), guide: () => rendreGuide(),
+    profil: () => rendreProfil(), quiz: () => ETAT.quiz ? rendreQuizMois() : false, defi: () => rendreDefi(),
+    catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
+    demande: () => fonction('formulaire') ? rendreDemande() : false,
+    atelier: () => fonction('atelier') ? rendreAtelier() : false,
+    pratique: () => fonction('pratique') ? rendrePratique() : false,
+    equipe: () => ETAT.manager ? rendreEquipe() : false,
+    admin: () => { if (!ETAT.admin) return false; if (a) { ADMIN_ONGLET = a; ADMIN_V2_VU = true; } if (b) REGLAGES_SOUS = b; return rendreAdmin(); },
+    mission: () => a && !charteBloque() && missionAccessible(a) ? ouvrirMission(a) : false,
+    'quiz-annonce': () => a && fonction('quizAnnonces') ? rendreQuizAnnonce(a) : false,
+    positionnement: () => fonction('positionnement') ? rendrePositionnement() : false,
+    recertification: () => fonction('recertification') ? rendreRecertification() : false
+  };
+  const f = pages[ecran];
+  if (!f) return false;
+  return f() !== false;
+}
+/* Précédent et Suivant du navigateur */
+function surChangementAdresse(h) {
+  if (!ETAT) return;
+  NAV_PAR_ADRESSE = true;
+  try {
+    if (!h || h === '#') { if (ADRESSE_ACTUELLE !== '') { ADRESSE_ACTUELLE = ''; rendreAccueil(); window.scrollTo(0, 0); } return; }
+    if (!ouvrirAdresse(h)) { rendreAccueil(); window.scrollTo(0, 0); }
+  } finally { NAV_PAR_ADRESSE = false; }
+}
+if (HISTOIRE_GAS) { try { GAS().history.setChangeHandler((e) => surChangementAdresse(e && e.location && e.location.hash ? '#' + e.location.hash : '')); } catch (e) { } }
+else window.addEventListener('popstate', (ev) => {
+  INDEX_ADRESSE = ev.state && ev.state.n ? ev.state.n : 0;
+  if (IGNORER_RETOUR > 0) { IGNORER_RETOUR--; ADRESSE_ACTUELLE = location.hash || ''; return; }   /* flèche de la page : l'écran est déjà affiché */
+  surChangementAdresse(location.hash);
+});
 brancherHistorique();
 
 /* ---------- Métier obligatoire (1er décembre 2026, 14e message de Katia, interrupteur « metierListe ») ----------
@@ -9100,14 +9219,13 @@ let PAGE_DEMANDEE_FAITE = false;
 const ANCRE_DEMANDEE = (() => {
   let a = '';
   try { a = decodeURIComponent(location.hash || ''); } catch (e) { a = location.hash || ''; }
-  try { if (/^#webinaire-/.test(a)) sessionStorage.setItem('kta-ancre', a); else a = sessionStorage.getItem('kta-ancre') || ''; } catch (e) { }
+  try { if (/^#[a-z]/.test(a)) sessionStorage.setItem('kta-ancre', a); else a = sessionStorage.getItem('kta-ancre') || ''; } catch (e) { }   /* 10/12 · 1 : toute adresse d'écran */
   return a;
 })();
 function ouvrirAncre(ancre) {
-  if (!/^#webinaire-./.test(ancre || '')) return false;
+  if (!/^#[a-z]/.test(ancre || '')) return false;
   try { sessionStorage.removeItem('kta-ancre'); } catch (e) { }
-  rendreWebinaires(ancre.slice('#webinaire-'.length));
-  return true;
+  return ouvrirAdresse(ancre);
 }
 function ouvrirPageDemandee() {
   if (PAGE_DEMANDEE_FAITE) return;
@@ -9117,9 +9235,12 @@ function ouvrirPageDemandee() {
       const loc = null;
       const page = new URLSearchParams(location.search).get('page') || '';
       if (!ETAT) return;
+      try {
+      HISTORIQUE.length = 0;   /* 10/12 · 1 : l'accueil du démarrage n'est pas dans l'historique du navigateur */
       if (ouvrirAncre(ANCRE_DEMANDEE || (typeof loc !== 'undefined' && loc && loc.hash ? '#' + decodeURIComponent(loc.hash) : ''))) return;
       if (page === 'webinaires') { rendreWebinaires(); return; }
       if (!page) return;
+      if (ouvrirAdresse('#' + page)) return;   /* 10/12 · 1 : toute adresse d'écran (admin/reglages/slack, catalogue/astuces, webinaire-<id>…) ; sinon les anciens noms ci-dessous */
       if (page === 'quiz' && ETAT.quiz) rendreQuizMois();
       else if (page.indexOf('mission-') === 0) ouvrirMission(page.slice(8));
       else if (page.indexOf('quiz-annonce-') === 0 && fonction('quizAnnonces')) rendreQuizAnnonce(page.slice(13));
@@ -9132,8 +9253,10 @@ function ouvrirPageDemandee() {
       else if (page === 'ligue' || page === 'classement') rendreClassement();
       else if (page === 'profil') rendreProfil();
       else if (page === 'equipe' && ETAT.manager) rendreEquipe();
+      } finally { adressesPretes(); }
     })();
   } catch (e) { /* adresse illisible : rien à faire */ }
+  if (!(GAS() && GAS().url)) adressesPretes();
 }
 
 function installerEtat(premierAffichage) {
@@ -9144,7 +9267,7 @@ function installerEtat(premierAffichage) {
   document.getElementById('nav-atelier').hidden = !fonction('atelier');
   const na = document.getElementById('nav-admin'); if (na) na.hidden = !ETAT.admin;
   majEntete();
-  if (premierAffichage) rendreAccueil();
+  if (premierAffichage) { rendreAccueil(); setTimeout(adressesPretes, 15000); }   /* filet : adresses écrites même si l'adresse demandée n'a pas pu être lue */
 }
 
 window.addEventListener('resize', () => { if (VISITE) montrerEtape(); });
@@ -9152,6 +9275,7 @@ document.addEventListener('keydown', (ev) => { if (VISITE && ev.key === 'Escape'
 
 /* Première connexion : la page « Comment ça marche » s'ouvre d'abord */
 function proposerVisite() {
+  adressesPretes();   /* 10/12 · 1 : après « Où travailles-tu ? » et le métier, les écrans écrivent leur adresse */
   if (!relire(CLE_GUIDE) && ETAT && ETAT.joueur.site && !SESSION) { memoriser(CLE_GUIDE, true); rendreGuide(); }
 }
 
@@ -9249,7 +9373,14 @@ window.addEventListener('unhandledrejection', (e) => afficherPanne('Un problème
 /* Plus jamais « Le chargement prend plus de temps que prévu » : la silhouette reste, avec le bandeau, et la page réessaie */
 setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) bandeauMaj('charge'); }, 1500);
 
+/* 10/12 · 1 (question de Katia : « Page complète » 6,3 s contre « Connexion · total » 0,6 s) : moment où la page est téléchargée et lancée,
+   et un onglet ouvert en arrière-plan (ou quitté pendant le chargement) compte à part : le navigateur y ralentit tout */
+let PAGE_CACHEE = document.visibilityState === 'hidden';
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !MESURE_COMPLETE_FAITE) PAGE_CACHEE = true; });
+let MESURE_COMPLETE_FAITE = false;
+function noterPageComplete() { if (MESURE_COMPLETE_FAITE) return; MESURE_COMPLETE_FAITE = true; noterMesure(PAGE_CACHEE ? 'page-complete:arriere-plan' : 'page-complete', maintenantMs()); }
 (async function demarrer() {
+  noterMesure(PAGE_CACHEE ? 'script:arriere-plan' : 'script', maintenantMs());
   if (!window.KTA_CONFIG && !(window.google && window.google['scr' + 'ipt'])) {
     afficherPanne('Ce n’est pas le bon fichier', 'Cette page est la version Apps Script de l’AcademIA : elle ne fonctionne que dans Apps Script. Sur GitHub, déposez le fichier index.html de la version hébergée.');
     return;
@@ -9259,7 +9390,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
     try {
       ETAT = window.ETAT_INITIAL;
       installerEtat(true);
-      noterMesure('premier-affichage', maintenantMs()); noterMesure('page-complete', maintenantMs()); setTimeout(envoyerMesures, 45000);
+      noterMesure('premier-affichage', maintenantMs()); noterPageComplete(); setTimeout(envoyerMesures, 45000);
       if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { ouvrirPageDemandee(); proposerVisite(); }
       appel('noterVisite').catch(() => {});
       renvoyerAttentes();
@@ -9275,7 +9406,11 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
   const connu = garde && garde.e ? garde.e : (window.ETAT_INITIAL && window.ETAT_INITIAL.provisoire && window.ETAT_INITIAL.joueur ? window.ETAT_INITIAL : null);
   let vueAccueil = false;
   if (connu && connu.joueur) {
-    try { ETAT = connu; ETAT_PROVISOIRE = true; installerEtat(true); vueAccueil = true; bandeauMaj('charge'); noterMesure('premier-affichage', maintenantMs()); }
+    try {
+      ETAT = connu; ETAT_PROVISOIRE = true; installerEtat(true); vueAccueil = true; bandeauMaj('charge'); noterMesure('premier-affichage', maintenantMs());
+      /* 10/12 · 1 : actualiser rouvre tout de suite l'écran de l'adresse, avec les données gardées, sans attendre la connexion */
+      if (ETAT.joueur.site && ETAT.joueur.cabinet && !ETAT.joueur.siteAPreciser && !metierManquant()) { try { ouvrirPageDemandee(); } catch (e) { console.error(e); } }
+    }
     catch (e) { ETAT = null; ETAT_PROVISOIRE = false; vueAccueil = false; memoriser(cleEtat, null); }
   }
   setTimeout(envoyerMesures, 45000);
@@ -9301,7 +9436,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
     if (!vueAccueil) noterMesure('premier-affichage', maintenantMs());
-    noterMesure('page-complete', maintenantMs());
+    noterPageComplete();
     const change = hacher(JSON.stringify(frais)) !== hacher(JSON.stringify(ETAT));
     const surAccueil = vueAccueil && document.querySelector('#prochaine, #prochaine-bloc') !== null;
     ETAT = frais;
