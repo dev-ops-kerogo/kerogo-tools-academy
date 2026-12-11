@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 10/12 · 1';
+var KTA_VERSION = 'hébergée 10/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -2194,7 +2194,10 @@ function appliquerTheme(theme) {
 const MESURES = [], DEBUT_PAGE = (window.performance && performance.now) ? 0 : Date.now();
 let DERNIER_CLIC = 0, ETAT_PROVISOIRE = false;
 const maintenantMs = () => (window.performance && performance.now) ? performance.now() : Date.now() - DEBUT_PAGE;
-function noterMesure(a, ms) { if (MESURES.length < 300 && ms >= 0) MESURES.push({ a: a, ms: Math.round(ms) }); }
+/* 10/12 · 2 (Katia) : les temps du chargement sont rangés par appareil (« :tel », « :tab », « :ordi ») pour savoir d'où vient chaque chiffre */
+const APPAREIL = (() => { try { const tactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, cote = Math.min(screen.width, screen.height); return tactile && cote < 600 ? 'tel' : tactile && cote < 1100 ? 'tab' : 'ordi'; } catch (e) { return 'ordi'; } })();
+const MESURES_PAR_APPAREIL = /^(premier-affichage|page-complete|page-complete:arriere-plan|script|script:arriere-plan|cx:total|cx:total:erreur)$/;
+function noterMesure(a, ms) { if (MESURES.length < 300 && ms >= 0) MESURES.push({ a: MESURES_PAR_APPAREIL.test(a) ? a + ':' + APPAREIL : a, ms: Math.round(ms) }); }
 function mesurerAppel(fn, promesse) {
   if (fn === 'noterTemps') return promesse;
   const t = maintenantMs();
@@ -2367,7 +2370,7 @@ function precharger() {
     if (ETAT.manager && !statsEquipeConnues()) chargerStatsEquipe();
     if (ETAT.admin && donneesVieilles('admin')) chargerDonnees('admin', 'getAdmin').catch(() => {});
     if (ETAT.admin && !statsConnues()) chargerStats();
-    if (ETAT.quiz && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
+    if (quizDuMois() && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});   /* 10/12 · 2 : jamais pour le quiz d'un mois passé (gardé dans le navigateur) : le serveur répondait « Pas de quiz ce mois-ci » */
     if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').then(() => majCompetenceSemaine()).catch(() => {});
     /* 08/12 · 2 (bloc E, piste 3) : plus de tickets à chaque visite (un appel Apps Script de 3 à 7 s par visite) : lus à l'ouverture du Catalogue (ticketsSiBesoin) */
     if (donneesVieilles('charte')) chargerDonnees('charte', 'getCharte').catch(() => {});
@@ -4563,8 +4566,20 @@ function ouvrirMission(id) {
 
 /* ------------------------- Reprise et avis de fin de mission ------------------------- */
 
-const lireReprise = (id) => (APERCU ? null : relire('kta-reprise-' + id));
-const sauverReprise = (id, etat) => memoriser('kta-reprise-' + id, etat);
+/* 10/12 · 2 (Katia, Safari sur téléphone) : l'ordre mélangé des situations et des réponses est gardé avec la reprise. Sans lui, une mission
+   actualisée retirait un nouvel ordre : avec les questions une par une, la première affichée pouvait être une situation sans réponse
+   (« revenue à la question 1, réponses perdues »), et les réponses données n'étaient plus à leur place. */
+const prefixeOrdres = (id) => (/^quiz-/.test(id) ? 'qm' : String(id));
+function ordresDe(id) { const p = prefixeOrdres(id), o = {}; Object.keys(ORDRES).forEach((k) => { if (k.indexOf(p) === 0) o[k] = ORDRES[k]; }); return o; }
+const lireReprise = (id) => {
+  if (APERCU) return null;
+  const r = relire('kta-reprise-' + id);
+  /* seulement s'il y a déjà une réponse : sinon chaque ouverture tire un nouvel ordre (retours du 22 novembre 2026) */
+  const repondu = r && (Object.keys(r.rep || {}).length || Object.keys(r.quiz || {}).length || (r.sel || []).length || Number(r.manche) > 0);
+  if (repondu && r.ordres && typeof r.ordres === 'object') Object.keys(r.ordres).forEach((k) => { if (Array.isArray(r.ordres[k]) && k.indexOf(prefixeOrdres(id)) === 0) ORDRES[k] = r.ordres[k]; });
+  return r;
+};
+const sauverReprise = (id, etat) => memoriser('kta-reprise-' + id, Object.assign({}, etat, { ordres: ordresDe(id) }));
 const effacerReprise = (id) => { try { localStorage.removeItem('kta-reprise-' + id); } catch (e) { } };
 
 function bandeauMission(id) {
@@ -7352,8 +7367,11 @@ const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete'
   /* 08/12 · 2 (bloc E) : renouvellement en arrière-plan (piste 1), nouveaux essais d'une étape (piste 2), « Recharger » */
   'cx:renouvellement-fond': 'Connexion · renouvellement en arrière-plan', 'cx:renouvellement-fond:erreur': 'Connexion · renouvellement en arrière-plan (en erreur)',
   'relance:chargement': '« Recharger » pendant le chargement' };
+const NOMS_APPAREILS = { tel: 'téléphone', tab: 'tablette', ordi: 'ordinateur' };
 function nomMesure(a) {
-  if (NOMS_MESURES[a]) return NOMS_MESURES[a];
+  const m = /^(.+):(tel|tab|ordi)$/.exec(a);
+  if (m) return (NOMS_MESURES[m[1]] || nomMesure(m[1])) + ' · ' + NOMS_APPAREILS[m[2]];
+  if (NOMS_MESURES[a]) return NOMS_MESURES[a] + (MESURES_PAR_APPAREIL.test(a) ? ' · avant le 10/12 (tous appareils)' : '');
   if (/^cx:.*:nouvel-essai$/.test(a)) return nomMesure(a.replace(/:nouvel-essai$/, '')) + ' : nouvel essai après 8 s';
   if (/^cx:.*:erreur$/.test(a) && NOMS_MESURES[a.replace(/:erreur$/, '')]) return NOMS_MESURES[a.replace(/:erreur$/, '')] + ' (en erreur ou sans réponse)';
   if (/^page:/.test(a)) return 'Ouvrir la page « ' + a.slice(5) + ' »';
@@ -7362,7 +7380,7 @@ function nomMesure(a) {
 }
 const dureeMs = (ms) => ms < 1000 ? nbr(ms) + ' ms' : String(Math.round(ms / 100) / 10).replace('.', ',') + ' s';
 function blocTempsReels(A, court) {
-  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|echec)/.test(y.action) - /^(premier|page-complete|echec)/.test(x.action)) || (/^cx:/.test(y.action) - /^cx:/.test(x.action)) || (/^cx:/.test(x.action) ? (nomMesure(x.action) < nomMesure(y.action) ? -1 : 1) : y.pire - x.pire));   /* 08/12 · 1 : étapes de la connexion groupées, dans l’ordre */
+  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|script|echec)/.test(y.action) - /^(premier|page-complete|script|echec)/.test(x.action)) || (/^cx:/.test(y.action) - /^cx:/.test(x.action)) || (/^cx:/.test(x.action) ? (nomMesure(x.action) < nomMesure(y.action) ? -1 : 1) : y.pire - x.pire));   /* 08/12 · 1 : étapes de la connexion groupées, dans l’ordre */
   return `<section class="carte pile" style="gap:12px" id="temps-reels">
     <h2 class="sous-titre-admin">Temps réels chez les collaborateurs</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">Mesurés dans le navigateur de chacun, sans rien sur la personne : les 120 derniers temps de chaque action. Médiane : la moitié des cas va plus vite. Pire cas : le plus long observé.</p>
