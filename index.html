@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 09/12 · 1';
+var KTA_VERSION = 'hébergée 12/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -526,6 +526,10 @@ legend{font-size:18px;font-weight:700;margin-bottom:12px}
 .sites button[aria-pressed="true"]{border-color:var(--violet);background:var(--violet);color:#fff}.sites button[aria-pressed="true"] .structure{color:#fff}
 .toast{position:fixed;right:24px;bottom:24px;z-index:30;max-width:380px;display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:var(--inverse);color:var(--inverse-texte);box-shadow:0 24px 60px -24px rgba(0,0,0,.5);animation:toast .5s cubic-bezier(.2,.7,.2,1) both}
 .toast[hidden]{display:none}
+/* 11/12 · 2 (latence) : « Mise à jour… » pendant une relecture en arrière-plan */
+.maj-fond{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:29;margin:0;padding:7px 14px;border-radius:999px;background:var(--inverse);color:var(--inverse-texte);font-size:13px;font-weight:600;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);pointer-events:none}
+.maj-fond[hidden]{display:none}
+.fait-ok-bouton{opacity:1 !important;cursor:default}
 .vide{padding:18px;border-radius:16px;background:var(--surface);color:var(--doux);font-size:14px;line-height:1.5}
 .chargement{display:flex;align-items:center;justify-content:center;min-height:50vh;color:var(--doux);font-weight:600}
 .retour{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--carte);border:1px solid var(--ligne);font-weight:700;font-size:14px}
@@ -1224,6 +1228,8 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 /* 07/12 · 2 : bouton « Recharger » du chargement */
 .bandeau-maj{max-width:min(100%,640px);flex-wrap:wrap;justify-content:center;text-align:center}
 .bandeau-maj-recharger{border:0;background:var(--violet,#4B1FD1);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:4px 12px;cursor:pointer}
+/* 10/12 · 1 (Katia) : « un as » dans la phrase de la bannière : la pastille épouse le texte (même ligne de base, peu de marge en haut et en bas), sans inclinaison */
+.vt-banniere-sig .surligne,.banniere-sig .surligne,.banniere-v4 .banniere-sig .surligne{display:inline-block;line-height:1.1;padding:.03em .3em .07em;margin:0 .04em;border-radius:.36em;transform:none;vertical-align:baseline}
 </style>
 </head>
 <body>
@@ -1503,6 +1509,7 @@ function accepterConnexion(r) {
   document.getElementById('connexion').hidden = true;
   const enAttente = ATTENTE_JETON; ATTENTE_JETON = [];
   enAttente.forEach((f) => f(JETON));
+  try { window.dispatchEvent(new Event('kta-connecte')); } catch (e) { }   /* 12/12 · 1 : la page affiche tout de suite les données gardées de cette personne */
   return JETON;
 }
 function attendreConnexion() { return new Promise((ok) => { ATTENTE_JETON.push(ok); demanderConnexion(); }); }
@@ -1627,8 +1634,9 @@ const KTA_FS = (() => {
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
   /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage'];
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage', 'lireReserve', 'getQuizMois'];
   const SIX_HEURES = 6 * 3600 * 1000;
+  let NOM_CONNEXION = '', NOM_PRET = null;
   let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null, BETA_VU = '', REPRENDRE = false;
   const PUB = {}, PROVISOIRES = [];
 
@@ -1704,7 +1712,9 @@ const KTA_FS = (() => {
     try { await etapeBornee('firebase', () => auth.signInWithCustomToken(r.jetonFirebase)); }
     catch (e) { if (e && e.code === 'delai-firestore') throw e; oublierJeton(); throw new Error('Session expirée : reconnecte-toi.'); }
     CONNEXION_FIREBASE = null;
-    if (r.nom && auth.currentUser.displayName !== r.nom) { try { await auth.currentUser.updateProfile({ displayName: r.nom }); } catch (e) { } }
+    /* 12/12 · 1 (téléphone) : le nom du compte Firebase n'est plus attendu (un aller-retour de plus) ; il sert seulement à créer
+       une fiche neuve (chargerFiche l'attend alors) et au nom affiché (NOM_CONNEXION en attendant) */
+    if (r.nom && auth.currentUser.displayName !== r.nom) { NOM_CONNEXION = r.nom; NOM_PRET = auth.currentUser.updateProfile({ displayName: r.nom }).catch(() => { }); }
     return email;
   }
   /* 08/12 · 2 (bloc E, piste 1) : la connexion dure 24 heures. Quand elle a plus de 6 heures, elle est renouvelée en arrière-plan,
@@ -1789,7 +1799,7 @@ const KTA_FS = (() => {
   }
   /* Nom de famille : lu dans le profil Google ou Slack de la personne (nom affiché du compte Firebase) (« Claire Morel »), jamais écrit dans sa fiche */
   function nomGoogle(prenom) {
-    const n = String((auth && auth.currentUser && auth.currentUser.displayName) || '').trim();
+    const n = String((auth && auth.currentUser && auth.currentUser.displayName) || NOM_CONNEXION || '').trim();
     if (!n) return '';
     const p = String(prenom || '').trim();
     return p && n.toLowerCase().indexOf(p.toLowerCase() + ' ') === 0 ? n.slice(p.length + 1) : n.split(' ').slice(1).join(' ');
@@ -1799,6 +1809,7 @@ const KTA_FS = (() => {
   async function chargerFiche() {
     const s = await ref().get();
     if (s.exists) { FICHE = plat(s.data()); return; }
+    if (NOM_PRET) await NOM_PRET;   /* fiche neuve : le prénom vient du nom du compte */
     await ref().set({ prenom: prenomDepuis(EMAIL), theme: 'sombre', inscritLe: TS(), derniereVisite: TS(), maj: TS() });
     FICHE = { prenom: prenomDepuis(EMAIL), theme: 'sombre', inscritLe: maintenant(), derniereVisite: maintenant(), maj: maintenant(), missions: {} };
   }
@@ -1806,14 +1817,24 @@ const KTA_FS = (() => {
     if (FICHE) return;
     if (!chargement) chargement = etape('total', async () => {
       await connecter();
+      /* 12/12 · 1 (premier affichage sur téléphone) : version, parcours, liste bêta, classement et fiche sont lus en même temps
+         (ils l'étaient l'un après l'autre : 4 allers-retours). La liste bêta n'est lue d'avance que si le dernier parcours connu
+         était en bêta ; la fiche refusée pour une personne hors de la liste garde le message de la bêta. */
+      const local = lireLocal('parcours'), betaProbable = !!(local && local.d && local.d.fonctions && local.d.fonctions.beta) && BETA_VU !== EMAIL;
+      const lireBeta = () => etapeBornee('beta', () => db.doc('betaTesteurs/' + EMAIL).get());
+      const pBeta = betaProbable ? lireBeta().then((x) => x, (e) => ({ erreur: e })) : null;
+      const pFiche = etapeBornee('fiche', () => Promise.all([chargerFiche()])).then(() => null, (e) => e);
       if (!VERSIONS) await etapeBornee('version', lireVersions);
+      const [P] = await Promise.all([etapeBornee('parcours', () => commun('parcours')), etapeBornee('classement', () => commun('classement'))]);
       /* Mode bêta (22 novembre 2026) : réservé aux personnes de betaTesteurs/{adresse}, écrites par Apps Script ; les règles le vérifient aussi */
-      const P = await etapeBornee('parcours', () => commun('parcours'));
       if (P.fonctions && P.fonctions.beta && BETA_VU !== EMAIL) {
-        if (!(await etapeBornee('beta', () => db.doc('betaTesteurs/' + EMAIL).get())).exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
+        const b = pBeta ? await pBeta : await lireBeta();
+        if (b && b.erreur) throw b.erreur;
+        if (!b.exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
         BETA_VU = EMAIL;
       }
-      await etapeBornee('fiche', () => Promise.all([commun('classement'), chargerFiche()]));
+      const erreurFiche = await pFiche;
+      if (erreurFiche) throw erreurFiche;
     })
       .catch((e) => { chargement = null; throw e; });
     await chargement;
@@ -1890,7 +1911,7 @@ const KTA_FS = (() => {
         siteAPreciser: !!f.site && P.sites.indexOf(siteActuel(f.site)) === -1, cabinet: f.cabinet || '', xp: xp, theme: f.theme || 'sombre',
         charte: charte, charteVersion: charte ? f.charte.version : '', charteLe: charte ? f.charte.le || '' : '', metier: f.metier || '', poste: f.poste || '' },
       metiers: P.metiers || [], postes: P.postes || [], defi: P.defi || null,
-      niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null,
+      niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null, prochainNiveau: P.prochainNiveau || null, atelierParJour: P.atelierParJour || 10,
       quiz: P.quiz ? Object.assign({}, P.quiz, { fait: !!q, score: q ? Number(q.score) || 0 : null }) : null,
       videos: P.videos, sites: P.sites, cabinets: P.cabinets, implantations: P.implantations || [], documents: docs, liens: P.liens, fonctions: P.fonctions || {}, pratique: FICHE.pratique || {}, charteEnVigueur: P.charteEnVigueur,
       ligue: K.ligue || [], themePiste: P.themePiste || '', variantesValidees: P.variantesValidees || [], variantesEcartees: P.variantesEcartees || [], correctionsValidees: P.correctionsValidees || [], badgesSpeciaux: f.badgesSpeciaux || [], boost: boostDe(K, f), defiEquipe: K.defiEquipe || null, petitsSites: K.petitsSites || {}, semaine: K.semaine,
@@ -2075,6 +2096,15 @@ const KTA_FS = (() => {
   };
   F.getCatalogue = async () => { await pret_(); return commun('catalogue'); };
   F.getCharte = async () => { await pret_(); return commun('charte'); };
+  /* Quiz du mois (11/12 · 2, L3) : questions lues dans le parcours public (sans les bonnes réponses) ; test d'un administrateur
+     (autre mois, brouillons) ou parcours publié par une version plus ancienne : Apps Script, comme avant */
+  F.getQuizMois = async (moisTest) => {
+    await pret_();
+    const Q = PUB.parcours.d.quiz;
+    if (moisTest || !Q || !Array.isArray(Q.questions) || !Q.questions.length) return appelApi('getQuizMois', moisTest || null);
+    const f = (FICHE.quiz || {})[Q.mois];
+    return { mois: Q.mois, libelle: Q.libelle, questions: Q.questions, deja: f ? { mois: Q.mois, score: Number(f.score) || 0, nb: Number(f.nb) || Q.nb, fait: true } : null, test: false };
+  };
   /* Quiz du mois : toujours corrigé par Apps Script (les bonnes réponses ne sont jamais dans Firestore) ; la note revient dans la fiche */
   F.terminerQuizMois = async (reponses, moisTest) => {
     await pret_();
@@ -2089,18 +2119,46 @@ const KTA_FS = (() => {
     return r;
   };
 
-  /* Espace Pratique : corrigé et enregistré par Apps Script, qui ajoute l'activité et les XP (bonus) à la fiche ; la page suit sans relire */
-  F.terminerActivite = async (id, reponse) => {
+  /* Données réservées (11 décembre 2026, latence L1 à L5) : copies gardées par Apps Script dans reserve/<clé>, lisibles seulement par
+     leurs « lecteurs » (règles). La page les affiche tout de suite ; la vraie lecture par Apps Script suit en arrière-plan.
+     Renvoie { t, d } ou null (pas encore de copie, ou illisible : la page attend alors Apps Script comme avant). */
+  F.lireReserve = async (quoi) => {
     await pret_();
-    const r = await appelApi('terminerActivite', id, reponse);
+    const admin = !!(FICHE.roles && FICHE.roles.admin);
+    const cle = { admin: 'admin', stats: 'stats-admin', equipe: 'equipe-' + EMAIL, 'stats-equipe': 'stats-equipe-' + EMAIL, tickets: admin ? 'tickets-admins' : 'tickets-' + EMAIL }[quoi];
+    if (!cle) return null;
+    let s;
+    try { s = await db.doc('reserve/' + cle).get(); }
+    catch (e) {
+      /* Document absent = refusé par les règles. Pour les tickets, une fois la publication en place (public/version.reserveTickets),
+         l'absence veut dire « aucun ticket » */
+      if (quoi === 'tickets' && !admin && VERSIONS && VERSIONS.reserveTickets) return { t: VERSIONS.reserveTickets, d: { tous: false, tickets: [] } };
+      return null;
+    }
+    if (!s.exists) return null;
+    const x = s.data();
+    let json = x.json || '';
+    if (x.parts) {
+      const parts = await Promise.all(Array.from({ length: x.parts }, (_, i) => db.doc('reserve/' + cle + '~' + (i + 1)).get()));
+      json = parts.map((p) => (p.exists ? p.data().json : '')).join('');
+    }
+    try { return { t: x.t || '', d: JSON.parse(json) }; } catch (e) { return null; }
+  };
+
+  /* Espace Pratique : corrigé et enregistré par Apps Script, qui ajoute l'activité et les XP (bonus) à la fiche ; la page suit sans relire */
+  F.terminerActivite = async (id, reponse, cle) => {
+    await pret_();
+    const r = cle ? await appelApi('ecrireUneFois', cle, 'terminerActivite', [id, reponse]) : await appelApi('terminerActivite', id, reponse);   /* 12/12 · 1 : reçue une seule fois */
+    if (r && r.deja) return etat();
     const res = (r && r.resultat) || {};
     if (res.essai) FICHE.pratique = Object.assign({}, FICHE.pratique || {}, { [id + '-essai']: maintenant() });   /* question preuve du défi : une seule tentative */
     if (res.premiereFois) { FICHE.pratique = Object.assign({}, FICHE.pratique || {}, { [id]: maintenant() }); FICHE.bonus = (Number(FICHE.bonus) || 0) + (Number(res.xpGagne) || 0); }
     const E = etat(); E.resultat = res; return E;
   };
-  F.terminerPratique = async (id, bonnes, total, outils) => {
+  F.terminerPratique = async (id, bonnes, total, outils, cle) => {
     await pret_();
-    const r = await appelApi('terminerPratique', id, bonnes, total, outils);
+    const r = cle ? await appelApi('ecrireUneFois', cle, 'terminerPratique', [id, bonnes, total, outils]) : await appelApi('terminerPratique', id, bonnes, total, outils);
+    if (r && r.deja) return etat();
     const res = (r && r.resultat) || {};
     if (res.premiereFois) { FICHE.pratique = Object.assign({}, FICHE.pratique || {}, { [id]: maintenant() }); FICHE.bonus = (Number(FICHE.bonus) || 0) + (Number(res.xpGagne) || 0); }
     const E = etat(); E.resultat = res; return E;
@@ -2174,7 +2232,10 @@ function appliquerTheme(theme) {
 const MESURES = [], DEBUT_PAGE = (window.performance && performance.now) ? 0 : Date.now();
 let DERNIER_CLIC = 0, ETAT_PROVISOIRE = false;
 const maintenantMs = () => (window.performance && performance.now) ? performance.now() : Date.now() - DEBUT_PAGE;
-function noterMesure(a, ms) { if (MESURES.length < 300 && ms >= 0) MESURES.push({ a: a, ms: Math.round(ms) }); }
+/* 10/12 · 2 (Katia) : les temps du chargement sont rangés par appareil (« :tel », « :tab », « :ordi ») pour savoir d'où vient chaque chiffre */
+const APPAREIL = (() => { try { const tactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, cote = Math.min(screen.width, screen.height); return tactile && cote < 600 ? 'tel' : tactile && cote < 1100 ? 'tab' : 'ordi'; } catch (e) { return 'ordi'; } })();
+const MESURES_PAR_APPAREIL = /^(premier-affichage|page-complete|page-complete:arriere-plan|script|script:arriere-plan|cx:total|cx:total:erreur)$/;
+function noterMesure(a, ms) { if (MESURES.length < 300 && ms >= 0) MESURES.push({ a: MESURES_PAR_APPAREIL.test(a) ? a + ':' + APPAREIL : a, ms: Math.round(ms) }); }
 function mesurerAppel(fn, promesse) {
   if (fn === 'noterTemps') return promesse;
   const t = maintenantMs();
@@ -2250,6 +2311,9 @@ function retenirUtilisateur(email) { if (email && !APERCU) memoriser(CLE_UTILISA
 function nettoyerAnciennesDonnees() {
   try {
     const u = utilisateurConnu(), fin = '-' + u + '-' + hacher(KTA_VERSION);
+    /* 12/12 · 1 : connexion en cours (retour de Slack) : la personne n'est pas encore connue, rien n'est effacé maintenant ; le nettoyage
+       refait après le chargement efface les données d'une autre personne. Elles ne s'affichent qu'à la personne dont l'adresse correspond. */
+    if (!u && typeof window.ktaConnexionEnCours === 'function' && window.ktaConnexionEnCours()) return;
     Object.keys(localStorage).forEach((k) => {
       if (k === 'kta-etat-v2' || k === 'kta-admin-v2' || (/^kta-(etat|page)-/.test(k) && !(u && (k.endsWith(fin) || k === 'kta-etat-' + u)))) localStorage.removeItem(k);
     });
@@ -2259,12 +2323,47 @@ function nettoyerAnciennesDonnees() {
 /* Pages Classement, Mon équipe, Admin… : préchargées, gardées en mémoire et dans le navigateur avec leur date */
 const DONNEES = {}, EN_COURS = {}, FRAICHEUR = 5 * 60000;
 const SQUELETTE = '<div class="pile" aria-busy="true"><div class="carte"><span class="os" style="width:260px;height:44px"></span></div><div class="carte"><span class="os" style="width:100%;height:320px"></span></div></div>';
+/* Latence (11/12 · 2) : l'Admin, Mon équipe, leurs statistiques et les tickets survivent aux nouvelles versions de la page
+   (clé sans numéro de version) : une nouvelle version ne fait plus attendre 12 secondes à la première ouverture de l'Admin.
+   Une donnée d'une ancienne forme qui ne s'affiche pas est oubliée (pageAvecCache), puis relue. */
+const DONNEES_DURABLES = ['admin', 'equipe', 'stats', 'stats-equipe', 'tickets'];
+function cleDonnees(nom) {
+  if (DONNEES_DURABLES.indexOf(nom) === -1) return cleLocale('page-' + nom);
+  const u = !APERCU && utilisateurConnu();
+  return u ? 'kta-dpage-' + nom + '-' + u : null;
+}
 function lireDonnees(nom) {
-  if (!DONNEES[nom]) { const c = cleLocale('page-' + nom), v = c ? relire(c) : null; if (v && v.t) DONNEES[nom] = v; }
+  if (!DONNEES[nom]) { const c = cleDonnees(nom), v = c ? relire(c) : null; if (v && v.t) DONNEES[nom] = v; }
   return DONNEES[nom] || null;
 }
-function garderDonnees(nom, d) { const v = { d: d, t: Date.now() }; DONNEES[nom] = v; const c = cleLocale('page-' + nom); if (c) memoriser(c, v); return d; }
-function oublierDonnees(nom) { delete DONNEES[nom]; const c = cleLocale('page-' + nom); if (c) memoriser(c, null); }
+function garderDonnees(nom, d, t) { const v = { d: d, t: t || Date.now() }; DONNEES[nom] = v; const c = cleDonnees(nom); if (c) memoriser(c, v); return d; }
+function oublierDonnees(nom) { delete DONNEES[nom]; const c = cleDonnees(nom); if (c) memoriser(c, null); }
+/* Latence (11/12 · 2, lots L1, L3, L4, L5) : copie gardée par Apps Script dans Firestore (page GitHub seulement), lue en 0,2 à
+   0,5 s quand le navigateur n'a encore rien ; elle garde sa date de calcul, donc la vraie lecture suit en arrière-plan si elle a
+   plus de 5 minutes. Sans copie (page Apps Script, première fois, Firestore lent) : comme avant. */
+const reservePossible = () => typeof KTA_FS !== 'undefined' && !!KTA_FS && KTA_FS.prend('lireReserve');
+const RESERVES_EN_COURS = {};
+function depuisReserve(nom, quoi, valide, envelopper) {
+  if (lireDonnees(nom) || !reservePossible()) return Promise.resolve(false);
+  if (RESERVES_EN_COURS[nom]) return RESERVES_EN_COURS[nom];
+  const delai = new Promise((ok) => setTimeout(() => ok(null), 4000));
+  return (RESERVES_EN_COURS[nom] = Promise.race([appel('lireReserve', quoi), delai]).then((r) => {
+    if (!r || !r.d || lireDonnees(nom)) return false;
+    const d = envelopper ? envelopper(r.d) : r.d;
+    if (valide && !valide(d)) return false;
+    const t = r.t ? new Date(r.t).getTime() : 0;
+    garderDonnees(nom, d, t > 0 ? Math.min(t, Date.now()) : Date.now() - FRAICHEUR);
+    return true;
+  }).catch(() => false).finally(() => { delete RESERVES_EN_COURS[nom]; }));
+}
+/* « Mise à jour… » : pastille discrète pendant qu'une page affichée avec ses données gardées est relue en arrière-plan */
+let MAJ_FOND = 0;
+function majFond(delta) {
+  MAJ_FOND = Math.max(0, MAJ_FOND + delta);
+  let p = document.getElementById('maj-fond');
+  if (!p) { p = document.createElement('p'); p.id = 'maj-fond'; p.className = 'maj-fond'; p.setAttribute('role', 'status'); p.textContent = 'Mise à jour…'; document.body.appendChild(p); }
+  p.hidden = MAJ_FOND === 0;
+}
 function chargerDonnees(nom, fn) {
   if (!EN_COURS[nom]) EN_COURS[nom] = appel(fn).then((d) => garderDonnees(nom, d)).finally(() => { delete EN_COURS[nom]; });
   return EN_COURS[nom];
@@ -2281,10 +2380,22 @@ async function pageAvecCache(nom, fn, dessiner, valide, page) {
   if (connu) { try { dessiner(connu.d); } catch (e) { connu = null; oublierDonnees(nom); } }
   if (!connu) vue.innerHTML = SQUELETTE;
   if (connu && Date.now() - connu.t < FRAICHEUR) return;
+  if (connu) majFond(1);
   try {
     const d = await chargerDonnees(nom, fn);
-    if (pageAffichee(ici) && (!connu || hacher(JSON.stringify(d)) !== hacher(JSON.stringify(connu.d)))) dessiner(d);
+    if (pageAffichee(ici) && (!connu || hacher(JSON.stringify(d)) !== hacher(JSON.stringify(connu.d)))) dessinerSansGener(ici, () => dessiner(d));
   } catch (e) { if (!connu && pageAffichee(ici)) vue.innerHTML = `<section class="carte panne"><p>${esc(messageErreur(e))}</p></section>`; }
+  finally { if (connu) majFond(-1); }
+}
+/* Données relues en arrière-plan : la page n'est redessinée que si personne n'est en train d'écrire dans un champ
+   (sinon, dès que le champ est quitté, au plus 30 secondes d'attente) */
+function enTrainDecrire() { const a = document.activeElement; return !!(a && vue.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'button' && a.type !== 'checkbox' && a.type !== 'radio'); }
+function dessinerSansGener(ici, f, essais) {
+  essais = essais || 0;
+  if (!pageAffichee(ici)) return;
+  if (enTrainDecrire() && essais < 15) { setTimeout(() => dessinerSansGener(ici, f, essais + 1), 2000); return; }
+  document.body.classList.add('sans-anim');
+  f();
 }
 /* Écritures envoyées au serveur : gardées dans le navigateur jusqu'à sa confirmation, envoyées une à une
    (dans l'ordre), avec de nouvelles tentatives espacées en cas de serveur saturé. Rien ne bloque l'affichage. */
@@ -2304,11 +2415,21 @@ function envoyerAvecReprise(fn, args, essai) {
     return new Promise((ok) => setTimeout(ok, delai)).then(() => envoyerAvecReprise(fn, args, essai + 1));
   });
 }
+/* 12/12 · 1 (doublons) : chaque écriture part avec sa clé unique. Hors Firestore, elle passe par ecrireUneFois : le serveur garde
+   les clés reçues et ignore une écriture déjà reçue ({ deja: true }). Dans le navigateur, une écriture en cours d'envoi est marquée
+   (« vol ») : un autre onglet ou un rechargement rapide ne la renvoie pas avant 90 secondes. */
+const fsPrend = (fn) => typeof KTA_FS !== 'undefined' && !!KTA_FS && KTA_FS.prend(fn);
+function envoiUnique(fn, args, cle) {
+  if (fsPrend(fn)) return envoyerAvecReprise(fn, fn === 'terminerActivite' || fn === 'terminerPratique' ? args.concat([cle]) : args);   /* Firestore : clé suivie dans la page (FAITS) ; terminerActivite passe sa clé à ecrireUneFois */
+  return envoyerAvecReprise('ecrireUneFois', [cle, fn, args]);
+}
+const VOL_MS = 90000;
+function marquerVol(cle) { garderAttentes(lireAttentes().map((a) => (a.cle === cle ? Object.assign({}, a, { vol: Date.now() }) : a))); }
 /* siOk(réponse) ; siEchec(erreur) seulement pour un refus du serveur (pas pour un serveur saturé) */
 function ecrireServeur(fn, args, cle, siOk, siEchec) {
-  garderAttentes(lireAttentes().concat([{ cle, fn, args }]));
-  FILE_ENVOIS = FILE_ENVOIS.then(() => envoyerAvecReprise(fn, args)
-    .then((r) => { retirerAttente(cle); if (siOk) siOk(r); })
+  garderAttentes(lireAttentes().concat([{ cle, fn, args, vol: Date.now() }]));
+  FILE_ENVOIS = FILE_ENVOIS.then(() => envoiUnique(fn, args, cle)
+    .then((r) => { retirerAttente(cle); if (siOk && !(r && r.deja)) siOk(r); })
     .catch((e) => {
       if (erreurPassagere(e)) { toast('Enregistrement en attente', 'Le serveur est très demandé : c’est gardé et ce sera envoyé dès que possible.'); return; }
       retirerAttente(cle); if (siEchec) siEchec(e);
@@ -2325,7 +2446,7 @@ function renvoyerAttentes() {
     else if (a.fn === 'choisirTheme') { ETAT.joueur.theme = a.args[0]; appliquerTheme(a.args[0]); }
   });
   majEntete();
-  liste.forEach((a) => { FILE_ENVOIS = FILE_ENVOIS.then(() => envoyerAvecReprise(a.fn, a.args).then((r) => {
+  liste.filter((a) => !(a.vol && Date.now() - a.vol < VOL_MS)).forEach((a) => { marquerVol(a.cle); FILE_ENVOIS = FILE_ENVOIS.then(() => envoiUnique(a.fn, a.args, a.cle).then((r) => {
     retirerAttente(a.cle);
     if (a.fn === 'terminerMission' && r && r.joueur) { ETAT = r; majEntete(); }
   }).catch((e) => { if (!erreurPassagere(e)) retirerAttente(a.cle); })); });
@@ -2333,8 +2454,9 @@ function renvoyerAttentes() {
 /* Onglet fermé avec des écritures en attente : envoi de dernière chance (version GitHub) */
 function envoyerEnPartant(liste) {
   if (!JETON || !navigator.sendBeacon) return;
-  liste.filter((a) => a.fn !== 'enregistrerRetour' && !(KTA_FS && KTA_FS.prend(a.fn))).forEach((a) => {
-    navigator.sendBeacon(KTA_CONFIG.API_URL, new Blob([JSON.stringify({ action: a.fn, args: a.args, jeton: JETON })], { type: 'text/plain;charset=utf-8' }));
+  /* 12/12 · 1 (doublons) : chaque écriture part avec sa clé (ecrireUneFois) : le serveur ignore celle qu'il a déjà reçue */
+  liste.filter((a) => !(KTA_FS && KTA_FS.prend(a.fn))).forEach((a) => {
+    navigator.sendBeacon(KTA_CONFIG.API_URL, new Blob([JSON.stringify({ action: 'ecrireUneFois', args: [a.cle, a.fn, a.args], jeton: JETON })], { type: 'text/plain;charset=utf-8' }));
   });
 }
 window.addEventListener('pagehide', () => { if (ETAT && lireAttentes().length) envoyerEnPartant(lireAttentes()); });
@@ -2343,11 +2465,13 @@ window.addEventListener('pagehide', () => { if (ETAT && lireAttentes().length) e
 function precharger() {
   const lancer = () => {
     if (!ETAT) return;
+    if (ETAT.manager && !lireDonnees('equipe')) depuisReserve('equipe', 'equipe', (E) => !!(E && E.collaborateurs));   /* 11/12 · 2 : copie d'abord (0,3 s) */
+    if (ETAT.admin && !lireDonnees('admin')) depuisReserve('admin', 'admin', adminValide);
     if (ETAT.manager && donneesVieilles('equipe')) chargerDonnees('equipe', 'getEquipe').catch(() => {});
     if (ETAT.manager && !statsEquipeConnues()) chargerStatsEquipe();
     if (ETAT.admin && donneesVieilles('admin')) chargerDonnees('admin', 'getAdmin').catch(() => {});
     if (ETAT.admin && !statsConnues()) chargerStats();
-    if (ETAT.quiz && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});
+    if (quizDuMois() && !ETAT.quiz.fait && donneesVieilles('quiz')) chargerDonnees('quiz', 'getQuizMois').catch(() => {});   /* 10/12 · 2 : jamais pour le quiz d'un mois passé (gardé dans le navigateur) : le serveur répondait « Pas de quiz ce mois-ci » */
     if (donneesVieilles('catalogue')) chargerDonnees('catalogue', 'getCatalogue').then(() => majCompetenceSemaine()).catch(() => {});
     /* 08/12 · 2 (bloc E, piste 3) : plus de tickets à chaque visite (un appel Apps Script de 3 à 7 s par visite) : lus à l'ouverture du Catalogue (ticketsSiBesoin) */
     if (donneesVieilles('charte')) chargerDonnees('charte', 'getCharte').catch(() => {});
@@ -2616,6 +2740,14 @@ function graphColonnes(points) {
 
 /* ------------------------------ Accueil ------------------------------ */
 
+/* 11/12 · 1 (Katia) : fin du parcours, à la place de « Parcours terminé » et du compteur : « Bravo, tu as terminé les 7 niveaux !
+   Le niveau 8 arrive le … » (date réglée dans Admin › Missions ; sans date ou date passée : « arrive bientôt ») */
+function jourMois(iso) { const d = new Date(String(iso) + 'T12:00:00'); if (isNaN(d)) return ''; const j = d.getDate(); return (j === 1 ? '1er' : String(j)) + ' ' + d.toLocaleDateString('fr-FR', { month: 'long' }); }
+function finParcours() {
+  const P = ETAT && ETAT.prochainNiveau, n = (ETAT && ETAT.niveaux || []).length, auj = new Date().toISOString().slice(0, 10);
+  return { titre: `Bravo, tu as terminé les ${n} niveaux !`,
+    suite: P ? `Le niveau ${P.num} arrive ${P.ouverture && P.ouverture > auj ? 'le ' + jourMois(P.ouverture) : 'bientôt'}.` : 'De nouvelles missions arrivent bientôt.' };
+}
 function rendreAccueil(ancre) {
   if (ancre === 'carte' || ancre === 'progression') return rendreProgression();
   if (ancre === 'ligue' || ancre === 'classement') return rendreClassement();
@@ -2701,8 +2833,8 @@ function blocProchaine(n, p, d) {
       ${p.objectif ? `<p style="line-height:1.55"><strong>Objectif :</strong> ${esc(p.objectif)}</p>` : ''}
       <p class="doux" style="font-size:14px">${p.minutes} min · +50 XP</p>`
     : `<p class="surtitre">Ta prochaine mission</p>
-      <p class="titre" style="font-size:24px">${suivante ? 'Mission ' + esc(String(suivante.numero || suivante.id)) + ' · ' + esc(suivante.titre) : 'Parcours terminé'}</p>
-      <p class="doux" style="line-height:1.55">${suivante ? 'Elle arrive bientôt : tu as validé toutes les missions disponibles. Bravo !' : 'Tu as validé toutes les missions de l’AcademIA. Bravo !'}</p>`;
+      <p class="titre" style="font-size:24px">${suivante ? 'Mission ' + esc(String(suivante.numero || suivante.id)) + ' · ' + esc(suivante.titre) : esc(finParcours().titre)}</p>
+      <p class="doux" style="line-height:1.55">${suivante ? 'Elle arrive bientôt : tu as validé toutes les missions disponibles. Bravo !' : esc(finParcours().suite)}</p>`;
   return `<section class="carte entre bloc-prochaine" id="prochaine-bloc">
       ${ligneProgression(n)}
       ${mission ? '<div class="prochaine-texte">' + mission + '</div>' : ''}
@@ -2765,7 +2897,7 @@ function vtHeros(j, n, p) {
   const suivante = !p && toutesMissions().find((m) => !m.reussie);
   return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
       ${bonjour}
-      <h1 class="vt-h1">${p ? 'Ta prochaine mission t’attend.' : suivante ? 'Bravo, tout est validé.' : 'Parcours terminé. Bravo !'}</h1>
+      <h1 class="vt-h1">${p ? 'Ta prochaine mission t’attend.' : suivante ? 'Bravo, tout est validé.' : esc(finParcours().titre)}</h1>${!p && !suivante ? `<p class="vt-meta" id="fin-parcours">${esc(finParcours().suite)}</p>` : ''}
       ${p ? `<p class="vt-mission"><b>Mission ${esc(String(placeMission(p.id).numero))} · ${esc(p.titre)}</b>${p.objectif ? '<br>' + esc(p.objectif) : ''}</p>
       <p class="vt-meta">${p.minutes} min · +50 XP · ta progression est gardée</p>
       <div class="boutons"><button type="button" class="btn btn-citron vt-gros" data-mission="${p.id}">Commencer ma mission <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
@@ -3044,8 +3176,8 @@ function carteProchaine(p) {
     const suivante = toutesMissions().find((m) => !m.reussie);
     return `<section id="prochaine" class="carte entre" style="display:flex;flex-direction:column;gap:10px">
       <p class="surtitre">Ta prochaine mission</p>
-      <p class="titre" style="font-size:24px">${suivante ? 'Mission ' + (suivante.numero || suivante.id) + ' · ' + esc(suivante.titre) : 'Parcours terminé'}</p>
-      <p class="doux" style="line-height:1.55">${suivante ? 'Elle arrive bientôt : tu as validé toutes les missions disponibles. Bravo !' : 'Tu as validé toutes les missions de l’AcademIA. Bravo !'}</p></section>`;
+      <p class="titre" style="font-size:24px">${suivante ? 'Mission ' + (suivante.numero || suivante.id) + ' · ' + esc(suivante.titre) : esc(finParcours().titre)}</p>
+      <p class="doux" style="line-height:1.55">${suivante ? 'Elle arrive bientôt : tu as validé toutes les missions disponibles. Bravo !' : esc(finParcours().suite)}</p></section>`;
   }
   return `<section id="prochaine" class="carte entre" style="display:flex;flex-direction:column;gap:10px">
     <p class="surtitre">Ta prochaine mission</p>
@@ -3122,7 +3254,7 @@ function rendreProgression() {
       <p class="surtitre">Ton parcours</p>
       <h1 class="grand" style="font-size:56px">Ma progression</h1>
       <p class="chapo" style="max-width:760px">${ETAT.niveaux.length} niveaux, ${toutesMissions().length} missions courtes, à suivre à ton rythme. ${fonction('beta') ? 'Pendant la bêta, toutes les missions sont ouvertes : fais-les dans l’ordre que tu veux.' : 'Les missions se font dans l’ordre : chacune s’ouvre quand la précédente est validée et que son niveau a ouvert.'} Chaque niveau terminé te donne un badge et +100 XP.</p>
-      <div class="progression-ligne" style="max-width:520px"><strong>${faites}/${toutes.length}</strong><span>missions validées</span>
+      <div class="progression-ligne" style="max-width:520px">${faites && faites === toutes.length ? `<strong>${esc(finParcours().titre)}</strong><span>${esc(finParcours().suite)}</span>` : `<strong>${faites}/${toutes.length}</strong><span>missions validées</span>`}
         <span class="barre" aria-hidden="true"><i style="width:${pourcent(faites, toutes.length)}%"></i></span><strong>${nbr(ETAT.joueur.xp)} XP</strong></div>
     </section>
     ${carteTestPositionnement()}
@@ -3296,10 +3428,12 @@ function majBoutonRetourBeta() {
   document.getElementById('annuler-retour-beta').onclick = () => { m.hidden = true; };
   envoyer.onclick = async () => {
     if (t.value.trim().length < 5) { toast('Ton retour', 'Écris ton retour en quelques mots.'); return; }
-    envoyer.disabled = true;
-    try { await appel('envoyerRetourBeta', t.value.trim(), PAGE_ACTUELLE || ''); t.value = ''; m.hidden = true; toast('Merci !', 'Ton retour est bien arrivé à l’équipe Dev Ops.'); }
-    catch (e) { toast('Envoi impossible', messageErreur(e)); }
-    envoyer.disabled = false;
+    /* 11/12 · 2 (L2) : fermé tout de suite, envoyé par la file d'envoi (gardé dans le navigateur jusqu'à la confirmation) */
+    const texte = t.value.trim();
+    t.value = ''; m.hidden = true; toast('Merci !', 'Ton retour part à l’équipe Dev Ops.');
+    ecrireServeur('envoyerRetourBeta', [texte, PAGE_ACTUELLE || ''], nouvelleCle('retour-beta'), null, (e) => {
+      t.value = texte; m.hidden = false; toast('Retour non envoyé', messageErreur(e));
+    });
   };
 }
 /* Boost d'XP en cours (points 18 et 19 du 25 novembre 2026).
@@ -3598,7 +3732,7 @@ function dessinerAtelier() {
     <section class="carte entre pile" style="gap:14px">
       <p class="surtitre">Atelier de pratique · sans enjeu</p>
       <h1 class="titre" style="font-size:34px">Écris ta demande, l’IA répond, le coach t’aide à l’améliorer</h1>
-      <p class="doux" style="line-height:1.55">${texteCorr('txt:essais-atelier', 'Un cas fictif de ton métier. Tu écris ta demande comme dans Slackbot, l’IA y répond telle quelle, puis un coach te dit ce qui manque selon les 5 C. Tu réessaies autant que tu veux, dans la limite de 10 essais par jour.')}</p>
+      <p class="doux" style="line-height:1.55">${texteCorr('txt:essais-atelier', 'Un cas fictif de ton métier. Tu écris ta demande comme dans Slackbot, l’IA y répond telle quelle, puis un coach te dit ce qui manque selon les 5 C. Tu réessaies autant que tu veux, dans la limite de 10 essais par jour.').replace(/\b10\b(?= (fois|essais))/, String(ETAT.atelierParJour || 10))}</p>
       <div class="choix-metier" role="group" aria-label="Cas de quel métier ?" style="display:flex;flex-wrap:wrap;gap:8px">${(metiers.length ? metiers : Object.keys(ATELIER_CAS).map((id) => ({ id, titre: id }))).map((m) =>
         `<button type="button" class="btn ${ATELIER.metier === m.id ? 'btn-citron' : 'btn-contour'}" data-atelier-metier="${m.id}" aria-pressed="${ATELIER.metier === m.id}">${esc(m.titre)}</button>`).join('')}</div>
     </section>
@@ -3671,7 +3805,7 @@ const A_TOI_DE_JOUER = {
     apres: 'Slackbot ne connaît pas notre charte : une IA peut répondre avec assurance sans connaître nos règles. La référence, c’est la charte.' },
   '1.2': { outil: 'Slackbot', consigne: 'Prends un vrai message client récent sur la tâche « {tache} ». Garde le nom de la structure ou son SIREN (le SIREN pour un entrepreneur individuel), retire le nom et les coordonnées des personnes, puis demande à Slackbot de t’aider à y répondre.', validation: { q: 'Qu’as-tu retiré avant d’envoyer ta demande ?', choix: ['Les noms et coordonnées des personnes', 'Rien, tout était utile', 'Le nom de la structure aussi'] } },
   '1.3': { outil: 'Slackbot', consigne: 'Pose à Slackbot une question précise liée à « {tache} » (un taux, une date limite, une règle). Vérifie un des chiffres de sa réponse dans une source officielle.', validation: { q: 'Le chiffre vérifié était-il juste ?', choix: ['Oui', 'Non, je l’ai corrigé', 'Je n’ai pas trouvé de source'] } },
-  '1.4': { outil: 'Catalogue', consigne: 'Ouvre le Catalogue Kerogo Tools et trouve un outil utile pour « {tache} ». Note où il se lance.', validation: { auto: 'fiche' } },
+  '1.4': { outil: 'Catalogue', consigne: 'Ouvre le Catalogue Kerogo Tools et la fiche d’une compétence ouverte à ta structure. Note à quoi elle sert et comment elle se lance.', validation: { auto: 'fiche' } },   /* 12/12 · 1 : plus de « {tache} » (aucune compétence ne répondait à certaines tâches) ; consigneCompetence nomme une compétence réelle */
   '2.1': { outil: 'Slackbot', consigne: 'Dans Slackbot, écris une demande avec les 5 C pour : « {tache} ». Contexte, consigne, cible, contraintes, canevas.', validation: { q: 'La réponse respectait-elle la forme demandée ?', choix: ['Oui, du premier coup', 'Après une précision', 'Non, il manquait un C'] } },
   '2.2': { outil: 'Slackbot', consigne: 'Reprends une réponse de Slackbot sur « {tache} » et affine-la en une phrase (« plus court », « pour un dirigeant », « en tableau »).', validation: { q: 'Ta phrase d’affinage a-t-elle suffi ?', choix: ['Oui, du premier coup', 'Après une deuxième précision', 'Non, j’ai reformulé ma demande'] } },
   '2.3': { outil: 'Slackbot', consigne: 'Demande à Slackbot de résumer un fil ou un canal de ta semaine en 5 points, avec les décisions et les actions.', validation: { q: 'Le résumé t’a-t-il fait gagner du temps ?', choix: ['Oui', 'Un peu', 'Pas cette fois'] } },
@@ -3686,13 +3820,49 @@ const A_TOI_DE_JOUER = {
   '4.4': { outil: 'Formulaire', consigne: 'Décris une automatisation utile pour « {tache} » dans le formulaire Kerogo Tools : tâche, fréquence, temps passé.',
     consigneFormulaire: 'Décris une automatisation utile pour « {tache} » avec le formulaire « Proposer une idée ou signaler un problème » : à quoi elle sert, pour qui, temps passé.', validation: { auto: 'demande' } }
 };
+/* 12/12 · 1 (question de Katia sur la 1.4) : un exercice qui demande de trouver ou de lancer une compétence ne nomme que ce qui
+   existe vraiment pour la personne : compétences labellisées, en service, ouvertes à sa structure (même filtre que la compétence
+   de la semaine), celles de son pôle d'abord ; pour « lancer », seulement celles en accès ouvert. Sinon, une consigne de repli. */
+function competencesPourMoi() {
+  const C = (lireDonnees('catalogue') || {}).d || CATALOGUE;
+  if (!C || !Array.isArray(C.outils)) return null;
+  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
+  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
+  const l = C.outils.filter((o) => o.titre && o.statut === 'En service' && o.valide && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
+    .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
+  const pole = l.filter((o) => services.indexOf(o.service) !== -1), ouvert = (o) => !/r[ée]serv/i.test(String(o.acces || ''));
+  return { pole, structure: l, poleOuvert: pole.filter(ouvert) };
+}
+const nomOutil = (o) => String(o.titre).replace(/^(\s*:[a-z0-9_+-]+:\s*)+/i, '').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').split(',')[0].trim();
+function consigneCompetence(id) {
+  const K = competencesPourMoi();
+  if (!K) return null;
+  const n = (o) => '« ' + nomOutil(o) + ' »', aucune = 'Aucune compétence n’est encore ouverte à ta structure';
+  if (id === '1.4') {
+    if (K.pole.length) return 'Ouvre le Catalogue Kerogo Tools et la fiche de ' + n(K.pole[0]) + ', une compétence ouverte à ta structure pour ton pôle. Note à quoi elle sert et comment elle se lance.';
+    if (K.structure.length) return 'Ouvre le Catalogue Kerogo Tools et la fiche de ' + n(K.structure[0]) + ', une compétence ouverte à ta structure. Note à quoi elle sert et comment elle se lance.';
+    return 'Ouvre le Catalogue Kerogo Tools et la fiche d’un outil. ' + aucune + ' : note ce qui te servirait, c’est une idée pour le formulaire Kerogo Tools.';
+  }
+  if (id === '3.1') {
+    if (K.pole.length >= 2) return 'Dans le Catalogue, trouve deux compétences ouvertes à ta structure et utiles pour ton pôle, par exemple ' + n(K.pole[0]) + ', et ouvre leur fiche.';
+    if (K.pole.length) return 'Dans le Catalogue, trouve la compétence ouverte à ta structure pour ton pôle (' + n(K.pole[0]) + ') et ouvre sa fiche.';
+    if (K.structure.length) return aucune + ' pour ton pôle : ouvre la fiche de ' + n(K.structure[0]) + ', ouverte à ta structure, et note ce qu’il faudrait pour ton pôle.';
+    return 'Ouvre la fiche d’un outil du Catalogue. ' + aucune + ' : note ce qui te servirait, c’est une idée pour le formulaire Kerogo Tools.';
+  }
+  if (id === '3.2') return K.poleOuvert.length ? 'Lance dans Slackbot ' + n(K.poleOuvert[0]) + ', une compétence ouverte à ta structure pour ton pôle, sur un cas réel (avec le strict nécessaire).'
+    : aucune + ' pour ton pôle : demande à Slackbot de t’aider sur « {tache} » avec les 5 C, sur un cas réel (avec le strict nécessaire).';
+  if (id === '3.3') return K.poleOuvert.length ? 'Relance ' + n(K.poleOuvert[0]) + ' en précisant le contexte, et compare les deux résultats.'
+    : 'Relance ta demande à Slackbot en précisant le contexte, et compare les deux résultats.';
+  return null;
+}
 function exerciceJouer(id) {
   const e = A_TOI_DE_JOUER[id] || { outil: 'Slackbot', consigne: 'Applique dans Slackbot ce que tu viens d’apprendre, sur une vraie tâche de ton métier : « {tache} ».', validation: { q: 'Le résultat t’a-t-il servi ?', choix: ['Oui, tel quel', 'Oui, après une correction', 'Non, pas cette fois'] } };
   const i = MISSIONS_JOUABLES.indexOf(id);
-  let c = e.consigneFormulaire && fonction('formulaire') ? texteCorr('txt:atoi44', e.consigneFormulaire) : e.consigne;
+  const reelle = consigneCompetence(id);
+  let c = reelle || (e.consigneFormulaire && fonction('formulaire') ? texteCorr('txt:atoi44', e.consigneFormulaire) : e.consigne);
   // L'outil est déjà dans le surtitre : la consigne ne répète pas « Dans Slackbot, »
   c = c.replace(/^Dans (Slackbot|le Catalogue),\s*/, '').replace(/^./, (x) => x.toUpperCase());
-  if (c.indexOf('{tache}') === -1 && id !== '1.1' && id !== '3.1') c += ' Par exemple : « {tache} ».';
+  if (c.indexOf('{tache}') === -1 && id !== '1.1' && id !== '1.4' && id !== '3.1' && !reelle) c += ' Par exemple : « {tache} ».';
   return Object.assign({}, e, { consigne: c.replace('{tache}', tacheDuMetier(i < 0 ? 0 : i)) });
 }
 const JOUER = {};
@@ -3797,18 +3967,19 @@ async function agirAstuce(t) {
     const id = b.dataset.astuceProposer, p = PARTAGE[id] = PARTAGE[id] || {};
     p.texte = (document.querySelector('[data-astuce-texte="' + id + '"]') || {}).value || ''; p.ouvert = true;
     if (p.texte.trim().length < 15) { toast('Ton astuce', 'Décris-la en une ou deux phrases.'); return true; }
-    p.envoi = true; redessinerJouer(id);
-    try { await appel('proposerAstuce', p.texte.trim(), !!p.anonyme, id); p.envoye = true; toast('Merci !', 'Ton astuce part en relecture.'); }
-    catch (e) { toast('Envoi impossible', messageErreur(e)); }
-    p.envoi = false; redessinerJouer(id); return true;
+    /* 11/12 · 2 (L2) : affichée comme envoyée tout de suite, envoyée par la file d'envoi */
+    p.envoye = true; redessinerJouer(id); toast('Merci !', 'Ton astuce part en relecture.');
+    ecrireServeur('proposerAstuce', [p.texte.trim(), !!p.anonyme, id], nouvelleCle('astuce'), null, (e) => { p.envoye = false; redessinerJouer(id); toast('Astuce non envoyée', messageErreur(e)); });
+    return true;
   }
   if (b.dataset.astuceVote) {
     const id = Number(b.dataset.astuceVote), a = ((ASTUCES && ASTUCES.astuces) || []).find((x) => x.id === id);
     if (!a) return true;
     a.aVote = !a.aVote; a.votes += a.aVote ? 1 : -1; document.body.classList.add('sans-anim'); dessinerCatalogue();
-    try { const r = await appel('voterAstuce', id); a.votes = r.votes; a.aVote = r.aVote; oublierDonnees('astuces'); }
-    catch (e) { a.aVote = !a.aVote; a.votes += a.aVote ? 1 : -1; toast('Vote', messageErreur(e)); }
-    document.body.classList.add('sans-anim'); if (pageAffichee('catalogue')) dessinerCatalogue(); return true;
+    /* 11/12 · 2 (L2) : le vote compte tout de suite ; la file d'envoi le confirme, ou le retire avec la raison */
+    ecrireServeur('voterAstuce', [id], nouvelleCle('vote'), (r) => { if (r) { a.votes = r.votes; a.aVote = r.aVote; } oublierDonnees('astuces'); if (pageAffichee('catalogue')) dessinerSansGener('catalogue', dessinerCatalogue); },
+      (e) => { a.aVote = !a.aVote; a.votes += a.aVote ? 1 : -1; toast('Vote', messageErreur(e)); if (pageAffichee('catalogue')) dessinerSansGener('catalogue', dessinerCatalogue); });
+    return true;
   }
   return false;
 }
@@ -3833,12 +4004,45 @@ async function verifierJouer(id, reponse, discret) {
     const frais = await appel('terminerActivite', 'jouer-' + id, reponse);
     if (frais && frais.joueur) { ETAT = frais; majEntete(); }
     toast('À toi de jouer : bravo !', '+10 XP.');
-  } catch (e) { if (!discret) st.message = messageErreur(e); }
+  } catch (e) {
+    if (!discret) st.message = messageErreur(e);
+    noterMesure('refus:jouer-' + id + ':' + raisonCourte(e), 0);   /* 11/12 · 2 : raison du refus dans les Temps réels, rien sur la personne */
+  }
   st.envoi = false; redessinerJouer(id);
 }
+/* Raison courte d'un refus, pour les Temps réels : « mission », « fiche », « demande », « ferme », « reseau » ou « autre » */
+function raisonCourte(e) {
+  const m = String((e && e.message) || e || '');
+  if (/Termine d.abord/i.test(m)) return 'mission';
+  if (/fiche d.un outil/i.test(m)) return 'fiche';
+  if (/demande/i.test(m)) return 'demande';
+  if (/pas encore ouverte|terminé/i.test(m)) return 'ferme';
+  if (erreurPassagere(e)) return 'reseau';
+  return 'autre';
+}
+/* 11/12 · 2 : la validation automatique de « À toi de jouer » (1.4, 3.1) n'est plus relancée à chaque fiche ouverte (jusqu'à 10 appels
+   en erreur par visite) : une seule tentative par visite et par mission, et seulement pour un outil de la liste du Catalogue connue
+   de la page (une fiche retirée depuis était refusée par le serveur) */
+const JOUER_TENTE = {};
 function jouerAutoFiche(outilId) {
   if (!fonction('aToiDeJouer') || !outilId) return;
-  ['1.4', '3.1'].forEach((id) => { if (missionReussieJouer(id) && !(ETAT.pratique || {})['jouer-' + id]) verifierJouer(id, 'fiche:' + outilId, true); });
+  const C = (lireDonnees('catalogue') || {}).d || CATALOGUE;
+  if (C && Array.isArray(C.outils) && !C.outils.some((o) => o.id === outilId)) return;
+  ['1.4', '3.1'].forEach((id) => {
+    if (JOUER_TENTE[id] || !missionReussieJouer(id) || (ETAT.pratique || {})['jouer-' + id]) return;
+    JOUER_TENTE[id] = true;
+    /* 12/12 · 1 : « +10 XP » tout de suite ; la file d'envoi le confirme (clé unique), ou le retire avec la raison */
+    const cle = 'jouer-' + id;
+    ETAT.pratique = Object.assign({}, ETAT.pratique || {}, { [cle]: new Date().toISOString() });
+    ETAT.joueur.xp += 10; majEntete(); redessinerJouer(id);
+    toast('À toi de jouer : bravo !', '+10 XP.');
+    ecrireServeur('terminerActivite', [cle, 'fiche:' + outilId], nouvelleCle('jouer'), (frais) => { if (frais && frais.joueur) { ETAT = frais; majEntete(); } }, (err) => {
+      if (ETAT.pratique) delete ETAT.pratique[cle];
+      ETAT.joueur.xp -= 10; majEntete(); redessinerJouer(id);
+      noterMesure('refus:jouer-' + id + ':' + raisonCourte(err), 0);
+      toast('« À toi de jouer » non validé', messageErreur(err));
+    });
+  });
 }
 const missionReussieJouer = (id) => toutesMissions().some((m) => m.id === id && m.reussie);
 
@@ -3983,9 +4187,9 @@ function brancherCasUsage() {
   const e = document.getElementById('envoyer-cas');
   if (e) e.onclick = async () => {
     const v = (i) => document.getElementById(i).value, cas = { titre: v('cas-titre'), metier: v('cas-metier'), consigne: v('cas-consigne'), competence: v('cas-competence') };
-    e.disabled = true;
-    try { await appel('proposerCasUsage', cas); CAS.proposer = false; toast('Cas proposé', 'Merci ! L’équipe Dev Ops le relit avant publication.'); dessinerCatalogue(); }
-    catch (x) { e.disabled = false; toast('Proposition impossible', messageErreur(x)); }
+    /* 11/12 · 2 (L2) : affiché comme proposé tout de suite, envoyé par la file d'envoi */
+    CAS.proposer = false; toast('Cas proposé', 'Merci ! L’équipe Dev Ops le relit avant publication.'); dessinerCatalogue();
+    ecrireServeur('proposerCasUsage', [cas], nouvelleCle('cas'), null, (x) => { CAS.proposer = true; if (pageAffichee('catalogue')) dessinerCatalogue(); toast('Proposition non envoyée', messageErreur(x)); });
   };
 }
 
@@ -4051,6 +4255,8 @@ const sansAccents = (t) => String(t || '').toLowerCase().normalize('NFD').replac
 async function rendreEquipe() {
   arreterMinuteur();
   navActive('equipe');
+  /* 11/12 · 2 (L4) : rien dans le navigateur : la copie de Mon équipe gardée dans Firestore (réservée à ce manager) d'abord */
+  if (!lireDonnees('equipe') && reservePossible()) { vue.innerHTML = SQUELETTE; await depuisReserve('equipe', 'equipe', (E) => !!(E && E.collaborateurs)); if (!pageAffichee('equipe')) return; }
   await pageAvecCache('equipe', 'getEquipe', (E) => { EQUIPE = Object.assign({}, E, { collaborateurs: deplier(E.collaborateurs) }); dessinerEquipe(); });
 }
 
@@ -4145,6 +4351,9 @@ function statsEquipeConnues() { const D = lireDonnees('stats-equipe'); return D 
 function chargerStatsEquipe() {
   const cle = clePeriodeEq();
   if (EN_COURS['stats-equipe|' + cle]) return EN_COURS['stats-equipe|' + cle];
+  /* 11/12 · 2 (L4) : période par défaut, rien dans le navigateur : copie gardée dans Firestore d'abord, puis le calcul */
+  if (!statsEquipeConnues() && !PERIODE_EQ.debut && !PERIODE_EQ.fin && reservePossible() && !lireDonnees('stats-equipe'))
+    depuisReserve('stats-equipe', 'stats-equipe', null, (st) => ({ cle: cle, s: st })).then((ok) => { if (ok && clePeriodeEq() === cle && EQUIPE && pageAffichee('equipe')) dessinerSansGener('equipe', dessinerEquipe); });
   return (EN_COURS['stats-equipe|' + cle] = appel('getStatistiquesEquipe', PERIODE_EQ.debut, PERIODE_EQ.fin)
     .then((s) => { garderDonnees('stats-equipe', { cle: cle, s: s }); if (clePeriodeEq() === cle && EQUIPE && pageAffichee('equipe')) { document.body.classList.add('sans-anim'); dessinerEquipe(); } return s; })
     .catch((e) => toast('Progression de l’équipe', messageErreur(e)))
@@ -4543,8 +4752,20 @@ function ouvrirMission(id) {
 
 /* ------------------------- Reprise et avis de fin de mission ------------------------- */
 
-const lireReprise = (id) => (APERCU ? null : relire('kta-reprise-' + id));
-const sauverReprise = (id, etat) => memoriser('kta-reprise-' + id, etat);
+/* 10/12 · 2 (Katia, Safari sur téléphone) : l'ordre mélangé des situations et des réponses est gardé avec la reprise. Sans lui, une mission
+   actualisée retirait un nouvel ordre : avec les questions une par une, la première affichée pouvait être une situation sans réponse
+   (« revenue à la question 1, réponses perdues »), et les réponses données n'étaient plus à leur place. */
+const prefixeOrdres = (id) => (/^quiz-/.test(id) ? 'qm' : String(id));
+function ordresDe(id) { const p = prefixeOrdres(id), o = {}; Object.keys(ORDRES).forEach((k) => { if (k.indexOf(p) === 0) o[k] = ORDRES[k]; }); return o; }
+const lireReprise = (id) => {
+  if (APERCU) return null;
+  const r = relire('kta-reprise-' + id);
+  /* seulement s'il y a déjà une réponse : sinon chaque ouverture tire un nouvel ordre (retours du 22 novembre 2026) */
+  const repondu = r && (Object.keys(r.rep || {}).length || Object.keys(r.quiz || {}).length || (r.sel || []).length || Number(r.manche) > 0);
+  if (repondu && r.ordres && typeof r.ordres === 'object') Object.keys(r.ordres).forEach((k) => { if (Array.isArray(r.ordres[k]) && k.indexOf(prefixeOrdres(id)) === 0) ORDRES[k] = r.ordres[k]; });
+  return r;
+};
+const sauverReprise = (id, etat) => memoriser('kta-reprise-' + id, Object.assign({}, etat, { ordres: ordresDe(id) }));
 const effacerReprise = (id) => { try { localStorage.removeItem('kta-reprise-' + id); } catch (e) { } };
 
 function bandeauMission(id) {
@@ -4600,7 +4821,7 @@ function brancherRetour(id) {
   document.getElementById('envoyer-retour').onclick = () => {
     memoriser('kta-retour-' + id, true);
     zone.innerHTML = '<p style="font-weight:700">Merci, c’est noté !</p>';
-    appel('enregistrerRetour', { mission: id, utile: rep.utile, usage: rep.usage }).catch(() => {});
+    ecrireServeur('enregistrerRetour', [{ mission: id, utile: rep.utile, usage: rep.usage }], nouvelleCle('avis'));   /* 11/12 · 2 : file d'envoi (rien de perdu en cas de coupure) */
   };
 }
 
@@ -4914,7 +5135,7 @@ const MISSIONS_DEF = {
       { s: 'Deux compétences semblent faire la même chose.', bonne: 3, options: ['Prendre celle qui a le plus d’utilisateurs', 'Prendre la plus récente, elle est plus à jour', 'Tester les deux sur un vrai dossier client', 'Choisir celle qui porte le label Kerogo Tools'], explication: 'Le label garantit qu’elle a été vérifiée avant d’être déployée.' }] },
     quiz: [
       { q: 'Une compétence Slackbot, c’est…', bonne: 1, choix: ['Un nouvel outil d’IA à installer', 'Des instructions pas à pas pour une tâche', 'Un modèle d’IA entraîné sur les données de Kerogo', 'Un raccourci vers un canal d’entraide'], explication: 'Une compétence donne à Slackbot les étapes à suivre pour une tâche précise : le résultat est fiable et rapide.' },
-      { q: 'Où trouves-tu les compétences disponibles dans Slack ?', bonne: 2, choix: ['Dans les paramètres de ton profil Slack', 'Dans la liste des applications de Slack', 'Dans l’onglet Compétences de Slackbot', 'Dans les messages épinglés de ton équipe'], explication: 'Ouvre Slackbot, puis l’onglet Compétences.' },
+      { q: 'Une compétence labellisée existe pour une tâche que tu fais chaque mois. Pourquoi t’en servir plutôt que d’écrire ta propre demande à Slackbot ?', bonne: 0, choix: ['Elle suit des étapes vérifiées, toujours de la même façon', 'Elle répond plus vite que Slackbot', 'Son résultat n’a pas besoin d’être relu', 'Elle garde tes données plus longtemps'], explication: 'Une compétence, c’est une tâche que Slackbot sait faire étape par étape, toujours de la même façon, vérifiée par l’équipe Dev Ops. Son résultat se relit quand même.' },
       { q: 'Que garantit le label Kerogo Tools sur une compétence ?', bonne: 3, choix: ['Qu’elle est gratuite pour toutes les structures', 'Qu’elle ne fait jamais d’erreur', 'Que tu n’as plus à vérifier ses résultats', 'Qu’elle a été vérifiée avant d’être déployée'], explication: 'Qualité, sécurité d’utilisation, robustesse et documentation : elle a été revue. Tu restes responsable de vérifier ce qu’elle produit.' }]
   },
 
@@ -4956,18 +5177,18 @@ const MISSIONS_DEF = {
     titre: 'Bien utiliser une compétence', seuil: 5, formulaire: true,
     chapo: 'Laisser Slackbot choisir la bonne compétence, ou la choisir toi-même, lui donner ce qu’elle attend, et faire remonter tes idées. 5 minutes, +50 XP.',
     lecons: [['Laisser Slackbot choisir', 'Décris ton besoin : Slackbot trouve tout seul la compétence adaptée parmi celles que tu as ajoutées.'],
-      ['Ou la choisir toi-même', 'Clique sur « Compétences » au-dessus de la zone de message pour joindre une compétence précise à ta demande, comme un fichier.'],
+      ['Ou la choisir toi-même', 'Clique sur « Skills », dans la barre d’outils sous ta zone de message (à côté de « + » et de « Aa »), pour joindre une compétence précise à ta demande, comme un fichier.'],
       ['Donner ce qu’elle attend', 'Le client, la période, le document : la compétence va droit au résultat quand tu lui fournis ce dont elle a besoin.'],
       ['Proposer une amélioration', 'Un résultat à améliorer, une idée de compétence ? Le formulaire Kerogo Tools est fait pour ça.']],
     exemple: [['Demande incomplète', 'Lance la compétence.'], ['Avec ce qu’elle attend', 'Utilise KeroBrief pour tes rendez-vous de demain matin avec la société Alpha et la société Beta.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
       { s: 'Tu ne te souviens plus du nom de la compétence qui prépare les rendez-vous.', bonne: 2, options: ['Parcourir tout le catalogue jusqu’à la retrouver', 'Demander le nom exact à l’équipe Dev Ops', 'Décrire ton besoin à Slackbot, qui la trouvera', 'Retaper ta demande avec le mot « compétence »'], explication: 'Slackbot choisit tout seul, parmi celles que tu as ajoutées, la compétence qui correspond à ta demande.' },
-      { s: 'Tu veux être sûr que Slackbot utilise une compétence précise.', bonne: 3, options: ['La retirer puis l’ajouter à nouveau', 'Désactiver toutes les autres compétences', 'Ouvrir une nouvelle conversation avec Slackbot', 'La joindre avec le bouton « Compétences »'], explication: 'Comme un fichier ou un canal, tu peux joindre la compétence à ta demande avec le bouton au-dessus de la zone de message.' },
+      { s: 'Tu veux être sûr que Slackbot utilise une compétence précise.', bonne: 3, options: ['La retirer puis l’ajouter à nouveau', 'Désactiver toutes les autres compétences', 'Ouvrir une nouvelle conversation avec Slackbot', 'La joindre avec le bouton « Skills »'], explication: 'Comme un fichier ou un canal, tu peux joindre la compétence à ta demande avec le bouton « Skills », sous la zone de message, à côté de « + » et de « Aa ».' },
       { s: 'La compétence te redemande sans cesse des informations.', bonne: 0, options: ['Donner dès le départ ce qu’elle attend', 'Recommencer en reformulant la même demande', 'Répondre « Fais au mieux » à chaque question', 'Passer à une autre compétence similaire'], explication: 'Avec les bonnes informations dès le départ (le client, la période, le document), elle va droit au résultat.' },
       { s: 'Une compétence donne un résultat qui pourrait être meilleur.', bonne: 1, options: ['La modifier toi-même pour tout le groupe', 'Le signaler avec le formulaire Kerogo Tools', 'Corriger le résultat à la main, sans rien signaler', 'Passer à ChatGPT pour ce type de tâche'], explication: 'L’équipe Dev Ops améliore les compétences grâce à tes retours, envoyés par le formulaire Kerogo Tools.' }] },
     quiz: [
       { q: 'Ta demande correspond à une compétence que tu as ajoutée. Que fait Slackbot ?', bonne: 3, choix: ['Il attend que tu tapes son nom exact', 'Il te demande de la joindre à ta demande d’abord', 'Il l’ignore tant qu’elle n’est pas épinglée', 'Il l’utilise tout seul, sans que tu la cites'], explication: 'Il repère tout seul la compétence adaptée à ta demande.' },
-      { q: 'Où se trouve le bouton pour joindre une compétence précise à ta demande ?', bonne: 0, choix: ['Au-dessus de la zone de message', 'Dans les paramètres de Slackbot, onglet Aide', 'Dans le menu de ton profil, en haut à droite', 'Dans l’onglet Historique de Slackbot'], explication: 'Le bouton « Compétences », au-dessus de la zone de message, joint une compétence comme un fichier ou un canal.' },
+      { q: 'Dans quel cas est-il utile de joindre toi-même une compétence à ta demande ?', bonne: 0, choix: ['Quand plusieurs de tes compétences pourraient convenir et que tu en veux une précise', 'À chaque demande, sinon Slackbot ne s’en sert jamais', 'Seulement pour les compétences qui n’ont pas encore le label', 'Pour partager la compétence avec ton équipe'], explication: 'Slackbot choisit seul la compétence adaptée parmi celles que tu as ajoutées. La joindre à ta demande, comme un fichier, impose celle que tu veux quand plusieurs se ressemblent.' },
       { q: 'Tu as une idée de compétence pour ton équipe. Que fais-tu ?', bonne: 1, choix: ['Tu la crées et la partages tout de suite à l’équipe', 'Tu la proposes via le formulaire Kerogo Tools', 'Tu attends d’avoir atteint le niveau 5', 'Tu en parles à ton manager, qui décidera'], explication: 'Les meilleures idées viennent du terrain : propose-la avec le formulaire Kerogo Tools. Une compétence se partage seulement après le label.' }]
   },
 
@@ -4984,10 +5205,10 @@ const MISSIONS_DEF = {
       { s: 'Lundi matin : 40 messages non lus et des mentions partout.', bonne: 1, options: ['Tout lire dans l’ordre, du plus ancien au plus récent', '« Quels messages ou mentions dois-je suivre ? »', 'Tout marquer comme lu et repartir à zéro', '« Résume tous mes canaux depuis vendredi. »'], explication: 'Slackbot trie pour toi ce qui attend une réponse de ta part.' },
       { s: 'Tu es en déplacement, avec ton téléphone.', bonne: 2, options: ['Attendre d’être au bureau pour demander', 'Envoyer un message vocal à un collègue', 'Dicter ta demande avec l’icône de micro', 'Taper ta demande en abrégé pour aller vite'], explication: 'La dictée marche sur téléphone comme sur ordinateur.' },
       { s: 'Ta demande pour préparer les relances clients marche très bien.', bonne: 3, options: ['La garder pour toi : une demande reste personnelle', 'La recopier dans un document partagé', 'La faire labelliser avant d’en parler', 'La transférer en tant qu’invite à ton équipe'], explication: 'Transférée avec la case « Transférer en tant qu’invite », ta demande se relance d’un clic sur « Envoyer vers Slackbot ». Le label concerne les compétences, pas les demandes.' },
-      { s: 'Tu veux retrouver la réponse que Slackbot t’a donnée la semaine dernière.', bonne: 0, options: ['Ouvrir l’onglet Historique de Slackbot', 'Reposer la même question à Slackbot', 'Chercher sa réponse dans tes messages directs', 'Demander à Slackbot de s’en souvenir'], explication: 'Toutes tes conversations avec Slackbot sont dans l’Historique, et tu peux les renommer.' }] },
+      { s: 'Lundi, tu veux reprendre l’analyse d’un dossier commencée avec Slackbot vendredi, sans tout réexpliquer.', bonne: 0, options: ['Rouvrir la conversation de vendredi et continuer', 'Reposer toute la demande depuis le début', 'Copier la réponse de vendredi dans un document', 'Attendre que Slackbot te le propose'], explication: 'Slackbot garde tes conversations : en rouvrant celle de vendredi, tu repars avec tout le contexte. Renomme-la pour la retrouver plus vite.' }] },
     quiz: [
       { q: 'Pendant qu’il travaille, Slackbot part dans la mauvaise direction. Tu…', bonne: 2, choix: ['Tu attends la fin pour corriger', 'Tu ouvres une nouvelle conversation', 'Tu cliques sur Stop et tu reformules', 'Tu envoies un nouveau message par-dessus'], explication: 'Le bouton Stop arrête la réponse en cours : tu reformules aussitôt et tu gagnes du temps.' },
-      { q: 'Pour un rapport complet sur un sujet complexe, tu utilises…', bonne: 3, choix: ['Une question rapide, puis des relances', 'Une tâche planifiée chaque semaine', 'Un résumé du canal de ton équipe', 'La recherche approfondie (bouton Plus)'], explication: 'Bouton Plus › Recherche approfondie : Slackbot croise canaux, fichiers et web, en dix minutes au plus.' },
+      { q: 'Pour un rapport complet sur un sujet complexe, tu utilises…', bonne: 3, choix: ['Une question rapide, puis des relances', 'Une tâche planifiée chaque semaine', 'Un résumé du canal de ton équipe', 'La recherche approfondie'], explication: 'La recherche approfondie croise canaux, fichiers et web, et rend un rapport complet en dix minutes au plus.' },
       { q: 'La dictée vocale de Slackbot…', bonne: 0, choix: ['Transcrit ta demande sans garder l’audio', 'Enregistre ta voix pour s’en souvenir', 'Ne fonctionne qu’en anglais pour l’instant', 'Marche sur ordinateur, pas sur téléphone'], explication: 'Le message dicté est transcrit et l’audio n’est pas conservé. Elle fonctionne aussi en français, et sur téléphone.' }]
   },
 
@@ -5126,7 +5347,7 @@ const MISSIONS_DEF = {
         { s: 'Slackbot te donne un taux de cotisation pour l’année en cours.', bonne: 0, options: ['Le vérifier sur le site de l’URSSAF avant tout usage', 'L’utiliser tel quel : Slackbot connaît les taux', 'Le redemander une deuxième fois pour être sûr', 'Le noter dans ton tableur pour les prochains mois'], explication: 'Un taux se vérifie toujours dans une source officielle : l’IA peut se tromper ou ne pas être à jour.' },
         { s: 'Tu prépares la paie du mois d’un dossier.', bonne: 2, options: ['Tout ressaisir à la main, sans aucune aide', 'Demander à un collègue de la faire à ta place', 'Lancer Prépaie et vérifier chaque élément', 'Copier la paie du mois précédent sans contrôle'], explication: 'Prépaie t’aide à préparer la paie ; chaque élément reste vérifié par toi avant la saisie.' }] },
       quiz: [
-        { q: 'Où trouves-tu la compétence Prépaie ?', bonne: 2, choix: ['Dans le menu Aide de Slack', 'Dans les réglages de ton profil', 'Dans Slackbot, Plus › Compétences', 'Dans l’onglet Historique de Slackbot'], explication: 'Comme toute compétence : dans Slackbot, bouton Plus, puis Compétences.' },
+        { q: 'Tu prépares la paie du mois. Quelle aide utilises-tu, et pourquoi ?', bonne: 0, choix: ['La compétence Prépaie : elle prépare les éléments du mois, et tu vérifies chacun avant la saisie', 'Une IA trouvée en ligne : elle calcule plus vite', 'Une tâche planifiée : elle saisit la paie à ta place chaque mois', 'La recherche approfondie : elle trouve les règles de paie sur le web'], explication: 'Prépaie est faite pour préparer la paie du mois. Tu gardes la main : chaque élément est vérifié avant d’être saisi.' },
         { q: 'Slackbot t’a aidé à rédiger un message pour un salarié. Que fais-tu ?', bonne: 0, choix: ['Tu le relis, puis tu l’envoies toi-même', 'Tu le laisses partir sans le relire', 'Tu l’envoies au salarié et à ton manager', 'Tu le gardes de côté pour le mois prochain'], explication: 'Tu restes responsable de ce qui part : tu relis avant d’envoyer.' },
         { q: 'Quelle information ne mets-tu jamais dans une IA non autorisée ?', bonne: 3, choix: ['Une question générale sur la paie', 'Le nom d’un barème officiel', 'Une formule de politesse pour un mail', 'Le bulletin d’un salarié nommé'], explication: 'Les données personnelles restent dans les outils autorisés par la charte.' }] },
     chapo: 'Écritures de paie importées chaque mois, récapitulatifs TESE passés en comptabilité, alerte à l’arrivée d’un client social : la paie a aussi ses automatismes. 5 minutes, +50 XP.',
@@ -5217,7 +5438,7 @@ const MISSIONS_DEF = {
 
   /* Niveaux 5 et 6 du 22 novembre 2026 (interrupteur « niveaux56 ») : BROUILLONS À VALIDER PAR KATIA */
   '5.5': {
-    titre: 'Écrire les étapes et le format du résultat', seuil: 5,
+    titre: 'Écrire les étapes et le format du résultat', seuil: 6,
     chapo: 'Une compétence fiable, c’est une recette claire : des étapes dans l’ordre et un résultat toujours présenté de la même façon. 5 minutes, +50 XP.',
     lecons: [['Une étape, une action', 'Commence chaque étape par un verbe : « Lis le fil », « Relève les montants », « Rédige le récapitulatif ». Une seule action par étape.'],
       ['Ce qu’il faut fournir', 'Dis au début ce que la personne doit donner à la compétence : un SIREN, un fichier, une période. Pas plus que le strict nécessaire.'],
@@ -5228,7 +5449,9 @@ const MISSIONS_DEF = {
       { s: '« Relève dans le fichier les factures de plus de 60 jours, avec leur montant. »', bonne: 0, explication: 'Une action précise, un résultat attendu.' },
       { s: '« Fais ce qu’il faut avec le fichier. »', bonne: 1, explication: 'Trop vague : Slackbot ne sait pas quoi faire.' },
       { s: '« Rends un tableau : client, montant, date d’échéance, triés par montant. »', bonne: 0, explication: 'Le format du résultat est clair et stable.' },
-      { s: '« Lis tout, analyse, résume, envoie et archive. »', bonne: 1, explication: 'Cinq actions dans une étape : découpe-les.' }] },
+      { s: '« Lis tout, analyse, résume, envoie et archive. »', bonne: 1, explication: 'Cinq actions dans une étape : découpe-les.' },
+      /* 11/12 · 2 : relire ce que Slackbot a rédigé (accord de Katia du 11 décembre 2026) */
+      { s: 'Étape rédigée par Slackbot pour ta compétence : « Rends un tableau : client, montant, échéance et nom du gérant. »', bonne: 1, explication: 'Slackbot rédige un premier jet : relis chaque étape. Ici, il ajoute une donnée personnelle inutile : retire-la.' }] },
     quiz: [
       { q: 'Dans une compétence, comment commencer chaque étape ?', bonne: 2, choix: ['Par une phrase de contexte', 'Par le rôle donné à l’IA', 'Par un verbe d’action', 'Par le résultat attendu'], explication: 'Un verbe d’action rend l’étape claire et vérifiable.' },
       { q: 'Quel est le moyen le plus simple de décrire le format du résultat ?', bonne: 2, choix: ['Lister toutes les règles de mise en forme', 'Préciser le nombre de mots attendu', 'Donner un exemple de résultat', 'Laisser l’IA choisir le meilleur format'], explication: 'Un exemple montre d’un coup ce que de longues descriptions expliquent mal.' },
@@ -6017,6 +6240,12 @@ const pastilleEtat = (t) => t ? `<span class="cat-statut ${CLASSE_ETAT[t] || cla
 const dateFr = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString('fr-FR') : esc(d || '');
 function chargerTickets() {
   if (EN_COURS.tickets) return EN_COURS.tickets;
+  /* 11/12 · 2 (L3) : rien dans le navigateur : tickets gardés dans Firestore (réservés à la personne) d'abord, puis la liste relue */
+  if (!lireDonnees('tickets') && reservePossible()) depuisReserve('tickets', 'tickets', (T) => !!(T && Array.isArray(T.tickets))).then((ok) => {
+    if (!ok) return;
+    TICKETS = lireDonnees('tickets').d;
+    if (pageAffichee('catalogue') && CAT.onglet === 'tickets') dessinerSansGener('catalogue', dessinerCatalogue); else if (pageAffichee('catalogue')) majNombreTickets();
+  });
   return chargerDonnees('tickets', 'getTicketsSupport').then((T) => {
     TICKETS = T;
     if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); }
@@ -6112,6 +6341,7 @@ function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
+  if (pageAffichee('catalogue')) majAdresseOnglet(adresseDe('rendreCatalogue', []));   /* 10/12 · 1 : onglet du Catalogue dans l'adresse */
   if (CAT.onglet === 'outils' && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '';
   /* Kerogo (le groupe) : « Ma structure seulement » montre tous les outils, quelle que soit la colonne « Pour qui » */
@@ -6584,7 +6814,9 @@ function rendreGuide() {
     ['Qui voit mes résultats ?', 'L’équipe Dev Ops et ton manager voient ta progression : missions validées, XP et validation de la charte. Ton profil te permet aussi de télécharger tes documents : l’attestation d’acceptation de la charte et la certification du niveau 1.'],
     ...(fonction('resultatsPersonne') ? [['Que fait l’équipe Dev Ops de ma progression ?', 'L’équipe Dev Ops peut voir ta progression pour t’aider si tu bloques ; jamais le détail de tes réponses.']] : []),
     ['Pourquoi je reçois des messages Slack ?', 'Le bot de l’AcademIA te rappelle la charte si elle n’est pas validée, et ta prochaine mission si tu n’es pas venu depuis une semaine. Les nouveautés du mois arrivent dans #kerogo-tools.'],
-    ['Un mot que je ne comprends pas ?', 'Le lexique explique les mots de l’IA en une phrase. Une question ? Pose-la dans #kerogo-tools ou à un référent IA.']
+    ['Un mot que je ne comprends pas ?', 'Le lexique explique les mots de l’IA en une phrase. Une question ? Pose-la dans #kerogo-tools ou à un référent IA.'],
+    /* 11/12 · 1 (Katia) : sur iPhone, un lien ouvert depuis Slack s'ouvre souvent dans le navigateur de Slack, dont les données sont à part */
+    ['Sur iPhone, mes missions ne se retrouvent pas quand j’ouvre un lien depuis Slack ?', 'Slack ouvre souvent les liens dans son propre navigateur, qui garde ses données à part de Safari : connexion et missions en cours. Pour ouvrir un lien dans Safari : appuie longuement dessus et choisis de l’ouvrir dans le navigateur si Slack te le propose, ou copie le lien et colle-le dans Safari. Pour que ce soit toujours le cas, cherche dans les préférences de l’application Slack le réglage qui ouvre les liens dans le navigateur (son nom et sa place dépendent de ta version de Slack).']
   ];
   vue.innerHTML = `<div class="pile" style="max-width:1040px;margin:0 auto">
     <section class="carte entre ch-entete">
@@ -7208,10 +7440,13 @@ function dessinerAdminV2(A, contenu) {
 }
 const ONGLETS_ADMIN = [['vue', 'Vue d’ensemble'], ['publications', 'Publications'], ['quiz', 'Quiz du mois'], ['missions', 'Missions'], ['acces', 'Accès'], ['sites', 'Sites'], ['attestations', 'Attestations'], ['reglages', 'Réglages']];
 
+const adminValide = (A) => !!(A && A.acces && Array.isArray(A.quiz));
 async function rendreAdmin() {
   arreterMinuteur();
   navActive('admin');
-  await pageAvecCache('admin', 'getAdmin', (A) => dessinerAdmin(A, true), (A) => !!(A && A.acces && Array.isArray(A.quiz)));
+  /* 11/12 · 2 (L1) : rien dans le navigateur (autre appareil) : la copie gardée dans Firestore s'affiche d'abord */
+  if (!lireDonnees('admin') && reservePossible()) { vue.innerHTML = SQUELETTE; await depuisReserve('admin', 'admin', adminValide); if (!pageAffichee('admin')) return; }
+  await pageAvecCache('admin', 'getAdmin', (A) => dessinerAdmin(A, true), adminValide);
 }
 
 function dessinerAdmin(A, garderDefilement) {
@@ -7221,6 +7456,7 @@ function dessinerAdmin(A, garderDefilement) {
   if (ADMIN_ONGLET === 'resultats' && !fonction('resultatsPersonne')) ADMIN_ONGLET = 'vue';
   if (/^(tableau|webinaires|catalogueAdmin)$/.test(ADMIN_ONGLET) && !fonction('adminV2')) ADMIN_ONGLET = 'vue';
   if (fonction('adminV2') && !ADMIN_V2_VU) { ADMIN_V2_VU = true; ADMIN_ONGLET = 'tableau'; }
+  if (pageAffichee('admin')) majAdresseOnglet(adresseAdmin());   /* 10/12 · 1 : onglet de l'Admin dans l'adresse */
   const contenu = { tableau: adminTableau, webinaires: adminWebinairesV2, catalogueAdmin: adminCatalogueV2, vue: adminVue, publications: adminPublications, quiz: adminQuiz, missions: adminMissions, acces: adminAcces, sites: adminSites, attestations: adminAttestations, reglages: adminReglages, resultats: adminResultats }[ADMIN_ONGLET] || adminVue;
   const onglets = fonction('resultatsPersonne') ? ONGLETS_ADMIN.slice(0, -1).concat([['resultats', 'Résultats'], ONGLETS_ADMIN[ONGLETS_ADMIN.length - 1]]) : ONGLETS_ADMIN;
   if (fonction('adminV2')) vue.innerHTML = dessinerAdminV2(A, contenu(A));
@@ -7271,16 +7507,58 @@ async function deciderAdmin(bouton, fn, args, local, message) {
   dessinerAdmin(copie, true);
   if (message) toast(message[0], message[1]);
   DECISIONS_EN_COURS++;
-  try { await appel(fn, ...args); }
+  try { await appel('actionLegere', fn, args); }   /* 11/12 · 2 : sans recalcul de tout l'Admin (≈ 12 s de moins) */
   catch (e) {
     toast('Décision non enregistrée', messageErreur(e));
-    try { dessinerAdmin(await appel('getAdmin'), true); } catch (x) { }
+    rafraichirAdminFond();
   } finally { DECISIONS_EN_COURS--; }
 }
-async function agirAdmin(bouton, fn, args, message) {
-  if (bouton) { bouton.disabled = true; bouton.classList.add('en-cours'); bouton.setAttribute('aria-busy', 'true'); }
-  try { dessinerAdmin(await appel(fn, ...args), true); if (message) toast(message[0], message[1]); }
-  catch (e) { if (bouton) { bouton.disabled = false; bouton.classList.remove('en-cours'); bouton.removeAttribute('aria-busy'); } toast('Action impossible', messageErreur(e)); }
+/* Actions de l'Admin (11/12 · 2, lot L1) : plus d'attente. Le bouton répond tout de suite (« local » met à jour l'affichage quand
+   c'est possible), l'action part dans la file de l'Admin (une à la fois, dans l'ordre), sans recalcul de tout l'Admin
+   (actionLegere) ; l'Admin est ensuite relu en arrière-plan (« Mise à jour… »). Refus du serveur : message, puis Admin relu.
+   Le bouton reste désactivé jusqu'à la réponse : pas de doublon par double clic. */
+let FILE_ADMIN = Promise.resolve();
+/* 12/12 · 1 : le bouton affiche « ✓ Fait » tout de suite (il restait grisé, avec sa roue, jusqu'à la relecture complète de l'Admin :
+   27 s pour une vidéo) ; il redevient utilisable dès la réponse du serveur */
+function rendreBouton(bouton) {
+  if (!bouton || !document.body.contains(bouton)) return;
+  bouton.disabled = false; bouton.classList.remove('fait-ok-bouton'); bouton.removeAttribute('aria-busy');
+  if (bouton.dataset.texteAvant !== undefined) { bouton.textContent = bouton.dataset.texteAvant; delete bouton.dataset.texteAvant; }
+}
+function agirAdmin(bouton, fn, args, message, local) {
+  if (bouton) { bouton.disabled = true; bouton.dataset.texteAvant = bouton.textContent; bouton.textContent = '✓ Fait'; bouton.classList.add('fait-ok-bouton'); bouton.setAttribute('aria-busy', 'false'); }
+  if (local && ADMIN) { const copie = JSON.parse(JSON.stringify(ADMIN)); try { local(copie); dessinerAdmin(copie, true); } catch (e) { } }
+  toast(message ? message[0] : 'C’est parti', message ? message[1] : 'L’Admin se met à jour dans quelques secondes.');
+  majFond(1);
+  const debut = maintenantMs(), cle = nouvelleCle('admin-' + fn);
+  FILE_ADMIN = FILE_ADMIN.then(() => envoyerAvecReprise('ecrireUneFois', [cle, 'actionLegere', [fn, args]])   /* 12/12 · 1 : une nouvelle tentative après une coupure n'est jamais faite deux fois */
+    .then((r) => {
+      noterMesure('admin:' + fn, maintenantMs() - debut);
+      setTimeout(() => rendreBouton(bouton), 1200);
+      if (adminValide(r)) dessinerSansGener('admin', () => dessinerAdmin(r, true)); else rafraichirAdminFond();
+    })
+    .catch((e) => {
+      toast('Action non enregistrée', messageErreur(e));
+      rendreBouton(bouton);
+      rafraichirAdminFond();
+    })
+    .finally(() => majFond(-1)));
+  return FILE_ADMIN;
+}
+/* Admin relu en arrière-plan après une action : un seul calcul à la fois ; une action arrivée pendant le calcul en relance un */
+let ADMIN_RELU = null, ADMIN_A_RELIRE = false;
+function rafraichirAdminFond() {
+  if (ADMIN_RELU) { ADMIN_A_RELIRE = true; return ADMIN_RELU; }
+  majFond(1);
+  ADMIN_RELU = appel('getAdmin').then((A) => {
+    if (!adminValide(A)) return;
+    garderDonnees('admin', A);
+    if (!ADMIN_A_RELIRE && !DECISIONS_EN_COURS) dessinerSansGener('admin', () => dessinerAdmin(A, true));
+  }).catch(() => { }).finally(() => {
+    ADMIN_RELU = null; majFond(-1);
+    if (ADMIN_A_RELIRE) { ADMIN_A_RELIRE = false; rafraichirAdminFond(); }
+  });
+  return ADMIN_RELU;
 }
 
 /* ---------- Vue d'ensemble : chiffres, graphiques, impact ---------- */
@@ -7321,17 +7599,20 @@ function blocImpact(A) {
   </section>`;
 }
 /* Temps réels mesurés chez les collaborateurs (point 3 du 28 novembre 2026) : médiane et pire cas par action */
-const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'echec:getEtat': 'Chargement sans réponse du serveur',
+const NOMS_MESURES = { 'premier-affichage': 'Premier affichage', 'page-complete': 'Page complète (données à jour)', 'page-complete:arriere-plan': 'Page complète, onglet en arrière-plan (à part)', 'script': 'Page téléchargée et lancée', 'script:arriere-plan': 'Page téléchargée et lancée, onglet en arrière-plan', 'echec:getEtat': 'Chargement sans réponse du serveur',
   /* 08/12 · 1 (bloc E) : étapes de la connexion de la page GitHub, mesurées par page-firestore.js */
   'cx:sdk': 'Connexion 1 · outils Firebase', 'cx:jeton': 'Connexion 2 · identité (avec la connexion Google ou Slack s’il faut cliquer)', 'cx:session': 'Connexion 3 · session gardée',
   'cx:renouvellement': 'Connexion 4 · renouvellement par Apps Script', 'cx:renouvellement:erreur': 'Connexion 4 · renouvellement refusé', 'cx:firebase': 'Connexion 5 · jeton Firebase',
-  'cx:version': 'Connexion 6 · public/version', 'cx:parcours': 'Connexion 7 · parcours', 'cx:beta': 'Connexion 8 · liste bêta', 'cx:fiche': 'Connexion 9 · fiche et classement',
+  'cx:version': 'Connexion 6 · public/version', 'cx:parcours': 'Connexion 7 · parcours', 'cx:beta': 'Connexion 8 · liste bêta', 'cx:fiche': 'Connexion 9 · fiche', 'cx:classement': 'Connexion 9 · classement (en même temps que la fiche, 12/12 · 1)',
   'cx:total': 'Connexion · total', 'cx:total:erreur': 'Connexion · total (en erreur)',
   /* 08/12 · 2 (bloc E) : renouvellement en arrière-plan (piste 1), nouveaux essais d'une étape (piste 2), « Recharger » */
   'cx:renouvellement-fond': 'Connexion · renouvellement en arrière-plan', 'cx:renouvellement-fond:erreur': 'Connexion · renouvellement en arrière-plan (en erreur)',
   'relance:chargement': '« Recharger » pendant le chargement' };
+const NOMS_APPAREILS = { tel: 'téléphone', tab: 'tablette', ordi: 'ordinateur' };
 function nomMesure(a) {
-  if (NOMS_MESURES[a]) return NOMS_MESURES[a];
+  const m = /^(.+):(tel|tab|ordi)$/.exec(a);
+  if (m) return (NOMS_MESURES[m[1]] || nomMesure(m[1])) + ' · ' + NOMS_APPAREILS[m[2]];
+  if (NOMS_MESURES[a]) return NOMS_MESURES[a] + (MESURES_PAR_APPAREIL.test(a) ? ' · avant le 10/12 (tous appareils)' : '');
   if (/^cx:.*:nouvel-essai$/.test(a)) return nomMesure(a.replace(/:nouvel-essai$/, '')) + ' : nouvel essai après 8 s';
   if (/^cx:.*:erreur$/.test(a) && NOMS_MESURES[a.replace(/:erreur$/, '')]) return NOMS_MESURES[a.replace(/:erreur$/, '')] + ' (en erreur ou sans réponse)';
   if (/^page:/.test(a)) return 'Ouvrir la page « ' + a.slice(5) + ' »';
@@ -7340,7 +7621,7 @@ function nomMesure(a) {
 }
 const dureeMs = (ms) => ms < 1000 ? nbr(ms) + ' ms' : String(Math.round(ms / 100) / 10).replace('.', ',') + ' s';
 function blocTempsReels(A, court) {
-  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|echec)/.test(y.action) - /^(premier|page-complete|echec)/.test(x.action)) || (/^cx:/.test(y.action) - /^cx:/.test(x.action)) || (/^cx:/.test(x.action) ? (nomMesure(x.action) < nomMesure(y.action) ? -1 : 1) : y.pire - x.pire));   /* 08/12 · 1 : étapes de la connexion groupées, dans l’ordre */
+  const T = (A.temps || []).slice().sort((x, y) => (/^(premier|page-complete|script|echec)/.test(y.action) - /^(premier|page-complete|script|echec)/.test(x.action)) || (/^cx:/.test(y.action) - /^cx:/.test(x.action)) || (/^cx:/.test(x.action) ? (nomMesure(x.action) < nomMesure(y.action) ? -1 : 1) : y.pire - x.pire));   /* 08/12 · 1 : étapes de la connexion groupées, dans l’ordre */
   return `<section class="carte pile" style="gap:12px" id="temps-reels">
     <h2 class="sous-titre-admin">Temps réels chez les collaborateurs</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">Mesurés dans le navigateur de chacun, sans rien sur la personne : les 120 derniers temps de chaque action. Médiane : la moitié des cas va plus vite. Pire cas : le plus long observé.</p>
@@ -7384,6 +7665,9 @@ function statsConnues() { const D = lireDonnees('stats'); return D && D.d && D.d
 function chargerStats() {
   const cle = clePeriode();
   if (EN_COURS['stats|' + cle]) return EN_COURS['stats|' + cle];
+  /* 11/12 · 2 (L5) : période par défaut, rien dans le navigateur : copie de la nuit (ou du dernier calcul) gardée dans Firestore d'abord */
+  if (!statsConnues() && !PERIODE.debut && !PERIODE.fin && !PERIODE.pays && reservePossible() && !lireDonnees('stats'))
+    depuisReserve('stats', 'stats', null, (st) => ({ cle: cle, s: st })).then((ok) => { if (ok && clePeriode() === cle && ADMIN_ONGLET === 'vue' && pageAffichee('admin')) dessinerSansGener('admin', () => dessinerAdmin(ADMIN, true)); });
   return (EN_COURS['stats|' + cle] = appel('getStatistiques', PERIODE.debut, PERIODE.fin, PERIODE.pays || '')
     .then((s) => { garderDonnees('stats', { cle: cle, s: s }); if (clePeriode() === cle && ADMIN_ONGLET === 'vue' && pageAffichee('admin')) { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); } return s; })
     .catch((e) => toast('Statistiques', messageErreur(e)))
@@ -7931,7 +8215,7 @@ function adminMissions(A) {
     <h2 class="sous-titre-admin">Calendrier des niveaux</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">Un niveau par mois sur 6 mois. Avant sa date, un niveau est visible mais fermé (« Ouvre le … »). Sans date, il est ouvert dès que ses missions sont prêtes.</p>
     <div class="liste-admin">${(A.niveaux || []).map((n) => `<div class="item-admin" style="flex-wrap:wrap">
-      <span class="quand">N${n.num}</span><span style="flex:1 1 220px;min-width:0"><strong>${esc(n.titre)}</strong><br><span class="doux" style="font-size:13px">Badge ${esc(n.badge)}</span></span>
+      <span class="quand">N${n.num}</span><span style="flex:1 1 220px;min-width:0"><strong>${esc(n.titre)}</strong><br><span class="doux" style="font-size:13px">${n.aVenir ? 'À venir : annoncé en fin de parcours (« Le niveau ' + n.num + ' arrive le … »)' : 'Badge ' + esc(n.badge)}</span></span>
       <label class="champ" style="flex:0 1 190px">Ouverture<input type="date" data-ouverture="${n.num}" value="${esc(n.ouverture || '')}"></label></div>`).join('')}</div>
     <div class="boutons"><button type="button" class="btn btn-contour" id="remplir-ouvertures" style="min-height:44px">Proposer : un niveau le 1er de chaque mois</button>
       <button type="button" class="btn btn-citron" id="enregistrer-ouvertures" style="min-height:44px">Enregistrer le calendrier</button></div>
@@ -8014,10 +8298,26 @@ function corrigerPolePage(select) {
   const titre = (postes.find((p) => p.id === poste) || {}).titre || poste;
   appliquer(poste);
   toast('Enregistré ✓', nom + ' : ' + titre + '. La correction est notée dans le journal des corrections.');
-  appel('corrigerPoste', email, poste).catch((e) => {
+  ecrireServeur('corrigerPoste', [email, poste], nouvelleCle('poste-' + email), null, (e) => {   /* 11/12 · 2 : file d'envoi */
     appliquer(avant); select.value = avant;
     toast('Correction non enregistrée', messageErreur(e));
   });
+}
+/* « À toi de jouer » à rattraper (11/12 · 2, décision de Katia du 11 décembre 2026) : testeurs qui ont réussi la 1.4 ou la 3.1 sans
+   que leur « À toi de jouer » soit validé (validation automatique refusée avant la correction). Un clic : +10 XP, une seule fois. */
+function blocJouerARattraper(A) {
+  const L = A.jouerARattraper || [];
+  /* 12/12 · 1 : toujours visible ; « Personne à rattraper » quand la liste est vide (copie de l'Admin d'avant la 11/12 · 2 comprise) */
+  if (!L.length) return `<section class="carte" id="jouer-a-rattraper" style="display:flex;flex-direction:column;gap:8px">
+    <h2 class="sous-titre-admin">« À toi de jouer » à rattraper</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55">${A.jouerARattraper ? 'Personne à rattraper : chaque personne qui a réussi la 1.4 ou la 3.1 a son « À toi de jouer » validé.' : 'Liste en cours de calcul : elle apparaît à la prochaine mise à jour de l’Admin.'}</p></section>`;
+  return `<section class="carte" id="jouer-a-rattraper" style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="sous-titre-admin">« À toi de jouer » à rattraper : ${nbr(L.reduce((n, x) => n + x.missions.length, 0))}</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55">Ces personnes ont réussi la mission 1.4 ou 3.1, mais leur « À toi de jouer » n’a pas été validé : avant le 11 décembre, la validation automatique (fiche ouverte dans le Catalogue) était parfois refusée à tort. « Valider » donne les 10 XP, une seule fois ; c’est toi qui décides.</p>
+    <div class="tableau-defilant"><table class="ch-table"><thead><tr><th>Personne</th><th>Site</th><th>À valider</th></tr></thead><tbody>
+    ${L.map((x) => `<tr><td>${esc(x.prenom ? x.prenom + ' · ' + x.email : x.email)}</td><td>${esc(x.site || '—')}</td><td style="display:flex;flex-wrap:wrap;gap:8px">${x.missions.map((m) => `<button type="button" class="btn btn-contour" style="min-height:38px" data-valider-jouer="${esc(x.email)}" data-mission="${esc(m)}">Valider ${esc(m)}</button>`).join('')}</td></tr>`).join('')}
+    </tbody></table></div>
+  </section>`;
 }
 function adminAcces(A) {
   const ac = A.acces || { admins: [], managers: {}, domaines: [] };
@@ -8029,6 +8329,7 @@ function adminAcces(A) {
       <p class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5">À suivre pendant la mise à jour d’Eurécia par les RH. Quand le manager est inconnu, les administrateurs reçoivent un seul récapitulatif par jour.</p></section>` : ''}
     ${blocVoirComme(A)}
     ${blocCorrections()}
+    ${blocJouerARattraper(A)}
     ${sp.length ? `<section class="carte" id="sans-prenom" style="display:flex;flex-direction:column;gap:10px">
       <h2 class="sous-titre-admin">Fiches sans prénom : ${nbr(sp.length)}</h2>
       <p class="doux" style="font-size:14px;line-height:1.55">Ni profil Slack, ni prénom connu : l’AcademIA n’utilise jamais le début de l’adresse mail comme prénom. Le prénom se complète tout seul dès que le profil Slack est lu (ou à la prochaine connexion de la personne).</p>
@@ -8283,7 +8584,7 @@ function noterRatees(id, d, etat) {
   const ko = [], vus = [];
   ((d.exercice || {}).items || []).forEach((x, i) => { vus.push('e' + i); if (etat.rep[i] !== x.bonne) ko.push('e' + i); });
   (d.quiz || []).forEach((x, i) => { vus.push('q' + i); if (etat.quiz[i] !== x.bonne) ko.push('q' + i); });
-  appel('noterQuestionsRatees', id, ko, vus).catch(() => {});
+  ecrireServeur('noterQuestionsRatees', [id, ko, vus], nouvelleCle('ratees'));   /* 11/12 · 2 : file d'envoi */
 }
 
 /* Réglages en sous-onglets (28 novembre 2026) : les sections d'ancienReglages sont rangées par leur titre ; recherche dans tous les sous-onglets */
@@ -8388,7 +8689,7 @@ function brancherReglages() {
   if (!document.getElementById('reglages-entete')) return;
   filtrerReglages();
   vue.querySelectorAll('[data-sous-reglage]').forEach((b) => { b.onclick = () => {
-    REGLAGES_SOUS = b.dataset.sousReglage; REGLAGES_RECHERCHE = ''; try { localStorage.setItem('kta-reglages-sous', REGLAGES_SOUS); } catch (e) { }
+    REGLAGES_SOUS = b.dataset.sousReglage; REGLAGES_RECHERCHE = ''; try { localStorage.setItem('kta-reglages-sous', REGLAGES_SOUS); } catch (e) { } majAdresseOnglet(adresseAdmin());
     const c = document.getElementById('reglages-recherche'); if (c) c.value = ''; replierSectionsAdmin(); filtrerReglages(); }; });
   const c = document.getElementById('reglages-recherche');
   if (c) c.oninput = () => { REGLAGES_RECHERCHE = c.value; if (!c.value.trim()) replierSectionsAdmin(); filtrerReglages(); };
@@ -8534,6 +8835,10 @@ function brancherAdmin(A) {
     catch (e) { eo.disabled = false; toast('Enregistrement impossible', messageErreur(e)); } };
   // Accès
   brancherVoirComme();
+  on('[data-valider-jouer]', (b) => { const email = b.dataset.validerJouer, m = b.dataset.mission;
+    agirAdmin(b, 'validerJouerAdmin', [email, m], ['« À toi de jouer » validé', 'Mission ' + m + ' : +10 XP.'], (C) => {
+      C.jouerARattraper = (C.jouerARattraper || []).map((x) => x.email === email ? Object.assign({}, x, { missions: x.missions.filter((y) => y !== m) }) : x).filter((x) => x.missions.length);
+    }); });
   const aa = $('ajouter-admin'); if (aa) aa.onclick = (ev) => agirAdmin(ev.currentTarget, 'ajouterAcces', [{ role: 'admin', email: $('nouvel-admin').value }], ['Administrateur ajouté', '']);
   on('[data-retirer-admin]', (b) => { if (confirm('Retirer cet administrateur ?')) agirAdmin(b, 'retirerAcces', [{ role: 'admin', email: b.dataset.retirerAdmin }], ['Administrateur retiré', '']); });
   const am = $('ajouter-manager');
@@ -8866,8 +9171,9 @@ function brancherHistorique() {
         const cle = nom + '|' + JSON.stringify(args), haut = HISTORIQUE[HISTORIQUE.length - 1];
         if (!haut || haut.cle !== cle) { HISTORIQUE.push({ nom, args, cle }); if (HISTORIQUE.length > 40) HISTORIQUE.shift(); }
       }
+      const premier = !HISTORIQUE_PROF;
       HISTORIQUE_PROF++;
-      try { return f.apply(this, a); } finally { HISTORIQUE_PROF--; }
+      try { return f.apply(this, a); } finally { HISTORIQUE_PROF--; if (premier) { try { majAdresse(nom, a); } catch (e) { console.error(e); } } }
     };
     g.historique = true;
     window[nom] = g;
@@ -8878,11 +9184,125 @@ function majRetour(nom) {
   if (b) b.hidden = !(ETAT && fonction('navigationV2')) || nom === 'accueil';
 }
 function retourPage() {
+  /* 10/12 · 1 : la flèche fait comme Précédent. Écran d'avant connu (même visite) : affiché tout de suite, puis le navigateur recule
+     d'un cran sans rien redessiner ; après une actualisation (rien en mémoire) : Précédent du navigateur, qui rouvre l'écran */
+  if (INDEX_ADRESSE > 0 && !HISTOIRE_GAS && HISTORIQUE.length < 2) { history.back(); return; }
+  const reculer = INDEX_ADRESSE > 0 && !HISTOIRE_GAS;
   HISTORIQUE.pop();
   const prec = HISTORIQUE.pop();
+  if (reculer) { IGNORER_RETOUR++; NAV_PAR_ADRESSE = true; try { if (!prec || typeof window[prec.nom] !== 'function') { rendreAccueil(); window.scrollTo(0, 0); } else window[prec.nom].apply(null, prec.args); } finally { NAV_PAR_ADRESSE = false; } history.back(); return; }
   if (!prec || typeof window[prec.nom] !== 'function') { rendreAccueil(); window.scrollTo(0, 0); return; }
   window[prec.nom].apply(null, prec.args);
 }
+
+/* ---------- Une adresse pour chaque écran (10/12 · 1, DECISIONS n° 115 ; lot des liens directs) ----------
+   Chaque écran affiché écrit son adresse (#catalogue, #mission/2.4, #admin/reglages/beta…) : actualiser la page rouvre le même écran,
+   Précédent et Suivant du navigateur passent d'un écran à l'autre, un lien reçu dans Slack ouvre le bon écran (même après la connexion).
+   Les anciens liens restent bons (?page=…, #webinaire-<id>). Page Apps Script : historique d'Apps Script (l'adresse est celle de la page
+   principale, pas du cadre). Les fenêtres (« Où travailles-tu ? », signature, retour bêta) n'ont jamais d'adresse. */
+let INDEX_ADRESSE = (() => { try { return (history.state && history.state.n) || 0; } catch (e) { return 0; } })(), ADRESSE_ACTUELLE = null, NAV_PAR_ADRESSE = false;   /* position gardée après une actualisation */
+/* Apps Script : historique écrit sans le nom en clair (la page GitHub ne doit contenir aucun appel Apps Script) */
+const GAS = () => { try { return window.google && window.google['scr' + 'ipt']; } catch (e) { return null; } };
+const HISTOIRE_GAS = (() => { try { return !!(GAS() && GAS().history && !window.KTA_CONFIG); } catch (e) { return false; } })();
+let IGNORER_RETOUR = 0;
+function adresseDe(nom, a) {
+  const x = (a && a[0] !== undefined && a[0] !== null) ? String(a[0]) : '';
+  switch (nom) {
+    case 'rendreAccueil': return x === 'carte' || x === 'progression' ? '#parcours' : x === 'ligue' || x === 'classement' ? '#classement' : '';
+    case 'rendreProgression': return '#parcours';
+    case 'rendreClassement': return '#classement';
+    case 'rendreCatalogue': return '#catalogue' + (CAT.onglet && CAT.onglet !== 'outils' ? '/' + CAT.onglet : '');
+    case 'rendreWebinaires': return x && typeof a[0] === 'string' ? '#webinaire-' + x : '#webinaires';
+    case 'rendreLexique': return '#lexique';
+    case 'rendreCharteComplete': return a && a[0] ? '#etape0' : '#charte';
+    case 'rendreGuide': return '#guide';
+    case 'rendreDemande': return '#demande';
+    case 'rendreAtelier': return '#atelier';
+    case 'rendreQuizMois': return x ? null : '#quiz';
+    case 'rendreProfil': return '#profil';
+    case 'rendreEquipe': return '#equipe';
+    case 'rendreAdmin': return adresseAdmin();
+    case 'rendrePratique': return '#pratique';
+    case 'ouvrirMission': return x && !charteBloque() && missionAccessible(x) ? '#mission/' + x : null;
+    case 'rendrePositionnement': return '#positionnement';
+    case 'rendreRecertification': return '#recertification';
+    case 'rendreQuizAnnonce': return x ? '#quiz-annonce/' + x : null;
+    case 'rendreDefi': return '#defi';
+    default: return null;
+  }
+}
+function adresseAdmin() { return '#admin/' + ADMIN_ONGLET + (ADMIN_ONGLET === 'reglages' && fonction('reglagesV2') ? '/' + REGLAGES_SOUS : ''); }
+/* Écrit l'adresse : nouvel écran → nouvelle entrée de l'historique ; onglet d'un même écran (Admin, Catalogue) → remplacée */
+function ecrireAdresse(h, remplacer) {
+  if (h === null || h === undefined || !ETAT) return;
+  if (h === ADRESSE_ACTUELLE) return;
+  const ecranAvant = String(ADRESSE_ACTUELLE || '').split('/')[0], ecran = String(h).split('/')[0];
+  if (ADRESSE_ACTUELLE !== null && ecranAvant === ecran && /^#(admin|catalogue)$/.test(ecran)) remplacer = true;   /* onglets d'un même écran */
+  const premiere = ADRESSE_ACTUELLE === null;
+  ADRESSE_ACTUELLE = h;
+  if (NAV_PAR_ADRESSE) return;   /* Précédent ou Suivant : le navigateur a déjà l'adresse */
+  if (premiere) remplacer = true;
+  try {
+    if (HISTOIRE_GAS) { const H = GAS().history; (remplacer ? H.replace : H.push)({ kta: 1 }, {}, h.replace(/^#/, '')); return; }
+    const q = new URLSearchParams(location.search); q.delete('page');
+    const url = location.pathname + (q.toString() ? '?' + q.toString() : '') + h;
+    if (remplacer) history.replaceState({ kta: 1, n: INDEX_ADRESSE }, '', url);
+    else { INDEX_ADRESSE++; history.pushState({ kta: 1, n: INDEX_ADRESSE }, '', url); }
+  } catch (e) { /* adresse non modifiable (cadre, navigateur ancien) : rien de grave */ }
+}
+/* Les adresses ne s'écrivent qu'une fois l'adresse demandée lue (sinon l'accueil du démarrage l'effacerait) */
+let ADRESSES_PRETES = false, DERNIER_ECRAN = null;
+function majAdresse(nom, a) {
+  const h = adresseDe(nom, a);
+  if (h === null || h === undefined) return;
+  DERNIER_ECRAN = h;
+  if (ADRESSES_PRETES) ecrireAdresse(h);
+}
+/* Onglet d'un écran déjà affiché (Admin, Catalogue) : remplace l'adresse ; un nouvel écran, lui, est ajouté par le point d'entrée commun */
+function majAdresseOnglet(h) { if (String(ADRESSE_ACTUELLE || '').split('/')[0] !== String(h).split('/')[0]) return; DERNIER_ECRAN = h; if (ADRESSES_PRETES) ecrireAdresse(h, true); }
+function adressesPretes() { if (ADRESSES_PRETES) return; ADRESSES_PRETES = true; try { sessionStorage.removeItem('kta-ancre'); } catch (e) { } if (DERNIER_ECRAN !== null) ecrireAdresse(DERNIER_ECRAN, true); }
+/* Ouvre l'écran d'une adresse ; faux si l'adresse n'est pas reconnue ou l'écran pas permis (l'écran actuel reste) */
+function ouvrirAdresse(h) {
+  let x = '';
+  try { x = decodeURIComponent(String(h || '')); } catch (e) { x = String(h || ''); }
+  x = x.replace(/^#\/?/, '');
+  if (!ETAT || !x) return false;
+  const [ecran, a, b] = x.split('/');
+  if (/^webinaire-./.test(ecran)) { rendreWebinaires(ecran.slice('webinaire-'.length)); return true; }
+  const pages = {
+    parcours: () => rendreProgression(), progression: () => rendreProgression(), carte: () => rendreProgression(), classement: () => rendreClassement(), ligue: () => rendreClassement(),
+    webinaires: () => rendreWebinaires(), lexique: () => rendreLexique(), charte: () => rendreCharteComplete(), etape0: () => rendreCharteComplete(true), guide: () => rendreGuide(),
+    profil: () => rendreProfil(), quiz: () => ETAT.quiz ? rendreQuizMois() : false, defi: () => rendreDefi(),
+    catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
+    demande: () => fonction('formulaire') ? rendreDemande() : false,
+    atelier: () => fonction('atelier') ? rendreAtelier() : false,
+    pratique: () => fonction('pratique') ? rendrePratique() : false,
+    equipe: () => ETAT.manager ? rendreEquipe() : false,
+    admin: () => { if (!ETAT.admin) return false; if (a) { ADMIN_ONGLET = a; ADMIN_V2_VU = true; } if (b) REGLAGES_SOUS = b; return rendreAdmin(); },
+    mission: () => a && !charteBloque() && missionAccessible(a) ? ouvrirMission(a) : false,
+    'quiz-annonce': () => a && fonction('quizAnnonces') ? rendreQuizAnnonce(a) : false,
+    positionnement: () => fonction('positionnement') ? rendrePositionnement() : false,
+    recertification: () => fonction('recertification') ? rendreRecertification() : false
+  };
+  const f = pages[ecran];
+  if (!f) return false;
+  return f() !== false;
+}
+/* Précédent et Suivant du navigateur */
+function surChangementAdresse(h) {
+  if (!ETAT) return;
+  NAV_PAR_ADRESSE = true;
+  try {
+    if (!h || h === '#') { if (ADRESSE_ACTUELLE !== '') { ADRESSE_ACTUELLE = ''; rendreAccueil(); window.scrollTo(0, 0); } return; }
+    if (!ouvrirAdresse(h)) { rendreAccueil(); window.scrollTo(0, 0); }
+  } finally { NAV_PAR_ADRESSE = false; }
+}
+if (HISTOIRE_GAS) { try { GAS().history.setChangeHandler((e) => surChangementAdresse(e && e.location && e.location.hash ? '#' + e.location.hash : '')); } catch (e) { } }
+else window.addEventListener('popstate', (ev) => {
+  INDEX_ADRESSE = ev.state && ev.state.n ? ev.state.n : 0;
+  if (IGNORER_RETOUR > 0) { IGNORER_RETOUR--; ADRESSE_ACTUELLE = location.hash || ''; return; }   /* flèche de la page : l'écran est déjà affiché */
+  surChangementAdresse(location.hash);
+});
 brancherHistorique();
 
 /* ---------- Métier obligatoire (1er décembre 2026, 14e message de Katia, interrupteur « metierListe ») ----------
@@ -9082,14 +9502,13 @@ let PAGE_DEMANDEE_FAITE = false;
 const ANCRE_DEMANDEE = (() => {
   let a = '';
   try { a = decodeURIComponent(location.hash || ''); } catch (e) { a = location.hash || ''; }
-  try { if (/^#webinaire-/.test(a)) sessionStorage.setItem('kta-ancre', a); else a = sessionStorage.getItem('kta-ancre') || ''; } catch (e) { }
+  try { if (/^#[a-z]/.test(a)) sessionStorage.setItem('kta-ancre', a); else a = sessionStorage.getItem('kta-ancre') || ''; } catch (e) { }   /* 10/12 · 1 : toute adresse d'écran */
   return a;
 })();
 function ouvrirAncre(ancre) {
-  if (!/^#webinaire-./.test(ancre || '')) return false;
+  if (!/^#[a-z]/.test(ancre || '')) return false;
   try { sessionStorage.removeItem('kta-ancre'); } catch (e) { }
-  rendreWebinaires(ancre.slice('#webinaire-'.length));
-  return true;
+  return ouvrirAdresse(ancre);
 }
 function ouvrirPageDemandee() {
   if (PAGE_DEMANDEE_FAITE) return;
@@ -9099,9 +9518,12 @@ function ouvrirPageDemandee() {
       const loc = null;
       const page = new URLSearchParams(location.search).get('page') || '';
       if (!ETAT) return;
+      try {
+      HISTORIQUE.length = 0;   /* 10/12 · 1 : l'accueil du démarrage n'est pas dans l'historique du navigateur */
       if (ouvrirAncre(ANCRE_DEMANDEE || (typeof loc !== 'undefined' && loc && loc.hash ? '#' + decodeURIComponent(loc.hash) : ''))) return;
       if (page === 'webinaires') { rendreWebinaires(); return; }
       if (!page) return;
+      if (ouvrirAdresse('#' + page)) return;   /* 10/12 · 1 : toute adresse d'écran (admin/reglages/slack, catalogue/astuces, webinaire-<id>…) ; sinon les anciens noms ci-dessous */
       if (page === 'quiz' && ETAT.quiz) rendreQuizMois();
       else if (page.indexOf('mission-') === 0) ouvrirMission(page.slice(8));
       else if (page.indexOf('quiz-annonce-') === 0 && fonction('quizAnnonces')) rendreQuizAnnonce(page.slice(13));
@@ -9114,8 +9536,10 @@ function ouvrirPageDemandee() {
       else if (page === 'ligue' || page === 'classement') rendreClassement();
       else if (page === 'profil') rendreProfil();
       else if (page === 'equipe' && ETAT.manager) rendreEquipe();
+      } finally { adressesPretes(); }
     })();
   } catch (e) { /* adresse illisible : rien à faire */ }
+  if (!(GAS() && GAS().url)) adressesPretes();
 }
 
 function installerEtat(premierAffichage) {
@@ -9126,7 +9550,7 @@ function installerEtat(premierAffichage) {
   document.getElementById('nav-atelier').hidden = !fonction('atelier');
   const na = document.getElementById('nav-admin'); if (na) na.hidden = !ETAT.admin;
   majEntete();
-  if (premierAffichage) rendreAccueil();
+  if (premierAffichage) { rendreAccueil(); setTimeout(adressesPretes, 15000); }   /* filet : adresses écrites même si l'adresse demandée n'a pas pu être lue */
 }
 
 window.addEventListener('resize', () => { if (VISITE) montrerEtape(); });
@@ -9134,6 +9558,7 @@ document.addEventListener('keydown', (ev) => { if (VISITE && ev.key === 'Escape'
 
 /* Première connexion : la page « Comment ça marche » s'ouvre d'abord */
 function proposerVisite() {
+  adressesPretes();   /* 10/12 · 1 : après « Où travailles-tu ? » et le métier, les écrans écrivent leur adresse */
   if (!relire(CLE_GUIDE) && ETAT && ETAT.joueur.site && !SESSION) { memoriser(CLE_GUIDE, true); rendreGuide(); }
 }
 
@@ -9231,7 +9656,14 @@ window.addEventListener('unhandledrejection', (e) => afficherPanne('Un problème
 /* Plus jamais « Le chargement prend plus de temps que prévu » : la silhouette reste, avec le bandeau, et la page réessaie */
 setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) bandeauMaj('charge'); }, 1500);
 
+/* 10/12 · 1 (question de Katia : « Page complète » 6,3 s contre « Connexion · total » 0,6 s) : moment où la page est téléchargée et lancée,
+   et un onglet ouvert en arrière-plan (ou quitté pendant le chargement) compte à part : le navigateur y ralentit tout */
+let PAGE_CACHEE = document.visibilityState === 'hidden';
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !MESURE_COMPLETE_FAITE) PAGE_CACHEE = true; });
+let MESURE_COMPLETE_FAITE = false;
+function noterPageComplete() { if (MESURE_COMPLETE_FAITE) return; MESURE_COMPLETE_FAITE = true; noterMesure(PAGE_CACHEE ? 'page-complete:arriere-plan' : 'page-complete', maintenantMs()); }
 (async function demarrer() {
+  noterMesure(PAGE_CACHEE ? 'script:arriere-plan' : 'script', maintenantMs());
   if (!window.KTA_CONFIG && !(window.google && window.google['scr' + 'ipt'])) {
     afficherPanne('Ce n’est pas le bon fichier', 'Cette page est la version Apps Script de l’AcademIA : elle ne fonctionne que dans Apps Script. Sur GitHub, déposez le fichier index.html de la version hébergée.');
     return;
@@ -9241,7 +9673,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
     try {
       ETAT = window.ETAT_INITIAL;
       installerEtat(true);
-      noterMesure('premier-affichage', maintenantMs()); noterMesure('page-complete', maintenantMs()); setTimeout(envoyerMesures, 45000);
+      noterMesure('premier-affichage', maintenantMs()); noterPageComplete(); setTimeout(envoyerMesures, 45000);
       if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { ouvrirPageDemandee(); proposerVisite(); }
       appel('noterVisite').catch(() => {});
       renvoyerAttentes();
@@ -9257,9 +9689,24 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
   const connu = garde && garde.e ? garde.e : (window.ETAT_INITIAL && window.ETAT_INITIAL.provisoire && window.ETAT_INITIAL.joueur ? window.ETAT_INITIAL : null);
   let vueAccueil = false;
   if (connu && connu.joueur) {
-    try { ETAT = connu; ETAT_PROVISOIRE = true; installerEtat(true); vueAccueil = true; bandeauMaj('charge'); noterMesure('premier-affichage', maintenantMs()); }
+    try {
+      ETAT = connu; ETAT_PROVISOIRE = true; installerEtat(true); vueAccueil = true; bandeauMaj('charge'); noterMesure('premier-affichage', maintenantMs());
+      /* 10/12 · 1 : actualiser rouvre tout de suite l'écran de l'adresse, avec les données gardées, sans attendre la connexion */
+      if (ETAT.joueur.site && ETAT.joueur.cabinet && !ETAT.joueur.siteAPreciser && !metierManquant()) { try { ouvrirPageDemandee(); } catch (e) { console.error(e); } }
+    }
     catch (e) { ETAT = null; ETAT_PROVISOIRE = false; vueAccueil = false; memoriser(cleEtat, null); }
   }
+  /* 12/12 · 1 (premier affichage sur téléphone) : sans personne connue au chargement (retour de Slack, connexion Google), l'écran
+     s'affiche avec les données gardées dès que la connexion donne l'adresse, sans attendre Firestore */
+  if (!vueAccueil) window.addEventListener('kta-connecte', () => {
+    if (ETAT || vueAccueil) return;
+    const c = cleEtatDurable(), g = c ? relire(c) : null;
+    if (!(g && g.e && g.e.joueur)) return;
+    try {
+      ETAT = g.e; ETAT_PROVISOIRE = true; installerEtat(true); vueAccueil = true; bandeauMaj('charge'); noterMesure('premier-affichage', maintenantMs());
+      if (ETAT.joueur.site && ETAT.joueur.cabinet && !ETAT.joueur.siteAPreciser && !metierManquant()) { try { ouvrirPageDemandee(); } catch (e) { console.error(e); } }
+    } catch (e) { ETAT = null; ETAT_PROVISOIRE = false; vueAccueil = false; }
+  }, { once: true });
   setTimeout(envoyerMesures, 45000);
   /* 06/12 · 10 (36e message de Katia) : plus de « Où travailles-tu ? » avant la lecture du profil (il s’affichait 2 secondes à une personne
      dont le site est déjà enregistré, dans un navigateur sans données gardées) : l’écran d’attente reste jusqu’à la réponse ; ouvrirSitePrecoce est gardée */
@@ -9283,7 +9730,7 @@ setTimeout(() => { if (!ETAT && document.getElementById('connexion').hidden) ban
     }
     ETAT_PROVISOIRE = false; bandeauMaj(null);
     if (!vueAccueil) noterMesure('premier-affichage', maintenantMs());
-    noterMesure('page-complete', maintenantMs());
+    noterPageComplete();
     const change = hacher(JSON.stringify(frais)) !== hacher(JSON.stringify(ETAT));
     const surAccueil = vueAccueil && document.querySelector('#prochaine, #prochaine-bloc') !== null;
     ETAT = frais;
