@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 13/12 · 2';
+var KTA_VERSION = 'hébergée 14/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -6501,6 +6501,17 @@ const ESCAPE = {
    meilleur temps. Rien de tout cela n'est montré à quelqu'un d'autre. */
 const niveauEscape = () => relire('kta-escape-8') || {};
 const garderNiveauEscape = (n) => memoriser('kta-escape-8', n);
+/* 14/12 · 1 : niveau 8 remis à zéro (niveau8AZeroCopie) : aucune salle validée, mais une partie gardée dans ce navigateur. On l'oublie
+   (rejeu, salles, dossier, animation déjà vue de la Clé d'or) dans deux cas sûrs seulement : une partie rejouée (le rejeu n'existe qu'après
+   un passage complet), ou l'ouverture de la salle 8.1 avant d'y entrer (un premier passage recommence). Jamais pendant une partie. */
+function oublierEscapeSiRemisAZero(id) {
+  const n = relire('kta-escape-8') || {}, aucune = !ESCAPE_SALLES.some((x) => toutesMissions().some((m) => m.id === x && m.reussie));
+  if (!aucune || !(n.rejeu || (id === ESCAPE_SALLES[0] && !((lireReprise(id) || {}).rep || {}).entre && Object.keys(n.salles || {}).length))) return false;
+  memoriser('kta-escape-8', {});
+  const n8 = ((ETAT && ETAT.niveaux) || []).find((x) => x.num === 8);
+  try { if (n8 && ETAT.joueur) localStorage.removeItem('kta-badge-vu-' + ETAT.joueur.email + '-' + n8.badge); } catch (e) { }
+  return true;
+}
 const salleReussie = (id) => toutesMissions().some((m) => m.id === id && m.reussie);
 function dossierEscape() {
   const n = niveauEscape(); if (n.dossier && ESCAPE_DOSSIERS[n.dossier]) return n.dossier;
@@ -6532,6 +6543,7 @@ window.addEventListener('pagehide', () => { if (ESC) pauseChrono(); });
 function rendreSalleEscape(id) {
   arreterMinuteur();
   navActive('progression', 'mission');
+  oublierEscapeSiRemisAZero(id);
   const SALLE = ESCAPE[id], rejeu = salleReussie(id), N = niveauEscape();
   if (rejeu && !N.rejeu) nouveauMelange();
   const f = dossierEscape(), E = etapesSalle(id, f), nEtapes = E.filter((x) => !x.cadenas).length;
