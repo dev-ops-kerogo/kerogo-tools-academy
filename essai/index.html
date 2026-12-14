@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 13/12 · 1';
+var KTA_VERSION = 'hébergée 13/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -2905,9 +2905,16 @@ function graphColonnes(points) {
 /* 11/12 · 1 (Katia) : fin du parcours, à la place de « Parcours terminé » et du compteur : « Bravo, tu as terminé les 7 niveaux !
    Le niveau 8 arrive le … » (date réglée dans Admin › Missions ; sans date ou date passée : « arrive bientôt ») */
 function jourMois(iso) { const d = new Date(String(iso) + 'T12:00:00'); if (isNaN(d)) return ''; const j = d.getDate(); return (j === 1 ? '1er' : String(j)) + ' ' + d.toLocaleDateString('fr-FR', { month: 'long' }); }
-function finParcours() {
-  const P = ETAT && ETAT.prochainNiveau, n = (ETAT && ETAT.niveaux || []).length, auj = new Date().toISOString().slice(0, 10);
-  return { titre: `Bravo, tu as terminé les ${n} niveaux !`,
+/* Fin du parcours (13/12 · 2) : seulement quand toutes les missions des niveaux 1 et suivants sont validées (le niveau 0 ne compte pas).
+   num : niveau qui vient d'être terminé (fin du niveau 8) ; si le reste du parcours n'est pas validé (mode bêta : niveaux ouverts dans le
+   désordre), « Niveau N terminé ! » */
+function parcoursTermine() {
+  return ((ETAT && ETAT.niveaux) || []).filter((n) => n.num !== 0).every((n) => n.missions.every((m) => m.reussie || m.parTest || m.optionnelle));
+}
+function finParcours(num) {
+  const P = ETAT && ETAT.prochainNiveau, auj = new Date().toISOString().slice(0, 10);
+  if (num !== undefined && !parcoursTermine()) return { titre: `Niveau ${num} terminé !`, suite: 'Les missions qui te restent t’attendent dans « Mon parcours ».' };
+  return { titre: 'Bravo, tu as terminé tout le parcours !',
     suite: P ? `Le niveau ${P.num} arrive ${P.ouverture && P.ouverture > auj ? 'le ' + jourMois(P.ouverture) : 'bientôt'}.` : 'De nouvelles missions arrivent bientôt.' };
 }
 function rendreAccueil(ancre) {
@@ -3379,7 +3386,8 @@ function noterGainSite() {
   try { localStorage.setItem(cle, JSON.stringify(g)); } catch (e) { }
 }
 const xpSiteAffiche = (site, serveur) => { const g = lireGainsSite(); return g && g.site === site ? Math.max(serveur, g.base + g.xp) : serveur; };
-const parInscritClassement = () => fonction('classementParInscrit') && (ETAT.ligue || []).some((x) => x.inscrits !== undefined);
+/* 13/12 · 2 : aussi quand le classement du serveur est vide (seuls tes gains de la page) ; pas avec un classement d'avant la 13/12 · 1 (sans inscrits) */
+const parInscritClassement = () => fonction('classementParInscrit') && !(ETAT.ligue || []).some((x) => x.inscrits === undefined);
 const valeurSite = (v) => parInscritClassement() ? String(v).replace('.', ',') + ' XP par inscrit' : nbr(v) + ' XP';
 function lignesClassement() {
   /* Sites qui ont gagné des XP cette semaine, et le sien (même à 0) ; chaque site français est compté par cabinet */
@@ -4912,7 +4920,10 @@ function arreterMinuteur() { if (MINUTEUR) { clearInterval(MINUTEUR); MINUTEUR =
 function annoncerResultat(r) {
   if (r && r.test) { toast('Mode test', 'Résultat calculé, rien n’a été enregistré.'); return; }
   if (!r || !r.premiereFois) return;
+  /* 13/12 · 2 : sortie rapide du niveau 0 : une seule annonce pour les 3 missions et le badge */
+  if (SORTIE_N0 && !r.nouveauBadge) return;
   if (r.nouveauBadge && celebrerBadge(r.nouveauBadge, r)) return;
+  if (SORTIE_N0 && SORTIE_N0.missions > 1) { toast('Badge ' + r.nouveauBadge + ' obtenu !', SORTIE_N0.missions + ' missions +' + nbr(SORTIE_N0.xp) + ' XP · badge +100 XP, bravo.'); return; }
   if (r.nouveauBadge) toast('Badge ' + r.nouveauBadge + ' obtenu !', '+' + r.xpGagne + ' XP, bravo.');
   else toast('+' + r.xpGagne + ' XP', r.boost ? 'Mission validée avec le boost ×' + String(r.boost).replace('.', ',') + ' : ton site marque des points.' : 'Mission validée : ton site marque des points.');
 }
@@ -5039,6 +5050,7 @@ function appliquerResultat(id, bonnes, charteLue) {
     const b = boostEnCours();
     if (b && Number(b.mult) > 1) { r.boost = Number(b.mult); r.xpGagne = Math.round(50 * r.boost); }
     r.xpMission = r.xpGagne;
+    if (SORTIE_N0 && MISSIONS_NIVEAU0.indexOf(id) !== -1) { SORTIE_N0.missions++; SORTIE_N0.xp += r.xpMission; }
     const avant = n.complet;
     n.faites = n.missions.filter((x) => x.reussie).length; n.complet = n.faites === n.missions.length;
     regleMetier();
@@ -5080,7 +5092,7 @@ function envoyerMission(id, bonnes, total, charteLue) {
    navigateur), jamais en rejouant (seule une première validation porte un nouveau badge). Dessinée après l'envoi (setTimeout) : elle ne
    retarde jamais l'enregistrement. Confettis et zoom coupés si l'appareil demande moins d'animations. */
 function celebrerBadge(nom, r) {
-  const xp = r && typeof r === 'object' ? { mission: r.xpMission || 0, boost: r.boost || 0 } : null;
+  const xp = r && typeof r === 'object' ? (SORTIE_N0 && SORTIE_N0.missions > 1 ? { missions: SORTIE_N0.missions, mission: SORTIE_N0.xp, boost: r.boost || 0 } : { mission: r.xpMission || 0, boost: r.boost || 0 }) : null;
   if (!nom || !fonction('badgeAnime')) return false;
   const cle = 'kta-badge-vu-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '') + '-' + nom;
   try { if (localStorage.getItem(cle)) return false; localStorage.setItem(cle, '1'); } catch (e) { }
@@ -5099,7 +5111,7 @@ function afficherCelebration(nom, n, xp) {
       <div class="cel-badge">${medaille(idxBadge(n), 132, true)}</div>
       <p class="surtitre">${n ? 'Niveau ' + n.num + ' validé' : 'Nouveau badge'}</p>
       <h2 class="titre" id="cel-titre">Bravo, tu as débloqué le badge ${esc(nom)}&nbsp;!</h2>
-      <p class="doux">Badge +100 XP${xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : ''}</p>
+      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '')}</p>
       <button type="button" class="btn btn-citron" id="cel-continuer">Continuer</button></div>`;
   document.body.appendChild(d);
   const b = d.querySelector('#cel-continuer');
@@ -5164,7 +5176,13 @@ function rendreSortieNiveau0() {
   window.scrollTo(0, 0);
 }
 /* Les missions du niveau 0 pas encore validées partent par la file d'envoi, dans l'ordre (mêmes contrôles qu'une mission faite) */
+/* Montant de la sortie rapide (13/12 · 2) : l'animation du badge annonce « 3 missions +150 XP · badge +100 XP » (boost compris) */
+let SORTIE_N0 = null;
 function validerNiveau0Rapide() {
+  SORTIE_N0 = { missions: 0, xp: 0 };
+  try { validerNiveau0Envois(); } finally { SORTIE_N0 = null; }
+}
+function validerNiveau0Envois() {
   MISSIONS_NIVEAU0.forEach((id) => {
     const m = toutesMissions().find((x) => x.id === id), d = MISSIONS_DEF[id];
     if (!m || m.reussie || !d) return;
@@ -6586,7 +6604,7 @@ function rendreSalleEscape(id) {
     if (derniere) {
       const liste = N.rejeu ? N.rejeu.salles : N.salles, complet = ESCAPE_SALLES.every((x) => (liste || {})[x]), tot = tempsSalles(liste);
       const ind = ESCAPE_SALLES.reduce((t, x) => t + ((liste || {})[x] ? liste[x].indices * ESCAPE_INDICE_S : 0), 0), err = ESCAPE_SALLES.reduce((t, x) => t + ((liste || {})[x] ? liste[x].erreurs * ESCAPE_ERREUR_S : 0), 0);
-      const F = finParcours();
+      const F = finParcours(8);
       niveau = complet ? `<section class="carte esc-fin" style="display:flex;flex-direction:column;gap:12px">
           <p class="titre" style="font-size:28px">Dossier bouclé !</p>
           <p style="font-size:17px;line-height:1.6">Ton temps : <strong>${dureeEscape(tot)}</strong>${ind || err ? ', dont ' + [ind ? dureeEscape(ind) + ' d’indices' : '', err ? dureeEscape(err) + ' d’erreurs' : ''].filter(Boolean).join(' et ') : ''}.
@@ -8149,7 +8167,8 @@ function adminTableau(A) {
   const fonctions = (A.fonctions || []).filter((f) => f.actif);
   return `<div class="tuiles-admin">
       ${tuile('Inscrits', nbr(inscrits), 'depuis le lancement')}
-      ${tuile('Actifs cette semaine', inscrits ? Math.round(100 * (sem.actifs || 0) / inscrits) + ' %' : '—', nbr(sem.actifs || 0) + ' personnes')}
+      ${tuile('Visiteurs cette semaine', inscrits ? Math.round(100 * (sem.visiteurs || 0) / inscrits) + ' %' : '—', nbr(sem.visiteurs || 0) + ' personne' + ((sem.visiteurs || 0) > 1 ? 's' : '') + ' · ont ouvert l’AcademIA')}
+      ${tuile('Actifs cette semaine', inscrits ? Math.round(100 * (sem.actifs || 0) / inscrits) + ' %' : '—', nbr(sem.actifs || 0) + ' personne' + ((sem.actifs || 0) > 1 ? 's' : '') + ' · mission, quiz ou Atelier')}
       ${tuile('Charte signée', (c.tauxCharte || 0) + ' %', nbr(c.charte || 0) + ' sur ' + nbr(inscrits))}
       ${tuile('Missions cette semaine', nbr(sem.missions || 0), evol === null ? 'semaine en cours' : (evol >= 0 ? '+' : '') + evol + ' % vs semaine dernière')}
       ${tuile('Avec un manager', A.organigramme && A.organigramme.inscrits ? A.organigramme.part + ' %' : '—', 'organigramme Eurécia')}
