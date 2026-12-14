@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 14/12 · 1';
+var KTA_VERSION = 'hébergée 14/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -266,6 +266,7 @@ p{margin:0}
 .cat-v3-barre svg{flex:0 0 auto;opacity:.7}
 .cat-v3-barre input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:600;color:var(--texte);padding:14px 0;outline:none}
 .cat-v3-barre input::placeholder{color:var(--doux);font-weight:500}
+.cat-v3-consigne{margin:0;padding:12px 16px;border-radius:16px;background:var(--surface);line-height:1.55}
 .cat-v3-suggestion{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:16px;background:var(--surface)}
 .cat-v3-metier{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .cat-carte-outil{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--ligne);background:var(--carte);font:inherit;color:inherit;min-height:150px;transition:transform .15s,border-color .15s}
@@ -6503,13 +6504,18 @@ const niveauEscape = () => relire('kta-escape-8') || {};
 const garderNiveauEscape = (n) => memoriser('kta-escape-8', n);
 /* 14/12 · 1 : niveau 8 remis à zéro (niveau8AZeroCopie) : aucune salle validée, mais une partie gardée dans ce navigateur. On l'oublie
    (rejeu, salles, dossier, animation déjà vue de la Clé d'or) dans deux cas sûrs seulement : une partie rejouée (le rejeu n'existe qu'après
-   un passage complet), ou l'ouverture de la salle 8.1 avant d'y entrer (un premier passage recommence). Jamais pendant une partie. */
+   un passage complet), ou l'ouverture de la salle 8.1 avant d'y entrer (un premier passage recommence). Jamais pendant une partie.
+   Retours de Katia (14/12, point 1) : seulement sur la copie de test (fonction « copieTest » donnée par le serveur, toujours fausse en
+   production, administrateurs compris), et jamais avec les données gardées du chargement (ETAT_PROVISOIRE : elles peuvent dater d'avant
+   la remise à zéro ; la salle est redessinée dès l'arrivée des données fraîches). */
 function oublierEscapeSiRemisAZero(id) {
+  if (!ETAT || ETAT_PROVISOIRE || !fonction('copieTest')) return false;
   const n = relire('kta-escape-8') || {}, aucune = !ESCAPE_SALLES.some((x) => toutesMissions().some((m) => m.id === x && m.reussie));
-  if (!aucune || !(n.rejeu || (id === ESCAPE_SALLES[0] && !((lireReprise(id) || {}).rep || {}).entre && Object.keys(n.salles || {}).length))) return false;
-  memoriser('kta-escape-8', {});
+  if (!aucune) return false;
   const n8 = ((ETAT && ETAT.niveaux) || []).find((x) => x.num === 8);
-  try { if (n8 && ETAT.joueur) localStorage.removeItem('kta-badge-vu-' + ETAT.joueur.email + '-' + n8.badge); } catch (e) { }
+  try { if (n8 && ETAT.joueur) localStorage.removeItem('kta-badge-vu-' + ETAT.joueur.email + '-' + n8.badge); } catch (e) { }   /* badge non obtenu : animation à rejouer */
+  if (!(n.rejeu || (id === ESCAPE_SALLES[0] && !((lireReprise(id) || {}).rep || {}).entre && Object.keys(n.salles || {}).length))) return false;
+  memoriser('kta-escape-8', {});
   return true;
 }
 const salleReussie = (id) => toutesMissions().some((m) => m.id === id && m.reussie);
@@ -6532,7 +6538,10 @@ const totalSalle = (S) => (S.secondes || 0) + ESCAPE_INDICE_S * (S.indices || []
 const tempsSalles = (liste) => ESCAPE_SALLES.reduce((t, x) => t + ((liste || {})[x] ? liste[x].total : 0), 0);
 let ESC = null;   /* salle affichée : { id, S, depart } */
 function plierChrono() { if (ESC && ESC.depart) { const t = performance.now(); ESC.S.secondes += (t - ESC.depart) / 1000; ESC.depart = t; } }
-function pauseChrono() { if (!ESC) return; plierChrono(); ESC.depart = null; sauverReprise(ESC.id, { rep: ESC.S }); }
+/* 14/12 · 1 (retours de Katia, point 1) : une salle finie n'est plus jamais gardée comme « en cours ». Avant, quitter la page (ou changer
+   d'onglet) sur l'écran de fin gardait la salle avec fini = vrai : la fois suivante, elle s'ouvrait sur son écran de fin sans être jouée,
+   et rien n'était envoyé (8.4 perdue après niveau8AZeroCopie, le 14 décembre à 15 h 16). */
+function pauseChrono() { if (!ESC) return; plierChrono(); ESC.depart = null; if (ESC.S.entre && !ESC.S.fini) sauverReprise(ESC.id, { rep: ESC.S }); }
 document.addEventListener('visibilitychange', () => {
   if (!ESC) return;
   if (document.hidden) pauseChrono();
@@ -6547,6 +6556,7 @@ function rendreSalleEscape(id) {
   const SALLE = ESCAPE[id], rejeu = salleReussie(id), N = niveauEscape();
   if (rejeu && !N.rejeu) nouveauMelange();
   const f = dossierEscape(), E = etapesSalle(id, f), nEtapes = E.filter((x) => !x.cadenas).length;
+  if (((lireReprise(id) || {}).rep || {}).fini) effacerReprise(id);   /* 14/12 · 1 : salle finie gardée par une version d'avant : on la rejoue */
   const S = Object.assign({ entre: false, etape: 0, rates: {}, tri: {}, indices: [], erreurs: 0, secondes: 0, ouverte: false, fini: false }, ((lireReprise(id) || {}).rep) || {});
   ESC = { id, S, depart: null };
   SESSION = { nom: 'la salle ' + id, active: () => S.entre && !S.fini, sauver: () => { plierChrono(); sauverReprise(id, { rep: S }); } };
@@ -6623,7 +6633,8 @@ function rendreSalleEscape(id) {
             ${N.rejeu ? (N.record ? 'Nouveau record !' : 'Ton meilleur temps : ' + dureeEscape(N.meilleur) + '.') : tot <= ESCAPE_CIBLE_S ? 'Sous les 12 minutes : +50 XP.' : 'Temps cible : 12 minutes. Tu peux rejouer pour battre ton temps (sans XP).'}</p>
           ${N.rejeu ? '' : `<p class="titre" style="font-size:22px">${F.titre}</p><p class="doux">${F.suite}</p>`}
           <div class="boutons"><button type="button" class="btn btn-contour" id="esc-rejouer">Rejouer l’escape game</button><button type="button" class="btn btn-citron" data-aller="progression">Voir ma progression</button></div></section>`
-        : `<section class="carte"><p class="doux">Les autres salles ont été faites sur un autre appareil : le temps total n’est pas connu ici.</p></section>`;
+        : `<section class="carte esc-fin" style="display:flex;flex-direction:column;gap:12px">${!N.rejeu && ESCAPE_SALLES.every((x) => salleReussie(x) || x === id) ? `<p class="titre" style="font-size:22px">${F.titre}</p><p class="doux">${F.suite}</p>` : ''}
+            <p class="doux">Les autres salles ont été faites sur un autre appareil : le temps total n’est pas connu ici.</p></section>`;
     }
     return `<section class="carte esc-cle-obtenue" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
         <p class="esc-cle-anim" aria-hidden="true">🔑</p>
@@ -6634,7 +6645,7 @@ function rendreSalleEscape(id) {
   const dessiner = () => {
     vue.innerHTML = `<div class="pile salle-escape" data-salle="${id}" style="max-width:980px;margin:0 auto">
       ${bandeauMission(id)}
-      ${rejeu ? '<p class="mode-test">Partie rejouée : ton temps reste dans ce navigateur, aucun XP n’est en jeu.</p>' : ''}
+      ${rejeu && !ETAT_PROVISOIRE ? (N.rejeu ? '<p class="mode-test">Partie rejouée : ton temps reste dans ce navigateur, aucun XP n’est en jeu.</p>' : '<p class="mode-test">Salle déjà validée : aucun XP en jeu.</p>') : ''}
       ${entreteMission(id, SALLE.titre, SALLE.chapo)}
       ${S.fini ? finHtml() : S.entre ? salleHtml() : entree()}</div>`;
     brancher();
@@ -6653,16 +6664,21 @@ function rendreSalleEscape(id) {
     S.fini = true; S.ouverte = false;
     const T = totalSalle(S), resume = { total: Math.round(T), indices: S.indices.length, erreurs: S.erreurs };
     const n = niveauEscape();
-    if (n.rejeu) { n.rejeu.salles = Object.assign({}, n.rejeu.salles, { [id]: resume }); }
-    else if (!rejeu) { n.salles = Object.assign({}, n.salles, { [id]: resume }); n.dossier = f; }
+    /* 14/12 · 1 (retours de Katia, point 1) : décidé à la fin de la salle, plus à son ouverture. Seule une partie rejouée par « Rejouer »,
+       sur une salle validée d'après les données fraîches, n'envoie rien. Sinon la salle part toujours (comme « Refaire » : sans XP si elle
+       était déjà validée) : une salle crue validée à tort (données d'avant une remise à zéro) est enregistrée au lieu d'être perdue. */
+    const rejouee = !!n.rejeu && salleReussie(id) && !ETAT_PROVISOIRE;
+    if (n.rejeu && !rejouee) delete n.rejeu;   /* partie rejouée d'avant une remise à zéro : c'est un premier passage */
+    if (rejouee) { n.rejeu.salles = Object.assign({}, n.rejeu.salles, { [id]: resume }); }
+    else { n.salles = Object.assign({}, n.salles, { [id]: resume }); n.dossier = f; }
     const derniere = id === ESCAPE_SALLES[ESCAPE_SALLES.length - 1];
     if (derniere) {
       const liste = n.rejeu ? n.rejeu.salles : n.salles;
       if (ESCAPE_SALLES.every((x) => (liste || {})[x])) { const tot = tempsSalles(liste); n.record = !(n.meilleur >= 0) || tot < n.meilleur; if (n.record) n.meilleur = tot; }
     }
-    garderNiveauEscape(n); Object.assign(N, niveauEscape());
+    garderNiveauEscape(n); Object.keys(N).forEach((k) => { delete N[k]; }); Object.assign(N, niveauEscape());
     effacerReprise(id); SESSION = null;
-    if (!rejeu) {
+    if (!rejouee) {
       /* Premier passage : la salle compte comme une mission (toutes les étapes justes), puis son temps part par la file d'envoi */
       envoyerMission(id, E.length, E.length);
       if (missionOuverte(id) || salleReussie(id)) ecrireServeur('noterSalle', [id, resume.total, resume.indices, resume.erreurs, f], nouvelleCle('salle'));
@@ -6707,6 +6723,9 @@ function rendreSalleEscape(id) {
   /* Fin d'une partie rejouée : elle s'efface quand les 4 salles sont refaites ; une salle rouverte hors partie rejouée n'envoie rien */
   if (N.rejeu && id === ESCAPE_SALLES[0] && !S.entre && Object.keys(N.rejeu.salles || {}).length === ESCAPE_SALLES.length) { const n = niveauEscape(); n.rejeu = { salles: {} }; garderNiveauEscape(n); Object.assign(N, n); }
   if (lireReprise(id) && S.entre && !S.fini) signalerReprise();
+  /* 14/12 · 1 : salle ouverte avec les données gardées du chargement (peut-être d'avant une remise à zéro) : redessinée avec les données
+     fraîches tant qu'on n'y est pas entré (salle validée ou non, partie rejouée ou premier passage) */
+  if (ETAT_PROVISOIRE) window.addEventListener('kta-etat-frais', () => { if (!S.entre && document.querySelector('.salle-escape[data-salle="' + id + '"]')) { ESC = null; rendreSalleEscape(id); } }, { once: true });
   dessiner();
   if (S.entre && !S.fini) demarrer();
   window.scrollTo(0, 0);
@@ -7286,6 +7305,7 @@ function dessinerOutilsV3() {
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ta tâche ou cherche un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ta tâche ou cherche un outil" autocomplete="off"></label>
+      ${!phrase && CAT.assistantVoulu && fonction('assistant') ? `<p class="cat-v3-consigne" id="assistant-consigne"><strong>Trouver la bonne compétence :</strong> décris ta tâche en une phrase (par exemple « préparer un rendez-vous client »), puis « Demander à l’assistant ».</p>` : ''}
       ${phrase && fonction('assistant') ? `<div class="cat-v3-suggestion"><p><strong>C’est une tâche ?</strong> L’assistant « Quelle compétence ? » te dit quel outil utiliser.</p><button type="button" class="btn btn-citron" id="cat-demander" style="min-height:42px;padding:0 16px;font-size:14px">Demander à l’assistant</button></div>` : ''}
       ${resultatAssistant()}
     </section>
@@ -9241,8 +9261,8 @@ const fonction = (id) => !!(ETAT && ETAT.fonctions && ETAT.fonctions[id]);
    l'enregistrement part en arrière-plan, et revient en arrière avec un message clair en cas d'échec */
 function ligneFonction(f) {
   return `<div class="ligne-fonction" id="fonction-${esc(f.id)}"><span class="ligne-fonction-texte"><strong>${esc(f.titre)}</strong>${f.regle ? '' : ' <span class="doux" style="font-size:13px">(réglage par défaut)</span>'}<br><span class="doux" style="font-size:13px;line-height:1.5">${esc(f.aide)}</span></span>
-    <button type="button" class="interrupteur-fonction" role="switch" aria-checked="${f.actif}" data-fonction="${esc(f.id)}" data-actif="${f.actif}" aria-label="${esc(f.titre)} : ${f.actif ? 'activé' : 'désactivé'}">
-      <span class="piste" aria-hidden="true"><span class="pouce"></span></span><span class="etat-interrupteur">${f.actif ? 'Activé' : 'Désactivé'}</span></button></div>`;
+    <button type="button" class="interrupteur-fonction" role="switch" aria-checked="${f.actif}" data-fonction="${esc(f.id)}" data-actif="${f.actif}" ${f.enCours ? 'aria-busy="true" disabled' : ''} aria-label="${esc(f.titre)} : ${f.enCours ? 'enregistrement en cours' : f.actif ? 'activé' : 'désactivé'}">
+      <span class="piste" aria-hidden="true"><span class="pouce"></span></span><span class="etat-interrupteur">${f.enCours ? 'Enregistrement…' : f.actif ? 'Activé' : 'Désactivé'}</span></button></div>`;
 }
 function blocFonctions(A) {
   const F = A.fonctions || [], b = A.beta || {};
@@ -9290,10 +9310,19 @@ function basculerFonction(id) {
   const f = (ADMIN.fonctions || []).find((x) => x.id === id);
   if (!f) return;
   const avant = { actif: f.actif, regle: f.regle };
+  if (f.enCours) return;
   const poser = (actif, regle) => { f.actif = actif; f.regle = regle; if (ETAT.fonctions) ETAT.fonctions[id] = actif; const z = document.getElementById('fonction-' + id); if (z) z.outerHTML = ligneFonction(f); };
-  poser(!f.actif, true);
-  appel('definirFonction', id, f.actif).then((A) => { if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); } })
-    .catch((e) => { poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
+  /* 14/12 · 1 (retours de Katia, point 2) : l'interrupteur affiche « Enregistrement… » jusqu'à la réponse du serveur, puis son nouvel état.
+     Avant, il passait à « Activé » au clic, alors que l'enregistrement arrivait quelques secondes plus tard (après la republication du
+     parcours et le recalcul de l'Admin) : une demande faite entre-temps partait encore avec l'ancien réglage. */
+  const voulu = !f.actif;
+  f.enCours = true; poser(f.actif, f.regle);
+  appel('definirFonction', id, voulu).then((A) => {
+    f.enCours = false;
+    if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); }
+    poser(voulu, true);
+    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré. Le réglage vaut dès maintenant pour toute nouvelle demande.');
+  }).catch((e) => { f.enCours = false; poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
 }
 /* Admin › Résultats (28 novembre 2026, interrupteur « resultatsPersonne » ; outil d'accompagnement, pas d'évaluation, administrateurs seulement) :
    fiche par personne, liste « À accompagner » triable et exportable, questions les plus ratées (compteurs anonymes) */
@@ -10394,8 +10423,19 @@ function allerAdresseMh(a, puis) {
   fermerPanneauMh();
   if (!ouvrirAdresse(a)) { rendreAccueil(); return; }
   window.scrollTo(0, 0);
-  if (puis === 'assistant') requestAnimationFrame(() => { const q = document.getElementById('assistant-question'); if (q) { q.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); } });
+  if (puis === 'assistant') allerAssistant();
   if (puis === 'replays') requestAnimationFrame(() => { const z = document.getElementById('replays'); if (z) z.scrollIntoView({ block: 'start' }); });
+}
+/* « Trouver la bonne compétence » (14/12 · 1, retours de Katia, point 3) : l'entrée du menu du haut visait la zone #assistant-question de
+   l'ancien Catalogue. Avec le nouveau Catalogue (« catalogueV3 »), l'assistant passe par la grande barre « Décris ta tâche » : le clic ne
+   faisait rien (même adresse que « Outils », zone absente). Elle mène maintenant à la zone qui existe, attendue si le Catalogue se dessine
+   encore, avec la consigne affichée sous la barre. */
+function allerAssistant(essai) {
+  essai = essai || 0;
+  const q = document.getElementById('assistant-question') || document.getElementById('cat-recherche');
+  if (!q) { if (essai < 40) setTimeout(() => allerAssistant(essai + 1), 100); return; }
+  if (q.id === 'cat-recherche' && !CAT.assistantVoulu) { CAT.assistantVoulu = true; document.body.classList.add('sans-anim'); dessinerCatalogue(); return allerAssistant(essai + 1); }
+  q.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true });
 }
 const survolPossible = () => !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 function brancherMh() {
@@ -10698,6 +10738,7 @@ function noterPageComplete() { if (MESURE_COMPLETE_FAITE) return; MESURE_COMPLET
       if (change && surAccueil) { document.body.classList.add('sans-anim'); rendreAccueil(); }
     }
     renvoyerAttentes();
+    try { window.dispatchEvent(new Event('kta-etat-frais')); } catch (e) { }   /* 14/12 · 1 : une salle de l'escape game ouverte avec les données gardées se redessine */
     fermerSitePrecoce();
     if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { CHOIX_SITE = null; ouvrirPageDemandee(); proposerVisite(); }
     nettoyerAnciennesDonnees();
