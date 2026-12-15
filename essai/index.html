@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 14/12 · 2';
+var KTA_VERSION = 'hébergée 14/12 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -266,7 +266,26 @@ p{margin:0}
 .cat-v3-barre svg{flex:0 0 auto;opacity:.7}
 .cat-v3-barre input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:600;color:var(--texte);padding:14px 0;outline:none}
 .cat-v3-barre input::placeholder{color:var(--doux);font-weight:500}
-.cat-v3-consigne{margin:0;padding:12px 16px;border-radius:16px;background:var(--surface);line-height:1.55}
+.assistant-flottant{--assistant-bas:0px;position:fixed;right:20px;bottom:calc(20px + var(--assistant-bas));z-index:18;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.assistant-flottant>*{pointer-events:auto}
+.assistant-robot{width:56px;height:56px;padding:12px;border-radius:50%;border:0;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,opacity .2s}
+.assistant-robot:hover{transform:scale(1.06)}.assistant-robot:focus-visible,.assistant-pastille:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.assistant-pastille{width:40px;height:40px;padding:8px;border-radius:50%;border:2px solid #fff;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s}   /* 14/12 · 3 : pastille lisible (40 px, 44 px sur téléphone) */
+.assistant-pastille-robot{display:block;width:100%;height:100%}
+.assistant-flottant.cede .assistant-robot,.assistant-flottant.cede .assistant-pastille{opacity:.18;pointer-events:none}
+.assistant-fenetre{width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:var(--carte);color:var(--texte);border:1px solid var(--ligne);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.assistant-haut{display:flex;align-items:center;justify-content:space-between;gap:10px}.assistant-haut .titre{font-size:18px;margin:0}
+.assistant-actions{display:flex;align-items:center;gap:10px}
+.assistant-fermer{width:36px;height:36px;border-radius:50%;border:1px solid var(--ligne);background:none;color:var(--texte);font:inherit;font-size:15px;cursor:pointer}
+.assistant-libelle{font-weight:800;font-size:14px}
+.assistant-saisie{display:flex;gap:8px;align-items:flex-end}.assistant-saisie textarea{flex:1 1 auto;min-width:0;font:inherit;line-height:1.4;padding:10px 12px;border-radius:14px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte);resize:none;overflow-y:auto}
+.assistant-saisie .btn{min-height:44px;padding:0 14px;font-size:14px}
+.assistant-corps{display:flex;flex-direction:column;gap:10px}.assistant-prop .boutons .btn{min-height:38px;padding:0 12px;font-size:13px}
+@media (max-width:600px){.assistant-flottant{right:10px;bottom:calc(10px + var(--assistant-bas))}.assistant-robot{width:44px;height:44px;padding:9px}.assistant-pastille{width:44px;height:44px;padding:9px}.assistant-fenetre{width:calc(100vw - 20px);max-height:68vh}
+  .assistant-saisie{flex-direction:column;align-items:stretch}.assistant-saisie .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.assistant-robot{transition:none}.assistant-robot:hover{transform:none}}
+@media print{.assistant-flottant{display:none}}
+.cat-pole-titre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cat-v3-suggestion{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:16px;background:var(--surface)}
 .cat-v3-metier{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .cat-carte-outil{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--ligne);background:var(--carte);font:inherit;color:inherit;min-height:150px;transition:transform .15s,border-color .15s}
@@ -756,6 +775,7 @@ button.defile-item,a.defile-item{cursor:pointer}button.defile-item:hover,a.defil
 .bouton-retour{display:flex;align-items:center;justify-content:center}.bouton-retour[hidden]{display:none}
 .niveau-replie>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
 .niveau-replie>summary::-webkit-details-marker{display:none}
+.niveau-replie>.niveau-entete{display:none}   /* 14/12 · 3 : niveau terminé déplié, un seul titre (celui du résumé) */
 .niveau-replie>summary .deplier{font-weight:700;font-size:14px;color:var(--doux);text-decoration:underline}
 .niveau-replie[open]>summary{margin-bottom:18px}.niveau-replie[open]>summary .deplier-ouvrir,.niveau-replie:not([open])>summary .deplier-fermer{display:none}
 .niveau-fait{display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -2631,6 +2651,7 @@ function majEntete() {
   const mpm = document.getElementById('mp-mail'); if (mpm) mpm.textContent = ETAT.joueur.email || '';
   const sd = document.getElementById('se-deconnecter'); if (sd) sd.hidden = typeof window.ktaDeconnecter !== 'function';
   majBandeauBoost();
+  majAssistantFlottant();   /* 14/12 · 3 : bouton robot « Trouver la bonne compétence » (interrupteur « assistant ») */
   const xp = document.getElementById('salut-xp');
   if (xp) xp.textContent = nbr(ETAT.joueur.xp) + ' XP';
 }
@@ -5092,8 +5113,9 @@ function envoyerMission(id, bonnes, total, charteLue) {
    (0 à 10, Clé d’or comprise) et la sortie rapide du niveau 0. Jouée une seule fois par badge (clé kta-badge-vu-<adresse>-<badge> du
    navigateur), jamais en rejouant (seule une première validation porte un nouveau badge). Dessinée après l'envoi (setTimeout) : elle ne
    retarde jamais l'enregistrement. Confettis et zoom coupés si l'appareil demande moins d'animations. */
+let BONUS_CELEBRATION = 0;   /* 14/12 · 3 : bonus annoncé avec le badge (escape game sous 12 minutes), posé le temps de l'envoi */
 function celebrerBadge(nom, r) {
-  const xp = r && typeof r === 'object' ? (SORTIE_N0 && SORTIE_N0.missions > 1 ? { missions: SORTIE_N0.missions, mission: SORTIE_N0.xp, boost: r.boost || 0 } : { mission: r.xpMission || 0, boost: r.boost || 0 }) : null;
+  const xp = r && typeof r === 'object' ? (SORTIE_N0 && SORTIE_N0.missions > 1 ? { missions: SORTIE_N0.missions, mission: SORTIE_N0.xp, boost: r.boost || 0 } : { mission: r.xpMission || 0, boost: r.boost || 0, bonus: BONUS_CELEBRATION || 0 }) : null;
   if (!nom || !fonction('badgeAnime')) return false;
   const cle = 'kta-badge-vu-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '') + '-' + nom;
   try { if (localStorage.getItem(cle)) return false; localStorage.setItem(cle, '1'); } catch (e) { }
@@ -5112,7 +5134,7 @@ function afficherCelebration(nom, n, xp) {
       <div class="cel-badge">${medaille(idxBadge(n), 132, true)}</div>
       <p class="surtitre">${n ? 'Niveau ' + n.num + ' validé' : 'Nouveau badge'}</p>
       <h2 class="titre" id="cel-titre">Bravo, tu as débloqué le badge ${esc(nom)}&nbsp;!</h2>
-      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '')}</p>
+      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '') + (xp && xp.bonus ? ' · bonus 12 min +' + nbr(xp.bonus) + ' XP' : '')}</p>
       <button type="button" class="btn btn-citron" id="cel-continuer">Continuer</button></div>`;
   document.body.appendChild(d);
   const b = d.querySelector('#cel-continuer');
@@ -6680,9 +6702,12 @@ function rendreSalleEscape(id) {
     effacerReprise(id); SESSION = null;
     if (!rejouee) {
       /* Premier passage : la salle compte comme une mission (toutes les étapes justes), puis son temps part par la file d'envoi */
-      envoyerMission(id, E.length, E.length);
+      /* 14/12 · 3 : bonus des 12 minutes annoncé dans l'animation de la Clé d'or (« · bonus 12 min +50 XP ») */
+      const bonusEscape = derniere && n.salles && ESCAPE_SALLES.every((x) => n.salles[x]) && tempsSalles(n.salles) <= ESCAPE_CIBLE_S && !(ETAT.pratique || {})['escape-8'] && (missionOuverte(id) || salleReussie(id));
+      BONUS_CELEBRATION = bonusEscape ? 50 : 0;
+      try { envoyerMission(id, E.length, E.length); } finally { BONUS_CELEBRATION = 0; }
       if (missionOuverte(id) || salleReussie(id)) ecrireServeur('noterSalle', [id, resume.total, resume.indices, resume.erreurs, f], nouvelleCle('salle'));
-      if (derniere && n.salles && ESCAPE_SALLES.every((x) => n.salles[x]) && tempsSalles(n.salles) <= ESCAPE_CIBLE_S && !(ETAT.pratique || {})['escape-8'] && salleReussie(id)) {
+      if (bonusEscape && salleReussie(id)) {
         /* Bonus sous 12 minutes : affiché tout de suite ; la file d'envoi le confirme après la validation de la salle, ou le retire */
         const cle = 'escape-8';
         ETAT.pratique = Object.assign({}, ETAT.pratique || {}, { [cle]: new Date().toISOString() });
@@ -6999,6 +7024,8 @@ async function soumettreDemande() {
 
 /* ------------------------------- Catalogue Kerogo Tools ------------------------------- */
 let CATALOGUE = null, TICKETS = null;
+const clePolePlie = () => 'kta-pole-replie-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 3 : « Pour ton pôle » replié */
+const polePlie = () => relire(clePolePlie()) === true;
 /* Catalogue v2 (12 novembre 2026) : onglets Outils, Demandes, Tickets support ; une ligne par élément, le détail dans un panneau au clic */
 const CAT = { onglet: 'outils', recherche: '', service: '', type: '', statut: '', monCabinet: true, categorie: '', etat: '', choisi: '' };
 const classeStatut = (s) => ({ 'En service': 'en-service', 'Pilote': 'pilote', 'Bientôt': 'bientot' }[s] || 'bientot');
@@ -7066,37 +7093,106 @@ function majNombreTickets() {
 }
 /* Assistant « Quelle compétence ? » (interrupteur « assistant ») : en haut de l'onglet Outils */
 const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
-function blocAssistant() {
+/* ------------------------- Assistant « Trouver la bonne compétence » : bouton robot flottant (14/12 · 3, point 4 de Katia) -------------------------
+   Seulement si l'interrupteur « assistant » est allumé. Un bouton robot en bas à droite, sur toutes les pages ; au clic, une petite fenêtre :
+   « Décris ta tâche », le champ, l'envoi, les propositions et « Encore X questions aujourd'hui ». « Réduire » le range en une pastille,
+   choix gardé dans le navigateur (clé kta-assistant-reduit-<adresse>). Il ne cache jamais un bouton : s'il en couvre un (fin d'une mission,
+   d'une salle), il s'efface et laisse passer le clic (classe « cede ») ; il se place au-dessus du bandeau de la page d'essai. */
+const ROBOT_SVG = '<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4"/><circle cx="16" cy="3.4" r="1.4" fill="currentColor" stroke="none"/><rect x="6" y="8" width="20" height="16" rx="5"/><circle cx="12.2" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19.8" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 20h7"/><path d="M3.5 14v5M28.5 14v5"/><path d="M11 24v3.5M21 24v3.5"/></svg>';
+const cleAssistantReduit = () => 'kta-assistant-reduit-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+let ASSISTANT_OUVERT = false;
+function majAssistantFlottant() {
+  let z = document.getElementById('assistant-flottant');
+  const actif = !!(ETAT && ETAT.joueur && fonction('assistant'));
+  if (!actif) { if (z) z.remove(); ASSISTANT_OUVERT = false; return; }
+  if (!z) {
+    z = document.createElement('div'); z.id = 'assistant-flottant'; z.className = 'assistant-flottant';
+    document.body.appendChild(z);
+    z.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ASSISTANT_OUVERT) { e.stopPropagation(); fermerAssistant(); } });
+    ['scroll', 'resize'].forEach((ev) => window.addEventListener(ev, () => placerAssistant(), { passive: true }));
+    new MutationObserver(() => placerAssistant()).observe(document.getElementById('vue') || document.body, { childList: true, subtree: true });
+  }
+  dessinerAssistant();
+}
+function dessinerAssistant() {
+  const z = document.getElementById('assistant-flottant'); if (!z) return;
+  const reduit = relire(cleAssistantReduit()) === true;
+  z.classList.toggle('reduit', reduit && !ASSISTANT_OUVERT);
   const R = ASSISTANT.R;
-  return `<div class="cat-assistant" id="assistant" style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--surface)">
-    <p class="titre" style="font-size:19px">Trouver la bonne compétence</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="assistant-question" value="${esc(ASSISTANT.question)}" maxlength="400" placeholder="Ex. préparer un rendez-vous client, relancer une facture…" style="flex:1 1 280px;min-width:0;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)">
-      <button type="button" class="btn btn-citron" id="assistant-demander" ${ASSISTANT.enCours ? 'disabled' : ''} style="min-height:46px">${ASSISTANT.enCours ? 'Je cherche…' : 'Trouver'}</button></div>
-    ${ASSISTANT.erreur ? `<p class="doux">${esc(ASSISTANT.erreur)}</p>` : ''}
-    ${ASSISTANT.enCours ? '<p class="doux assistant-attente" role="status"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
-    ${R && R.motsCles ? `<p class="assistant-mots-cles" role="status"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
-    ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="doux" style="font-size:13px">Encore ${R.restants} question${R.restants > 1 ? 's' : ''} à l’IA aujourd’hui.</p>` : ''}
-    ${R ? (R.resultats.length ? `<div style="display:flex;flex-direction:column;gap:10px">${R.resultats.map((x) => `<article class="ch-carte" style="display:flex;flex-direction:column;gap:6px">
-        <p class="titre" style="font-size:18px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5">${esc(x.pourquoi)}</p>` : ''}
-        ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
-        <div class="boutons"><button type="button" class="btn btn-contour" data-choisir="${esc(x.id)}" style="min-height:40px;padding:0 14px;font-size:14px">Voir la fiche</button>
-          ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener" style="min-height:40px;padding:0 14px;font-size:14px">Voir dans Slack</a>` : ''}</div></article>`).join('')}
-        ${R.conseil ? `<p class="doux" style="line-height:1.5">${esc(R.conseil)}</p>` : ''}</div>`
-      : `<p style="line-height:1.55">Aucune compétence du catalogue ne répond à cette tâche pour l’instant. Propose ton idée : l’équipe Dev Ops l’étudiera.</p>${boutonFormulaire()}`) : ''}
-  </div>`;
+  const fenetre = !ASSISTANT_OUVERT ? '' : `<section class="assistant-fenetre" id="assistant-fenetre" role="dialog" aria-modal="false" aria-labelledby="assistant-titre">
+      <div class="assistant-haut"><p class="titre" id="assistant-titre">Trouver la bonne compétence</p>
+        <div class="assistant-actions"><button type="button" class="lien-discret" id="assistant-reduire">Réduire</button>
+          <button type="button" class="assistant-fermer" id="assistant-fermer" aria-label="Fermer l’assistant">✕</button></div></div>
+      <label class="assistant-libelle" for="assistant-question">Décris ta tâche</label>
+      <div class="assistant-saisie"><textarea id="assistant-question" rows="2" maxlength="400" placeholder="Ex. préparer un rendez-vous client" autocomplete="off">${esc(ASSISTANT.question)}</textarea>
+        <button type="button" class="btn btn-citron" id="assistant-demander" ${ASSISTANT.enCours ? 'disabled' : ''}>${ASSISTANT.enCours ? 'Je cherche…' : 'Envoyer'}</button></div>
+      <div class="assistant-corps" role="status" aria-live="polite">
+      ${ASSISTANT.erreur ? `<p class="doux">${esc(ASSISTANT.erreur)}</p>` : ''}
+      ${ASSISTANT.enCours ? '<p class="doux assistant-attente"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
+      ${R && R.motsCles ? `<p class="assistant-mots-cles"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
+      ${R && !ASSISTANT.enCours ? (R.resultats.length ? R.resultats.map((x) => `<article class="ch-carte assistant-prop">
+          <p class="titre" style="font-size:16px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5;font-size:14px">${esc(x.pourquoi)}</p>` : ''}
+          ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
+          <div class="boutons"><button type="button" class="btn btn-contour" data-assistant-fiche="${esc(x.id)}">Voir la fiche</button>
+            ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a>` : ''}</div></article>`).join('')
+          + (R.conseil ? `<p class="doux" style="line-height:1.5;font-size:14px">${esc(R.conseil)}</p>` : '')
+        : `<p style="line-height:1.55;font-size:14px">Aucune compétence du catalogue ne répond à cette tâche pour l’instant. Propose ton idée : l’équipe Dev Ops l’étudiera.</p>${boutonFormulaire()}`) : ''}
+      ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="doux" style="font-size:13px">Encore ${R.restants} question${R.restants > 1 ? 's' : ''} aujourd’hui.</p>` : ''}
+      </div></section>`;
+  z.innerHTML = fenetre + (reduit && !ASSISTANT_OUVERT
+    ? `<button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence (réduit, afficher)" title="Assistant : trouver la bonne compétence"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button>`
+    : `<button type="button" class="assistant-robot" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
+  const robot = document.getElementById('assistant-robot');
+  robot.onclick = () => {
+    if (reduit && !ASSISTANT_OUVERT) { memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; }
+    else ASSISTANT_OUVERT = !ASSISTANT_OUVERT;
+    dessinerAssistant();
+    const q = document.getElementById(ASSISTANT_OUVERT ? 'assistant-question' : 'assistant-robot'); if (q) q.focus();
+  };
+  const f = document.getElementById('assistant-fermer'); if (f) f.onclick = fermerAssistant;
+  const red = document.getElementById('assistant-reduire');
+  if (red) red.onclick = () => { memoriser(cleAssistantReduit(), true); ASSISTANT_OUVERT = false; dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
+  brancherAssistant();
+  z.querySelectorAll('[data-assistant-fiche]').forEach((b) => { b.onclick = () => {
+    CAT.onglet = 'outils'; CAT.choisi = b.dataset.assistantFiche; ASSISTANT_OUVERT = false; dessinerAssistant();
+    if (pageAffichee('catalogue')) { document.body.classList.add('sans-anim'); dessinerCatalogue(); } else ouvrirAdresse('catalogue/outils');
+    jouerAutoFiche(b.dataset.assistantFiche);
+  }; });
+  placerAssistant();
+}
+function fermerAssistant() { ASSISTANT_OUVERT = false; dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); }
+function ouvrirAssistant(question) { if (question) ASSISTANT.question = question; memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; majAssistantFlottant(); const q = document.getElementById('assistant-question'); if (q) q.focus(); }
+/* Place le robot au-dessus du bandeau de la page d'essai ; s'il couvre un bouton ou un lien de la page, il s'efface et laisse passer le clic */
+function placerAssistant() {
+  const z = document.getElementById('assistant-flottant'); if (!z) return;
+  const b = document.getElementById('bandeau-essai');
+  z.style.setProperty('--assistant-bas', (b ? Math.ceil(b.getBoundingClientRect().height) : 0) + 'px');
+  if (placerAssistant.att) return;
+  placerAssistant.att = requestAnimationFrame(() => {
+    placerAssistant.att = 0;
+    const r = document.getElementById('assistant-robot'); if (!r || ASSISTANT_OUVERT) { z.classList.remove('cede'); return; }
+    const c = r.getBoundingClientRect(), pts = [[c.left + 2, c.top + 2], [c.right - 2, c.top + 2], [c.left + 2, c.bottom - 2], [c.right - 2, c.bottom - 2], [c.left + c.width / 2, c.top + c.height / 2]];
+    const couvre = pts.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !z.contains(el) && el.id !== 'bandeau-essai' && !!el.closest('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])') && !el.closest('#assistant-flottant')));
+    z.classList.toggle('cede', couvre);
+  });
 }
 function brancherAssistant() {
   const b = document.getElementById('assistant-demander'), q = document.getElementById('assistant-question');
   if (!b || !q) return;
   const lancer = async () => {
-    ASSISTANT.question = q.value; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; dessinerCatalogue();
+    if (ASSISTANT.enCours || !q.value.trim()) return;
+    ASSISTANT.question = q.value; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; dessinerAssistant();
     try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); defiAuto('assistant', 'assistant'); }
     catch (e) { ASSISTANT.R = null; ASSISTANT.erreur = messageErreur(e); }
-    ASSISTANT.enCours = false; document.body.classList.add('sans-anim'); dessinerCatalogue();
+    ASSISTANT.enCours = false; dessinerAssistant();
+    const z = document.getElementById('assistant-question'); if (z) z.focus();
   };
+  /* 14/12 · 3 : champ de 2 à 4 lignes qui grandit avec le texte ; Entrée envoie, Maj + Entrée passe à la ligne */
+  const ajuster = () => { q.style.height = 'auto'; const l = parseFloat(getComputedStyle(q).lineHeight) || 22, bords = q.offsetHeight - q.clientHeight, marges = 20; q.style.height = Math.min(Math.max(q.scrollHeight, 2 * l + marges), 4 * l + marges) + bords + 'px'; };
+  ajuster();
   b.onclick = lancer;
-  q.onkeydown = (e) => { if (e.key === 'Enter') lancer(); };
-  q.oninput = () => { ASSISTANT.question = q.value; };
+  q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); lancer(); } };
+  q.oninput = () => { ASSISTANT.question = q.value; ajuster(); };
 }
 /* Choix de la vue du Catalogue (1er décembre 2026, 14e message de Katia, interrupteur « catalogueVues ») : gardé pour chaque personne
    dans ce navigateur (clé kta-cat-vues-<adresse>). Outils : galerie ou table ; Demandes : tableau par « Statut traitement » ou table ;
@@ -7188,7 +7284,6 @@ function dessinerCatalogue(garderFocus) {
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
-      ${CAT.onglet === 'outils' && fonction('assistant') ? blocAssistant() : ''}
       <label class="champ">Rechercher<input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="${CAT.onglet === 'outils' ? 'Un outil, une tâche, un mot…' : CAT.onglet === 'demandes' ? 'Une demande, une personne, une structure…' : 'Un ticket, un outil…'}" autocomplete="off"></label>
       ${filtres}
     </section>
@@ -7205,7 +7300,6 @@ function dessinerCatalogue(garderFocus) {
       ${choisi ? `<aside class="carte cat-panneau" aria-label="Détail">${panneauCatalogue(choisi, C)}</aside>` : ''}
     </div>
   </div>`;
-  brancherAssistant();
   /* Onglet « Cas d'usage » : la recherche, les filtres et la liste laissent place aux cas par métier */
   if (CAT.onglet === 'cas' || CAT.onglet === 'astuces') {
     const corps = vue.querySelector('.cat-corps'); if (corps) corps.outerHTML = CAT.onglet === 'astuces' ? dessinerMurAstuces() : dessinerCasUsage();
@@ -7248,18 +7342,15 @@ function carteOutil(o) {
 }
 const ligneOutil = (o, C) => `<button type="button" class="cat-ligne" role="listitem" data-choisir="${esc(o.id)}" aria-current="${o.id === CAT.choisi}">
   <span class="cat-nom">${esc(titreOutil(o))}</span><span class="cat-col-option doux">${esc(o.type || '')}</span><span>${pastilleEtat(o.statut)}</span><span class="cat-col-option cat-structures">${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</span></button>`;
-function resultatAssistant() {
-  if (!ASSISTANT.enCours && !ASSISTANT.R && !ASSISTANT.erreur) return '';
-  if (ASSISTANT.enCours) return '<div class="cat-v3-suggestion"><p>L’assistant cherche la bonne compétence…</p></div>';
-  return blocAssistant().replace(/<p class="titre" style="font-size:19px">[^<]*<\/p>\s*<div style="display:flex;gap:10px;flex-wrap:wrap">[\s\S]*?<\/button><\/div>/, '<p class="titre" style="font-size:19px">L’assistant te propose</p>');
-}
 function dessinerOutilsV3() {
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '', vueGroupe = structureGroupe(cab);
   const demandes = C.demandes || [], tickets = (TICKETS && TICKETS.tickets) || [];
-  const phrase = estPhrase(CAT.recherche), cherche = phrase ? '' : sansAccents(CAT.recherche).trim();
+  /* 14/12 · 3 : plus d'assistant sous la barre (bouton robot) : une phrase cherche ses mots de 4 lettres et plus, l'un ou l'autre */
+  const phrase = estPhrase(CAT.recherche), cherche = sansAccents(CAT.recherche).trim(), motsPhrase = phrase ? cherche.split(/[^a-z0-9]+/).filter((m) => m.length >= 4) : [];
+  const correspond = (texte) => !cherche || (phrase ? motsPhrase.some((m) => texte.indexOf(m) !== -1) : texte.indexOf(cherche) !== -1);
   const dispoPourMoi = (o) => !CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui);
   const liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
-    && (!cherche || sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
+    && correspond(sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' '))));
   const valeurs = (k) => [...new Set(C.outils.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const choix = (cle, titre, tous, vals) => `<label><span class="sr-only">${titre}</span><select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   /* Pour ton métier : 4 à 6 outils des services du métier, ouverts à la structure, en service d'abord */
@@ -7269,10 +7360,13 @@ function dessinerOutilsV3() {
   const ordreStatut = (o) => ['En service', 'Pilote', 'Bientôt'].indexOf(o.statut);
   let pourMetier = C.outils.filter((o) => services.indexOf(o.service) !== -1 && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || services.indexOf(a.service) - services.indexOf(b.service));
   pourMetier = pourMetier.slice(0, 6);
-  const blocMetier = !metier ? `<section class="pile" style="gap:10px"><h2 class="titre" style="font-size:22px">Pour ton pôle</h2>
-      <div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></section>`
-    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier"><h2 class="titre" style="font-size:22px">Pour ton pôle <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span></h2>
-      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list">${pourMetier.map(carteOutil).join('')}</div></section>` : '';
+  /* 14/12 · 3 (point 5) : « Pour ton pôle » repliable ; ouvert par défaut, choix gardé dans le navigateur d'une visite à l'autre */
+  const poleReplie = polePlie(), titrePole = (suite) => `<div class="cat-pole-titre"><h2 class="titre" style="font-size:22px">Pour ton pôle${suite || ''}</h2>
+      <button type="button" class="lien-discret" id="cat-pole-plier" aria-expanded="${!poleReplie}" aria-controls="cat-pole-corps">${poleReplie ? 'Déplier' : 'Replier'}</button></div>`;
+  const blocMetier = !metier ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole()}
+      <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></div></section>`
+    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
+      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list" id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}>${pourMetier.map(carteOutil).join('')}</div></section>` : '';
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
   if ((CAT.vueTableau && ETAT.admin && !fonction('catalogueVues')) || vueCatalogue('outils') === 'table') {
@@ -7305,9 +7399,6 @@ function dessinerOutilsV3() {
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ta tâche ou cherche un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ta tâche ou cherche un outil" autocomplete="off"></label>
-      ${!phrase && CAT.assistantVoulu && fonction('assistant') ? `<p class="cat-v3-consigne" id="assistant-consigne"><strong>Trouver la bonne compétence :</strong> décris ta tâche en une phrase (par exemple « préparer un rendez-vous client »), puis « Demander à l’assistant ».</p>` : ''}
-      ${phrase && fonction('assistant') ? `<div class="cat-v3-suggestion"><p><strong>C’est une tâche ?</strong> L’assistant « Quelle compétence ? » te dit quel outil utiliser.</p><button type="button" class="btn btn-citron" id="cat-demander" style="min-height:42px;padding:0 16px;font-size:14px">Demander à l’assistant</button></div>` : ''}
-      ${resultatAssistant()}
     </section>
     ${blocMetier}
     <section class="pile" style="gap:12px">
@@ -7321,16 +7412,10 @@ function dessinerOutilsV3() {
       </div>
     </section>
   </div>`;
-  brancherAssistant();
+  const pp = document.getElementById('cat-pole-plier');
+  if (pp) pp.onclick = () => { const plie = !polePlie(); memoriser(clePolePlie(), plie); const c = document.getElementById('cat-pole-corps'); if (c) c.hidden = plie; pp.textContent = plie ? 'Déplier' : 'Replier'; pp.setAttribute('aria-expanded', String(!plie)); };
   const r = document.getElementById('cat-recherche');
   r.oninput = () => { document.body.classList.add('sans-anim'); CAT.recherche = r.value; CAT.plus = 20; CAT.page = 1; const pos = r.selectionStart; dessinerCatalogue(); const n = document.getElementById('cat-recherche'); n.focus(); n.setSelectionRange(pos, pos); };
-  r.onkeydown = (e) => { if (e.key === 'Enter' && estPhrase(r.value) && fonction('assistant')) { const d = document.getElementById('cat-demander'); if (d) d.click(); } };
-  const dem = document.getElementById('cat-demander');
-  if (dem) dem.onclick = async () => {
-    ASSISTANT.question = CAT.recherche; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; document.body.classList.add('sans-anim'); dessinerCatalogue();
-    try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); defiAuto('assistant', 'assistant'); } catch (e) { ASSISTANT.R = null; ASSISTANT.erreur = messageErreur(e); }
-    ASSISTANT.enCours = false; document.body.classList.add('sans-anim'); dessinerCatalogue();
-  };
   document.querySelectorAll('[data-cat-choix]').forEach((x) => { x.onchange = () => { document.body.classList.add('sans-anim'); CAT[x.dataset.catChoix] = x.value; CAT.choisi = ''; CAT.plus = 20; CAT.page = 1; dessinerCatalogue(); }; });
   const st = document.getElementById('cat-structure');
   if (st) st.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = st.value === 'moi'; CAT.choisi = ''; dessinerCatalogue(); };
@@ -9315,13 +9400,16 @@ function basculerFonction(id) {
   /* 14/12 · 1 (retours de Katia, point 2) : l'interrupteur affiche « Enregistrement… » jusqu'à la réponse du serveur, puis son nouvel état.
      Avant, il passait à « Activé » au clic, alors que l'enregistrement arrivait quelques secondes plus tard (après la republication du
      parcours et le recalcul de l'Admin) : une demande faite entre-temps partait encore avec l'ancien réglage. */
-  const voulu = !f.actif;
+  const voulu = !f.actif, debutBascule = maintenantMs();
   f.enCours = true; poser(f.actif, f.regle);
   appel('definirFonction', id, voulu).then((A) => {
     f.enCours = false;
-    if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); }
+    /* 14/12 · 3 : réponse légère du serveur (état des interrupteurs seulement) ; l'Admin complet se relit en arrière-plan */
+    if (A && A.leger && A.fonctions) { A.fonctions.forEach((x) => { const y = (ADMIN.fonctions || []).find((z) => z.id === x.id); if (y && y !== f) { y.actif = x.actif; y.regle = x.regle; } }); garderDonnees('admin', ADMIN); }
+    else if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); }
     poser(voulu, true);
-    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré. Le réglage vaut dès maintenant pour toute nouvelle demande.');
+    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré. Le réglage vaut dès maintenant pour toute nouvelle demande (page GitHub : d’ici deux minutes).');
+    noterMesure('admin:definirFonction', maintenantMs() - debutBascule);
   }).catch((e) => { f.enCours = false; poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
 }
 /* Admin › Résultats (28 novembre 2026, interrupteur « resultatsPersonne » ; outil d'accompagnement, pas d'évaluation, administrateurs seulement) :
@@ -10317,7 +10405,7 @@ function rubriquesMh() {
     { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: 'atelier', si: fonction('atelier'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner')] },
-    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'), e('catalogue/outils', 'Trouver la bonne compétence', 'Trouver un outil', fonction('assistant'), 'assistant'),
+    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'),
       e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
       e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', fonction('murAstuces')), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
@@ -10423,19 +10511,7 @@ function allerAdresseMh(a, puis) {
   fermerPanneauMh();
   if (!ouvrirAdresse(a)) { rendreAccueil(); return; }
   window.scrollTo(0, 0);
-  if (puis === 'assistant') allerAssistant();
   if (puis === 'replays') requestAnimationFrame(() => { const z = document.getElementById('replays'); if (z) z.scrollIntoView({ block: 'start' }); });
-}
-/* « Trouver la bonne compétence » (14/12 · 1, retours de Katia, point 3) : l'entrée du menu du haut visait la zone #assistant-question de
-   l'ancien Catalogue. Avec le nouveau Catalogue (« catalogueV3 »), l'assistant passe par la grande barre « Décris ta tâche » : le clic ne
-   faisait rien (même adresse que « Outils », zone absente). Elle mène maintenant à la zone qui existe, attendue si le Catalogue se dessine
-   encore, avec la consigne affichée sous la barre. */
-function allerAssistant(essai) {
-  essai = essai || 0;
-  const q = document.getElementById('assistant-question') || document.getElementById('cat-recherche');
-  if (!q) { if (essai < 40) setTimeout(() => allerAssistant(essai + 1), 100); return; }
-  if (q.id === 'cat-recherche' && !CAT.assistantVoulu) { CAT.assistantVoulu = true; document.body.classList.add('sans-anim'); dessinerCatalogue(); return allerAssistant(essai + 1); }
-  q.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true });
 }
 const survolPossible = () => !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 function brancherMh() {
