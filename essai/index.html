@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 14/12 · 3';
+var KTA_VERSION = 'hébergée 14/12 · 4';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -251,6 +251,7 @@ p{margin:0}
 .interrupteur input:checked{background:var(--violet)}
 .interrupteur input:checked::after{transform:translateX(18px)}
 .cat-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#cat-pole-corps[hidden]{display:none!important}   /* 14/12 · 4 : « Replier » sans effet, display:grid de .cat-grille passait avant [hidden] */
 .cat-onglets{display:flex;gap:4px;border-bottom:1px solid var(--ligne);overflow-x:auto}
 .cat-onglets button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--doux);white-space:nowrap}
 .cat-onglets button[aria-selected="true"]{color:var(--texte);border-bottom-color:var(--citron)}
@@ -283,6 +284,14 @@ p{margin:0}
 .assistant-corps{display:flex;flex-direction:column;gap:10px}.assistant-prop .boutons .btn{min-height:38px;padding:0 12px;font-size:13px}
 @media (max-width:600px){.assistant-flottant{right:10px;bottom:calc(10px + var(--assistant-bas))}.assistant-robot{width:44px;height:44px;padding:9px}.assistant-pastille{width:44px;height:44px;padding:9px}.assistant-fenetre{width:calc(100vw - 20px);max-height:68vh}
   .assistant-saisie{flex-direction:column;align-items:stretch}.assistant-saisie .btn{width:100%}}
+/* 14/12 · 4 : fenêtre agrandie (bouton « Agrandir »), choix gardé ; ordinateur : 640 px, 80 % de la hauteur sans passer sous le menu du haut ; téléphone : plein écran */
+.assistant-flottant.agrandi .assistant-fenetre{width:min(640px,calc(100vw - 40px));max-height:min(80vh,calc(100vh - var(--assistant-haut,96px) - var(--assistant-bas) - 100px))}
+.assistant-taille{white-space:nowrap}
+@media (max-width:600px){.assistant-haut{flex-wrap:wrap}.assistant-flottant.agrandi{z-index:1000}
+  .assistant-flottant.agrandi .assistant-fenetre{position:fixed;inset:0;width:100vw;max-height:none;height:100vh;height:100dvh;border-radius:0;border:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .assistant-flottant.agrandi .assistant-haut{position:relative;padding-right:56px}
+  .assistant-flottant.agrandi .assistant-fermer{position:absolute;top:0;right:0;width:44px;height:44px;font-size:18px;font-weight:800;background:var(--texte);color:var(--carte);border-color:var(--texte)}
+  .assistant-flottant.agrandi .assistant-robot,.assistant-flottant.agrandi .assistant-pastille{display:none}}
 @media (prefers-reduced-motion:reduce){.assistant-robot{transition:none}.assistant-robot:hover{transform:none}}
 @media print{.assistant-flottant{display:none}}
 .cat-pole-titre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -7100,6 +7109,7 @@ const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
    d'une salle), il s'efface et laisse passer le clic (classe « cede ») ; il se place au-dessus du bandeau de la page d'essai. */
 const ROBOT_SVG = '<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4"/><circle cx="16" cy="3.4" r="1.4" fill="currentColor" stroke="none"/><rect x="6" y="8" width="20" height="16" rx="5"/><circle cx="12.2" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19.8" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 20h7"/><path d="M3.5 14v5M28.5 14v5"/><path d="M11 24v3.5M21 24v3.5"/></svg>';
 const cleAssistantReduit = () => 'kta-assistant-reduit-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+const cleAssistantGrand = () => 'kta-assistant-grand-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 4 : fenêtre agrandie, gardée d'une visite à l'autre */
 let ASSISTANT_OUVERT = false;
 function majAssistantFlottant() {
   let z = document.getElementById('assistant-flottant');
@@ -7118,10 +7128,13 @@ function dessinerAssistant() {
   const z = document.getElementById('assistant-flottant'); if (!z) return;
   const reduit = relire(cleAssistantReduit()) === true;
   z.classList.toggle('reduit', reduit && !ASSISTANT_OUVERT);
+  const grand = relire(cleAssistantGrand()) === true;
+  z.classList.toggle('agrandi', grand && ASSISTANT_OUVERT);   /* pas « grand » : classe déjà prise par les grands titres */
   const R = ASSISTANT.R;
   const fenetre = !ASSISTANT_OUVERT ? '' : `<section class="assistant-fenetre" id="assistant-fenetre" role="dialog" aria-modal="false" aria-labelledby="assistant-titre">
       <div class="assistant-haut"><p class="titre" id="assistant-titre">Trouver la bonne compétence</p>
-        <div class="assistant-actions"><button type="button" class="lien-discret" id="assistant-reduire">Réduire</button>
+        <div class="assistant-actions"><button type="button" class="lien-discret assistant-taille" id="assistant-taille" aria-pressed="${grand}">${grand ? 'Réduire la taille' : 'Agrandir'}</button>
+          <button type="button" class="lien-discret" id="assistant-reduire">Réduire</button>
           <button type="button" class="assistant-fermer" id="assistant-fermer" aria-label="Fermer l’assistant">✕</button></div></div>
       <label class="assistant-libelle" for="assistant-question">Décris ta tâche</label>
       <div class="assistant-saisie"><textarea id="assistant-question" rows="2" maxlength="400" placeholder="Ex. préparer un rendez-vous client" autocomplete="off">${esc(ASSISTANT.question)}</textarea>
@@ -7150,6 +7163,8 @@ function dessinerAssistant() {
     const q = document.getElementById(ASSISTANT_OUVERT ? 'assistant-question' : 'assistant-robot'); if (q) q.focus();
   };
   const f = document.getElementById('assistant-fermer'); if (f) f.onclick = fermerAssistant;
+  const tai = document.getElementById('assistant-taille');
+  if (tai) tai.onclick = () => { memoriser(cleAssistantGrand(), !grand); dessinerAssistant(); const t = document.getElementById('assistant-taille'); if (t) t.focus(); };
   const red = document.getElementById('assistant-reduire');
   if (red) red.onclick = () => { memoriser(cleAssistantReduit(), true); ASSISTANT_OUVERT = false; dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
   brancherAssistant();
@@ -7167,6 +7182,7 @@ function placerAssistant() {
   const z = document.getElementById('assistant-flottant'); if (!z) return;
   const b = document.getElementById('bandeau-essai');
   z.style.setProperty('--assistant-bas', (b ? Math.ceil(b.getBoundingClientRect().height) : 0) + 'px');
+  const e = document.querySelector('.entete'); if (e) z.style.setProperty('--assistant-haut', Math.max(0, Math.ceil(e.getBoundingClientRect().bottom)) + 'px');
   if (placerAssistant.att) return;
   placerAssistant.att = requestAnimationFrame(() => {
     placerAssistant.att = 0;
@@ -7366,7 +7382,10 @@ function dessinerOutilsV3() {
   const blocMetier = !metier ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole()}
       <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></div></section>`
     : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
-      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list" id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}>${pourMetier.map(carteOutil).join('')}</div></section>` : '';
+      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list" id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}>${pourMetier.map(carteOutil).join('')}</div></section>`
+    /* 14/12 · 4 : pôle sans outil de ses familles : un message et le formulaire, jamais les outils d'une autre famille */
+    : `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
+      <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion" id="cat-pole-vide"><p>Aucun outil n’est encore fait pour ton pôle. Une idée ? Propose-la dans le formulaire Kerogo Tools.</p>${boutonFormulaire()}</div></div></section>`;
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
   if ((CAT.vueTableau && ETAT.admin && !fonction('catalogueVues')) || vueCatalogue('outils') === 'table') {
@@ -10224,6 +10243,7 @@ brancherHistorique();
    montrés dans « Pour ton métier ». Correspondance validée par Katia le 1er décembre 2026 (Finance et RH : fonctions support internes). */
 const SERVICES_POSTE = {
   'charge-mission': ['Relation client', 'Compta & banque', 'Fiscal'],
+  'courtage-assurance': ['Courtage', 'Relation client', 'Commercial'],   /* 14/12 · 4 */
   creation: ['Juridique', 'Fiscal', 'Commercial'],
   direction: ['Pilotage', 'Qualité'],
   'expert-comptable': ['Compta & banque', 'Fiscal', 'Juridique'],
@@ -10235,7 +10255,7 @@ const SERVICES_POSTE = {
   'office-management': ['Pilotage', 'Qualité'],
   onboarding: ['Relation client', 'Commercial'],
   reviseur: ['Compta & banque', 'Fiscal', 'Qualité'],
-  qualite: ['Qualité', 'Pilotage'],
+  qualite: ['Qualité', 'Relation client'],   /* 14/12 · 4 : pôle « Réclamation » (identifiant qualite) */
   rh: ['Pilotage', 'Qualité'],
   'sales-marketing': ['Commercial', 'Courtage', 'Relation client'],
   social: ['Social & paie'],
