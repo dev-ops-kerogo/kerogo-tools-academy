@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 14/12 · 4';
+var KTA_VERSION = 'hébergée 14/12 · 5';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -284,11 +284,23 @@ p{margin:0}
 .assistant-corps{display:flex;flex-direction:column;gap:10px}.assistant-prop .boutons .btn{min-height:38px;padding:0 12px;font-size:13px}
 @media (max-width:600px){.assistant-flottant{right:10px;bottom:calc(10px + var(--assistant-bas))}.assistant-robot{width:44px;height:44px;padding:9px}.assistant-pastille{width:44px;height:44px;padding:9px}.assistant-fenetre{width:calc(100vw - 20px);max-height:68vh}
   .assistant-saisie{flex-direction:column;align-items:stretch}.assistant-saisie .btn{width:100%}}
+/* 14/12 · 5 : la fenêtre reste dans l'écran (rien ne dépasse à droite, « Envoyer » jamais coupé) ; barres de défilement aux couleurs du thème
+   (elles étaient blanches avec des barres classiques : souris sur Mac, Windows) */
+.assistant-fenetre{max-width:calc(100vw - 40px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ligne) transparent}
+.assistant-fenetre>*,.assistant-saisie>*,.assistant-haut>*{min-width:0;max-width:100%}
+.assistant-saisie textarea{width:100%;scrollbar-width:thin;scrollbar-color:var(--ligne) transparent}
+.assistant-saisie .btn{flex:0 0 auto}
+.assistant-titre-bloc{min-width:0}
+.assistant-actions{flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.assistant-prop .boutons{flex-wrap:wrap}
+.assistant-fenetre::-webkit-scrollbar,.assistant-saisie textarea::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+.assistant-fenetre::-webkit-scrollbar-thumb,.assistant-saisie textarea::-webkit-scrollbar-thumb{background:var(--ligne);border-radius:8px}
+.assistant-fenetre::-webkit-scrollbar-track,.assistant-saisie textarea::-webkit-scrollbar-track{background:transparent}
 /* 14/12 · 4 : fenêtre agrandie (bouton « Agrandir »), choix gardé ; ordinateur : 640 px, 80 % de la hauteur sans passer sous le menu du haut ; téléphone : plein écran */
 .assistant-flottant.agrandi .assistant-fenetre{width:min(640px,calc(100vw - 40px));max-height:min(80vh,calc(100vh - var(--assistant-haut,96px) - var(--assistant-bas) - 100px))}
 .assistant-taille{white-space:nowrap}
 @media (max-width:600px){.assistant-haut{flex-wrap:wrap}.assistant-flottant.agrandi{z-index:1000}
-  .assistant-flottant.agrandi .assistant-fenetre{position:fixed;inset:0;width:100vw;max-height:none;height:100vh;height:100dvh;border-radius:0;border:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .assistant-flottant.agrandi .assistant-fenetre{position:fixed;inset:0;width:100vw;max-width:none;max-height:none;height:100vh;height:100dvh;border-radius:0;border:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
   .assistant-flottant.agrandi .assistant-haut{position:relative;padding-right:56px}
   .assistant-flottant.agrandi .assistant-fermer{position:absolute;top:0;right:0;width:44px;height:44px;font-size:18px;font-weight:800;background:var(--texte);color:var(--carte);border-color:var(--texte)}
   .assistant-flottant.agrandi .assistant-robot,.assistant-flottant.agrandi .assistant-pastille{display:none}}
@@ -1287,6 +1299,20 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .cat-filtres-ligne{display:flex;align-items:center;gap:10px 16px;min-width:0}
 .cat-filtres-ligne .cat-services{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
 .cat-filtres-ligne .cat-services::-webkit-scrollbar{display:none}
+/* 14/12 · 5 : menu « Pôles » à sélection multiple */
+.cat-poles{position:relative;flex:0 0 auto}
+.cat-poles-bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ligne);background:var(--carte);color:var(--texte);font:inherit;font-weight:700;font-size:14px;cursor:pointer;max-width:260px}
+.cat-poles-bouton>span:not(.sr-only){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-poles.ouvert .cat-poles-bouton svg{transform:rotate(180deg)}
+.cat-poles-bouton:focus-visible,.cat-poles-liste input:focus-visible{outline:3px solid var(--citron);outline-offset:2px}
+.cat-poles-liste{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:300px;max-height:min(60vh,420px);overflow:auto;padding:8px;border-radius:16px;background:var(--carte);border:1px solid var(--ligne);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;scrollbar-color:var(--ligne) transparent}
+.cat-poles-liste[hidden]{display:none}
+.cat-poles-liste label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.cat-poles-liste label:hover{background:var(--fond)}
+.cat-poles-liste label>span:first-of-type{flex:1 1 auto}
+.cat-poles-liste input{width:18px;height:18px;accent-color:var(--violet,#433FC1);flex:0 0 auto}
+.cat-poles-tous{border-bottom:1px solid var(--ligne);margin-bottom:4px;border-radius:10px 10px 0 0}
+@media (max-width:599px){.cat-poles{width:100%}.cat-poles-bouton{width:100%;max-width:none;justify-content:space-between}.cat-poles-liste{left:0;right:0;min-width:0}}
 .cat-filtres-ligne .cat-services .pastille-filtre{flex:0 0 auto}
 .cat-filtres-ligne .cat-v3-filtres{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
 .cat-filtres-ligne .cat-v3-filtres label{flex:0 0 auto;max-width:210px}
@@ -3240,7 +3266,7 @@ function brancherCarrousel() {
   }, CA_DUREE);
 }
 /* Compétence de la semaine (06/12 · 1, 27e message de Katia, règle validée par Katia le 6 décembre 2026) :
-   outils « En service » des services du pôle de la personne (SERVICES_POSTE, correspondance validée le 1er décembre, la même que
+   outils « En service » dont la colonne des pôles contient le pôle de la personne (14/12 · 5 : polesMoi et aPole, comme
    « Pour ton pôle » du Catalogue), ouverts à sa structure, rangés par ordre alphabétique ; le numéro de la semaine donne la position :
    elle change chaque lundi et c’est la même pour tout un pôle et une structure. Un outil mis en service depuis moins de 30 jours
    (date notée par le serveur : enServiceDepuis) passe en premier pour son pôle, puis la rotation reprend.
@@ -3254,10 +3280,10 @@ function ouvertAStructure(o, cab) {
 function competenceSemaine(C, maintenant) {
   const now = maintenant || new Date();
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
-  if (!services.length) return { sansPole: true };
+  const poles = polesMoi();
+  if (!poles.length) return { sansPole: true };
   const pole = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === ETAT.joueur.metier) || {}).titre || '';
-  const l = (C.outils || []).filter((o) => o.titre && o.statut === 'En service' && o.valide && services.indexOf(o.service) !== -1 && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
+  const l = (C.outils || []).filter((o) => o.titre && o.statut === 'En service' && o.valide && aPole(o, poles) && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
     .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
   if (!l.length) return { pole, outil: null };
   const sem = numeroSemaine(now);
@@ -4045,11 +4071,10 @@ const A_TOI_DE_JOUER = {
 function competencesPourMoi() {
   const C = (lireDonnees('catalogue') || {}).d || CATALOGUE;
   if (!C || !Array.isArray(C.outils)) return null;
-  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
+  const poles = polesMoi();
   const l = C.outils.filter((o) => o.titre && o.statut === 'En service' && o.valide && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
     .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
-  const pole = l.filter((o) => services.indexOf(o.service) !== -1), ouvert = (o) => !/r[ée]serv/i.test(String(o.acces || ''));
+  const pole = l.filter((o) => aPole(o, poles)), ouvert = (o) => !/r[ée]serv/i.test(String(o.acces || ''));
   return { pole, structure: l, poleOuvert: pole.filter(ouvert) };
 }
 const nomOutil = (o) => String(o.titre).replace(/^(\s*:[a-z0-9_+-]+:\s*)+/i, '').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').split(',')[0].trim();
@@ -6859,7 +6884,8 @@ const boutonFormulaire = (cls) => fonction('formulaire')
 
 /* Choix des colonnes du Catalogue relevés le 28 novembre 2026 (le serveur relit la liste avant de créer la demande) */
 const DEMANDE_CHOIX = {
-  'Service': ['Relation client', 'Social & paie', 'Fiscal', 'Juridique', 'Compta & banque', 'Qualité', 'Pilotage', 'Commercial', 'Courtage', 'Facturation', 'Recouvrement'],
+  /* 14/12 · 5 : la colonne « Service » de la liste contient les pôles (choix de départ ; remplacés à l'ouverture par ceux de la liste) */
+  'Service': ['Chargé de mission', 'Comptabilité', 'Courtage & assurance', 'Création', 'Direction', 'Finance', 'Gestion de projet', 'Grands comptes', 'M&A', 'Management Production', 'Office Management', 'Onboarding', 'Réclamation', 'Réviseur', 'RH', 'Sales & Marketing', 'Social', 'Tech'],
   /* Choix de départ (colonne « Pour qui » relue le 28 novembre 2026, 4e message) ; remplacés à chaque ouverture par les choix actuels de la liste (getChoixDemande) */
   'Pour qui': ['Keobiz', 'Audit Conseils', 'Cabinet Joël Pruvost', 'ECLA · EXA alliance', 'Cabinet Experfinance', 'Cabinet Jacques Rozenbaum', 'Kerogo Madagascar', 'Ozeo', 'Tamet', 'Cabinet Arditti (AHA)', 'Kerogo Tunisie', 'Keorise'],
   'Accès': ['Ouvert à tous', '🔒 Réservé'],
@@ -6870,14 +6896,14 @@ const DEMANDE_CHOIX = {
 const DEMANDE_TYPES = [
   { id: 'creation', titre: 'Proposer la création d’une automatisation ou compétence', aide: 'Une tâche répétitive que l’IA ou une automatisation pourrait faire pour toi.', champs: [
     ['Titre', 'Titre de ta demande', true, 'texte', 'Par exemple : relance des pièces manquantes'], ['À quoi ça sert', 'À quoi ça sert', true, 'long', 'Ce que l’outil ferait, et pour quel résultat'],
-    ['Service', 'Service', true, 'plusieurs'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['Service', 'Pôles concernés', true, 'plusieurs'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
     ['Outils actuels', 'Outils actuels (facultatif)', false, 'texte', 'Par exemple : Pennylane, Gmail']] },
   { id: 'amelioration', titre: 'Proposer l’amélioration d’une automatisation ou compétence', aide: 'Un outil du Catalogue qui pourrait mieux faire.', champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
     ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
-    ['Type', 'Type', true, 'choix'], ['Service', 'Service', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
+    ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
     ['Titre', 'Nom de la compétence ou automatisation', true, 'texte'], ['Le problème', 'Le problème', true, 'long', 'Ce que tu as fait, ce qui s’est passé, ce que tu attendais'],
@@ -7036,7 +7062,7 @@ let CATALOGUE = null, TICKETS = null;
 const clePolePlie = () => 'kta-pole-replie-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 3 : « Pour ton pôle » replié */
 const polePlie = () => relire(clePolePlie()) === true;
 /* Catalogue v2 (12 novembre 2026) : onglets Outils, Demandes, Tickets support ; une ligne par élément, le détail dans un panneau au clic */
-const CAT = { onglet: 'outils', recherche: '', service: '', type: '', statut: '', monCabinet: true, categorie: '', etat: '', choisi: '' };
+const CAT = { onglet: 'outils', recherche: '', poles: [], polesOuvert: false, type: '', statut: '', monCabinet: true, categorie: '', etat: '', choisi: '' };
 const classeStatut = (s) => ({ 'En service': 'en-service', 'Pilote': 'pilote', 'Bientôt': 'bientot' }[s] || 'bientot');
 const CADENAS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 async function rendreCatalogue() {
@@ -7104,11 +7130,12 @@ function majNombreTickets() {
 const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
 /* ------------------------- Assistant « Trouver la bonne compétence » : bouton robot flottant (14/12 · 3, point 4 de Katia) -------------------------
    Seulement si l'interrupteur « assistant » est allumé. Un bouton robot en bas à droite, sur toutes les pages ; au clic, une petite fenêtre :
-   « Décris ta tâche », le champ, l'envoi, les propositions et « Encore X questions aujourd'hui ». « Réduire » le range en une pastille,
+   « Décris ce que tu cherches », le champ, l'envoi, les propositions et « Encore X questions aujourd'hui ». « Réduire » le range en une pastille,
    choix gardé dans le navigateur (clé kta-assistant-reduit-<adresse>). Il ne cache jamais un bouton : s'il en couvre un (fin d'une mission,
    d'une salle), il s'efface et laisse passer le clic (classe « cede ») ; il se place au-dessus du bandeau de la page d'essai. */
 const ROBOT_SVG = '<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4"/><circle cx="16" cy="3.4" r="1.4" fill="currentColor" stroke="none"/><rect x="6" y="8" width="20" height="16" rx="5"/><circle cx="12.2" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19.8" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 20h7"/><path d="M3.5 14v5M28.5 14v5"/><path d="M11 24v3.5M21 24v3.5"/></svg>';
 const cleAssistantReduit = () => 'kta-assistant-reduit-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+const cleAssistantOuvert = () => 'kta-assistant-ouvert-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 5 : fenêtre ouverte gardée après un rechargement */
 const cleAssistantGrand = () => 'kta-assistant-grand-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 4 : fenêtre agrandie, gardée d'une visite à l'autre */
 let ASSISTANT_OUVERT = false;
 function majAssistantFlottant() {
@@ -7126,6 +7153,12 @@ function majAssistantFlottant() {
 }
 function dessinerAssistant() {
   const z = document.getElementById('assistant-flottant'); if (!z) return;
+  /* 14/12 · 5 : après un rechargement, la fenêtre se rouvre si elle était ouverte (agrandie ou non) ; lu une fois par personne */
+  if (ETAT && ETAT.joueur && ETAT.joueur.email && dessinerAssistant.lu !== cleAssistantOuvert()) {
+    dessinerAssistant.lu = cleAssistantOuvert();
+    if (relire(cleAssistantOuvert()) === true && relire(cleAssistantReduit()) !== true) ASSISTANT_OUVERT = true;
+  }
+  if (dessinerAssistant.lu === cleAssistantOuvert()) memoriser(cleAssistantOuvert(), !!ASSISTANT_OUVERT);
   const reduit = relire(cleAssistantReduit()) === true;
   z.classList.toggle('reduit', reduit && !ASSISTANT_OUVERT);
   const grand = relire(cleAssistantGrand()) === true;
@@ -7136,15 +7169,15 @@ function dessinerAssistant() {
         <div class="assistant-actions"><button type="button" class="lien-discret assistant-taille" id="assistant-taille" aria-pressed="${grand}">${grand ? 'Réduire la taille' : 'Agrandir'}</button>
           <button type="button" class="lien-discret" id="assistant-reduire">Réduire</button>
           <button type="button" class="assistant-fermer" id="assistant-fermer" aria-label="Fermer l’assistant">✕</button></div></div>
-      <label class="assistant-libelle" for="assistant-question">Décris ta tâche</label>
-      <div class="assistant-saisie"><textarea id="assistant-question" rows="2" maxlength="400" placeholder="Ex. préparer un rendez-vous client" autocomplete="off">${esc(ASSISTANT.question)}</textarea>
+      <label class="assistant-libelle" for="assistant-question">Décris ce que tu cherches</label>
+      <div class="assistant-saisie"><textarea id="assistant-question" rows="2" maxlength="400" placeholder="Ex. un outil pour préparer un rendez-vous client" autocomplete="off">${esc(ASSISTANT.question)}</textarea>
         <button type="button" class="btn btn-citron" id="assistant-demander" ${ASSISTANT.enCours ? 'disabled' : ''}>${ASSISTANT.enCours ? 'Je cherche…' : 'Envoyer'}</button></div>
       <div class="assistant-corps" role="status" aria-live="polite">
       ${ASSISTANT.erreur ? `<p class="doux">${esc(ASSISTANT.erreur)}</p>` : ''}
       ${ASSISTANT.enCours ? '<p class="doux assistant-attente"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
       ${R && R.motsCles ? `<p class="assistant-mots-cles"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
       ${R && !ASSISTANT.enCours ? (R.resultats.length ? R.resultats.map((x) => `<article class="ch-carte assistant-prop">
-          <p class="titre" style="font-size:16px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5;font-size:14px">${esc(x.pourquoi)}</p>` : ''}
+          ${polesOutil(x).length ? `<p class="surtitre" style="font-size:11px">${esc(titresPoles(x))}</p>` : ''}<p class="titre" style="font-size:16px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5;font-size:14px">${esc(x.pourquoi)}</p>` : ''}
           ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
           <div class="boutons"><button type="button" class="btn btn-contour" data-assistant-fiche="${esc(x.id)}">Voir la fiche</button>
             ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a>` : ''}</div></article>`).join('')
@@ -7266,12 +7299,12 @@ function dessinerCatalogue(garderFocus) {
     ${valeurs.map((v) => `<button type="button" class="pastille-filtre" data-cat="${cle}" data-valeur="${esc(v)}" aria-pressed="${CAT[cle] === v}">${esc(v)}</button>`).join('')}</div>`;
   const valeurs = (l, k) => [...new Set(l.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   if (CAT.onglet === 'outils') {
-    liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut)
+    liste = C.outils.filter((o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut)
       && (!CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui))
-      && (!cherche || sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
-    colonnes = ['Outil', 'Service', 'Statut', 'Structures'];
+      && (!cherche || sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
+    colonnes = ['Outil', 'Pôles', 'Statut', 'Structures'];
     filtres = `${cab ? `<label class="interrupteur"><input type="checkbox" id="cat-cabinet" ${CAT.monCabinet ? 'checked' : ''}>Ma structure seulement (${esc(nomStructure(cab))}${vueGroupe ? ' : tous les outils du groupe' : ''})</label>` : ''}
-      ${pastilles('service', 'Service', valeurs(C.outils, 'service'))}${pastilles('type', 'Type', valeurs(C.outils, 'type'))}
+      ${menuPoles(C, () => true)}${pastilles('type', 'Type', valeurs(C.outils, 'type'))}
       ${pastilles('statut', 'Statut', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}`;
   } else if (CAT.onglet === 'demandes') {
     liste = demandes.filter((d) => (!CAT.categorie || d.categorie === CAT.categorie) && (!CAT.etat || d.statut === CAT.etat) && trouve(d));
@@ -7283,7 +7316,7 @@ function dessinerCatalogue(garderFocus) {
     colonnes = ['Ticket', 'Outil', fonction('catalogueVues') ? 'Statut ticket' : 'Statut', TICKETS && TICKETS.tous ? 'Signalé par · urgence' : 'Urgence · date'];
     filtres = pastilles('etat', 'Statut', valeurs(tickets, 'statut'));
   }
-  const cellules = (x) => CAT.onglet === 'outils' ? [esc(x.titre), esc(x.service || ''), pastilleEtat(x.statut), esc(cabinetsDe(x.enService || x.pourQui).join(', ') || x.pourQui || '')]
+  const cellules = (x) => CAT.onglet === 'outils' ? [esc(x.titre), esc(titresPoles(x)), pastilleEtat(x.statut), esc(cabinetsDe(x.enService || x.pourQui).join(', ') || x.pourQui || '')]
     : CAT.onglet === 'demandes' ? [(EMOJI_DEMANDE[x.categorie] || '') + ' ' + esc(x.titre), esc(x.categorie), pastilleEtat(x.statut), esc([x.proposePar, x.lieu].filter(Boolean).join(' · ') || '—')]
     : ['🆘 ' + esc(x.titre), esc(x.outil || '—'), pastilleEtat(x.statut), esc(TICKETS && TICKETS.tous ? [x.nomComplet || x.proposePar, x.urgence].filter(Boolean).join(' · ') : [x.urgence, dateFr(x.date)].filter(Boolean).join(' · '))];
   const choisi = liste.find((x) => x.id === CAT.choisi) || null;
@@ -7329,6 +7362,7 @@ function dessinerCatalogue(garderFocus) {
   r.oninput = () => { document.body.classList.add('sans-anim'); CAT.recherche = r.value; const pos = r.selectionStart; dessinerCatalogue(); const n = document.getElementById('cat-recherche'); n.focus(); n.setSelectionRange(pos, pos); };
   const m = document.getElementById('cat-cabinet');
   if (m) m.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = m.checked; CAT.choisi = ''; dessinerCatalogue(); };
+  brancherMenuPoles();
   document.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT[b.dataset.cat] = b.dataset.valeur; CAT.choisi = ''; dessinerCatalogue(); }; });
   document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: '', categorie: '', etat: '', choisi: '' }); dessinerCatalogue(); }; });
   document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (CAT.onglet === 'outils') jouerAutoFiche(b.dataset.choisir); }; });
@@ -7336,8 +7370,6 @@ function dessinerCatalogue(garderFocus) {
   if (f) f.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); };
 }
 /* ---------- Catalogue v3 : onglet Outils (point 5 du 25 novembre 2026, interrupteur « catalogueV3 ») ---------- */
-/* Services montrés en premier selon « Ton métier » (Mon profil) */
-const SERVICES_METIER = { compta: ['Compta & banque', 'Fiscal'], social: ['Social & paie'], juridique: ['Juridique'], client: ['Relation client', 'Commercial', 'Courtage', 'Facturation', 'Recouvrement'], autre: ['Pilotage', 'Qualité'] };
 Object.assign(CAT, { plus: 20, replies: {}, vueTableau: false, tri: 'titre', sens: 1, page: 1 });
 const PAR_PAGE_CATALOGUE = 12;
 /* Une phrase (4 mots ou plus, ou une question) : on propose l'assistant au lieu de filtrer */
@@ -7365,16 +7397,16 @@ function dessinerOutilsV3() {
   const phrase = estPhrase(CAT.recherche), cherche = sansAccents(CAT.recherche).trim(), motsPhrase = phrase ? cherche.split(/[^a-z0-9]+/).filter((m) => m.length >= 4) : [];
   const correspond = (texte) => !cherche || (phrase ? motsPhrase.some((m) => texte.indexOf(m) !== -1) : texte.indexOf(cherche) !== -1);
   const dispoPourMoi = (o) => !CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui);
-  const liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
-    && correspond(sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' '))));
+  const liste = C.outils.filter((o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
+    && correspond(sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' '))));
   const valeurs = (k) => [...new Set(C.outils.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const choix = (cle, titre, tous, vals) => `<label><span class="sr-only">${titre}</span><select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   /* Pour ton métier : 4 à 6 outils des services du métier, ouverts à la structure, en service d'abord */
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', services = P ? SERVICES_POSTE[P.id] || [] : SERVICES_METIER[metier] || [];
+  const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', poles = polesMoi();   /* 14/12 · 5 : les outils dont la colonne des pôles contient le pôle de la personne */
   const nomMetier = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === metier) || {}).titre || '';
   const ordreStatut = (o) => ['En service', 'Pilote', 'Bientôt'].indexOf(o.statut);
-  let pourMetier = C.outils.filter((o) => services.indexOf(o.service) !== -1 && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || services.indexOf(a.service) - services.indexOf(b.service));
+  let pourMetier = C.outils.filter((o) => aPole(o, poles) && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
   pourMetier = pourMetier.slice(0, 6);
   /* 14/12 · 3 (point 5) : « Pour ton pôle » repliable ; ouvert par défaut, choix gardé dans le navigateur d'une visite à l'autre */
   const poleReplie = polePlie(), titrePole = (suite) => `<div class="cat-pole-titre"><h2 class="titre" style="font-size:22px">Pour ton pôle${suite || ''}</h2>
@@ -7389,10 +7421,10 @@ function dessinerOutilsV3() {
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
   if ((CAT.vueTableau && ETAT.admin && !fonction('catalogueVues')) || vueCatalogue('outils') === 'table') {
-    const cols = [['titre', 'Outil'], ['service', 'Service'], ['type', 'Type'], ['statut', 'Statut'], ['pourQui', 'Structures'], ['fiche', 'Fiche']];
+    const cols = [['titre', 'Outil'], ['service', 'Pôles'], ['type', 'Type'], ['statut', 'Statut'], ['pourQui', 'Structures'], ['fiche', 'Fiche']];
     const trie = liste.slice().sort((a, b) => CAT.sens * String(a[CAT.tri] || '').localeCompare(String(b[CAT.tri] || ''), 'fr'));
     corps = `<div class="cat-tableau-zone"><table class="cat-tableau"><thead><tr>${cols.map(([k, t]) => `<th aria-sort="${CAT.tri === k ? (CAT.sens > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-tri="${k}">${t}${CAT.tri === k ? (CAT.sens > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')}</tr></thead>
-      <tbody>${trie.map((o) => `<tr data-choisir="${esc(o.id)}"><td><strong>${esc(titreOutil(o))}</strong></td><td>${esc(o.service || '')}</td><td>${esc(o.type || '')}</td><td>${pastilleEtat(o.statut)}</td><td>${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</td><td>${/^https?:/.test(o.fiche || '') ? 'oui' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${trie.map((o) => `<tr data-choisir="${esc(o.id)}"><td><strong>${esc(titreOutil(o))}</strong></td><td>${esc(titresPoles(o))}</td><td>${esc(o.type || '')}</td><td>${pastilleEtat(o.statut)}</td><td>${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</td><td>${/^https?:/.test(o.fiche || '') ? 'oui' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
   } else {
     /* Grille de cartes (26 novembre 2026) : 12 cartes par page, numéros de page */
     const pages = Math.max(1, Math.ceil(liste.length / PAR_PAGE_CATALOGUE));
@@ -7416,13 +7448,13 @@ function dessinerOutilsV3() {
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
-      <label class="cat-v3-barre"><span class="sr-only">Décris ta tâche ou cherche un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ta tâche ou cherche un outil" autocomplete="off"></label>
+      <label class="cat-v3-barre"><span class="sr-only">Décris ce que tu cherches ou le nom d’un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ce que tu cherches ou le nom d’un outil" autocomplete="off"></label>
     </section>
     ${blocMetier}
     <section class="pile" style="gap:12px">
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2 class="titre" style="font-size:22px">Tous les outils</h2><p class="doux" id="cat-explication" style="font-weight:700">${nbr(liste.length)} ${accord(liste.length, 'outil', 'outils')}${cherche ? ' pour « ' + esc(CAT.recherche.trim()) + ' »' : ''}. Clique sur un outil pour voir le détail.</p></div>
-      <div class="cat-filtres-ligne"><div class="cat-services" role="tablist" aria-label="Services">${[''].concat(valeurs('service')).map((v) => `<button type="button" class="pastille-filtre" data-cat-service="${esc(v)}" aria-pressed="${(CAT.service || '') === v}">${v ? esc(v) : 'Tous'}<span class="cat-nb">${nbr(v ? C.outils.filter((o) => o.service === v && dispoPourMoi(o)).length : C.outils.filter(dispoPourMoi).length)}</span></button>`).join('')}</div>
+      <div class="cat-filtres-ligne">${menuPoles(C, dispoPourMoi)}
       <div class="cat-v3-filtres">${choix('type', 'Type', 'Tous les types', valeurs('type'))}${choix('statut', 'Statut', 'Tous les statuts', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}${structure}
         ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div></div>
       <div class="cat-corps${choisi ? ' avec-panneau' : ''}">
@@ -7438,7 +7470,7 @@ function dessinerOutilsV3() {
   document.querySelectorAll('[data-cat-choix]').forEach((x) => { x.onchange = () => { document.body.classList.add('sans-anim'); CAT[x.dataset.catChoix] = x.value; CAT.choisi = ''; CAT.plus = 20; CAT.page = 1; dessinerCatalogue(); }; });
   const st = document.getElementById('cat-structure');
   if (st) st.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = st.value === 'moi'; CAT.choisi = ''; dessinerCatalogue(); };
-  document.querySelectorAll('[data-cat-service]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.service = b.dataset.catService; CAT.page = 1; CAT.choisi = ''; dessinerCatalogue(); }; });
+  brancherMenuPoles();
   document.querySelectorAll('[data-cat-page]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.page = Number(b.dataset.catPage); CAT.choisi = ''; dessinerCatalogue(); const g = document.querySelector('.cat-corps .cat-grille'); if (g) g.scrollIntoView({ block: 'start' }); }; });
   const vp = document.getElementById('cat-voir-plus');
   if (vp) vp.onclick = () => { document.body.classList.add('sans-anim'); CAT.plus += 20; dessinerCatalogue(); };
@@ -7455,7 +7487,7 @@ function dessinerOutilsV3() {
 function panneauCatalogue(x, C) {
   const fermer = '<button type="button" class="cat-fermer" id="cat-fermer" aria-label="Fermer le détail">×</button>';
   if (CAT.onglet === 'outils') return `${fermer}
-    ${x.service ? `<p class="surtitre">${esc(x.service)}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
+    ${polesOutil(x).length ? `<p class="surtitre">${esc(titresPoles(x))}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
     <div>${pastilleEtat(x.statut)}</div>
     ${x.role ? `<p style="line-height:1.55">${esc(x.role)}</p>` : ''}
     ${x.lancer ? `<div class="cat-lancer"><strong>Comment le lancer</strong>${esc(x.lancer)}</div>` : ''}
@@ -7472,7 +7504,7 @@ function panneauCatalogue(x, C) {
     <p class="surtitre">${esc(x.categorie)}</p><h2 class="titre" style="font-size:26px">${EMOJI_DEMANDE[x.categorie] || ''} ${esc(x.titre)}</h2>
     <div>${pastilleEtat(x.statut)}</div>
     ${x.probleme ? `<div class="cat-lancer"><strong>Le problème</strong>${esc(x.probleme)}</div>` : ''}
-    ${lignes([['Proposée par', esc(x.proposePar)], ['Structure', lieuHtml(x.lieu)], ['Le', dateFr(x.date)], ['Temps passé', esc(x.temps)], ['Fréquence', esc(x.frequence)], ['Service', esc(x.service)], ['Compétence', esc(x.competence)]])}
+    ${lignes([['Proposée par', esc(x.proposePar)], ['Structure', lieuHtml(x.lieu)], ['Le', dateFr(x.date)], ['Temps passé', esc(x.temps)], ['Fréquence', esc(x.frequence)], ['Pôles', esc(titresPoles(x))], ['Compétence', esc(x.competence)]])}
     <div class="cat-boutons"><a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a></div>`;
   return `${fermer}
     <p class="surtitre">Ticket support</p><h2 class="titre" style="font-size:26px">🆘 ${esc(x.titre)}</h2>
@@ -7800,11 +7832,11 @@ async function rendrePratiqueMetier() {
   catch (e) { vue.innerHTML = `<section class="carte panne"><p>${esc(messageErreur(e))}</p></section>`; return; }
   const etat = { service: '', coches: [], rep: {}, valide: null, envoi: false };
   const outils = (C.outils || []).filter((o) => o.titre);
-  const services = [...new Set(outils.map((o) => o.service).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const services = [...new Set(outils.flatMap(polesOutil))].sort((a, b) => titrePoleId(a).localeCompare(titrePoleId(b), 'fr'));   /* 14/12 · 5 : pôles */
   const pourMoi = (o) => { const l = cabinetsDe(o.enService || o.pourQui); return !l.length || l.indexOf(ETAT.joueur.cabinet) !== -1; };
   const dessiner = () => {
     const defil = window.scrollY;
-    const liste = outils.filter((o) => o.service === etat.service && pourMoi(o));
+    const liste = outils.filter((o) => aPole(o, [etat.service]) && pourMoi(o));
     const bonnes = QUIZ_METIER.filter((q, i) => etat.rep[i] === q.bonne).length;
     const pret = etat.service && (etat.coches.length || !liste.length) && QUIZ_METIER.every((_, i) => etat.rep[i] !== undefined);
     vue.innerHTML = `<div class="pile" style="max-width:980px;margin:0 auto" id="pratique-metier">
@@ -7812,7 +7844,7 @@ async function rendrePratiqueMetier() {
       <section class="carte entre"><p class="surtitre">Espace Pratique · activité</p><h1 class="grand" style="font-size:clamp(34px,5vw,52px)">Active les compétences de ton métier</h1>
         <p class="chapo">Les compétences Kerogo Tools sont disponibles pour toi dans Slackbot. Repère celles de ton métier et active-les. 5 minutes, +50 XP la première fois.</p></section>
       <section class="carte" style="display:flex;flex-direction:column;gap:14px"><p class="surtitre">1. Ton métier</p>
-        <div class="choix-ligne">${services.map((s) => `<button type="button" data-service="${esc(s)}" aria-pressed="${etat.service === s}" ${etat.valide !== null ? 'disabled' : ''}>${esc(s)}</button>`).join('') || '<span class="doux">Le catalogue est vide pour l’instant.</span>'}</div></section>
+        <div class="choix-ligne">${services.map((s) => `<button type="button" data-service="${esc(s)}" aria-pressed="${etat.service === s}" ${etat.valide !== null ? 'disabled' : ''}>${esc(titrePoleId(s))}</button>`).join('') || '<span class="doux">Le catalogue est vide pour l’instant.</span>'}</div></section>
       ${etat.service ? `<section class="carte" style="display:flex;flex-direction:column;gap:14px"><p class="surtitre">2. Tes compétences (${esc(ETAT.joueur.cabinet || 'ta structure')})</p>
         ${liste.length ? liste.map((o) => `<article class="ch-carte" style="display:flex;flex-direction:column;gap:8px"><p class="titre" style="font-size:19px">${esc(o.titre)}</p>
           ${o.role ? `<p class="doux" style="line-height:1.5">${esc(o.role)}</p>` : ''}
@@ -7843,7 +7875,7 @@ async function rendrePratiqueMetier() {
     if (v) v.onclick = async () => {
       etat.envoi = true; dessiner();
       try {
-        const coches = etat.coches.length ? etat.coches : ['(aucune compétence disponible : ' + etat.service + ')'];
+        const coches = etat.coches.length ? etat.coches : ['(aucune compétence disponible : ' + titrePoleId(etat.service) + ')'];
         const r = await appel('terminerPratique', 'metier', bonnes, 3, coches);
         if (r && r.joueur) { ETAT = r; majEntete(); }
         etat.valide = !!(r && r.resultat && r.resultat.reussie);
@@ -9427,8 +9459,15 @@ function basculerFonction(id) {
     if (A && A.leger && A.fonctions) { A.fonctions.forEach((x) => { const y = (ADMIN.fonctions || []).find((z) => z.id === x.id); if (y && y !== f) { y.actif = x.actif; y.regle = x.regle; } }); garderDonnees('admin', ADMIN); }
     else if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); }
     poser(voulu, true);
-    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré. Le réglage vaut dès maintenant pour toute nouvelle demande (page GitHub : d’ici deux minutes).');
-    noterMesure('admin:definirFonction', maintenantMs() - debutBascule);
+    /* 14/12 · 5 : où passent les secondes (réponse du serveur : t.serveur, t.jeton, t.action, t.declencheur) ; le reste est hors du
+       serveur : réveil d'Apps Script, chargement du code, redirection de Google et réseau. Les mesures vont aux Temps réels de l'Admin. */
+    const duree = maintenantMs() - debutBascule, T = (A && A.t) || null, s1 = (ms) => (Math.round(ms / 100) / 10).toLocaleString('fr-FR') + ' s';
+    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré en ' + s1(duree) + (T && typeof T.serveur === 'number' ? ' (serveur ' + s1(T.serveur) + ', dont session ' + s1(T.jeton || 0) + ' et déclencheur ' + s1(T.declencheur || 0) + ' ; hors serveur ' + s1(Math.max(0, duree - T.serveur)) + ')' : '') + '. Le réglage vaut dès maintenant pour toute nouvelle demande (page GitHub : d’ici deux minutes).');
+    noterMesure('admin:definirFonction', duree);
+    if (T && typeof T.serveur === 'number') {
+      noterMesure('admin:definirFonction:serveur', T.serveur); noterMesure('admin:definirFonction:session', T.jeton || 0);
+      noterMesure('admin:definirFonction:declencheur', T.declencheur || 0); noterMesure('admin:definirFonction:hors-serveur', Math.max(0, duree - T.serveur));
+    }
   }).catch((e) => { f.enCours = false; poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
 }
 /* Admin › Résultats (28 novembre 2026, interrupteur « resultatsPersonne » ; outil d'accompagnement, pas d'évaluation, administrateurs seulement) :
@@ -10241,26 +10280,71 @@ brancherHistorique();
 /* ---------- Métier obligatoire (1er décembre 2026, 14e message de Katia, interrupteur « metierListe ») ----------
    17 métiers (ETAT.postes, POSTES_ du serveur), chacun rattaché à une version du niveau 5 (« metier ») ; services du Catalogue
    montrés dans « Pour ton métier ». Correspondance validée par Katia le 1er décembre 2026 (Finance et RH : fonctions support internes). */
-const SERVICES_POSTE = {
-  'charge-mission': ['Relation client', 'Compta & banque', 'Fiscal'],
-  'courtage-assurance': ['Courtage', 'Relation client', 'Commercial'],   /* 14/12 · 4 */
-  creation: ['Juridique', 'Fiscal', 'Commercial'],
-  direction: ['Pilotage', 'Qualité'],
-  'expert-comptable': ['Compta & banque', 'Fiscal', 'Juridique'],
-  finance: ['Facturation', 'Recouvrement', 'Pilotage'],
-  'gestion-projet': ['Pilotage', 'Qualité'],
-  'grand-compte': ['Relation client', 'Commercial', 'Compta & banque'],
-  'm-a': ['Juridique', 'Fiscal'],
-  'management-production': ['Pilotage', 'Compta & banque', 'Qualité'],
-  'office-management': ['Pilotage', 'Qualité'],
-  onboarding: ['Relation client', 'Commercial'],
-  reviseur: ['Compta & banque', 'Fiscal', 'Qualité'],
-  qualite: ['Qualité', 'Relation client'],   /* 14/12 · 4 : pôle « Réclamation » (identifiant qualite) */
-  rh: ['Pilotage', 'Qualité'],
-  'sales-marketing': ['Commercial', 'Courtage', 'Relation client'],
-  social: ['Social & paie'],
-  tech: ['Pilotage', 'Qualité']
-};
+/* 14/12 · 5 : la colonne « Service » de la liste Slack du Catalogue contient les PÔLES, en sélection multiple (« Direction, Management
+   Production »), et plus les familles (Pilotage, Qualité…). Une valeur multiple n'est jamais un filtre à part : chaque libellé est rapproché
+   d'un des 18 pôles (casse, accents et « & » ignorés ; anciens libellés « Grand compte », « Qualité »…), l'ordre ne compte pas.
+   Un libellé inconnu reste affiché tel quel. La correspondance par familles (SERVICES_POSTE, SERVICES_METIER) n'existe plus. */
+const normPole = (t) => sansAccents(t).replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, ' ').trim();
+const ALIAS_POLES = { 'grand compte': 'grand-compte', 'grands comptes': 'grand-compte', 'qualite': 'qualite', 'reclamation': 'qualite', 'expert comptable': 'expert-comptable', 'pole reviseur': 'reviseur', 'courtage et assurances': 'courtage-assurance', 'sales et marketing': 'sales-marketing' };
+const POLES_INCONNUS = {};
+const POLES_DE_TEXTE = new Map();
+function idPole(libelle) {
+  const n = normPole(libelle); if (!n) return '';
+  const p = (ETAT && ETAT.postes || []).find((x) => normPole(x.titre) === n || x.id === n.replace(/ /g, '-'));
+  if (p) return p.id;
+  if (ALIAS_POLES[n]) return ALIAS_POLES[n];
+  POLES_INCONNUS['?' + n] = String(libelle).trim();
+  return '?' + n;
+}
+function polesOutil(o) {
+  const t = String((o && o.service) || '');
+  if (!POLES_DE_TEXTE.has(t)) POLES_DE_TEXTE.set(t, [...new Set(t.split(/[,;\n]+/).map(idPole).filter(Boolean))]);
+  return POLES_DE_TEXTE.get(t);
+}
+const titrePoleId = (id) => { const p = posteDe(id); return p ? p.titre : POLES_INCONNUS[id] || String(id).replace(/^\?/, ''); };
+const aPole = (o, ids) => polesOutil(o).some((id) => ids.indexOf(id) !== -1);
+const titresPoles = (o) => polesOutil(o).map(titrePoleId).sort((a, b) => a.localeCompare(b, 'fr')).join(', ');
+/* Les pôles de la personne : son pôle ; sans la liste des pôles (interrupteur « metierListe » éteint), les pôles de sa version du niveau 5 */
+function polesMoi() {
+  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
+  if (P) return [P.id];
+  if (metierListe() || !ETAT.joueur.metier) return [];
+  return (ETAT.postes || []).filter((x) => x.metier === ETAT.joueur.metier).map((x) => x.id);
+}
+/* Menu « Pôles » du Catalogue (14/12 · 5) : sélection multiple par cases à cocher, nombre d'outils par pôle, « Tous les pôles » par défaut.
+   Un outil s'affiche s'il a au moins un des pôles cochés. Clavier : Entrée ou Espace ouvre, Échap ferme et rend la main au bouton. */
+function menuPoles(C, dispo) {
+  const outils = (C.outils || []).filter(dispo), compte = {};
+  outils.forEach((o) => polesOutil(o).forEach((id) => { compte[id] = (compte[id] || 0) + 1; }));
+  const ids = Object.keys(compte).sort((a, b) => titrePoleId(a).localeCompare(titrePoleId(b), 'fr'));
+  CAT.poles = CAT.poles.filter((id) => compte[id]);
+  const resume = !CAT.poles.length ? 'Tous les pôles' : 'Pôles : ' + titrePoleId(CAT.poles[0]) + (CAT.poles.length > 1 ? ' +' + (CAT.poles.length - 1) : '');
+  return `<div class="cat-poles${CAT.polesOuvert ? ' ouvert' : ''}" id="cat-poles">
+    <button type="button" class="cat-poles-bouton" id="cat-poles-bouton" aria-haspopup="true" aria-expanded="${CAT.polesOuvert}" aria-controls="cat-poles-liste">${CAT.poles.length ? '' : '<span class="sr-only">Pôles : </span>'}<span>${esc(resume)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="cat-poles-liste" id="cat-poles-liste" role="group" aria-label="Pôles" ${CAT.polesOuvert ? '' : 'hidden'}>
+      <label class="cat-poles-tous"><input type="checkbox" data-cat-pole="" ${CAT.poles.length ? '' : 'checked'}><span>Tous les pôles</span><span class="cat-nb">${nbr(outils.length)}</span></label>
+      ${ids.map((id) => `<label><input type="checkbox" data-cat-pole="${esc(id)}" ${CAT.poles.indexOf(id) !== -1 ? 'checked' : ''}><span>${esc(titrePoleId(id))}</span><span class="cat-nb">${nbr(compte[id])}</span></label>`).join('')}
+    </div></div>`;
+}
+function brancherMenuPoles() {
+  const z = document.getElementById('cat-poles'), b = document.getElementById('cat-poles-bouton'), l = document.getElementById('cat-poles-liste');
+  if (!z || !b || !l) return;
+  const ouvrir = (oui) => { CAT.polesOuvert = oui; l.hidden = !oui; z.classList.toggle('ouvert', oui); b.setAttribute('aria-expanded', String(oui)); };
+  b.onclick = () => { ouvrir(l.hidden); if (!l.hidden) { const c = l.querySelector('input'); if (c) c.focus(); } };
+  z.onkeydown = (e) => { if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); ouvrir(false); b.focus(); } };
+  l.querySelectorAll('[data-cat-pole]').forEach((c) => { c.onchange = () => {
+    const id = c.dataset.catPole;
+    if (!id) CAT.poles = [];
+    else CAT.poles = c.checked ? CAT.poles.concat(id) : CAT.poles.filter((x) => x !== id);
+    CAT.page = 1; CAT.choisi = ''; CAT.polesOuvert = true;
+    document.body.classList.add('sans-anim'); dessinerCatalogue();
+    const n = document.querySelector('[data-cat-pole="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (n) n.focus();
+  }; });
+  if (!brancherMenuPoles.dehors) {
+    brancherMenuPoles.dehors = true;
+    document.addEventListener('pointerdown', (e) => { const zz = document.getElementById('cat-poles'); if (CAT.polesOuvert && zz && !zz.contains(e.target)) { CAT.polesOuvert = false; const ll = document.getElementById('cat-poles-liste'), bb = document.getElementById('cat-poles-bouton'); if (ll) ll.hidden = true; if (bb) bb.setAttribute('aria-expanded', 'false'); zz.classList.remove('ouvert'); } });
+  }
+}
 const metierListe = () => fonction('metierListe') && !!(ETAT.postes || []).length;
 const posteDe = (id) => (ETAT.postes || []).find((x) => x.id === id) || null;
 function choixPostes(actuel, attr) {
