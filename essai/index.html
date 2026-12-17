@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 16/12 · 2';
+var KTA_VERSION = 'hébergée 16/12 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -293,6 +293,20 @@ p{margin:0}
 .assistant-titre-bloc{min-width:0}
 .assistant-actions{flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
 .assistant-prop .boutons{flex-wrap:wrap}
+/* 16/12 · 3 (A1) : titre et pastille espacés ; descriptif avant « Comment l'activer » ; compteur lisible ; mots en commun surlignés ; bulle d'appel */
+.assistant-prop-titre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px;margin:0}
+.assistant-prop-role{line-height:1.5;font-size:14px;margin:0}
+.assistant-prop-pourquoi{line-height:1.5;font-size:13px;color:var(--doux);margin:0}
+.assistant-restants{align-self:flex-start;margin:0;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--ligne-forte);color:var(--texte);font-size:14px;font-weight:600}
+.assistant-restants strong{font-size:16px;font-weight:800}.assistant-restants.dernier{border-color:var(--or);color:var(--texte)}
+mark.assistant-mot{background:rgba(239,188,54,.35);color:inherit;border-radius:4px;padding:0 2px}
+.assistant-bulle{display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 90px));padding:6px 6px 6px 14px;border-radius:18px 18px 4px 18px;background:var(--carte);color:var(--texte);border:1px solid var(--ligne-forte);box-shadow:0 8px 24px rgba(0,0,0,.3);animation:bulle-entree .35s ease-out}
+.assistant-bulle-texte{border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;padding:6px 0;line-height:1.35}
+.assistant-bulle-fermer{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--doux);font:inherit;cursor:pointer}
+.assistant-bulle-texte:focus-visible,.assistant-bulle-fermer:focus-visible{outline:3px solid var(--citron);outline-offset:2px}
+.assistant-flottant.cede .assistant-bulle{display:none}
+@keyframes bulle-entree{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.assistant-bulle{animation:none}}
 .assistant-fenetre::-webkit-scrollbar,.assistant-saisie textarea::-webkit-scrollbar{width:8px;height:8px;background:transparent}
 .assistant-fenetre::-webkit-scrollbar-thumb,.assistant-saisie textarea::-webkit-scrollbar-thumb{background:var(--ligne);border-radius:8px}
 .assistant-fenetre::-webkit-scrollbar-track,.assistant-saisie textarea::-webkit-scrollbar-track{background:transparent}
@@ -839,6 +853,7 @@ button.defile-item,a.defile-item{cursor:pointer}button.defile-item:hover,a.defil
 .mission-titre{font-size:20px;line-height:1.2}
 .mission-objectif{font-size:15px;line-height:1.5}
 .mission-meta{font-size:13px}
+.score-mission{font-weight:700;color:var(--texte)}.score-mission.plein{color:var(--vert-texte,var(--texte))}
 .mission-note{font-size:13px;font-weight:700;color:var(--doux)}
 .pastille-statut{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--piste);color:var(--texte)}
 .statut-ok{border-color:color-mix(in srgb,var(--citron) 60%,transparent)}
@@ -1312,6 +1327,23 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .cat-poles-liste label>span:first-of-type{flex:1 1 auto}
 .cat-poles-liste input{width:18px;height:18px;accent-color:var(--violet,#433FC1);flex:0 0 auto}
 .cat-poles-tous{border-bottom:1px solid var(--ligne);margin-bottom:4px;border-radius:10px 10px 0 0}
+.cat-etiquettes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.retour-beta{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;border:1px solid var(--ligne);background:var(--surface)}
+.retour-beta-tete{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
+.retour-beta-texte{margin:0;white-space:pre-wrap;line-height:1.5}
+.retour-beta-reponse{margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;border-left:3px solid var(--citron);padding-left:10px}
+.retour-beta-actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.retour-beta.statut-corrige{border-color:var(--citron)}.retour-beta.statut-pas-retenu{opacity:.8}
+.annexe2-liste{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:15px}
+.cat-section{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--ligne-forte);font-size:12px;font-weight:700;color:var(--texte)}
+/* 16/12 · 3 (A2) : listes à choix opaques partout. Chaque carte animée (.entre) forme sa propre couche : la carte suivante passait
+   par-dessus une liste ouverte (menu Pôles, menus de l'Admin) et on voyait son contenu à travers. La carte qui contient une liste ouverte
+   passe devant ; les listes natives (select) ont un fond plein, aussi dans le thème sombre (fond --surface transparent avant). */
+.cat-poles.ouvert{z-index:60}
+:is(.carte,.entre,.cat-filtres-ligne,.cat-v3-barre-ligne,section):has(.cat-poles.ouvert,[aria-expanded="true"]+[role="group"]:not([hidden]),[aria-expanded="true"]+[role="menu"]:not([hidden]),[aria-expanded="true"]+[role="listbox"]:not([hidden])){position:relative;z-index:60}
+select{background-color:var(--carte)}
+select option,select optgroup{background-color:var(--carte);color:var(--texte)}
+.cat-poles-liste,.menu-profil,.mh-panneau{background-color:var(--carte);opacity:1}
 @media (max-width:599px){.cat-poles{width:100%}.cat-poles-bouton{width:100%;max-width:none;justify-content:space-between}.cat-poles-liste{left:0;right:0;min-width:0}}
 .cat-filtres-ligne .cat-services .pastille-filtre{flex:0 0 auto}
 .cat-filtres-ligne .cat-v3-filtres{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
@@ -3476,6 +3508,14 @@ function rendreNouveautes(sansFocus) {
 
 /* ------------------------------ Ma progression ------------------------------ */
 
+/* 16/12 · 3 (B5, retour de la bêta du 15 décembre) : score de chaque mission validée (« 6/7 »), pour savoir lesquelles refaire.
+   Meilleur score gardé par le serveur (Progression, colonne « Meilleur score ») ; rien pour une mission sans score ou validée par le test. */
+function scoreMission(m) {
+  const s = m && m.reussie && m.score;
+  if (!s || !(Number(s.total) > 0)) return '';
+  const plein = Number(s.meilleur) >= Number(s.total);
+  return ` · <span class="score-mission${plein ? ' plein' : ''}" title="Ton meilleur score : ${Number(s.meilleur)} bonne${Number(s.meilleur) > 1 ? 's' : ''} réponse${Number(s.meilleur) > 1 ? 's' : ''} sur ${Number(s.total)}">Score ${Number(s.meilleur)}/${Number(s.total)}</span>`;
+}
 function rendreProgression() {
   arreterMinuteur();
   navActive('progression');
@@ -3571,7 +3611,7 @@ function blocNiveau(n, i) {
       <div class="mission-haut"><span class="mission-num">Mission ${m.numero || m.id}${m.tienne ? ' · <span class="ta-mission">★ Ta mission</span>' : n.requis && !m.reussie && !m.optionnelle ? ' · au choix' : ''}</span><span class="pastille-statut">${st.libelle}</span></div>
       <p class="titre mission-titre">${esc(m.titre)}</p>
       ${m.objectif ? `<p class="mission-objectif"><strong>Objectif :</strong> ${esc(m.objectif)}</p>` : ''}
-      <p class="doux mission-meta">${m.minutes} min · +50 XP${m.reussieLe ? ' · validée le ' + dateCourte(m.reussieLe) : ''}</p>
+      <p class="doux mission-meta">${m.minutes} min · +50 XP${m.reussieLe ? ' · validée le ' + dateCourte(m.reussieLe) : ''}${scoreMission(m)}</p>
       ${st.note ? `<p class="mission-note">${st.note}</p>` : ''}${st.bouton}</li>`; }).join('')}</ol>
     <div class="badge-niveau">${medaille(i, 56, badgeObtenu(n))}<div style="display:flex;flex-direction:column;gap:4px">
       <p class="titre" style="font-size:18px">Badge ${esc(n.badge)}${badgeObtenu(n) ? ' · obtenu' : ''}</p>${n.preuve ? `<p class="preuve-badge" style="text-align:left">${esc(n.preuve)}</p>` : ''}
@@ -4924,7 +4964,7 @@ function lecteurVideo(id) {
   /* 07/12 · 1 : bouton « Ouvrir la vidéo » sous le lecteur (le lecteur Drive s'affiche mal dans Safari sur iPhone) */
   const lien = 'https:' + '/' + '/drive.google.com/file/d/' + encodeURIComponent(v) + '/view';
   return `<section class="carte" style="padding:16px"><div class="cadre-video" data-video="${esc(v)}" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000"></div>
-    <div class="video-ouvrir"><a class="btn btn-contour" href="${esc(lien)}" target="_blank" rel="noopener">Ouvrir la vidéo <span aria-hidden="true">↗</span></a><span class="doux">Si la vidéo s’affiche mal, ouvre-la dans Drive.</span></div></section>`;
+    <div class="video-ouvrir"><a class="btn btn-contour" href="${esc(lien)}" target="_blank" rel="noopener">Ouvrir la vidéo <span aria-hidden="true">↗</span></a><span class="doux">Si la vidéo s’affiche mal, ouvre-la dans Drive. Si Google te demande un accès, ouvre-la dans une fenêtre de navigation privée.</span></div></section>`;
 }
 
 /* Aperçu (point 14 du 25 novembre 2026, interrupteur « videoApercu ») : une image d'aperçu et un bouton ; le lecteur Drive
@@ -5305,9 +5345,9 @@ function rendreMissionAnonymiser() {
         <h2 class="titre" style="font-size:26px">Trois questions pour valider</h2>
         ${QUIZ_ANONYMISER.map((q, i) => `<fieldset><legend>${q.q}</legend>${melanger('1.2q' + i, q.choix).map(([c, k]) => {
           let cls = etat.rep[i] === k ? 'coche' : '';
-          if (etat.valide !== null) cls = fonction('exercicesV2') && etat.valide === false ? (etat.rep[i] === k ? (k === q.bonne ? 'bonne' : 'mauvaise') : '') : (k === q.bonne ? 'bonne' : (etat.rep[i] === k ? 'mauvaise' : ''));
+          if (etat.valide !== null) cls = cacherReponses() && etat.valide === false ? (etat.rep[i] === k ? (k === q.bonne ? 'bonne' : 'mauvaise') : '') : (k === q.bonne ? 'bonne' : (etat.rep[i] === k ? 'mauvaise' : ''));
           return `<label class="choix ${cls}"><input type="radio" name="q${i}" value="${k}" ${etat.rep[i] === k ? 'checked' : ''} ${etat.valide !== null ? 'disabled' : ''}>${c}</label>`; }).join('')}
-          ${etat.valide !== null ? (fonction('exercicesV2') && etat.valide === false && etat.rep[i] !== q.bonne ? `<div class="exo-retour"><p><strong>Pas tout à fait.</strong></p><p><strong>Indice :</strong> relis les encarts « À comprendre » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>`
+          ${etat.valide !== null ? (cacherReponses() && etat.valide === false && etat.rep[i] !== q.bonne ? `<div class="exo-retour"><p><strong>Pas tout à fait.</strong></p><p><strong>Indice :</strong> relis les encarts « À comprendre » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>`
             : `<p class="explication"><strong>${etat.rep[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${q.explication}</p>${revoirCapsule(id, etat.rep[i] === q.bonne)}`) : ''}</fieldset>`).join('')}
         ${etat.valide !== null ? verdictMission(etat.valide, bonnes + '/3 bonnes réponses' + (etat.valide ? '.' : ' : il en faut 2. ' + (fonction('exercicesV2') ? 'Relis la leçon, puis refais la mission : les réponses changent d’ordre.' : 'Relis les explications et refais la mission.')), id)
           : `${blocAvis(id)}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button></div>`}
@@ -5339,6 +5379,10 @@ function rendreMissionAnonymiser() {
 
 /* ------------------------- Mission 1.4 : quel outil pour quoi ------------------------- */
 
+/* 16/12 · 3 (B4) : réponses cachées après un échec seulement avec « exercicesV2 » et sans « bonnesReponses » */
+const cacherReponses = () => fonction('exercicesV2') && !fonction('bonnesReponses');
+/* Texte de la bonne option d'une situation du modèle fiche (options de la situation, sinon celles de l'exercice) */
+const bonneOption = (x, ex) => String(((x.options || ex.options || [])[x.bonne]) || '').replace(/<[^>]*>/g, '');
 const OUTILS = ['Slackbot', 'Une compétence Kerogo Tools', 'Dust', 'IA de Pennylane', 'Gemini (compte Kerogo)', 'Interdit'];
 const SITUATIONS = [
   { s: 'Résumer un long fil de discussion Slack avant une réunion', bonne: 0, explication: 'Slackbot résume les conversations Slack : c’est son usage le plus simple.' },
@@ -5350,7 +5394,163 @@ const SITUATIONS = [
   { s: 'Installer une extension de navigateur qui résume les pages web', bonne: 5, explication: 'Les extensions d’IA non validées par la direction technique sont interdites (article 2.1 de la charte).' }
 ];
 
+/* ------------------------- Mission 1.4 lue dans les annexes 1 et 2 de la charte (16/12 · 3, B1, interrupteur « mission14Charte ») -------------------------
+   Le texte, l'exercice et les bonnes réponses viennent des tableaux des annexes 1 (outils d'IA autorisés) et 2 (logiciels métiers intégrant de l'IA)
+   de la charte de l'AcademIA (getCharte, gardée dans le navigateur) : ils ne peuvent plus diverger. Un outil retiré d'une annexe devient « Interdit »
+   dans l'exercice ; un logiciel ajouté à l'annexe 2 (Silae, si le Comité IA l'ajoute) apparaît tout seul dans « À retenir ».
+   Sans charte lisible : la copie de la charte 1.0 (projet) ci-dessous. */
+const ANNEXES_CHARTE_DEFAUT = {
+  a1: [['Slackbot (Slack)', 'Tous les collaborateurs', 'Inclus dans le compte Slack professionnel, sans licence individuelle. Comprend les compétences labellisées Kerogo Tools, recensées dans le Catalogue Kerogo Tools.'],
+    ['Gemini (Google Workspace)', 'Collaborateurs équipés de Google Workspace', 'Dans l’environnement Google Workspace du groupe, avec le compte professionnel : Gmail, Docs, Sheets, Meet.'],
+    ['Dust', 'Tous les collaborateurs pour l’utilisation des agents ; personnes habilitées pour leur création', 'Utilisation des agents publiés par le groupe. La création d’agents et de connecteurs est réservée aux personnes habilitées par le Comité IA.'],
+    ['Claude (Anthropic)', 'Titulaires d’une licence du groupe', 'Licence professionnelle attribuée et gérée par le groupe, en nombre limité. Les comptes personnels, gratuits ou payants, sont interdits.'],
+    ['Cursor', 'Développeurs habilités', 'Licence professionnelle du groupe. Aucune donnée client, aucune donnée personnelle et aucun secret (clé d’API, mot de passe) dans les instructions.'],
+    ['JurIA', 'Collaborateurs habilités', 'Plateforme d’IA juridique, pour les usages professionnels définis dans la charte.'],
+    ['GenIA-L (Lefebvre Dalloz)', 'Collaborateurs habilités', 'Requêtes transmises au nom de l’éditeur, sans entraînement sur les données des utilisateurs.']],
+  a2: [['Slack', 'Slackbot, résumés de conversations, recherche', 'Voir l’annexe 1.'], ['Google Workspace', 'Gemini dans Gmail, Docs et Meet, dont les notes de réunion', 'Voir l’annexe 1.'],
+    ['Aircall', 'Transcription et résumé des appels', 'Fonctions activées par le groupe uniquement.'], ['Notion', 'Rédaction et recherche assistées', 'Selon la licence du groupe.'],
+    ['Pennylane', 'Fonctions d’IA intégrées', 'Dans l’environnement Pennylane du groupe.'], ['Salesforce', 'Fonctions d’IA intégrées', 'Fonctions activées par le groupe uniquement.']]
+};
+/* Clé d'un outil : « Claude (Anthropic) » → « claude », « GenIA-L (Lefebvre Dalloz) » → « genia-l » */
+const cleOutilCharte = (nom) => sansAccents(String(nom || '').replace(/\(.*?\)/g, '')).trim().replace(/\s+/g, ' ');
+/* Annexes lues dans la charte gardée : premier tableau des sections A1 et A2 (sans la ligne d'en-tête) */
+function annexesCharte() {
+  const C = (lireDonnees('charte') || {}).d || CHARTE_OFF;
+  const tableau = (num) => { const s = C && Array.isArray(C.sections) && C.sections.find((x) => String(x.num) === num); const t = s && (s.blocs || []).find((b) => b.k === 't' && b.l && b.l.length > 1); return t ? t.l.slice(1).filter((l) => l && l[0]) : null; };
+  const a1 = tableau('A1'), a2 = tableau('A2');
+  return { a1: a1 || ANNEXES_CHARTE_DEFAUT.a1, a2: a2 || ANNEXES_CHARTE_DEFAUT.a2, version: a1 && C.version ? C.version : '', lue: !!(a1 && a2) };
+}
+/* À quoi sert chaque outil et comment l'obtenir (retour de la bêta du 7 décembre 2026) ; un outil inconnu prend les colonnes de l'annexe.
+   « Comment l'obtenir » : À VALIDER PAR KATIA (Dust en particulier : ouvert selon les cabinets). */
+const OUTILS_CHARTE_INFO = {
+  slackbot: { sert: 'Résumer, retrouver, rédiger, et lancer les compétences Kerogo Tools.', obtenir: 'Déjà dans ton Slack : rien à demander.' },
+  gemini: { sert: 'Écrire, reformuler et résumer dans Gmail, Docs, Sheets et Meet.', obtenir: 'Seulement si ton cabinet est sur Google Workspace : sinon, il n’est pas encore dans ton cabinet.' },
+  dust: { sert: 'Utiliser les agents spécialisés publiés par le groupe.', obtenir: 'Pas encore ouvert dans tous les cabinets : demande à ton manager. Créer un agent est réservé aux personnes habilitées.' },
+  claude: { sert: 'Rédiger, analyser et synthétiser des documents de travail.', obtenir: 'Licence du groupe, en nombre limité : demande à ton manager. Jamais avec un compte personnel.' },
+  cursor: { sert: 'Écrire et corriger du code.', obtenir: 'Réservé aux développeurs habilités par le groupe.' },
+  juria: { sert: 'Recherches et analyses juridiques.', obtenir: 'Réservé aux personnes habilitées : demande à ton manager.' },
+  'genia-l': { sert: 'Recherches juridiques et fiscales dans les fonds Lefebvre Dalloz.', obtenir: 'Réservé aux personnes habilitées : demande à ton manager.' }
+};
+function obtenirOutilCharte(ligne) {
+  const i = OUTILS_CHARTE_INFO[cleOutilCharte(ligne[0])]; if (i) return i.obtenir;
+  const qui = sansAccents(ligne[1] || '');
+  if (/^tous/.test(qui)) return 'Déjà disponible pour toi.';
+  if (/google workspace/.test(qui)) return 'Seulement si ton cabinet est sur Google Workspace.';
+  if (/licence/.test(qui)) return 'Sur licence du groupe : demande à ton manager.';
+  if (/habilit/.test(qui)) return 'Réservé aux personnes habilitées : demande à ton manager.';
+  return 'Demande à ton manager.';
+}
+/* Exercice : 7 situations (total et seuil du serveur inchangés). La bonne réponse se calcule à partir des annexes :
+   « a1:<outil> » (annexe 1), « competence » (comprise dans la ligne Slackbot), « a2:<logiciel> » (annexe 2), « interdit ». */
+const SITUATIONS_CHARTE = [
+  { s: 'Résumer un long fil de discussion Slack avant une réunion', cle: 'a1:slackbot', pieges: ['a1:gemini', 'a1:claude'], pourquoi: 'Slackbot résume les conversations Slack : c’est son usage le plus simple.' },
+  { s: 'Préparer ta journée de chargé de mission : dossiers urgents, réponses clients, fiches de rendez-vous', cle: 'competence', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'KeroBrief, une compétence Kerogo Tools labellisée, fait exactement ce travail dans Slackbot.' },
+  { s: 'Interroger un agent spécialisé publié par le groupe', cle: 'a1:dust', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Dust sert à utiliser les agents publiés par le groupe ; leur création est réservée aux personnes habilitées.' },
+  { s: 'Repérer une erreur de saisie dans la comptabilité d’un client, dans Pennylane', cle: 'a2:pennylane', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'Pennylane est un logiciel métier : son IA relève de l’annexe 2, pas de l’annexe 1.' },
+  { s: 'Reformuler un mail que tu rédiges dans Gmail (ton cabinet est sur Google Workspace)', cle: 'a1:gemini', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Gemini est autorisé dans Google Workspace, avec ton compte professionnel.' },
+  { s: 'Faire analyser le bilan d’un client par la version gratuite de ChatGPT', cle: 'interdit', pieges: ['a1:claude', 'a1:dust'], pourquoi: 'ChatGPT n’est pas dans l’annexe 1 : il est interdit, gratuit ou payant. Aucune donnée client ne va dans un outil non autorisé.' },
+  { s: 'Tu as une licence Claude attribuée par le groupe : synthétiser un long document de travail', cle: 'a1:claude', pieges: ['a1:gemini', 'a1:dust'], pourquoi: 'Claude est autorisé avec une licence du groupe. Seuls les comptes personnels (gratuits ou payants) sont interdits.' }
+];
+function cleReponseCharte(cle, A) {
+  const a1 = A.a1.map((l) => cleOutilCharte(l[0])), a2 = A.a2.map((l) => cleOutilCharte(l[0]));
+  if (cle === 'competence') return a1.indexOf('slackbot') !== -1 ? 'competence' : 'interdit';
+  if (/^a1:/.test(cle)) return a1.indexOf(cle.slice(3)) !== -1 ? cle : 'interdit';
+  if (/^a2:/.test(cle)) return a2.indexOf(cle.slice(3)) !== -1 ? 'a2' : 'interdit';
+  return 'interdit';
+}
+function libelleReponseCharte(cle, A) {
+  if (cle === 'interdit') return 'Interdit';
+  if (cle === 'competence') return 'Une compétence Kerogo Tools';
+  if (cle === 'a2') return 'L’IA intégrée au logiciel (annexe 2)';
+  const l = A.a1.find((x) => cleOutilCharte(x[0]) === cle.slice(3));
+  return l ? l[0].replace(/\s*\(.*?\)\s*/g, ' ').trim() : cle;
+}
+function sourceReponseCharte(x, A) {
+  const cle = cleReponseCharte(x.cle, A);
+  if (cle === 'interdit') return x.cle === 'interdit' ? 'Absent de l’annexe 1 de la charte.' : 'Absent des annexes de la charte aujourd’hui : interdit.';
+  const l = cle === 'a2' ? A.a2.find((y) => cleOutilCharte(y[0]) === x.cle.slice(3)) : A.a1.find((y) => cleOutilCharte(y[0]) === (cle === 'competence' ? 'slackbot' : cle.slice(3)));
+  return l ? `Charte, annexe ${cle === 'a2' ? 2 : 1} : ${l[0]}, ${String(l[1]).charAt(0).toLowerCase() + String(l[1]).slice(1)}. ${l[2]}` : '';
+}
+function optionsSituationCharte(x, A) {
+  const bonne = cleReponseCharte(x.cle, A), o = [bonne];
+  x.pieges.map((p) => cleReponseCharte(p, A)).forEach((p) => { if (o.indexOf(p) === -1) o.push(p); });
+  if (o.indexOf('interdit') === -1) o.push('interdit');
+  return o.slice(0, 4);
+}
+function encadreInterditsCharte(A) {
+  const reserves = A.a1.filter((l) => /habilit|licence/i.test(l[1]) && !/^tous/i.test(sansAccents(l[1]))).map((l) => l[0].replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' (' + sansMajuscule(l[1]) + ')');
+  return `<div class="ch-alerte ch-alerte-rouge encadre-interdits" style="line-height:1.55"><span class="ch-marque" style="background:var(--corail)">✕</span><span style="display:flex;flex-direction:column;gap:6px">
+    <span><strong>Interdit au travail :</strong> tout outil absent de l’annexe 1 (par exemple ChatGPT, Perplexity, une extension d’IA non validée) et tout compte personnel, même d’un outil de la liste. Claude avec une licence du groupe est autorisé ; Claude avec un compte personnel, gratuit ou payant, est interdit.</span>
+    <span><strong>Logiciels métiers :</strong> une fonction d’IA qui n’est pas dans l’annexe 2 ne s’active pas.</span>
+    ${reserves.length ? `<span><strong>Sur licence ou habilitation :</strong> ${esc(reserves.join(' ; '))}.</span>` : ''}</span></div>`;
+}
+const sansMajuscule = (t) => String(t || '').charAt(0).toLowerCase() + String(t || '').slice(1);
+function rendreMissionOutilsCharte() {
+  arreterMinuteur();
+  navActive('progression', 'mission');
+  const id = '1.4';
+  const etat = Object.assign({ rep: {}, valide: null, envoi: false }, lireReprise(id) || {});
+  SESSION = { nom: 'la mission 1.4', active: () => etat.valide === null && Object.keys(etat.rep).length > 0, sauver: () => sauverReprise(id, { rep: etat.rep }) };
+  /* Charte pas encore gardée dans ce navigateur : lue en arrière-plan, la mission se redessine tant qu'aucune réponse n'est donnée */
+  if (!annexesCharte().lue) chargerDonnees('charte', 'getCharte').then((C) => { CHARTE_OFF = C; if (pageAffichee('progression') && document.getElementById('mission-14-charte') && !Object.keys(etat.rep).length && etat.valide === null) dessiner(); }).catch(() => {});
+  const dessiner = () => {
+    const A = annexesCharte(), defil = window.scrollY;
+    const bonnes = SITUATIONS_CHARTE.filter((x, i) => etat.rep[i] === cleReponseCharte(x.cle, A)).length;
+    const pret = SITUATIONS_CHARTE.every((_, i) => etat.rep[i] !== undefined);
+    const voirReponses = etat.valide !== null && (!cacherReponses() || etat.valide === true);
+    vue.innerHTML = `<div class="pile" style="max-width:980px;margin:0 auto" id="mission-14-charte">
+      ${bandeauMission(id)}
+      ${entreteMission(id, 'Quel outil pour quoi', 'Les outils d’IA autorisés sont listés à l’annexe 1 de la charte, les logiciels métiers qui intègrent de l’IA à l’annexe 2. Tout outil absent de l’annexe 1 est interdit. Entraîne-toi à choisir le bon. 5 minutes, +50 XP.')}
+      ${lecteurVideo(id)}
+      <section class="carte" id="a-retenir-outils" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">À retenir · annexe 1 de la charte${A.version ? ' (version ' + esc(A.version) + ')' : ''}</p>
+        <div class="ch-outils">${A.a1.map((l) => { const i = OUTILS_CHARTE_INFO[cleOutilCharte(l[0])]; return `<article class="ch-outil" data-outil-charte="${esc(cleOutilCharte(l[0]))}">
+          <p class="titre" style="font-size:20px">${esc(l[0])}</p><p style="line-height:1.45">${esc(i ? i.sert : l[2])}</p>
+          <p class="doux" style="font-size:13px;line-height:1.45"><strong>Qui :</strong> ${esc(l[1])}</p><p class="ch-regle">${esc(obtenirOutilCharte(l))}</p></article>`; }).join('')}</div>
+        <div class="parente" id="parente-slackbot-claude"><p class="parente-titre"><span>Slackbot</span><span class="parente-egal">&amp;</span><span>Claude</span></p>
+          <p style="line-height:1.55"><strong>Les mêmes modèles d’IA.</strong> Slackbot connaît en plus tes conversations et tes compétences Kerogo Tools.</p></div>
+        <p class="surtitre" style="margin-top:6px">L’IA dans tes logiciels · annexe 2</p>
+        <ul class="annexe2-liste" id="annexe2-liste">${A.a2.map((l) => `<li><strong>${esc(l[0])}</strong> : ${esc(/^[A-Z][a-z]+[A-Z]|^(Slackbot|Gemini|Google|Slack)\b/.test(l[1]) ? l[1] : sansMajuscule(l[1]))}. <span class="doux">${esc(l[2])}</span></li>`).join('')}</ul>
+        <p class="doux" style="font-size:13px;line-height:1.5">Un logiciel ou une fonction d’IA qui n’est pas dans cette liste ne s’active pas. La liste évolue : le Comité IA la tient à jour, et cette mission la suit.</p>
+        ${encadreInterditsCharte(A)}
+      </section>
+      <section class="carte" style="display:flex;flex-direction:column;gap:22px">
+        <p class="surtitre">Exercice</p>
+        <h2 class="titre" style="font-size:26px">Pour chaque situation, choisis le bon outil</h2>
+        ${melanger('1.4c-ordre', SITUATIONS_CHARTE).map(([x, i], pos) => { const bonne = cleReponseCharte(x.cle, A); return `<fieldset><legend>${pos + 1}. ${esc(x.s)}</legend><div class="choix-ligne">${melanger('1.4c' + i, optionsSituationCharte(x, A)).map(([k]) => {
+          let style = '';
+          if (etat.valide !== null) style = !voirReponses ? (etat.rep[i] === k ? (k === bonne ? 'background:var(--bon);border-color:var(--citron)' : 'background:var(--faux);border-color:var(--corail)') : '')
+            : (k === bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : ''));
+          return `<button type="button" data-situation="${i}" data-outil="${esc(k)}" aria-pressed="${etat.rep[i] === k}" ${etat.valide !== null ? 'disabled' : ''} style="${style}">${esc(libelleReponseCharte(k, A))}</button>`; }).join('')}</div>
+          ${etat.valide !== null ? (!voirReponses && etat.rep[i] !== bonne ? '<div class="exo-retour"><p><strong>À revoir.</strong> Indice : relis « À retenir » et les annexes de la charte.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>'
+            : `<p class="explication"><strong>${etat.rep[i] === bonne ? 'Bien vu !' : 'Pas tout à fait. La bonne réponse : ' + esc(libelleReponseCharte(bonne, A)) + '.'}</strong> ${esc(bonne === 'interdit' && x.cle !== 'interdit' ? '' : x.pourquoi)} <span class="doux">${esc(sourceReponseCharte(x, A))}</span></p>`) : ''}</fieldset>`; }).join('')}
+        ${etat.valide !== null ? verdictMission(etat.valide, bonnes + '/7 bonnes réponses' + (etat.valide ? '.' : ' : il en faut 5. ' + (fonction('exercicesV2') ? 'Relis la leçon, puis refais la mission : les réponses changent d’ordre.' : 'Relis les explications et refais la mission.')), id)
+          : `${pret ? blocAvis(id) : ''}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button>
+            <p class="doux" style="font-size:14px">${pret ? (avisComplet(id) ? 'Tout est prêt.' : 'Réponds aux deux questions ci-dessus.') : 'Réponds aux 7 situations.'}</p></div>`}
+      </section></div>`;
+    window.scrollTo(0, defil);
+    brancherAvis(id, dessiner);
+    SESSION && SESSION.sauver && etat.valide === null && SESSION.sauver();
+    document.querySelectorAll('[data-situation]').forEach((b) => { b.onclick = () => { etat.rep[Number(b.dataset.situation)] = b.dataset.outil; dessiner(); }; });
+    const v = document.getElementById('valider');
+    if (v) v.onclick = async () => {
+      etat.envoi = true; dessiner();
+      try { const res = await envoyerMission(id, bonnes, 7); etat.valide = !!res.reussie; effacerReprise(id); SESSION = null; }
+      catch (e) { toast('Enregistrement impossible', messageErreur(e)); }
+      etat.envoi = false; dessiner(); brancherRetour(id);
+    };
+    const r = document.getElementById('reessayer');
+    if (r) r.onclick = () => { effacerReprise(id); if (fonction('exercicesV2')) nouveauMelange(); rendreMissionOutilsCharte(); };
+    brancherRecommencer(id, rendreMissionOutilsCharte);
+    brancherRetour(id);
+  };
+  if (lireReprise(id)) signalerReprise();
+  dessiner();
+  window.scrollTo(0, 0);
+}
+
 function rendreMissionOutils() {
+  if (fonction('mission14Charte')) return rendreMissionOutilsCharte();   /* 16/12 · 3 (B1) : annexes 1 et 2 lues dans la charte */
   arreterMinuteur();
   navActive('progression', 'mission');
   const id = '1.4';
@@ -5377,10 +5577,10 @@ function rendreMissionOutils() {
         <h2 class="titre" style="font-size:26px">Pour chaque situation, choisis le bon outil</h2>
         ${melanger('1.4ordre', SITUATIONS).map(([x, i], pos) => `<fieldset><legend>${pos + 1}. ${texteCorr('txt:chatgpt-14', x.s)}</legend><div class="choix-ligne">${melanger('1.4x' + i, OUTILS).map(([o, k]) => {
           let style = '';
-          if (etat.valide !== null) style = fonction('exercicesV2') && etat.valide === false ? (etat.rep[i] === k ? (k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : 'background:var(--faux);border-color:var(--corail)') : '')
+          if (etat.valide !== null) style = cacherReponses() && etat.valide === false ? (etat.rep[i] === k ? (k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : 'background:var(--faux);border-color:var(--corail)') : '')
             : (k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : ''));
           return `<button type="button" data-situation="${i}" data-outil="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.valide !== null ? 'disabled' : ''} style="${style}">${o}</button>`; }).join('')}</div>
-          ${etat.valide !== null ? (fonction('exercicesV2') && etat.valide === false && etat.rep[i] !== x.bonne ? '<div class="exo-retour"><p><strong>À revoir.</strong> Indice : relis le tableau « Quel outil pour quoi » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>'
+          ${etat.valide !== null ? (cacherReponses() && etat.valide === false && etat.rep[i] !== x.bonne ? '<div class="exo-retour"><p><strong>À revoir.</strong> Indice : relis le tableau « Quel outil pour quoi » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>'
             : `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>`) : ''}</fieldset>`).join('')}
         ${etat.valide !== null ? verdictMission(etat.valide, bonnes + '/7 bonnes réponses' + (etat.valide ? '.' : ' : il en faut 5. ' + (fonction('exercicesV2') ? 'Relis la leçon, puis refais la mission : les réponses changent d’ordre.' : 'Relis les explications et refais la mission.')), id)
           : `${pret ? blocAvis(id) : ''}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button>
@@ -6275,7 +6475,8 @@ function rendreMissionFiche(id) {
     const bonsEx = ex.items.filter((x, i) => etat.rep[i] === x.bonne).length, bonsQuiz = d.quiz.filter((q, i) => etat.quiz[i] === q.bonne).length;
     const exerciceV2 = () => {
       const carrousel = false;   /* 05/12 · 1 : remplacé par les questions une par une, sur tous les écrans (carrouselsQuestions) */
-      const montreReponse = etat.valide === true;
+      /* 16/12 · 3 (B4, interrupteur « bonnesReponses ») : après une mauvaise réponse, la bonne réponse et l'explication tout de suite */
+      const montreReponse = etat.valide === true || fonction('bonnesReponses');
       return `<div class="exo-liste${carrousel ? ' carrousel' : ''}" id="exo-liste">${ordreSit.map((i, pos) => { const x = ex.items[i], juste = etat.rep[i] === x.bonne;
         return `<article class="exo-situation${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
           <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
@@ -6286,7 +6487,7 @@ function rendreMissionFiche(id) {
             if (etat.verifie) cls = montreReponse ? (k === x.bonne ? 'juste' : (etat.rep[i] === k ? 'faux' : '')) : (etat.rep[i] === k ? (juste ? 'juste' : 'faux') : '');
             return `<button type="button" class="${cls}" data-item="${i}" data-option="${k}" aria-pressed="${!etat.verifie && etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''}>${o}</button>`; }).join('')}</div>
           ${etat.verifie ? (juste ? `<div class="exo-retour"><p><strong>Bien vu !</strong>${montreReponse ? ' ' + x.explication : ''}</p></div>`
-            : `<div class="exo-retour"><p><strong>À revoir.</strong>${montreReponse ? ' ' + x.explication : ''}</p>${montreReponse ? '' : indiceLecon(d, x.explication + ' ' + x.s)}</div>`) : ''}
+            : `<div class="exo-retour"><p><strong>À revoir.</strong>${montreReponse ? ' La bonne réponse : « ' + bonneOption(x, ex) + ' ». ' + x.explication : ''}</p>${montreReponse ? '' : indiceLecon(d, x.explication + ' ' + x.s)}</div>`) : ''}
         </article>`; }).join('')}</div>
         ${carrousel ? `<div class="exo-pas" aria-hidden="true">${ordreSit.map((i) => `<span class="${etat.rep[i] !== undefined ? 'fait' : ''}"></span>`).join('')}</div>` : ''}`;
     };
@@ -6312,7 +6513,7 @@ function rendreMissionFiche(id) {
           if (etat.verifie) style = k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : '');
           return `<button type="button" data-item="${i}" data-option="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''} style="${style};text-align:left">${o}</button>`; }).join('')}</div>
           ${etat.verifie ? `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>` : ''}</fieldset>`).join('')}
-        ${V2 && etat.verifie && etat.valide !== true && bonsEx < ex.items.length ? `<p class="doux" style="font-size:14px">Les bonnes réponses s’affichent une fois la mission réussie.</p>` : ''}
+        ${V2 && !fonction('bonnesReponses') && etat.verifie && etat.valide !== true && bonsEx < ex.items.length ? `<p class="doux" style="font-size:14px">Les bonnes réponses s’affichent une fois la mission réussie.</p>` : ''}
         ${etat.verifie ? `<p style="font-weight:700">${bonsEx}/${ex.items.length} ${accord(ex.items.length, 'bonne réponse', 'bonnes réponses')} à l’exercice.</p>`
           : `<div class="boutons"><button type="button" class="btn btn-fort" id="verifier" ${pretEx ? '' : 'disabled'}>Vérifier mes réponses</button><p class="doux" style="font-size:14px">${pretEx ? 'Tout est prêt.' : 'Réponds à chaque ligne.'}</p></div>`}
       </section>
@@ -6320,9 +6521,9 @@ function rendreMissionFiche(id) {
         <h2 class="titre" style="font-size:26px">${d.quiz.length === 2 ? 'Deux' : 'Trois'} questions pour valider</h2>
         ${d.quiz.map((q, i) => `<fieldset><legend>${q.q}</legend>${melanger(id + 'q' + i, q.choix).map(([c, k]) => {
           let cls = etat.quiz[i] === k ? 'coche' : '';
-          if (etat.valide !== null) cls = V2 && etat.valide === false ? (etat.quiz[i] === k ? (k === q.bonne ? 'bonne' : 'mauvaise') : '') : (k === q.bonne ? 'bonne' : (etat.quiz[i] === k ? 'mauvaise' : ''));
+          if (etat.valide !== null) cls = V2 && !fonction('bonnesReponses') && etat.valide === false ? (etat.quiz[i] === k ? (k === q.bonne ? 'bonne' : 'mauvaise') : '') : (k === q.bonne ? 'bonne' : (etat.quiz[i] === k ? 'mauvaise' : ''));
           return `<label class="choix ${cls}"><input type="radio" name="q${i}" value="${k}" ${etat.quiz[i] === k ? 'checked' : ''} ${etat.valide !== null ? 'disabled' : ''}>${c}</label>`; }).join('')}
-          ${etat.valide !== null ? (V2 && etat.valide === false && etat.quiz[i] !== q.bonne ? `<div class="exo-retour"><p><strong>Pas tout à fait.</strong></p>${indiceLecon(d, q.explication + ' ' + q.q)}</div>`
+          ${etat.valide !== null ? (V2 && !fonction('bonnesReponses') && etat.valide === false && etat.quiz[i] !== q.bonne ? `<div class="exo-retour"><p><strong>Pas tout à fait.</strong></p>${indiceLecon(d, q.explication + ' ' + q.q)}</div>`
             : `<p class="explication"><strong>${etat.quiz[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${q.explication}</p>${revoirCapsule(id, etat.quiz[i] === q.bonne)}`) : ''}</fieldset>`).join('')}
         ${etat.valide !== null ? verdictMission(etat.valide, (bonsEx + bonsQuiz) + '/' + total + ' ' + accord(total, 'bonne réponse', 'bonnes réponses') + (etat.valide ? '.' : ' : il en faut ' + d.seuil + (V2 ? '. Relis les leçons indiquées, puis refais la mission : les situations et les réponses changent d’ordre.' : '. Relis les explications et refais la mission.')), id)
           : `${blocAvis(id)}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button></div>`}
@@ -6889,6 +7090,8 @@ const DEMANDE_CHOIX = {
   /* Choix de départ (colonne « Pour qui » relue le 28 novembre 2026, 4e message) ; remplacés à chaque ouverture par les choix actuels de la liste (getChoixDemande) */
   'Pour qui': ['Keobiz', 'Audit Conseils', 'Cabinet Joël Pruvost', 'ECLA · EXA alliance', 'Cabinet Experfinance', 'Cabinet Jacques Rozenbaum', 'Kerogo Madagascar', 'Ozeo', 'Tamet', 'Cabinet Arditti (AHA)', 'Kerogo Tunisie', 'Keorise'],
   'Accès': ['Ouvert à tous', '🔒 Réservé'],
+  /* 16/12 · 3 (A5) : colonne « Section » de la liste (relue le 17 décembre 2026) */
+  'Section': ['Automatisation Slack', 'Compétence Slack', 'Autre automatisation'],
   'Type': ['À lancer', 'Automatique'],
   'Urgence': ['🟢 Pas urgent', '🟡 Moyennement urgent', '🔴 Extrêmement urgent']
 };
@@ -6902,8 +7105,8 @@ const DEMANDE_TYPES = [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
-    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Accès', 'Accès', true, 'choix'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
-    ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
+    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Accès', 'Accès (facultatif)', false, 'choix'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['Type', 'Type', true, 'choix'], ['Section', 'Section (facultatif)', false, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
     ['Titre', 'Nom de la compétence ou automatisation', true, 'texte'], ['Le problème', 'Le problème', true, 'long', 'Ce que tu as fait, ce qui s’est passé, ce que tu attendais'],
@@ -7138,6 +7341,48 @@ const cleAssistantReduit = () => 'kta-assistant-reduit-' + ((ETAT && ETAT.joueur
 const cleAssistantOuvert = () => 'kta-assistant-ouvert-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 5 : fenêtre ouverte gardée après un rechargement */
 const cleAssistantGrand = () => 'kta-assistant-grand-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 4 : fenêtre agrandie, gardée d'une visite à l'autre */
 let ASSISTANT_OUVERT = false;
+/* 16/12 · 3 (A1, retours de Katia) :
+   - bulle d'appel « Tu cherches un outil ? Demande-moi » à côté du robot : montrée une seule fois par onglet (sessionStorage), jamais plus
+     une fois le robot ouvert ou la bulle fermée (clé kta-assistant-bulle-<adresse>) ; elle s'efface seule au bout de 12 secondes ;
+   - dernière question et sa réponse gardées dans l'onglet (sessionStorage) : la fenêtre ne se rouvre plus vide, même rouverte après un rechargement ;
+   - mots de la question (4 lettres et plus, sans accents ni majuscules) surlignés dans l'outil proposé (titre, descriptif, « Comment l'activer »). */
+const cleBulleAssistant = () => 'kta-assistant-bulle-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+const cleSessionAssistant = () => 'kta-assistant-derniere-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+function bulleAssistantVisible() {
+  if (relire(cleBulleAssistant()) === true) return false;
+  try { const v = sessionStorage.getItem('kta-assistant-bulle-vue'); return !v || Date.now() - Number(v) < 12000; } catch (e) { return false; }
+}
+function bulleAssistantMontree() {
+  try { if (!sessionStorage.getItem('kta-assistant-bulle-vue')) sessionStorage.setItem('kta-assistant-bulle-vue', String(Date.now())); } catch (e) { }
+  clearTimeout(bulleAssistantMontree.t);
+  bulleAssistantMontree.t = setTimeout(() => { const b = document.getElementById('assistant-bulle'); if (b) b.remove(); }, 12000);
+}
+function garderAssistant() {
+  try { sessionStorage.setItem(cleSessionAssistant(), JSON.stringify({ question: ASSISTANT.question, R: ASSISTANT.R })); } catch (e) { }
+}
+function reprendreAssistant() {
+  if (reprendreAssistant.lu === cleSessionAssistant()) return;
+  reprendreAssistant.lu = cleSessionAssistant();
+  if (ASSISTANT.R || ASSISTANT.question) return;
+  try { const g = JSON.parse(sessionStorage.getItem(cleSessionAssistant()) || 'null'); if (g) { ASSISTANT.question = g.question || ''; ASSISTANT.R = g.R || null; } } catch (e) { }
+}
+function motsQuestion(q) {
+  const vides = ['pour', 'avec', 'dans', 'faire', 'mais', 'plus', 'sans', 'cette', 'comment', 'quel', 'quelle', 'quels', 'quelles', 'veux', 'voudrais', 'besoin', 'outil', 'outils', 'chose', 'tout', 'tous', 'leur', 'leurs', 'notre', 'votre', 'mon', 'mes', 'une', 'des', 'les', 'est', 'sont', 'peux', 'aide', 'aider'];
+  return [...new Set(sansAccents(q).split(/[^a-z0-9]+/).filter((m) => m.length >= 4 && vides.indexOf(m) === -1))];
+}
+/* Texte échappé, mots en commun dans <mark> (comparaison sans accents ni majuscules ; « factures » trouve « facture ») */
+function surligner(texte, mots) {
+  texte = String(texte || '');
+  if (!mots || !mots.length) return esc(texte);
+  const racines = mots.map((m) => m.replace(/(es|s|x)$/, '')).filter((m) => m.length >= 4);
+  let html = '', i = 0;
+  texte.replace(/[\p{L}\p{N}]+/gu, (mot, pos) => {
+    const n = sansAccents(mot);
+    if (racines.some((r) => n.indexOf(r) === 0 && n.length - r.length <= 3)) { html += esc(texte.slice(i, pos)) + '<mark class="assistant-mot">' + esc(mot) + '</mark>'; i = pos + mot.length; }
+    return mot;
+  });
+  return html + esc(texte.slice(i));
+}
 function majAssistantFlottant() {
   let z = document.getElementById('assistant-flottant');
   const actif = !!(ETAT && ETAT.joueur && fonction('assistant'));
@@ -7159,11 +7404,13 @@ function dessinerAssistant() {
     if (relire(cleAssistantOuvert()) === true && relire(cleAssistantReduit()) !== true) ASSISTANT_OUVERT = true;
   }
   if (dessinerAssistant.lu === cleAssistantOuvert()) memoriser(cleAssistantOuvert(), !!ASSISTANT_OUVERT);
+  if (ETAT && ETAT.joueur && ETAT.joueur.email) reprendreAssistant();
   const reduit = relire(cleAssistantReduit()) === true;
   z.classList.toggle('reduit', reduit && !ASSISTANT_OUVERT);
   const grand = relire(cleAssistantGrand()) === true;
   z.classList.toggle('agrandi', grand && ASSISTANT_OUVERT);   /* pas « grand » : classe déjà prise par les grands titres */
-  const R = ASSISTANT.R;
+  const R = ASSISTANT.R, mots = motsQuestion(ASSISTANT.R ? ASSISTANT.R.question || ASSISTANT.question : '');
+  const bulle = !ASSISTANT_OUVERT && bulleAssistantVisible();
   const fenetre = !ASSISTANT_OUVERT ? '' : `<section class="assistant-fenetre" id="assistant-fenetre" role="dialog" aria-modal="false" aria-labelledby="assistant-titre">
       <div class="assistant-haut"><p class="titre" id="assistant-titre">Trouver la bonne compétence</p>
         <div class="assistant-actions"><button type="button" class="lien-discret assistant-taille" id="assistant-taille" aria-pressed="${grand}">${grand ? 'Réduire la taille' : 'Agrandir'}</button>
@@ -7177,19 +7424,25 @@ function dessinerAssistant() {
       ${ASSISTANT.enCours ? '<p class="doux assistant-attente"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
       ${R && R.motsCles ? `<p class="assistant-mots-cles"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
       ${R && !ASSISTANT.enCours ? (R.resultats.length ? R.resultats.map((x) => `<article class="ch-carte assistant-prop">
-          ${polesOutil(x).length ? `<p class="surtitre" style="font-size:11px">${esc(titresPoles(x))}</p>` : ''}<p class="titre" style="font-size:16px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5;font-size:14px">${esc(x.pourquoi)}</p>` : ''}
-          ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
+          ${polesOutil(x).length ? `<p class="surtitre" style="font-size:11px">${esc(titresPoles(x))}</p>` : ''}<p class="titre assistant-prop-titre"><span>${surligner(x.titre, mots)}</span>${pastilleEtat(x.statut)}</p>
+          ${x.role ? `<p class="assistant-prop-role">${surligner(x.role, mots)}</p>` : ''}
+          ${x.pourquoi && !/^Mots en commun/.test(x.pourquoi) && !/^Réponse simulée/.test(x.pourquoi) ? `<p class="assistant-prop-pourquoi"><strong>Pourquoi :</strong> ${surligner(x.pourquoi, mots)}</p>` : ''}
+          ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${surligner(x.lancer, mots)}</div>` : ''}
           <div class="boutons"><button type="button" class="btn btn-contour" data-assistant-fiche="${esc(x.id)}">Voir la fiche</button>
             ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a>` : ''}</div></article>`).join('')
           + (R.conseil ? `<p class="doux" style="line-height:1.5;font-size:14px">${esc(R.conseil)}</p>` : '')
         : `<p style="line-height:1.55;font-size:14px">Aucune compétence du catalogue ne répond à cette tâche pour l’instant. Propose ton idée : l’équipe Dev Ops l’étudiera.</p>${boutonFormulaire()}`) : ''}
-      ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="doux" style="font-size:13px">Encore ${R.restants} question${R.restants > 1 ? 's' : ''} aujourd’hui.</p>` : ''}
+      ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="assistant-restants${R.restants <= 1 ? ' dernier' : ''}">Encore <strong>${R.restants}</strong> question${R.restants > 1 ? 's' : ''} aujourd’hui</p>` : ''}
       </div></section>`;
-  z.innerHTML = fenetre + (reduit && !ASSISTANT_OUVERT
+  z.innerHTML = fenetre + (bulle ? `<div class="assistant-bulle" id="assistant-bulle" role="note"><button type="button" class="assistant-bulle-texte" id="assistant-bulle-ouvrir">Tu cherches un outil ? Demande-moi</button><button type="button" class="assistant-bulle-fermer" id="assistant-bulle-fermer" aria-label="Masquer ce message">✕</button></div>` : '') + (reduit && !ASSISTANT_OUVERT
     ? `<button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence (réduit, afficher)" title="Assistant : trouver la bonne compétence"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button>`
     : `<button type="button" class="assistant-robot" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
   const robot = document.getElementById('assistant-robot');
+  if (bulle) bulleAssistantMontree();
+  const bo = document.getElementById('assistant-bulle-ouvrir'); if (bo) bo.onclick = () => robot.click();
+  const bf = document.getElementById('assistant-bulle-fermer'); if (bf) bf.onclick = () => { memoriser(cleBulleAssistant(), true); dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
   robot.onclick = () => {
+    memoriser(cleBulleAssistant(), true);   /* 16/12 · 3 : la bulle d'appel ne revient plus une fois le robot ouvert */
     if (reduit && !ASSISTANT_OUVERT) { memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; }
     else ASSISTANT_OUVERT = !ASSISTANT_OUVERT;
     dessinerAssistant();
@@ -7231,9 +7484,9 @@ function brancherAssistant() {
   const lancer = async () => {
     if (ASSISTANT.enCours || !q.value.trim()) return;
     ASSISTANT.question = q.value; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; dessinerAssistant();
-    try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); defiAuto('assistant', 'assistant'); }
+    try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); if (ASSISTANT.R) ASSISTANT.R.question = ASSISTANT.question; defiAuto('assistant', 'assistant'); }
     catch (e) { ASSISTANT.R = null; ASSISTANT.erreur = messageErreur(e); }
-    ASSISTANT.enCours = false; dessinerAssistant();
+    ASSISTANT.enCours = false; garderAssistant(); dessinerAssistant();
     const z = document.getElementById('assistant-question'); if (z) z.focus();
   };
   /* 14/12 · 3 : champ de 2 à 4 lignes qui grandit avec le texte ; Entrée envoie, Maj + Entrée passe à la ligne */
@@ -7241,7 +7494,7 @@ function brancherAssistant() {
   ajuster();
   b.onclick = lancer;
   q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); lancer(); } };
-  q.oninput = () => { ASSISTANT.question = q.value; ajuster(); };
+  q.oninput = () => { ASSISTANT.question = q.value; ajuster(); garderAssistant(); };
 }
 /* Choix de la vue du Catalogue (1er décembre 2026, 14e message de Katia, interrupteur « catalogueVues ») : gardé pour chaque personne
    dans ce navigateur (clé kta-cat-vues-<adresse>). Outils : galerie ou table ; Demandes : tableau par « Statut traitement » ou table ;
@@ -7488,7 +7741,7 @@ function panneauCatalogue(x, C) {
   const fermer = '<button type="button" class="cat-fermer" id="cat-fermer" aria-label="Fermer le détail">×</button>';
   if (CAT.onglet === 'outils') return `${fermer}
     ${polesOutil(x).length ? `<p class="surtitre">${esc(titresPoles(x))}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
-    <div>${pastilleEtat(x.statut)}</div>
+    <div class="cat-etiquettes">${pastilleEtat(x.statut)}${x.section ? `<span class="cat-section">${esc(x.section)}</span>` : ''}</div>
     ${x.role ? `<p style="line-height:1.55">${esc(x.role)}</p>` : ''}
     ${x.lancer ? `<div class="cat-lancer"><strong>Comment le lancer</strong>${esc(x.lancer)}</div>` : ''}
     ${dispoCabinets(x, C.cabinets)}
@@ -8300,8 +8553,53 @@ function blocControleFlux(A) {
         : C.ecarts.length ? `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut relance-rouge">${nbr(C.ecarts.length)} écart(s)</span> Les administrateurs ont été prévenus par Slack.</p><ul style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">${C.ecarts.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`
         : `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut">Alignés</span> Les dernières demandes du flux (${nbr(C.demandes)} en 30 jours) remplissent les mêmes colonnes que le formulaire.</p>`}
       ${C && C.typeChange ? `<p class="doux" style="font-size:13px;line-height:1.5">${nbr(C.typeChange)} demande${C.typeChange > 1 ? 's' : ''} dont la catégorie a été changée à la main ${C.typeChange > 1 ? 'ne sont' : 'n’est'} pas comparée${C.typeChange > 1 ? 's' : ''} au flux de ${C.typeChange > 1 ? 'leur' : 'son'} nouveau type.</p>` : ''}
+      ${blocSansSection()}
       <p class="doux" style="font-size:13px;line-height:1.5">Comparé à chaque lecture du Catalogue : les colonnes du formulaire existent-elles toujours ? Le flux remplit-il une colonne que le formulaire ne demande pas, ou laisse-t-il vide un champ obligatoire du formulaire ? Les choix (« Pour qui », « Service »…) sont relus dans la liste à chaque ouverture du formulaire.${C ? ' Dernier contrôle : ' + esc(ilYa(C.le)) + '.' : ''}</p>
     </section>`;
+}
+/* 16/12 · 3 (A5) : fiches du Catalogue sans « Section » (outils servis et demandes de validation), lues dans le Catalogue gardé ;
+   la Section servira aux onglets du Catalogue (A6, après l'accord de Katia) */
+function blocSansSection() {
+  const C = (lireDonnees('catalogue') || {}).d || (typeof CATALOGUE !== 'undefined' ? CATALOGUE : null);
+  if (!C || !Array.isArray(C.outils)) return '';
+  const sans = (C.outils || []).filter((o) => o.titre && !o.section).map((o) => o.titre)
+    .concat((C.demandes || []).filter((d) => /^Validation/.test(d.categorie || '') && !d.section && !/rejet/i.test(d.statut || '')).map((d) => d.titre));
+  const parSection = {}; (C.outils || []).forEach((o) => { if (o.section) parSection[o.section] = (parSection[o.section] || 0) + 1; });
+  return `<p class="doux" style="font-size:13px;line-height:1.5" id="sans-section"><strong>Section :</strong> ${Object.keys(parSection).sort().map((k) => esc(k) + ' ' + nbr(parSection[k])).join(' · ') || 'aucun outil classé'}${sans.length ? ` · <strong>${nbr(sans.length)} fiche${sans.length > 1 ? 's' : ''} sans Section</strong> (${sans.slice(0, 8).map(esc).join(', ')}${sans.length > 8 ? '…' : ''})` : ' · toutes les fiches ont une Section'}.</p>`;
+}
+/* 16/12 · 3 (B7, interrupteur « retoursReponses ») : chaque retour de la bêta, son statut et « Répondre » (message privé Slack par l'application AcademIA) */
+const STATUTS_RETOUR = ['Nouveau', 'En cours', 'Corrigé', 'Pas retenu'];
+function blocRetoursBeta(A) {
+  if (!Array.isArray(A.retoursListe)) return '';
+  const L = A.retoursListe, n = (st) => L.filter((r) => r.statut === st).length;
+  return `<div class="pile" id="retours-beta-liste" style="gap:12px">
+    <p class="doux" style="font-size:14px;line-height:1.5;margin:0">${STATUTS_RETOUR.map((st) => `${esc(st)} : <strong>${nbr(n(st))}</strong>`).join(' · ')}. « Répondre » envoie ta réponse en message privé Slack, par l’application AcademIA ; passer un retour à « Corrigé » prévient la personne.</p>
+    ${L.map((r) => `<article class="retour-beta statut-${esc(sansAccents(r.statut).replace(/\s+/g, '-'))}" data-retour="${r.ligne}">
+      <p class="retour-beta-tete"><strong>${esc(r.prenom || r.email)}</strong> <span class="doux">· ${r.date ? esc(new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ''}${r.page ? ' · page ' + esc(r.page) : ''}</span> <span class="pastille-statut">${esc(r.statut)}</span></p>
+      <p class="retour-beta-texte">${esc(r.texte)}</p>
+      ${r.reponse ? `<p class="retour-beta-reponse"><strong>Répondu${r.reponduLe ? ' le ' + esc(dateCourte(r.reponduLe)) : ''} :</strong> ${esc(r.reponse)}</p>` : ''}
+      <div class="retour-beta-actions">
+        <label class="champ" style="flex:0 1 200px;margin:0">Statut<select data-retour-statut="${r.ligne}">${STATUTS_RETOUR.map((st) => `<option ${st === r.statut ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></label>
+        <button type="button" class="btn btn-contour" data-retour-enregistrer="${r.ligne}" style="min-height:44px">Enregistrer le statut</button>
+        <label class="champ" style="flex:1 1 320px;margin:0">Ta réponse<textarea rows="2" maxlength="2500" data-retour-reponse="${r.ligne}" placeholder="Merci pour ton retour : …"></textarea></label>
+        <button type="button" class="btn btn-citron" data-retour-repondre="${r.ligne}" style="min-height:44px">Répondre</button>
+      </div></article>`).join('') || '<p class="doux" style="font-size:14px">Aucun retour pour l’instant.</p>'}
+  </div>`;
+}
+function brancherRetoursBeta() {
+  const prenom = (l) => { const r = ((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === String(l)); return r ? (r.prenom || r.email) : 'la personne'; };
+  const statut = (l) => { const s = document.querySelector(`[data-retour-statut="${l}"]`); return s ? s.value : 'Nouveau'; };
+  document.querySelectorAll('[data-retour-enregistrer]').forEach((b) => { b.onclick = (ev) => {
+    const l = b.dataset.retourEnregistrer, st = statut(l), avant = (((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === l) || {}).statut;
+    if (st === 'Corrigé' && avant !== 'Corrigé' && !confirm(prenom(l) + ' recevra un message privé Slack : « Ton retour est corrigé. Merci ! ». Continuer ?')) return;
+    agirAdmin(ev.currentTarget, 'suivreRetourBeta', [Number(l), st, ''], ['Statut enregistré', st === 'Corrigé' && avant !== 'Corrigé' ? 'La personne est prévenue.' : '']);
+  }; });
+  document.querySelectorAll('[data-retour-repondre]').forEach((b) => { b.onclick = (ev) => {
+    const l = b.dataset.retourRepondre, t = (document.querySelector(`[data-retour-reponse="${l}"]`) || {}).value || '';
+    if (t.trim().length < 2) { toast('Réponse vide', 'Écris ta réponse avant de l’envoyer.'); return; }
+    if (!confirm('Envoyer ta réponse en message privé Slack à ' + prenom(l) + ' ?')) return;
+    agirAdmin(ev.currentTarget, 'suivreRetourBeta', [Number(l), statut(l), t.trim()], ['Réponse envoyée', 'Message privé Slack à ' + prenom(l) + '.']);
+  }; });
 }
 function sectionsAdmin() { return SECTIONS_ADMIN.filter((x) => x[0] !== 'resultats' || fonction('resultatsPersonne')); }
 function sectionDe(onglet) { return (SECTIONS_ADMIN.find((x) => x[2].some((o) => o[0] === onglet)) || SECTIONS_ADMIN[0])[0]; }
@@ -9601,6 +9899,7 @@ function blocFonctions(A) {
     ${A.retoursBeta ? `<div class="item-admin" style="flex-wrap:wrap;align-items:center;gap:12px" id="bloc-retours-beta">
       <span style="flex:1 1 320px"><strong>${nbr(A.retoursBeta.retours)} ${accord(A.retoursBeta.retours, 'retour', 'retours')}</strong> de ${nbr(A.retoursBeta.personnes)} ${accord(A.retoursBeta.personnes, 'personne', 'personnes')} (onglet « Retours bêta »)${A.retoursBeta.recompenses ? ' · ' + nbr(A.retoursBeta.recompenses) + ' badge(s) Bêta-testeur donné(s)' : ''}</span>
       <button type="button" class="btn btn-contour" id="clore-beta" style="min-height:46px">Clore la bêta : 150 XP et badge Bêta-testeur</button></div>` : ''}
+    ${blocRetoursBeta(A)}
     ${F.some((f) => f.id === 'themeClairV2') ? `<h2 class="sous-titre-admin">Thème clair</h2>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px"><label class="champ" style="flex:0 1 280px">Piste du thème clair<select id="piste-theme">${[['', 'Sans piste (base contrastée)'], ['bandeau', 'Bandeau'], ['lavande', 'Lavande vive'], ['verre', 'Verre'], ['vif', 'Vivante (29 novembre)']].map(([k, t]) => `<option value="${k}" ${(A.themePiste || '') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <button type="button" class="btn btn-contour" id="definir-piste" style="min-height:46px">Enregistrer</button></div>` : ''}
@@ -9826,11 +10125,22 @@ function filtrerReglages() {
   vue.querySelectorAll('.reglages-panneau').forEach((p) => {
     let vus = 0;
     p.querySelectorAll('section[data-reglage]').forEach((sec) => {
-      const ok = !q || sansAccents(sec.textContent).includes(q);
-      sec.hidden = !ok; if (ok) vus++;
+      /* 16/12 · 3 (A3) : recherche réglage par réglage (interrupteurs, identifiants) : nom, description et nom technique, sans majuscules
+         ni accents, chaque mot de la recherche devant se trouver ; le titre de la rubrique trouvé, toute la rubrique s'affiche.
+         « hidden » ne suffisait pas : les cartes ont un display:flex écrit dans la page, d'où style.display. */
+      const mots = q.split(/\s+/).filter(Boolean), trouve = (t) => mots.every((m) => sansAccents(t).includes(m));
+      const titre = sec.querySelector('h2'), titreOk = !q || trouve((titre ? titre.textContent : '') + ' ' + (sec.dataset.reglage || ''));
+      const items = [...sec.querySelectorAll('.ligne-fonction, form[data-propriete]')];
+      let itemsOk = 0;
+      items.forEach((it) => {
+        const ok = titreOk || trouve(it.textContent + ' ' + (it.id || '') + ' ' + (it.dataset.propriete || '') + ' ' + [...it.querySelectorAll('[data-fonction]')].map((x) => x.dataset.fonction).join(' '));
+        it.style.display = ok ? '' : 'none'; if (ok && q) itemsOk++;
+      });
+      const ok = !q || titreOk || itemsOk > 0 || (!items.length && trouve(sec.textContent));
+      sec.hidden = !ok; sec.style.display = ok ? 'flex' : 'none'; if (ok) vus++;
       if (q && ok) { sec.classList.remove('repliee'); const h = sec.querySelector('h2'); if (h) h.setAttribute('aria-expanded', 'true'); }
     });
-    p.hidden = q ? !vus : p.dataset.panneau !== REGLAGES_SOUS;
+    p.hidden = q ? !vus : p.dataset.panneau !== REGLAGES_SOUS; p.style.display = p.hidden ? 'none' : '';
     n += vus;
   });
   vue.querySelectorAll('[data-sous-reglage]').forEach((b) => b.setAttribute('aria-current', !q && b.dataset.sousReglage === REGLAGES_SOUS ? 'page' : 'false'));
@@ -10017,6 +10327,7 @@ function brancherAdmin(A) {
   on('[data-relancer-charte]', (b) => agirAdmin(b, 'relancerCharte', [b.dataset.relancerCharte], ['Relance envoyée', 'À la personne et à son manager.']));
   const suiteAlertes = $('alertes-suite'); if (suiteAlertes) suiteAlertes.onclick = () => { ALERTES_VUES += 50; document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); };
   const lf = document.querySelector('.liste-fonctions'); if (lf) lf.onclick = (ev) => { const b = ev.target.closest('[data-fonction]'); if (b) basculerFonction(b.dataset.fonction); };
+  brancherRetoursBeta();
   const clo = $('clore-beta'); if (clo) clo.onclick = (ev) => { if (!confirm('Donner 150 XP et le badge Bêta-testeur à chaque personne qui a fait au moins un retour ? Chacun le reçoit une seule fois, avec un message de remerciement.')) return; agirAdmin(ev.currentTarget, 'cloreBeta', [], ['Bêta close', 'Badges donnés.']); };
   document.querySelectorAll('[data-valider-astuce]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'validerAstuce', [Number(b.dataset.validerAstuce), b.dataset.publier === 'oui'], [b.dataset.publier === 'oui' ? 'Astuce publiée' : 'Astuce écartée', '']); });
   const aqm = $('ajouter-quiz-message'); if (aqm) aqm.onclick = (ev) => agirAdmin(ev.currentTarget, 'ajouterQuizMessage', [$('lien-quiz-message').value.trim()], ['Question en cours de rédaction', 'Elle apparaît ici, à relire.']);
