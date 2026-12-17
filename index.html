@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 13/12 · 2';
+var KTA_VERSION = 'hébergée 16/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -233,6 +233,7 @@ p{margin:0}
 .interrupteur input:checked{background:var(--violet)}
 .interrupteur input:checked::after{transform:translateX(18px)}
 .cat-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#cat-pole-corps[hidden]{display:none!important}   /* 14/12 · 4 : « Replier » sans effet, display:grid de .cat-grille passait avant [hidden] */
 .cat-onglets{display:flex;gap:4px;border-bottom:1px solid var(--ligne);overflow-x:auto}
 .cat-onglets button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--doux);white-space:nowrap}
 .cat-onglets button[aria-selected="true"]{color:var(--texte);border-bottom-color:var(--citron)}
@@ -248,6 +249,46 @@ p{margin:0}
 .cat-v3-barre svg{flex:0 0 auto;opacity:.7}
 .cat-v3-barre input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;font-weight:600;color:var(--texte);padding:14px 0;outline:none}
 .cat-v3-barre input::placeholder{color:var(--doux);font-weight:500}
+.assistant-flottant{--assistant-bas:0px;position:fixed;right:20px;bottom:calc(20px + var(--assistant-bas));z-index:18;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.assistant-flottant>*{pointer-events:auto}
+.assistant-robot{width:56px;height:56px;padding:12px;border-radius:50%;border:0;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,opacity .2s}
+.assistant-robot:hover{transform:scale(1.06)}.assistant-robot:focus-visible,.assistant-pastille:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.assistant-pastille{width:40px;height:40px;padding:8px;border-radius:50%;border:2px solid #fff;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s}   /* 14/12 · 3 : pastille lisible (40 px, 44 px sur téléphone) */
+.assistant-pastille-robot{display:block;width:100%;height:100%}
+.assistant-flottant.cede .assistant-robot,.assistant-flottant.cede .assistant-pastille{opacity:.18;pointer-events:none}
+.assistant-fenetre{width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:var(--carte);color:var(--texte);border:1px solid var(--ligne);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.assistant-haut{display:flex;align-items:center;justify-content:space-between;gap:10px}.assistant-haut .titre{font-size:18px;margin:0}
+.assistant-actions{display:flex;align-items:center;gap:10px}
+.assistant-fermer{width:36px;height:36px;border-radius:50%;border:1px solid var(--ligne);background:none;color:var(--texte);font:inherit;font-size:15px;cursor:pointer}
+.assistant-libelle{font-weight:800;font-size:14px}
+.assistant-saisie{display:flex;gap:8px;align-items:flex-end}.assistant-saisie textarea{flex:1 1 auto;min-width:0;font:inherit;line-height:1.4;padding:10px 12px;border-radius:14px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte);resize:none;overflow-y:auto}
+.assistant-saisie .btn{min-height:44px;padding:0 14px;font-size:14px}
+.assistant-corps{display:flex;flex-direction:column;gap:10px}.assistant-prop .boutons .btn{min-height:38px;padding:0 12px;font-size:13px}
+@media (max-width:600px){.assistant-flottant{right:10px;bottom:calc(10px + var(--assistant-bas))}.assistant-robot{width:44px;height:44px;padding:9px}.assistant-pastille{width:44px;height:44px;padding:9px}.assistant-fenetre{width:calc(100vw - 20px);max-height:68vh}
+  .assistant-saisie{flex-direction:column;align-items:stretch}.assistant-saisie .btn{width:100%}}
+/* 14/12 · 5 : la fenêtre reste dans l'écran (rien ne dépasse à droite, « Envoyer » jamais coupé) ; barres de défilement aux couleurs du thème
+   (elles étaient blanches avec des barres classiques : souris sur Mac, Windows) */
+.assistant-fenetre{max-width:calc(100vw - 40px);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ligne) transparent}
+.assistant-fenetre>*,.assistant-saisie>*,.assistant-haut>*{min-width:0;max-width:100%}
+.assistant-saisie textarea{width:100%;scrollbar-width:thin;scrollbar-color:var(--ligne) transparent}
+.assistant-saisie .btn{flex:0 0 auto}
+.assistant-titre-bloc{min-width:0}
+.assistant-actions{flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.assistant-prop .boutons{flex-wrap:wrap}
+.assistant-fenetre::-webkit-scrollbar,.assistant-saisie textarea::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+.assistant-fenetre::-webkit-scrollbar-thumb,.assistant-saisie textarea::-webkit-scrollbar-thumb{background:var(--ligne);border-radius:8px}
+.assistant-fenetre::-webkit-scrollbar-track,.assistant-saisie textarea::-webkit-scrollbar-track{background:transparent}
+/* 14/12 · 4 : fenêtre agrandie (bouton « Agrandir »), choix gardé ; ordinateur : 640 px, 80 % de la hauteur sans passer sous le menu du haut ; téléphone : plein écran */
+.assistant-flottant.agrandi .assistant-fenetre{width:min(640px,calc(100vw - 40px));max-height:min(80vh,calc(100vh - var(--assistant-haut,96px) - var(--assistant-bas) - 100px))}
+.assistant-taille{white-space:nowrap}
+@media (max-width:600px){.assistant-haut{flex-wrap:wrap}.assistant-flottant.agrandi{z-index:1000}
+  .assistant-flottant.agrandi .assistant-fenetre{position:fixed;inset:0;width:100vw;max-width:none;max-height:none;height:100vh;height:100dvh;border-radius:0;border:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .assistant-flottant.agrandi .assistant-haut{position:relative;padding-right:56px}
+  .assistant-flottant.agrandi .assistant-fermer{position:absolute;top:0;right:0;width:44px;height:44px;font-size:18px;font-weight:800;background:var(--texte);color:var(--carte);border-color:var(--texte)}
+  .assistant-flottant.agrandi .assistant-robot,.assistant-flottant.agrandi .assistant-pastille{display:none}}
+@media (prefers-reduced-motion:reduce){.assistant-robot{transition:none}.assistant-robot:hover{transform:none}}
+@media print{.assistant-flottant{display:none}}
+.cat-pole-titre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cat-v3-suggestion{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:16px;background:var(--surface)}
 .cat-v3-metier{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .cat-carte-outil{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--ligne);background:var(--carte);font:inherit;color:inherit;min-height:150px;transition:transform .15s,border-color .15s}
@@ -737,6 +778,7 @@ button.defile-item,a.defile-item{cursor:pointer}button.defile-item:hover,a.defil
 .bouton-retour{display:flex;align-items:center;justify-content:center}.bouton-retour[hidden]{display:none}
 .niveau-replie>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
 .niveau-replie>summary::-webkit-details-marker{display:none}
+.niveau-replie>.niveau-entete{display:none}   /* 14/12 · 3 : niveau terminé déplié, un seul titre (celui du résumé) */
 .niveau-replie>summary .deplier{font-weight:700;font-size:14px;color:var(--doux);text-decoration:underline}
 .niveau-replie[open]>summary{margin-bottom:18px}.niveau-replie[open]>summary .deplier-ouvrir,.niveau-replie:not([open])>summary .deplier-fermer{display:none}
 .niveau-fait{display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -1239,6 +1281,20 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .cat-filtres-ligne{display:flex;align-items:center;gap:10px 16px;min-width:0}
 .cat-filtres-ligne .cat-services{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
 .cat-filtres-ligne .cat-services::-webkit-scrollbar{display:none}
+/* 14/12 · 5 : menu « Pôles » à sélection multiple */
+.cat-poles{position:relative;flex:0 0 auto}
+.cat-poles-bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ligne);background:var(--carte);color:var(--texte);font:inherit;font-weight:700;font-size:14px;cursor:pointer;max-width:260px}
+.cat-poles-bouton>span:not(.sr-only){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-poles.ouvert .cat-poles-bouton svg{transform:rotate(180deg)}
+.cat-poles-bouton:focus-visible,.cat-poles-liste input:focus-visible{outline:3px solid var(--citron);outline-offset:2px}
+.cat-poles-liste{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:300px;max-height:min(60vh,420px);overflow:auto;padding:8px;border-radius:16px;background:var(--carte);border:1px solid var(--ligne);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;scrollbar-color:var(--ligne) transparent}
+.cat-poles-liste[hidden]{display:none}
+.cat-poles-liste label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.cat-poles-liste label:hover{background:var(--fond)}
+.cat-poles-liste label>span:first-of-type{flex:1 1 auto}
+.cat-poles-liste input{width:18px;height:18px;accent-color:var(--violet,#433FC1);flex:0 0 auto}
+.cat-poles-tous{border-bottom:1px solid var(--ligne);margin-bottom:4px;border-radius:10px 10px 0 0}
+@media (max-width:599px){.cat-poles{width:100%}.cat-poles-bouton{width:100%;max-width:none;justify-content:space-between}.cat-poles-liste{left:0;right:0;min-width:0}}
 .cat-filtres-ligne .cat-services .pastille-filtre{flex:0 0 auto}
 .cat-filtres-ligne .cat-v3-filtres{flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
 .cat-filtres-ligne .cat-v3-filtres label{flex:0 0 auto;max-width:210px}
@@ -2612,6 +2668,7 @@ function majEntete() {
   const mpm = document.getElementById('mp-mail'); if (mpm) mpm.textContent = ETAT.joueur.email || '';
   const sd = document.getElementById('se-deconnecter'); if (sd) sd.hidden = typeof window.ktaDeconnecter !== 'function';
   majBandeauBoost();
+  majAssistantFlottant();   /* 14/12 · 3 : bouton robot « Trouver la bonne compétence » (interrupteur « assistant ») */
   const xp = document.getElementById('salut-xp');
   if (xp) xp.textContent = nbr(ETAT.joueur.xp) + ' XP';
 }
@@ -3191,7 +3248,7 @@ function brancherCarrousel() {
   }, CA_DUREE);
 }
 /* Compétence de la semaine (06/12 · 1, 27e message de Katia, règle validée par Katia le 6 décembre 2026) :
-   outils « En service » des services du pôle de la personne (SERVICES_POSTE, correspondance validée le 1er décembre, la même que
+   outils « En service » dont la colonne des pôles contient le pôle de la personne (14/12 · 5 : polesMoi et aPole, comme
    « Pour ton pôle » du Catalogue), ouverts à sa structure, rangés par ordre alphabétique ; le numéro de la semaine donne la position :
    elle change chaque lundi et c’est la même pour tout un pôle et une structure. Un outil mis en service depuis moins de 30 jours
    (date notée par le serveur : enServiceDepuis) passe en premier pour son pôle, puis la rotation reprend.
@@ -3205,10 +3262,10 @@ function ouvertAStructure(o, cab) {
 function competenceSemaine(C, maintenant) {
   const now = maintenant || new Date();
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
-  if (!services.length) return { sansPole: true };
+  const poles = polesMoi();
+  if (!poles.length) return { sansPole: true };
   const pole = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === ETAT.joueur.metier) || {}).titre || '';
-  const l = (C.outils || []).filter((o) => o.titre && o.statut === 'En service' && o.valide && services.indexOf(o.service) !== -1 && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
+  const l = (C.outils || []).filter((o) => o.titre && o.statut === 'En service' && o.valide && aPole(o, poles) && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
     .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
   if (!l.length) return { pole, outil: null };
   const sem = numeroSemaine(now);
@@ -3996,11 +4053,10 @@ const A_TOI_DE_JOUER = {
 function competencesPourMoi() {
   const C = (lireDonnees('catalogue') || {}).d || CATALOGUE;
   if (!C || !Array.isArray(C.outils)) return null;
-  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const services = P ? SERVICES_POSTE[P.id] || [] : (!metierListe() && SERVICES_METIER[ETAT.joueur.metier]) || [];
+  const poles = polesMoi();
   const l = C.outils.filter((o) => o.titre && o.statut === 'En service' && o.valide && ouvertAStructure(o, ETAT.joueur.cabinet || ''))
     .sort((a, b) => String(a.titre).localeCompare(String(b.titre), 'fr'));
-  const pole = l.filter((o) => services.indexOf(o.service) !== -1), ouvert = (o) => !/r[ée]serv/i.test(String(o.acces || ''));
+  const pole = l.filter((o) => aPole(o, poles)), ouvert = (o) => !/r[ée]serv/i.test(String(o.acces || ''));
   return { pole, structure: l, poleOuvert: pole.filter(ouvert) };
 }
 const nomOutil = (o) => String(o.titre).replace(/^(\s*:[a-z0-9_+-]+:\s*)+/i, '').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').split(',')[0].trim();
@@ -5073,8 +5129,9 @@ function envoyerMission(id, bonnes, total, charteLue) {
    (0 à 10, Clé d’or comprise) et la sortie rapide du niveau 0. Jouée une seule fois par badge (clé kta-badge-vu-<adresse>-<badge> du
    navigateur), jamais en rejouant (seule une première validation porte un nouveau badge). Dessinée après l'envoi (setTimeout) : elle ne
    retarde jamais l'enregistrement. Confettis et zoom coupés si l'appareil demande moins d'animations. */
+let BONUS_CELEBRATION = 0;   /* 14/12 · 3 : bonus annoncé avec le badge (escape game sous 12 minutes), posé le temps de l'envoi */
 function celebrerBadge(nom, r) {
-  const xp = r && typeof r === 'object' ? (SORTIE_N0 && SORTIE_N0.missions > 1 ? { missions: SORTIE_N0.missions, mission: SORTIE_N0.xp, boost: r.boost || 0 } : { mission: r.xpMission || 0, boost: r.boost || 0 }) : null;
+  const xp = r && typeof r === 'object' ? (SORTIE_N0 && SORTIE_N0.missions > 1 ? { missions: SORTIE_N0.missions, mission: SORTIE_N0.xp, boost: r.boost || 0 } : { mission: r.xpMission || 0, boost: r.boost || 0, bonus: BONUS_CELEBRATION || 0 }) : null;
   if (!nom || !fonction('badgeAnime')) return false;
   const cle = 'kta-badge-vu-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '') + '-' + nom;
   try { if (localStorage.getItem(cle)) return false; localStorage.setItem(cle, '1'); } catch (e) { }
@@ -5093,7 +5150,7 @@ function afficherCelebration(nom, n, xp) {
       <div class="cel-badge">${medaille(idxBadge(n), 132, true)}</div>
       <p class="surtitre">${n ? 'Niveau ' + n.num + ' validé' : 'Nouveau badge'}</p>
       <h2 class="titre" id="cel-titre">Bravo, tu as débloqué le badge ${esc(nom)}&nbsp;!</h2>
-      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '')}</p>
+      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '') + (xp && xp.bonus ? ' · bonus 12 min +' + nbr(xp.bonus) + ' XP' : '')}</p>
       <button type="button" class="btn btn-citron" id="cel-continuer">Continuer</button></div>`;
   document.body.appendChild(d);
   const b = d.querySelector('#cel-continuer');
@@ -6483,6 +6540,22 @@ const ESCAPE = {
    meilleur temps. Rien de tout cela n'est montré à quelqu'un d'autre. */
 const niveauEscape = () => relire('kta-escape-8') || {};
 const garderNiveauEscape = (n) => memoriser('kta-escape-8', n);
+/* 14/12 · 1 : niveau 8 remis à zéro (niveau8AZeroCopie) : aucune salle validée, mais une partie gardée dans ce navigateur. On l'oublie
+   (rejeu, salles, dossier, animation déjà vue de la Clé d'or) dans deux cas sûrs seulement : une partie rejouée (le rejeu n'existe qu'après
+   un passage complet), ou l'ouverture de la salle 8.1 avant d'y entrer (un premier passage recommence). Jamais pendant une partie.
+   Retours de Katia (14/12, point 1) : seulement sur la copie de test (fonction « copieTest » donnée par le serveur, toujours fausse en
+   production, administrateurs compris), et jamais avec les données gardées du chargement (ETAT_PROVISOIRE : elles peuvent dater d'avant
+   la remise à zéro ; la salle est redessinée dès l'arrivée des données fraîches). */
+function oublierEscapeSiRemisAZero(id) {
+  if (!ETAT || ETAT_PROVISOIRE || !fonction('copieTest')) return false;
+  const n = relire('kta-escape-8') || {}, aucune = !ESCAPE_SALLES.some((x) => toutesMissions().some((m) => m.id === x && m.reussie));
+  if (!aucune) return false;
+  const n8 = ((ETAT && ETAT.niveaux) || []).find((x) => x.num === 8);
+  try { if (n8 && ETAT.joueur) localStorage.removeItem('kta-badge-vu-' + ETAT.joueur.email + '-' + n8.badge); } catch (e) { }   /* badge non obtenu : animation à rejouer */
+  if (!(n.rejeu || (id === ESCAPE_SALLES[0] && !((lireReprise(id) || {}).rep || {}).entre && Object.keys(n.salles || {}).length))) return false;
+  memoriser('kta-escape-8', {});
+  return true;
+}
 const salleReussie = (id) => toutesMissions().some((m) => m.id === id && m.reussie);
 function dossierEscape() {
   const n = niveauEscape(); if (n.dossier && ESCAPE_DOSSIERS[n.dossier]) return n.dossier;
@@ -6503,7 +6576,10 @@ const totalSalle = (S) => (S.secondes || 0) + ESCAPE_INDICE_S * (S.indices || []
 const tempsSalles = (liste) => ESCAPE_SALLES.reduce((t, x) => t + ((liste || {})[x] ? liste[x].total : 0), 0);
 let ESC = null;   /* salle affichée : { id, S, depart } */
 function plierChrono() { if (ESC && ESC.depart) { const t = performance.now(); ESC.S.secondes += (t - ESC.depart) / 1000; ESC.depart = t; } }
-function pauseChrono() { if (!ESC) return; plierChrono(); ESC.depart = null; sauverReprise(ESC.id, { rep: ESC.S }); }
+/* 14/12 · 1 (retours de Katia, point 1) : une salle finie n'est plus jamais gardée comme « en cours ». Avant, quitter la page (ou changer
+   d'onglet) sur l'écran de fin gardait la salle avec fini = vrai : la fois suivante, elle s'ouvrait sur son écran de fin sans être jouée,
+   et rien n'était envoyé (8.4 perdue après niveau8AZeroCopie, le 14 décembre à 15 h 16). */
+function pauseChrono() { if (!ESC) return; plierChrono(); ESC.depart = null; if (ESC.S.entre && !ESC.S.fini) sauverReprise(ESC.id, { rep: ESC.S }); }
 document.addEventListener('visibilitychange', () => {
   if (!ESC) return;
   if (document.hidden) pauseChrono();
@@ -6514,9 +6590,11 @@ window.addEventListener('pagehide', () => { if (ESC) pauseChrono(); });
 function rendreSalleEscape(id) {
   arreterMinuteur();
   navActive('progression', 'mission');
+  oublierEscapeSiRemisAZero(id);
   const SALLE = ESCAPE[id], rejeu = salleReussie(id), N = niveauEscape();
   if (rejeu && !N.rejeu) nouveauMelange();
   const f = dossierEscape(), E = etapesSalle(id, f), nEtapes = E.filter((x) => !x.cadenas).length;
+  if (((lireReprise(id) || {}).rep || {}).fini) effacerReprise(id);   /* 14/12 · 1 : salle finie gardée par une version d'avant : on la rejoue */
   const S = Object.assign({ entre: false, etape: 0, rates: {}, tri: {}, indices: [], erreurs: 0, secondes: 0, ouverte: false, fini: false }, ((lireReprise(id) || {}).rep) || {});
   ESC = { id, S, depart: null };
   SESSION = { nom: 'la salle ' + id, active: () => S.entre && !S.fini, sauver: () => { plierChrono(); sauverReprise(id, { rep: S }); } };
@@ -6593,7 +6671,8 @@ function rendreSalleEscape(id) {
             ${N.rejeu ? (N.record ? 'Nouveau record !' : 'Ton meilleur temps : ' + dureeEscape(N.meilleur) + '.') : tot <= ESCAPE_CIBLE_S ? 'Sous les 12 minutes : +50 XP.' : 'Temps cible : 12 minutes. Tu peux rejouer pour battre ton temps (sans XP).'}</p>
           ${N.rejeu ? '' : `<p class="titre" style="font-size:22px">${F.titre}</p><p class="doux">${F.suite}</p>`}
           <div class="boutons"><button type="button" class="btn btn-contour" id="esc-rejouer">Rejouer l’escape game</button><button type="button" class="btn btn-citron" data-aller="progression">Voir ma progression</button></div></section>`
-        : `<section class="carte"><p class="doux">Les autres salles ont été faites sur un autre appareil : le temps total n’est pas connu ici.</p></section>`;
+        : `<section class="carte esc-fin" style="display:flex;flex-direction:column;gap:12px">${!N.rejeu && ESCAPE_SALLES.every((x) => salleReussie(x) || x === id) ? `<p class="titre" style="font-size:22px">${F.titre}</p><p class="doux">${F.suite}</p>` : ''}
+            <p class="doux">Les autres salles ont été faites sur un autre appareil : le temps total n’est pas connu ici.</p></section>`;
     }
     return `<section class="carte esc-cle-obtenue" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
         <p class="esc-cle-anim" aria-hidden="true">🔑</p>
@@ -6604,7 +6683,7 @@ function rendreSalleEscape(id) {
   const dessiner = () => {
     vue.innerHTML = `<div class="pile salle-escape" data-salle="${id}" style="max-width:980px;margin:0 auto">
       ${bandeauMission(id)}
-      ${rejeu ? '<p class="mode-test">Partie rejouée : ton temps reste dans ce navigateur, aucun XP n’est en jeu.</p>' : ''}
+      ${rejeu && !ETAT_PROVISOIRE ? (N.rejeu ? '<p class="mode-test">Partie rejouée : ton temps reste dans ce navigateur, aucun XP n’est en jeu.</p>' : '<p class="mode-test">Salle déjà validée : aucun XP en jeu.</p>') : ''}
       ${entreteMission(id, SALLE.titre, SALLE.chapo)}
       ${S.fini ? finHtml() : S.entre ? salleHtml() : entree()}</div>`;
     brancher();
@@ -6623,20 +6702,28 @@ function rendreSalleEscape(id) {
     S.fini = true; S.ouverte = false;
     const T = totalSalle(S), resume = { total: Math.round(T), indices: S.indices.length, erreurs: S.erreurs };
     const n = niveauEscape();
-    if (n.rejeu) { n.rejeu.salles = Object.assign({}, n.rejeu.salles, { [id]: resume }); }
-    else if (!rejeu) { n.salles = Object.assign({}, n.salles, { [id]: resume }); n.dossier = f; }
+    /* 14/12 · 1 (retours de Katia, point 1) : décidé à la fin de la salle, plus à son ouverture. Seule une partie rejouée par « Rejouer »,
+       sur une salle validée d'après les données fraîches, n'envoie rien. Sinon la salle part toujours (comme « Refaire » : sans XP si elle
+       était déjà validée) : une salle crue validée à tort (données d'avant une remise à zéro) est enregistrée au lieu d'être perdue. */
+    const rejouee = !!n.rejeu && salleReussie(id) && !ETAT_PROVISOIRE;
+    if (n.rejeu && !rejouee) delete n.rejeu;   /* partie rejouée d'avant une remise à zéro : c'est un premier passage */
+    if (rejouee) { n.rejeu.salles = Object.assign({}, n.rejeu.salles, { [id]: resume }); }
+    else { n.salles = Object.assign({}, n.salles, { [id]: resume }); n.dossier = f; }
     const derniere = id === ESCAPE_SALLES[ESCAPE_SALLES.length - 1];
     if (derniere) {
       const liste = n.rejeu ? n.rejeu.salles : n.salles;
       if (ESCAPE_SALLES.every((x) => (liste || {})[x])) { const tot = tempsSalles(liste); n.record = !(n.meilleur >= 0) || tot < n.meilleur; if (n.record) n.meilleur = tot; }
     }
-    garderNiveauEscape(n); Object.assign(N, niveauEscape());
+    garderNiveauEscape(n); Object.keys(N).forEach((k) => { delete N[k]; }); Object.assign(N, niveauEscape());
     effacerReprise(id); SESSION = null;
-    if (!rejeu) {
+    if (!rejouee) {
       /* Premier passage : la salle compte comme une mission (toutes les étapes justes), puis son temps part par la file d'envoi */
-      envoyerMission(id, E.length, E.length);
+      /* 14/12 · 3 : bonus des 12 minutes annoncé dans l'animation de la Clé d'or (« · bonus 12 min +50 XP ») */
+      const bonusEscape = derniere && n.salles && ESCAPE_SALLES.every((x) => n.salles[x]) && tempsSalles(n.salles) <= ESCAPE_CIBLE_S && !(ETAT.pratique || {})['escape-8'] && (missionOuverte(id) || salleReussie(id));
+      BONUS_CELEBRATION = bonusEscape ? 50 : 0;
+      try { envoyerMission(id, E.length, E.length); } finally { BONUS_CELEBRATION = 0; }
       if (missionOuverte(id) || salleReussie(id)) ecrireServeur('noterSalle', [id, resume.total, resume.indices, resume.erreurs, f], nouvelleCle('salle'));
-      if (derniere && n.salles && ESCAPE_SALLES.every((x) => n.salles[x]) && tempsSalles(n.salles) <= ESCAPE_CIBLE_S && !(ETAT.pratique || {})['escape-8'] && salleReussie(id)) {
+      if (bonusEscape && salleReussie(id)) {
         /* Bonus sous 12 minutes : affiché tout de suite ; la file d'envoi le confirme après la validation de la salle, ou le retire */
         const cle = 'escape-8';
         ETAT.pratique = Object.assign({}, ETAT.pratique || {}, { [cle]: new Date().toISOString() });
@@ -6677,6 +6764,9 @@ function rendreSalleEscape(id) {
   /* Fin d'une partie rejouée : elle s'efface quand les 4 salles sont refaites ; une salle rouverte hors partie rejouée n'envoie rien */
   if (N.rejeu && id === ESCAPE_SALLES[0] && !S.entre && Object.keys(N.rejeu.salles || {}).length === ESCAPE_SALLES.length) { const n = niveauEscape(); n.rejeu = { salles: {} }; garderNiveauEscape(n); Object.assign(N, n); }
   if (lireReprise(id) && S.entre && !S.fini) signalerReprise();
+  /* 14/12 · 1 : salle ouverte avec les données gardées du chargement (peut-être d'avant une remise à zéro) : redessinée avec les données
+     fraîches tant qu'on n'y est pas entré (salle validée ou non, partie rejouée ou premier passage) */
+  if (ETAT_PROVISOIRE) window.addEventListener('kta-etat-frais', () => { if (!S.entre && document.querySelector('.salle-escape[data-salle="' + id + '"]')) { ESC = null; rendreSalleEscape(id); } }, { once: true });
   dessiner();
   if (S.entre && !S.fini) demarrer();
   window.scrollTo(0, 0);
@@ -6776,7 +6866,8 @@ const boutonFormulaire = (cls) => fonction('formulaire')
 
 /* Choix des colonnes du Catalogue relevés le 28 novembre 2026 (le serveur relit la liste avant de créer la demande) */
 const DEMANDE_CHOIX = {
-  'Service': ['Relation client', 'Social & paie', 'Fiscal', 'Juridique', 'Compta & banque', 'Qualité', 'Pilotage', 'Commercial', 'Courtage', 'Facturation', 'Recouvrement'],
+  /* 14/12 · 5 : la colonne « Service » de la liste contient les pôles (choix de départ ; remplacés à l'ouverture par ceux de la liste) */
+  'Service': ['Chargé de mission', 'Comptabilité', 'Courtage & assurance', 'Création', 'Direction', 'Finance', 'Gestion de projet', 'Grands comptes', 'M&A', 'Management Production', 'Office Management', 'Onboarding', 'Réclamation', 'Réviseur', 'RH', 'Sales & Marketing', 'Social', 'Tech'],
   /* Choix de départ (colonne « Pour qui » relue le 28 novembre 2026, 4e message) ; remplacés à chaque ouverture par les choix actuels de la liste (getChoixDemande) */
   'Pour qui': ['Keobiz', 'Audit Conseils', 'Cabinet Joël Pruvost', 'ECLA · EXA alliance', 'Cabinet Experfinance', 'Cabinet Jacques Rozenbaum', 'Kerogo Madagascar', 'Ozeo', 'Tamet', 'Cabinet Arditti (AHA)', 'Kerogo Tunisie', 'Keorise'],
   'Accès': ['Ouvert à tous', '🔒 Réservé'],
@@ -6787,14 +6878,14 @@ const DEMANDE_CHOIX = {
 const DEMANDE_TYPES = [
   { id: 'creation', titre: 'Proposer la création d’une automatisation ou compétence', aide: 'Une tâche répétitive que l’IA ou une automatisation pourrait faire pour toi.', champs: [
     ['Titre', 'Titre de ta demande', true, 'texte', 'Par exemple : relance des pièces manquantes'], ['À quoi ça sert', 'À quoi ça sert', true, 'long', 'Ce que l’outil ferait, et pour quel résultat'],
-    ['Service', 'Service', true, 'plusieurs'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['Service', 'Pôles concernés', true, 'plusieurs'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
     ['Outils actuels', 'Outils actuels (facultatif)', false, 'texte', 'Par exemple : Pennylane, Gmail']] },
   { id: 'amelioration', titre: 'Proposer l’amélioration d’une automatisation ou compétence', aide: 'Un outil du Catalogue qui pourrait mieux faire.', champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
-    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
-    ['Type', 'Type', true, 'choix'], ['Service', 'Service', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
+    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Accès', 'Accès', true, 'choix'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
     ['Titre', 'Nom de la compétence ou automatisation', true, 'texte'], ['Le problème', 'Le problème', true, 'long', 'Ce que tu as fait, ce qui s’est passé, ce que tu attendais'],
@@ -6950,8 +7041,10 @@ async function soumettreDemande() {
 
 /* ------------------------------- Catalogue Kerogo Tools ------------------------------- */
 let CATALOGUE = null, TICKETS = null;
+const clePolePlie = () => 'kta-pole-replie-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 3 : « Pour ton pôle » replié */
+const polePlie = () => relire(clePolePlie()) === true;
 /* Catalogue v2 (12 novembre 2026) : onglets Outils, Demandes, Tickets support ; une ligne par élément, le détail dans un panneau au clic */
-const CAT = { onglet: 'outils', recherche: '', service: '', type: '', statut: '', monCabinet: true, categorie: '', etat: '', choisi: '' };
+const CAT = { onglet: 'outils', recherche: '', poles: [], polesOuvert: false, type: '', statut: '', monCabinet: true, categorie: '', etat: '', choisi: '' };
 const classeStatut = (s) => ({ 'En service': 'en-service', 'Pilote': 'pilote', 'Bientôt': 'bientot' }[s] || 'bientot');
 const CADENAS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 async function rendreCatalogue() {
@@ -7017,37 +7110,120 @@ function majNombreTickets() {
 }
 /* Assistant « Quelle compétence ? » (interrupteur « assistant ») : en haut de l'onglet Outils */
 const ASSISTANT = { question: '', enCours: false, R: null, erreur: '' };
-function blocAssistant() {
+/* ------------------------- Assistant « Trouver la bonne compétence » : bouton robot flottant (14/12 · 3, point 4 de Katia) -------------------------
+   Seulement si l'interrupteur « assistant » est allumé. Un bouton robot en bas à droite, sur toutes les pages ; au clic, une petite fenêtre :
+   « Décris ce que tu cherches », le champ, l'envoi, les propositions et « Encore X questions aujourd'hui ». « Réduire » le range en une pastille,
+   choix gardé dans le navigateur (clé kta-assistant-reduit-<adresse>). Il ne cache jamais un bouton : s'il en couvre un (fin d'une mission,
+   d'une salle), il s'efface et laisse passer le clic (classe « cede ») ; il se place au-dessus du bandeau de la page d'essai. */
+const ROBOT_SVG = '<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v4"/><circle cx="16" cy="3.4" r="1.4" fill="currentColor" stroke="none"/><rect x="6" y="8" width="20" height="16" rx="5"/><circle cx="12.2" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19.8" cy="15.2" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 20h7"/><path d="M3.5 14v5M28.5 14v5"/><path d="M11 24v3.5M21 24v3.5"/></svg>';
+const cleAssistantReduit = () => 'kta-assistant-reduit-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+const cleAssistantOuvert = () => 'kta-assistant-ouvert-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 5 : fenêtre ouverte gardée après un rechargement */
+const cleAssistantGrand = () => 'kta-assistant-grand-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');   /* 14/12 · 4 : fenêtre agrandie, gardée d'une visite à l'autre */
+let ASSISTANT_OUVERT = false;
+function majAssistantFlottant() {
+  let z = document.getElementById('assistant-flottant');
+  const actif = !!(ETAT && ETAT.joueur && fonction('assistant'));
+  if (!actif) { if (z) z.remove(); ASSISTANT_OUVERT = false; return; }
+  if (!z) {
+    z = document.createElement('div'); z.id = 'assistant-flottant'; z.className = 'assistant-flottant';
+    document.body.appendChild(z);
+    z.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ASSISTANT_OUVERT) { e.stopPropagation(); fermerAssistant(); } });
+    ['scroll', 'resize'].forEach((ev) => window.addEventListener(ev, () => placerAssistant(), { passive: true }));
+    new MutationObserver(() => placerAssistant()).observe(document.getElementById('vue') || document.body, { childList: true, subtree: true });
+  }
+  dessinerAssistant();
+}
+function dessinerAssistant() {
+  const z = document.getElementById('assistant-flottant'); if (!z) return;
+  /* 14/12 · 5 : après un rechargement, la fenêtre se rouvre si elle était ouverte (agrandie ou non) ; lu une fois par personne */
+  if (ETAT && ETAT.joueur && ETAT.joueur.email && dessinerAssistant.lu !== cleAssistantOuvert()) {
+    dessinerAssistant.lu = cleAssistantOuvert();
+    if (relire(cleAssistantOuvert()) === true && relire(cleAssistantReduit()) !== true) ASSISTANT_OUVERT = true;
+  }
+  if (dessinerAssistant.lu === cleAssistantOuvert()) memoriser(cleAssistantOuvert(), !!ASSISTANT_OUVERT);
+  const reduit = relire(cleAssistantReduit()) === true;
+  z.classList.toggle('reduit', reduit && !ASSISTANT_OUVERT);
+  const grand = relire(cleAssistantGrand()) === true;
+  z.classList.toggle('agrandi', grand && ASSISTANT_OUVERT);   /* pas « grand » : classe déjà prise par les grands titres */
   const R = ASSISTANT.R;
-  return `<div class="cat-assistant" id="assistant" style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--surface)">
-    <p class="titre" style="font-size:19px">Trouver la bonne compétence</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="assistant-question" value="${esc(ASSISTANT.question)}" maxlength="400" placeholder="Ex. préparer un rendez-vous client, relancer une facture…" style="flex:1 1 280px;min-width:0;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)">
-      <button type="button" class="btn btn-citron" id="assistant-demander" ${ASSISTANT.enCours ? 'disabled' : ''} style="min-height:46px">${ASSISTANT.enCours ? 'Je cherche…' : 'Trouver'}</button></div>
-    ${ASSISTANT.erreur ? `<p class="doux">${esc(ASSISTANT.erreur)}</p>` : ''}
-    ${ASSISTANT.enCours ? '<p class="doux assistant-attente" role="status"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
-    ${R && R.motsCles ? `<p class="assistant-mots-cles" role="status"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
-    ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="doux" style="font-size:13px">Encore ${R.restants} question${R.restants > 1 ? 's' : ''} à l’IA aujourd’hui.</p>` : ''}
-    ${R ? (R.resultats.length ? `<div style="display:flex;flex-direction:column;gap:10px">${R.resultats.map((x) => `<article class="ch-carte" style="display:flex;flex-direction:column;gap:6px">
-        <p class="titre" style="font-size:18px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5">${esc(x.pourquoi)}</p>` : ''}
-        ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
-        <div class="boutons"><button type="button" class="btn btn-contour" data-choisir="${esc(x.id)}" style="min-height:40px;padding:0 14px;font-size:14px">Voir la fiche</button>
-          ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener" style="min-height:40px;padding:0 14px;font-size:14px">Voir dans Slack</a>` : ''}</div></article>`).join('')}
-        ${R.conseil ? `<p class="doux" style="line-height:1.5">${esc(R.conseil)}</p>` : ''}</div>`
-      : `<p style="line-height:1.55">Aucune compétence du catalogue ne répond à cette tâche pour l’instant. Propose ton idée : l’équipe Dev Ops l’étudiera.</p>${boutonFormulaire()}`) : ''}
-  </div>`;
+  const fenetre = !ASSISTANT_OUVERT ? '' : `<section class="assistant-fenetre" id="assistant-fenetre" role="dialog" aria-modal="false" aria-labelledby="assistant-titre">
+      <div class="assistant-haut"><p class="titre" id="assistant-titre">Trouver la bonne compétence</p>
+        <div class="assistant-actions"><button type="button" class="lien-discret assistant-taille" id="assistant-taille" aria-pressed="${grand}">${grand ? 'Réduire la taille' : 'Agrandir'}</button>
+          <button type="button" class="lien-discret" id="assistant-reduire">Réduire</button>
+          <button type="button" class="assistant-fermer" id="assistant-fermer" aria-label="Fermer l’assistant">✕</button></div></div>
+      <label class="assistant-libelle" for="assistant-question">Décris ce que tu cherches</label>
+      <div class="assistant-saisie"><textarea id="assistant-question" rows="2" maxlength="400" placeholder="Ex. un outil pour préparer un rendez-vous client" autocomplete="off">${esc(ASSISTANT.question)}</textarea>
+        <button type="button" class="btn btn-citron" id="assistant-demander" ${ASSISTANT.enCours ? 'disabled' : ''}>${ASSISTANT.enCours ? 'Je cherche…' : 'Envoyer'}</button></div>
+      <div class="assistant-corps" role="status" aria-live="polite">
+      ${ASSISTANT.erreur ? `<p class="doux">${esc(ASSISTANT.erreur)}</p>` : ''}
+      ${ASSISTANT.enCours ? '<p class="doux assistant-attente"><span class="roue-mini" aria-hidden="true"></span> L’IA cherche dans le Catalogue… quelques secondes.</p>' : ''}
+      ${R && R.motsCles ? `<p class="assistant-mots-cles"><strong>Résultats par mots-clés.</strong> ${esc(R.raison || 'L’IA n’a pas répondu : cette question ne compte pas.')}</p>` : ''}
+      ${R && !ASSISTANT.enCours ? (R.resultats.length ? R.resultats.map((x) => `<article class="ch-carte assistant-prop">
+          ${polesOutil(x).length ? `<p class="surtitre" style="font-size:11px">${esc(titresPoles(x))}</p>` : ''}<p class="titre" style="font-size:16px">${esc(x.titre)} ${pastilleEtat(x.statut)}</p>${x.pourquoi ? `<p style="line-height:1.5;font-size:14px">${esc(x.pourquoi)}</p>` : ''}
+          ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${esc(x.lancer)}</div>` : ''}
+          <div class="boutons"><button type="button" class="btn btn-contour" data-assistant-fiche="${esc(x.id)}">Voir la fiche</button>
+            ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a>` : ''}</div></article>`).join('')
+          + (R.conseil ? `<p class="doux" style="line-height:1.5;font-size:14px">${esc(R.conseil)}</p>` : '')
+        : `<p style="line-height:1.55;font-size:14px">Aucune compétence du catalogue ne répond à cette tâche pour l’instant. Propose ton idée : l’équipe Dev Ops l’étudiera.</p>${boutonFormulaire()}`) : ''}
+      ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="doux" style="font-size:13px">Encore ${R.restants} question${R.restants > 1 ? 's' : ''} aujourd’hui.</p>` : ''}
+      </div></section>`;
+  z.innerHTML = fenetre + (reduit && !ASSISTANT_OUVERT
+    ? `<button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence (réduit, afficher)" title="Assistant : trouver la bonne compétence"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button>`
+    : `<button type="button" class="assistant-robot" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
+  const robot = document.getElementById('assistant-robot');
+  robot.onclick = () => {
+    if (reduit && !ASSISTANT_OUVERT) { memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; }
+    else ASSISTANT_OUVERT = !ASSISTANT_OUVERT;
+    dessinerAssistant();
+    const q = document.getElementById(ASSISTANT_OUVERT ? 'assistant-question' : 'assistant-robot'); if (q) q.focus();
+  };
+  const f = document.getElementById('assistant-fermer'); if (f) f.onclick = fermerAssistant;
+  const tai = document.getElementById('assistant-taille');
+  if (tai) tai.onclick = () => { memoriser(cleAssistantGrand(), !grand); dessinerAssistant(); const t = document.getElementById('assistant-taille'); if (t) t.focus(); };
+  const red = document.getElementById('assistant-reduire');
+  if (red) red.onclick = () => { memoriser(cleAssistantReduit(), true); ASSISTANT_OUVERT = false; dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
+  brancherAssistant();
+  z.querySelectorAll('[data-assistant-fiche]').forEach((b) => { b.onclick = () => {
+    CAT.onglet = 'outils'; CAT.choisi = b.dataset.assistantFiche; ASSISTANT_OUVERT = false; dessinerAssistant();
+    if (pageAffichee('catalogue')) { document.body.classList.add('sans-anim'); dessinerCatalogue(); } else ouvrirAdresse('catalogue/outils');
+    jouerAutoFiche(b.dataset.assistantFiche);
+  }; });
+  placerAssistant();
+}
+function fermerAssistant() { ASSISTANT_OUVERT = false; dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); }
+function ouvrirAssistant(question) { if (question) ASSISTANT.question = question; memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; majAssistantFlottant(); const q = document.getElementById('assistant-question'); if (q) q.focus(); }
+/* Place le robot au-dessus du bandeau de la page d'essai ; s'il couvre un bouton ou un lien de la page, il s'efface et laisse passer le clic */
+function placerAssistant() {
+  const z = document.getElementById('assistant-flottant'); if (!z) return;
+  const b = document.getElementById('bandeau-essai');
+  z.style.setProperty('--assistant-bas', (b ? Math.ceil(b.getBoundingClientRect().height) : 0) + 'px');
+  const e = document.querySelector('.entete'); if (e) z.style.setProperty('--assistant-haut', Math.max(0, Math.ceil(e.getBoundingClientRect().bottom)) + 'px');
+  if (placerAssistant.att) return;
+  placerAssistant.att = requestAnimationFrame(() => {
+    placerAssistant.att = 0;
+    const r = document.getElementById('assistant-robot'); if (!r || ASSISTANT_OUVERT) { z.classList.remove('cede'); return; }
+    const c = r.getBoundingClientRect(), pts = [[c.left + 2, c.top + 2], [c.right - 2, c.top + 2], [c.left + 2, c.bottom - 2], [c.right - 2, c.bottom - 2], [c.left + c.width / 2, c.top + c.height / 2]];
+    const couvre = pts.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !z.contains(el) && el.id !== 'bandeau-essai' && !!el.closest('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])') && !el.closest('#assistant-flottant')));
+    z.classList.toggle('cede', couvre);
+  });
 }
 function brancherAssistant() {
   const b = document.getElementById('assistant-demander'), q = document.getElementById('assistant-question');
   if (!b || !q) return;
   const lancer = async () => {
-    ASSISTANT.question = q.value; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; dessinerCatalogue();
+    if (ASSISTANT.enCours || !q.value.trim()) return;
+    ASSISTANT.question = q.value; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; dessinerAssistant();
     try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); defiAuto('assistant', 'assistant'); }
     catch (e) { ASSISTANT.R = null; ASSISTANT.erreur = messageErreur(e); }
-    ASSISTANT.enCours = false; document.body.classList.add('sans-anim'); dessinerCatalogue();
+    ASSISTANT.enCours = false; dessinerAssistant();
+    const z = document.getElementById('assistant-question'); if (z) z.focus();
   };
+  /* 14/12 · 3 : champ de 2 à 4 lignes qui grandit avec le texte ; Entrée envoie, Maj + Entrée passe à la ligne */
+  const ajuster = () => { q.style.height = 'auto'; const l = parseFloat(getComputedStyle(q).lineHeight) || 22, bords = q.offsetHeight - q.clientHeight, marges = 20; q.style.height = Math.min(Math.max(q.scrollHeight, 2 * l + marges), 4 * l + marges) + bords + 'px'; };
+  ajuster();
   b.onclick = lancer;
-  q.onkeydown = (e) => { if (e.key === 'Enter') lancer(); };
-  q.oninput = () => { ASSISTANT.question = q.value; };
+  q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); lancer(); } };
+  q.oninput = () => { ASSISTANT.question = q.value; ajuster(); };
 }
 /* Choix de la vue du Catalogue (1er décembre 2026, 14e message de Katia, interrupteur « catalogueVues ») : gardé pour chaque personne
    dans ce navigateur (clé kta-cat-vues-<adresse>). Outils : galerie ou table ; Demandes : tableau par « Statut traitement » ou table ;
@@ -7105,12 +7281,12 @@ function dessinerCatalogue(garderFocus) {
     ${valeurs.map((v) => `<button type="button" class="pastille-filtre" data-cat="${cle}" data-valeur="${esc(v)}" aria-pressed="${CAT[cle] === v}">${esc(v)}</button>`).join('')}</div>`;
   const valeurs = (l, k) => [...new Set(l.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   if (CAT.onglet === 'outils') {
-    liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut)
+    liste = C.outils.filter((o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut)
       && (!CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui))
-      && (!cherche || sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
-    colonnes = ['Outil', 'Service', 'Statut', 'Structures'];
+      && (!cherche || sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
+    colonnes = ['Outil', 'Pôles', 'Statut', 'Structures'];
     filtres = `${cab ? `<label class="interrupteur"><input type="checkbox" id="cat-cabinet" ${CAT.monCabinet ? 'checked' : ''}>Ma structure seulement (${esc(nomStructure(cab))}${vueGroupe ? ' : tous les outils du groupe' : ''})</label>` : ''}
-      ${pastilles('service', 'Service', valeurs(C.outils, 'service'))}${pastilles('type', 'Type', valeurs(C.outils, 'type'))}
+      ${menuPoles(C, () => true)}${pastilles('type', 'Type', valeurs(C.outils, 'type'))}
       ${pastilles('statut', 'Statut', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}`;
   } else if (CAT.onglet === 'demandes') {
     liste = demandes.filter((d) => (!CAT.categorie || d.categorie === CAT.categorie) && (!CAT.etat || d.statut === CAT.etat) && trouve(d));
@@ -7122,7 +7298,7 @@ function dessinerCatalogue(garderFocus) {
     colonnes = ['Ticket', 'Outil', fonction('catalogueVues') ? 'Statut ticket' : 'Statut', TICKETS && TICKETS.tous ? 'Signalé par · urgence' : 'Urgence · date'];
     filtres = pastilles('etat', 'Statut', valeurs(tickets, 'statut'));
   }
-  const cellules = (x) => CAT.onglet === 'outils' ? [esc(x.titre), esc(x.service || ''), pastilleEtat(x.statut), esc(cabinetsDe(x.enService || x.pourQui).join(', ') || x.pourQui || '')]
+  const cellules = (x) => CAT.onglet === 'outils' ? [esc(x.titre), esc(titresPoles(x)), pastilleEtat(x.statut), esc(cabinetsDe(x.enService || x.pourQui).join(', ') || x.pourQui || '')]
     : CAT.onglet === 'demandes' ? [(EMOJI_DEMANDE[x.categorie] || '') + ' ' + esc(x.titre), esc(x.categorie), pastilleEtat(x.statut), esc([x.proposePar, x.lieu].filter(Boolean).join(' · ') || '—')]
     : ['🆘 ' + esc(x.titre), esc(x.outil || '—'), pastilleEtat(x.statut), esc(TICKETS && TICKETS.tous ? [x.nomComplet || x.proposePar, x.urgence].filter(Boolean).join(' · ') : [x.urgence, dateFr(x.date)].filter(Boolean).join(' · '))];
   const choisi = liste.find((x) => x.id === CAT.choisi) || null;
@@ -7139,7 +7315,6 @@ function dessinerCatalogue(garderFocus) {
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
-      ${CAT.onglet === 'outils' && fonction('assistant') ? blocAssistant() : ''}
       <label class="champ">Rechercher<input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="${CAT.onglet === 'outils' ? 'Un outil, une tâche, un mot…' : CAT.onglet === 'demandes' ? 'Une demande, une personne, une structure…' : 'Un ticket, un outil…'}" autocomplete="off"></label>
       ${filtres}
     </section>
@@ -7156,7 +7331,6 @@ function dessinerCatalogue(garderFocus) {
       ${choisi ? `<aside class="carte cat-panneau" aria-label="Détail">${panneauCatalogue(choisi, C)}</aside>` : ''}
     </div>
   </div>`;
-  brancherAssistant();
   /* Onglet « Cas d'usage » : la recherche, les filtres et la liste laissent place aux cas par métier */
   if (CAT.onglet === 'cas' || CAT.onglet === 'astuces') {
     const corps = vue.querySelector('.cat-corps'); if (corps) corps.outerHTML = CAT.onglet === 'astuces' ? dessinerMurAstuces() : dessinerCasUsage();
@@ -7170,6 +7344,7 @@ function dessinerCatalogue(garderFocus) {
   r.oninput = () => { document.body.classList.add('sans-anim'); CAT.recherche = r.value; const pos = r.selectionStart; dessinerCatalogue(); const n = document.getElementById('cat-recherche'); n.focus(); n.setSelectionRange(pos, pos); };
   const m = document.getElementById('cat-cabinet');
   if (m) m.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = m.checked; CAT.choisi = ''; dessinerCatalogue(); };
+  brancherMenuPoles();
   document.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT[b.dataset.cat] = b.dataset.valeur; CAT.choisi = ''; dessinerCatalogue(); }; });
   document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: '', categorie: '', etat: '', choisi: '' }); dessinerCatalogue(); }; });
   document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (CAT.onglet === 'outils') jouerAutoFiche(b.dataset.choisir); }; });
@@ -7177,8 +7352,6 @@ function dessinerCatalogue(garderFocus) {
   if (f) f.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); };
 }
 /* ---------- Catalogue v3 : onglet Outils (point 5 du 25 novembre 2026, interrupteur « catalogueV3 ») ---------- */
-/* Services montrés en premier selon « Ton métier » (Mon profil) */
-const SERVICES_METIER = { compta: ['Compta & banque', 'Fiscal'], social: ['Social & paie'], juridique: ['Juridique'], client: ['Relation client', 'Commercial', 'Courtage', 'Facturation', 'Recouvrement'], autre: ['Pilotage', 'Qualité'] };
 Object.assign(CAT, { plus: 20, replies: {}, vueTableau: false, tri: 'titre', sens: 1, page: 1 });
 const PAR_PAGE_CATALOGUE = 12;
 /* Une phrase (4 mots ou plus, ou une question) : on propose l'assistant au lieu de filtrer */
@@ -7199,38 +7372,41 @@ function carteOutil(o) {
 }
 const ligneOutil = (o, C) => `<button type="button" class="cat-ligne" role="listitem" data-choisir="${esc(o.id)}" aria-current="${o.id === CAT.choisi}">
   <span class="cat-nom">${esc(titreOutil(o))}</span><span class="cat-col-option doux">${esc(o.type || '')}</span><span>${pastilleEtat(o.statut)}</span><span class="cat-col-option cat-structures">${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</span></button>`;
-function resultatAssistant() {
-  if (!ASSISTANT.enCours && !ASSISTANT.R && !ASSISTANT.erreur) return '';
-  if (ASSISTANT.enCours) return '<div class="cat-v3-suggestion"><p>L’assistant cherche la bonne compétence…</p></div>';
-  return blocAssistant().replace(/<p class="titre" style="font-size:19px">[^<]*<\/p>\s*<div style="display:flex;gap:10px;flex-wrap:wrap">[\s\S]*?<\/button><\/div>/, '<p class="titre" style="font-size:19px">L’assistant te propose</p>');
-}
 function dessinerOutilsV3() {
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '', vueGroupe = structureGroupe(cab);
   const demandes = C.demandes || [], tickets = (TICKETS && TICKETS.tickets) || [];
-  const phrase = estPhrase(CAT.recherche), cherche = phrase ? '' : sansAccents(CAT.recherche).trim();
+  /* 14/12 · 3 : plus d'assistant sous la barre (bouton robot) : une phrase cherche ses mots de 4 lettres et plus, l'un ou l'autre */
+  const phrase = estPhrase(CAT.recherche), cherche = sansAccents(CAT.recherche).trim(), motsPhrase = phrase ? cherche.split(/[^a-z0-9]+/).filter((m) => m.length >= 4) : [];
+  const correspond = (texte) => !cherche || (phrase ? motsPhrase.some((m) => texte.indexOf(m) !== -1) : texte.indexOf(cherche) !== -1);
   const dispoPourMoi = (o) => !CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui);
-  const liste = C.outils.filter((o) => (!CAT.service || o.service === CAT.service) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
-    && (!cherche || sansAccents([o.titre, o.service, o.role, o.lancer, o.outil].join(' ')).indexOf(cherche) !== -1));
+  const liste = C.outils.filter((o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
+    && correspond(sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' '))));
   const valeurs = (k) => [...new Set(C.outils.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const choix = (cle, titre, tous, vals) => `<label><span class="sr-only">${titre}</span><select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   /* Pour ton métier : 4 à 6 outils des services du métier, ouverts à la structure, en service d'abord */
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
-  const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', services = P ? SERVICES_POSTE[P.id] || [] : SERVICES_METIER[metier] || [];
+  const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', poles = polesMoi();   /* 14/12 · 5 : les outils dont la colonne des pôles contient le pôle de la personne */
   const nomMetier = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === metier) || {}).titre || '';
   const ordreStatut = (o) => ['En service', 'Pilote', 'Bientôt'].indexOf(o.statut);
-  let pourMetier = C.outils.filter((o) => services.indexOf(o.service) !== -1 && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || services.indexOf(a.service) - services.indexOf(b.service));
+  let pourMetier = C.outils.filter((o) => aPole(o, poles) && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
   pourMetier = pourMetier.slice(0, 6);
-  const blocMetier = !metier ? `<section class="pile" style="gap:10px"><h2 class="titre" style="font-size:22px">Pour ton pôle</h2>
-      <div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></section>`
-    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier"><h2 class="titre" style="font-size:22px">Pour ton pôle <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span></h2>
-      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list">${pourMetier.map(carteOutil).join('')}</div></section>` : '';
+  /* 14/12 · 3 (point 5) : « Pour ton pôle » repliable ; ouvert par défaut, choix gardé dans le navigateur d'une visite à l'autre */
+  const poleReplie = polePlie(), titrePole = (suite) => `<div class="cat-pole-titre"><h2 class="titre" style="font-size:22px">Pour ton pôle${suite || ''}</h2>
+      <button type="button" class="lien-discret" id="cat-pole-plier" aria-expanded="${!poleReplie}" aria-controls="cat-pole-corps">${poleReplie ? 'Déplier' : 'Replier'}</button></div>`;
+  const blocMetier = !metier ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole()}
+      <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></div></section>`
+    : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
+      <div class="cat-v3-metier cat-grille cat-grille-pole" role="list" id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}>${pourMetier.map(carteOutil).join('')}</div></section>`
+    /* 14/12 · 4 : pôle sans outil de ses familles : un message et le formulaire, jamais les outils d'une autre famille */
+    : `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
+      <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion" id="cat-pole-vide"><p>Aucun outil n’est encore fait pour ton pôle. Une idée ? Propose-la dans le formulaire Kerogo Tools.</p>${boutonFormulaire()}</div></div></section>`;
   /* Liste complète : par service, sections repliables, « Voir plus » au-delà de 20 */
   let corps;
   if ((CAT.vueTableau && ETAT.admin && !fonction('catalogueVues')) || vueCatalogue('outils') === 'table') {
-    const cols = [['titre', 'Outil'], ['service', 'Service'], ['type', 'Type'], ['statut', 'Statut'], ['pourQui', 'Structures'], ['fiche', 'Fiche']];
+    const cols = [['titre', 'Outil'], ['service', 'Pôles'], ['type', 'Type'], ['statut', 'Statut'], ['pourQui', 'Structures'], ['fiche', 'Fiche']];
     const trie = liste.slice().sort((a, b) => CAT.sens * String(a[CAT.tri] || '').localeCompare(String(b[CAT.tri] || ''), 'fr'));
     corps = `<div class="cat-tableau-zone"><table class="cat-tableau"><thead><tr>${cols.map(([k, t]) => `<th aria-sort="${CAT.tri === k ? (CAT.sens > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-tri="${k}">${t}${CAT.tri === k ? (CAT.sens > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')}</tr></thead>
-      <tbody>${trie.map((o) => `<tr data-choisir="${esc(o.id)}"><td><strong>${esc(titreOutil(o))}</strong></td><td>${esc(o.service || '')}</td><td>${esc(o.type || '')}</td><td>${pastilleEtat(o.statut)}</td><td>${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</td><td>${/^https?:/.test(o.fiche || '') ? 'oui' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${trie.map((o) => `<tr data-choisir="${esc(o.id)}"><td><strong>${esc(titreOutil(o))}</strong></td><td>${esc(titresPoles(o))}</td><td>${esc(o.type || '')}</td><td>${pastilleEtat(o.statut)}</td><td>${esc(cabinetsDe(o.enService || o.pourQui).join(', ') || o.pourQui || '')}</td><td>${/^https?:/.test(o.fiche || '') ? 'oui' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
   } else {
     /* Grille de cartes (26 novembre 2026) : 12 cartes par page, numéros de page */
     const pages = Math.max(1, Math.ceil(liste.length / PAR_PAGE_CATALOGUE));
@@ -7254,15 +7430,13 @@ function dessinerOutilsV3() {
       <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
-      <label class="cat-v3-barre"><span class="sr-only">Décris ta tâche ou cherche un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ta tâche ou cherche un outil" autocomplete="off"></label>
-      ${phrase && fonction('assistant') ? `<div class="cat-v3-suggestion"><p><strong>C’est une tâche ?</strong> L’assistant « Quelle compétence ? » te dit quel outil utiliser.</p><button type="button" class="btn btn-citron" id="cat-demander" style="min-height:42px;padding:0 16px;font-size:14px">Demander à l’assistant</button></div>` : ''}
-      ${resultatAssistant()}
+      <label class="cat-v3-barre"><span class="sr-only">Décris ce que tu cherches ou le nom d’un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ce que tu cherches ou le nom d’un outil" autocomplete="off"></label>
     </section>
     ${blocMetier}
     <section class="pile" style="gap:12px">
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2 class="titre" style="font-size:22px">Tous les outils</h2><p class="doux" id="cat-explication" style="font-weight:700">${nbr(liste.length)} ${accord(liste.length, 'outil', 'outils')}${cherche ? ' pour « ' + esc(CAT.recherche.trim()) + ' »' : ''}. Clique sur un outil pour voir le détail.</p></div>
-      <div class="cat-filtres-ligne"><div class="cat-services" role="tablist" aria-label="Services">${[''].concat(valeurs('service')).map((v) => `<button type="button" class="pastille-filtre" data-cat-service="${esc(v)}" aria-pressed="${(CAT.service || '') === v}">${v ? esc(v) : 'Tous'}<span class="cat-nb">${nbr(v ? C.outils.filter((o) => o.service === v && dispoPourMoi(o)).length : C.outils.filter(dispoPourMoi).length)}</span></button>`).join('')}</div>
+      <div class="cat-filtres-ligne">${menuPoles(C, dispoPourMoi)}
       <div class="cat-v3-filtres">${choix('type', 'Type', 'Tous les types', valeurs('type'))}${choix('statut', 'Statut', 'Tous les statuts', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}${structure}
         ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div></div>
       <div class="cat-corps${choisi ? ' avec-panneau' : ''}">
@@ -7271,20 +7445,14 @@ function dessinerOutilsV3() {
       </div>
     </section>
   </div>`;
-  brancherAssistant();
+  const pp = document.getElementById('cat-pole-plier');
+  if (pp) pp.onclick = () => { const plie = !polePlie(); memoriser(clePolePlie(), plie); const c = document.getElementById('cat-pole-corps'); if (c) c.hidden = plie; pp.textContent = plie ? 'Déplier' : 'Replier'; pp.setAttribute('aria-expanded', String(!plie)); };
   const r = document.getElementById('cat-recherche');
   r.oninput = () => { document.body.classList.add('sans-anim'); CAT.recherche = r.value; CAT.plus = 20; CAT.page = 1; const pos = r.selectionStart; dessinerCatalogue(); const n = document.getElementById('cat-recherche'); n.focus(); n.setSelectionRange(pos, pos); };
-  r.onkeydown = (e) => { if (e.key === 'Enter' && estPhrase(r.value) && fonction('assistant')) { const d = document.getElementById('cat-demander'); if (d) d.click(); } };
-  const dem = document.getElementById('cat-demander');
-  if (dem) dem.onclick = async () => {
-    ASSISTANT.question = CAT.recherche; ASSISTANT.enCours = true; ASSISTANT.erreur = ''; document.body.classList.add('sans-anim'); dessinerCatalogue();
-    try { ASSISTANT.R = await appel('trouverCompetence', ASSISTANT.question); defiAuto('assistant', 'assistant'); } catch (e) { ASSISTANT.R = null; ASSISTANT.erreur = messageErreur(e); }
-    ASSISTANT.enCours = false; document.body.classList.add('sans-anim'); dessinerCatalogue();
-  };
   document.querySelectorAll('[data-cat-choix]').forEach((x) => { x.onchange = () => { document.body.classList.add('sans-anim'); CAT[x.dataset.catChoix] = x.value; CAT.choisi = ''; CAT.plus = 20; CAT.page = 1; dessinerCatalogue(); }; });
   const st = document.getElementById('cat-structure');
   if (st) st.onchange = () => { document.body.classList.add('sans-anim'); CAT.monCabinet = st.value === 'moi'; CAT.choisi = ''; dessinerCatalogue(); };
-  document.querySelectorAll('[data-cat-service]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.service = b.dataset.catService; CAT.page = 1; CAT.choisi = ''; dessinerCatalogue(); }; });
+  brancherMenuPoles();
   document.querySelectorAll('[data-cat-page]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.page = Number(b.dataset.catPage); CAT.choisi = ''; dessinerCatalogue(); const g = document.querySelector('.cat-corps .cat-grille'); if (g) g.scrollIntoView({ block: 'start' }); }; });
   const vp = document.getElementById('cat-voir-plus');
   if (vp) vp.onclick = () => { document.body.classList.add('sans-anim'); CAT.plus += 20; dessinerCatalogue(); };
@@ -7301,7 +7469,7 @@ function dessinerOutilsV3() {
 function panneauCatalogue(x, C) {
   const fermer = '<button type="button" class="cat-fermer" id="cat-fermer" aria-label="Fermer le détail">×</button>';
   if (CAT.onglet === 'outils') return `${fermer}
-    ${x.service ? `<p class="surtitre">${esc(x.service)}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
+    ${polesOutil(x).length ? `<p class="surtitre">${esc(titresPoles(x))}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
     <div>${pastilleEtat(x.statut)}</div>
     ${x.role ? `<p style="line-height:1.55">${esc(x.role)}</p>` : ''}
     ${x.lancer ? `<div class="cat-lancer"><strong>Comment le lancer</strong>${esc(x.lancer)}</div>` : ''}
@@ -7318,7 +7486,7 @@ function panneauCatalogue(x, C) {
     <p class="surtitre">${esc(x.categorie)}</p><h2 class="titre" style="font-size:26px">${EMOJI_DEMANDE[x.categorie] || ''} ${esc(x.titre)}</h2>
     <div>${pastilleEtat(x.statut)}</div>
     ${x.probleme ? `<div class="cat-lancer"><strong>Le problème</strong>${esc(x.probleme)}</div>` : ''}
-    ${lignes([['Proposée par', esc(x.proposePar)], ['Structure', lieuHtml(x.lieu)], ['Le', dateFr(x.date)], ['Temps passé', esc(x.temps)], ['Fréquence', esc(x.frequence)], ['Service', esc(x.service)], ['Compétence', esc(x.competence)]])}
+    ${lignes([['Proposée par', esc(x.proposePar)], ['Structure', lieuHtml(x.lieu)], ['Le', dateFr(x.date)], ['Temps passé', esc(x.temps)], ['Fréquence', esc(x.frequence)], ['Pôles', esc(titresPoles(x))], ['Compétence', esc(x.competence)]])}
     <div class="cat-boutons"><a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a></div>`;
   return `${fermer}
     <p class="surtitre">Ticket support</p><h2 class="titre" style="font-size:26px">🆘 ${esc(x.titre)}</h2>
@@ -7428,7 +7596,8 @@ function blocReplays() {
   if (!R.length) return '';
   return `<section class="carte" style="display:flex;flex-direction:column;gap:16px" id="replays"><p class="surtitre">En différé</p><h2 class="titre" style="font-size:28px">Les replays</h2>
     ${R.map((w) => { const E = QUIZ_REPLAY[w.id] || { rep: {}, C: null }; return `<article class="ch-carte" id="replay-${esc(w.id)}" style="display:flex;flex-direction:column;gap:12px">
-      <p class="titre" style="font-size:20px">${esc(w.titre)}</p><p class="doux">${dateCourte(w.debut)}</p>
+      <p class="titre" style="font-size:20px">${esc(w.titre)}</p><p class="doux">${dateCourte(w.debut)}${w.intervenants ? ' · avec ' + esc(w.intervenants) : ''}</p>
+      ${w.description ? `<p style="line-height:1.55">${esc(w.description)}</p>` : ''}${(w.poles || []).length ? `<p class="replay-poles" style="display:flex;flex-wrap:wrap;gap:6px">${w.poles.map((x) => `<span class="pastille-statut">${esc(x)}</span>`).join('')}</p>` : ''}
       <a class="btn btn-citron" href="${esc(w.replay)}" target="_blank" rel="noopener" style="align-self:flex-start">Voir le replay</a>
       ${w.quiz.length ? `<p style="font-weight:700">Trois questions pour vérifier l’essentiel</p>${w.quiz.map((q, i) => `<fieldset><legend>${esc(q.q)}</legend>${melanger('rp' + w.id + i, q.choix).map(([c, k]) => {
         let cls = E.rep[i] === k ? 'coche' : '';
@@ -7646,11 +7815,11 @@ async function rendrePratiqueMetier() {
   catch (e) { vue.innerHTML = `<section class="carte panne"><p>${esc(messageErreur(e))}</p></section>`; return; }
   const etat = { service: '', coches: [], rep: {}, valide: null, envoi: false };
   const outils = (C.outils || []).filter((o) => o.titre);
-  const services = [...new Set(outils.map((o) => o.service).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const services = [...new Set(outils.flatMap(polesOutil))].sort((a, b) => titrePoleId(a).localeCompare(titrePoleId(b), 'fr'));   /* 14/12 · 5 : pôles */
   const pourMoi = (o) => { const l = cabinetsDe(o.enService || o.pourQui); return !l.length || l.indexOf(ETAT.joueur.cabinet) !== -1; };
   const dessiner = () => {
     const defil = window.scrollY;
-    const liste = outils.filter((o) => o.service === etat.service && pourMoi(o));
+    const liste = outils.filter((o) => aPole(o, [etat.service]) && pourMoi(o));
     const bonnes = QUIZ_METIER.filter((q, i) => etat.rep[i] === q.bonne).length;
     const pret = etat.service && (etat.coches.length || !liste.length) && QUIZ_METIER.every((_, i) => etat.rep[i] !== undefined);
     vue.innerHTML = `<div class="pile" style="max-width:980px;margin:0 auto" id="pratique-metier">
@@ -7658,7 +7827,7 @@ async function rendrePratiqueMetier() {
       <section class="carte entre"><p class="surtitre">Espace Pratique · activité</p><h1 class="grand" style="font-size:clamp(34px,5vw,52px)">Active les compétences de ton métier</h1>
         <p class="chapo">Les compétences Kerogo Tools sont disponibles pour toi dans Slackbot. Repère celles de ton métier et active-les. 5 minutes, +50 XP la première fois.</p></section>
       <section class="carte" style="display:flex;flex-direction:column;gap:14px"><p class="surtitre">1. Ton métier</p>
-        <div class="choix-ligne">${services.map((s) => `<button type="button" data-service="${esc(s)}" aria-pressed="${etat.service === s}" ${etat.valide !== null ? 'disabled' : ''}>${esc(s)}</button>`).join('') || '<span class="doux">Le catalogue est vide pour l’instant.</span>'}</div></section>
+        <div class="choix-ligne">${services.map((s) => `<button type="button" data-service="${esc(s)}" aria-pressed="${etat.service === s}" ${etat.valide !== null ? 'disabled' : ''}>${esc(titrePoleId(s))}</button>`).join('') || '<span class="doux">Le catalogue est vide pour l’instant.</span>'}</div></section>
       ${etat.service ? `<section class="carte" style="display:flex;flex-direction:column;gap:14px"><p class="surtitre">2. Tes compétences (${esc(ETAT.joueur.cabinet || 'ta structure')})</p>
         ${liste.length ? liste.map((o) => `<article class="ch-carte" style="display:flex;flex-direction:column;gap:8px"><p class="titre" style="font-size:19px">${esc(o.titre)}</p>
           ${o.role ? `<p class="doux" style="line-height:1.5">${esc(o.role)}</p>` : ''}
@@ -7689,7 +7858,7 @@ async function rendrePratiqueMetier() {
     if (v) v.onclick = async () => {
       etat.envoi = true; dessiner();
       try {
-        const coches = etat.coches.length ? etat.coches : ['(aucune compétence disponible : ' + etat.service + ')'];
+        const coches = etat.coches.length ? etat.coches : ['(aucune compétence disponible : ' + titrePoleId(etat.service) + ')'];
         const r = await appel('terminerPratique', 'metier', bonnes, 3, coches);
         if (r && r.joueur) { ETAT = r; majEntete(); }
         etat.valide = !!(r && r.resultat && r.resultat.reussie);
@@ -8083,7 +8252,7 @@ const SECTIONS_ADMIN = [['tableau', 'Tableau de bord', [['tableau', 'Tableau de 
   ['statistiques', 'Statistiques', [['vue', 'Vue d’ensemble']]], ['reglages', 'Réglages', [['reglages', 'Réglages']]]];
 const ICONES_ADMIN = { tableau: '▦', personnes: '👥', resultats: '🧭', contenus: '📚', publications: '📣', webinaires: '🎥', catalogue: '🧰', statistiques: '📊', reglages: '⚙️' };
 /* Sections Webinaires et Catalogue de la nouvelle Admin (maquette du 26 novembre, terminées le 28 novembre) */
-function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocPresencesManuelles()}`; }
+function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocReplaysAdmin(A)}${blocPresencesManuelles()}`; }
 function ticketsAdmin() { const D = lireDonnees('tickets'); return D && D.d ? (D.d.tickets || []) : null; }
 function adminCatalogueV2(A) {
   const T = ticketsAdmin();
@@ -8112,6 +8281,7 @@ function blocControleFlux(A) {
       ${!C ? '<p class="doux" style="font-size:14px">Pas encore contrôlé : le contrôle se fait à la prochaine lecture du Catalogue (5 minutes au plus).</p>'
         : C.ecarts.length ? `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut relance-rouge">${nbr(C.ecarts.length)} écart(s)</span> Les administrateurs ont été prévenus par Slack.</p><ul style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">${C.ecarts.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`
         : `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut">Alignés</span> Les dernières demandes du flux (${nbr(C.demandes)} en 30 jours) remplissent les mêmes colonnes que le formulaire.</p>`}
+      ${C && C.typeChange ? `<p class="doux" style="font-size:13px;line-height:1.5">${nbr(C.typeChange)} demande${C.typeChange > 1 ? 's' : ''} dont la catégorie a été changée à la main ${C.typeChange > 1 ? 'ne sont' : 'n’est'} pas comparée${C.typeChange > 1 ? 's' : ''} au flux de ${C.typeChange > 1 ? 'leur' : 'son'} nouveau type.</p>` : ''}
       <p class="doux" style="font-size:13px;line-height:1.5">Comparé à chaque lecture du Catalogue : les colonnes du formulaire existent-elles toujours ? Le flux remplit-il une colonne que le formulaire ne demande pas, ou laisse-t-il vide un champ obligatoire du formulaire ? Les choix (« Pour qui », « Service »…) sont relus dans la liste à chaque ouverture du formulaire.${C ? ' Dernier contrôle : ' + esc(ilYa(C.le)) + '.' : ''}</p>
     </section>`;
 }
@@ -8680,6 +8850,7 @@ function reglagesWebinaire(w) {
   const r = w.reglages;
   if (!r) return '<br><span class="doux" style="font-size:13px">Réglages Meet pas encore relus.</span>';
   if (r.erreur) return '<br><span class="doux" style="font-size:13px">Réglages Meet : ' + esc(r.erreur) + '.</span>';
+  if (Array.isArray(r.details)) return reglagesMeetDetail(r);
   const p = (ok, t) => `<span class="pastille-statut" style="background:${ok ? 'var(--bon)' : 'var(--faux)'};color:var(--texte)">${ok ? '✓' : '✕'} ${t}</span>`;
   return `<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${p(r.enregistrement, 'Enregistrement automatique')}${p(r.presence, 'Rapport de présence')}${p(r.transcription, 'Transcription')}${p(r.acces === 'TRUSTED', 'Réservé au groupe')}</span>
     <span class="doux" style="font-size:12px">Relu dans Google Meet le ${new Date(r.lu).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>`;
@@ -8700,6 +8871,184 @@ function quizReplayAdmin(w) {
       <input type="text" data-rx="${k}" value="${esc(q.explication || '')}" placeholder="Explication (une phrase)" class="champ-texte"></fieldset>`).join('')}</div>
     <button type="button" class="btn btn-citron" data-publier-quiz="${esc(w.id)}" style="margin-top:10px">${publie ? 'Mettre à jour le quiz' : 'Publier le quiz'}</button></details>`;
 }
+/* 16/12 · 2 : replays ajoutés à la main (interrupteur « replaysManuels ») ; Admin › Webinaires › Replays : « Ajouter un replay »,
+   « Modifier » et « Retirer » (double confirmation) pour chaque replay, ajouté à la main ou automatique */
+let REPLAY_FORM = null, RETRAIT_REPLAY = '';
+const POLES_REPLAY = () => DEMANDE_CHOIX['Service'] || [];
+function ouvrirFormReplay(mode, r) {
+  r = r || {};
+  REPLAY_FORM = { mode, id: r.id || '', origine: r.origine || 'manuel', erreur: '', verif: mode === 'modif' && r.origine === 'manuel' ? { etat: 'ok', nom: r.nomFichier || '', partage: r.partage || null, doublon: '', lienVerifie: r.lien } : null,
+    v: { titre: r.titre || '', date: r.date || '', lien: r.lien || '', description: r.description || '', intervenants: r.intervenants || '', poles: (r.poles || []).slice(), transcription: r.transcription || '',
+      quiz: mode === 'modif' ? 'garder' : 'aucun', questions: mode === 'modif' && r.quizBrouillon && r.quizBrouillon.etat === 'publie' ? JSON.parse(JSON.stringify(r.quizBrouillon.questions || [])) : [],
+      partager: true, garder: !!r.garder, annoncer: false } };
+}
+function formulaireReplay(A) {
+  const F = REPLAY_FORM, v = F.v, auto = F.origine === 'auto', ajout = F.mode === 'ajout', aujourdhui = new Date().toISOString().slice(0, 10);
+  const champ = 'font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)';
+  const Q = [0, 1, 2].map((k) => v.questions[k] || { q: '', choix: ['', '', ''], bonne: 0, explication: '' });
+  const question = (q, k) => `<fieldset class="item-admin" style="flex-direction:column;align-items:stretch;gap:6px"><legend style="font-weight:700">Question ${k + 1}</legend>
+    <input type="text" data-rpq="${k}" value="${esc(q.q)}" placeholder="La question" aria-label="Question ${k + 1}" style="${champ}">
+    ${[0, 1, 2, 3].map((c) => `<label style="display:flex;gap:8px;align-items:center"><input type="radio" name="rpb${k}" value="${c}" ${Number(q.bonne) === c ? 'checked' : ''} aria-label="Bonne réponse"><input type="text" data-rpc="${k}-${c}" value="${esc((q.choix || [])[c] || '')}" placeholder="${c === 3 ? 'Réponse D (facultative)' : 'Réponse ' + 'ABC'[c]}" style="flex:1;min-width:0;${champ}"></label>`).join('')}
+    <input type="text" data-rpx="${k}" value="${esc(q.explication || '')}" placeholder="Explication (une phrase, facultative)" style="${champ}"></fieldset>`;
+  const choixQuiz = [['garder', 'Garder le quiz actuel', !ajout], ['genere', 'Générer à partir de la transcription', true], ['manuel', 'Écrire les 3 questions moi-même', true], ['aucun', 'Sans quiz', true]].filter((x) => x[2]);
+  return `<div class="replay-form" id="replay-form" role="group" aria-label="${ajout ? 'Ajouter un replay' : 'Modifier le replay'}" style="display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;border:2px solid var(--ligne);background:var(--surface)">
+    <h3 style="margin:0;font-size:18px">${ajout ? 'Ajouter un replay' : 'Modifier le replay'}</h3>
+    ${auto ? '<p class="doux" style="font-size:13px;margin:0">Replay d’un webinaire créé depuis l’AcademIA : le lien et la date viennent de Google Meet. Le quiz se relit sous le webinaire.</p>' : ''}
+    <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
+      <label class="champ" style="flex:2 1 280px">Titre *<input type="text" id="rp-titre" maxlength="150" value="${esc(v.titre)}" placeholder="Par exemple : Ker’Meet pas à pas"></label>
+      ${auto ? '' : `<label class="champ" style="flex:1 1 180px">Date du webinaire *<input type="date" id="rp-date" max="${aujourdhui}" value="${esc(v.date)}"></label>`}</div>
+    ${auto ? '' : `<div style="display:flex;flex-direction:column;gap:8px"><label class="champ">Lien du replay sur Google Drive *<input type="url" id="rp-lien" value="${esc(v.lien)}" placeholder="https:/${''}/drive.google.com/file/d/…/view"></label>
+      <div id="rp-verif" aria-live="polite">${verifLienReplay()}</div></div>`}
+    <label class="champ">Courte description (facultative)<textarea id="rp-description" rows="2" maxlength="600">${esc(v.description)}</textarea></label>
+    <label class="champ">Intervenant(s) (facultatif)<input type="text" id="rp-intervenants" maxlength="200" value="${esc(v.intervenants)}" placeholder="Prénom Nom, Prénom Nom"></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Pôles concernés (facultatif)</legend>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px">${POLES_REPLAY().map((p) => `<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" data-rp-pole="${esc(p)}" ${v.poles.indexOf(p) !== -1 ? 'checked' : ''}>${esc(p)}</label>`).join('')}</div></fieldset>
+    ${auto ? '' : `<label class="champ">Lien de la transcription (Google Docs de Meet, facultatif)<input type="url" id="rp-transcription" value="${esc(v.transcription)}" placeholder="https:/${''}/docs.google.com/document/d/…"></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Quiz sous le replay</legend>
+      <div style="display:flex;flex-direction:column;gap:6px">${choixQuiz.map(([id, t]) => { const off = id === 'genere' && !v.transcription.trim();
+        return `<label style="display:flex;gap:8px;align-items:center;${off ? 'opacity:.55' : ''}"><input type="radio" name="rp-quiz" value="${id}" ${v.quiz === id ? 'checked' : ''} ${off ? 'disabled' : ''}>${t}${off ? ' <span class="doux" style="font-size:13px">(donne d’abord le lien de la transcription)</span>' : ''}</label>`; }).join('')}</div>
+      ${v.quiz === 'genere' ? '<p class="doux" style="font-size:13px">Dust (sinon Claude) rédige 3 questions à partir de la transcription. Tu les relis et tu les publies sous ce replay.</p>' : ''}
+      ${v.quiz === 'manuel' ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">${Q.map(question).join('')}</div>` : ''}</fieldset>`}
+    <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-garder" ${v.garder ? 'checked' : ''}><span>Garder sans limite de durée <span class="doux" style="font-size:13px">(replay de référence ; sinon ${nbr((A && A.replaysMois) || 12)} mois dans l’AcademIA, comme les autres replays)</span></span></label>
+    ${ajout ? `<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-annoncer" ${v.annoncer ? 'checked' : ''}><span>Annoncer dans #kerogo-tools <span class="doux" style="font-size:13px">(message court avec le lien vers l’AcademIA, jamais le lien Drive)</span></span></label>` : ''}
+    ${F.erreur ? `<p class="alerte-corail" role="alert" style="font-size:14px">${esc(F.erreur)}</p>` : ''}
+    <div class="boutons" style="gap:10px"><button type="button" class="btn btn-citron" id="rp-envoyer">${ajout ? 'Ajouter le replay' : 'Enregistrer'}</button><button type="button" class="btn btn-contour" id="rp-annuler">Annuler</button></div>
+  </div>`;
+}
+/* Résultat du contrôle du lien : fichier lisible, partage avec les domaines du groupe, doublon */
+function verifLienReplay() {
+  const F = REPLAY_FORM, V = F && F.verif;
+  if (!V) return '<p class="doux" style="font-size:13px;margin:0">Le lien est contrôlé dès que tu le colles : fichier vidéo lisible par l’AcademIA, partagé avec les domaines du groupe, pas déjà ajouté.</p>';
+  if (V.etat === 'en_cours') return '<p class="doux" style="font-size:13px;margin:0">Vérification du lien…</p>';
+  if (V.etat === 'erreur') return `<p class="alerte-corail" style="font-size:14px;margin:0">✕ ${esc(V.message)}</p>`;
+  const P = V.partage || {}, M = P.manquants || [];
+  return `<div style="display:flex;flex-direction:column;gap:6px;font-size:14px"><p style="margin:0">✓ Fichier lisible${V.nom ? ' : <strong>' + esc(V.nom) + '</strong>' : ''}</p>
+    ${V.doublon ? `<p class="alerte-corail" style="margin:0">✕ Ce fichier est déjà dans l’AcademIA : « ${esc(V.doublon)} ».</p>` : ''}
+    ${P.connu === false ? '<p class="alerte-corail" style="margin:0">⚠️ L’AcademIA ne voit pas les droits de ce fichier : vérifie qu’il est ouvert aux domaines du groupe, sinon les collaborateurs ne pourront pas l’ouvrir.</p>'
+      : P.public ? '<p class="doux" style="margin:0">Ouvert à toute personne qui a le lien.</p>'
+      : M.length ? `<p class="alerte-corail" style="margin:0">⚠️ Pas partagé avec ${nbr(M.length)} domaine${M.length > 1 ? 's' : ''} du groupe (${esc(M.slice(0, 4).join(', '))}${M.length > 4 ? '…' : ''}) : les collaborateurs de ${M.length > 1 ? 'ces domaines' : 'ce domaine'} ne pourront pas ouvrir le replay.</p>
+        <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-partager" ${F.v.partager ? 'checked' : ''}><span>Partager avec les domaines du groupe <span class="doux" style="font-size:13px">(lecture seule, sans e-mail, comme les replays automatiques)</span></span></label>`
+      : '<p style="margin:0">✓ Partagé avec les domaines du groupe.</p>'}</div>`;
+}
+function lireFormReplay() {
+  const F = REPLAY_FORM, z = document.getElementById('replay-form');
+  if (!F || !z) return;
+  const val = (id) => { const e = document.getElementById(id); return e ? e.value : undefined; }, coche = (id) => { const e = document.getElementById(id); return e ? e.checked : undefined; };
+  const v = F.v;
+  ['titre', 'date', 'lien', 'description', 'intervenants', 'transcription'].forEach((k) => { const x = val('rp-' + k); if (x !== undefined) v[k] = x; });
+  v.poles = [...z.querySelectorAll('[data-rp-pole]')].filter((c) => c.checked).map((c) => c.dataset.rpPole);
+  const q = z.querySelector('input[name="rp-quiz"]:checked'); if (q) v.quiz = q.value;
+  if (z.querySelector('[data-rpq="0"]')) v.questions = [0, 1, 2].map((k) => ({ q: z.querySelector(`[data-rpq="${k}"]`).value, choix: [0, 1, 2, 3].map((c) => z.querySelector(`[data-rpc="${k}-${c}"]`).value),
+    bonne: Number((z.querySelector(`input[name="rpb${k}"]:checked`) || {}).value || 0), explication: z.querySelector(`[data-rpx="${k}"]`).value }));
+  ['garder', 'annoncer', 'partager'].forEach((k) => { const x = coche('rp-' + k); if (x !== undefined) v[k] = x; });
+}
+function redessinerReplays() { lireFormReplay(); document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); }
+async function verifierLienReplayPage() {
+  const F = REPLAY_FORM; if (!F) return;
+  lireFormReplay();
+  const lien = F.v.lien.trim();
+  if (!lien) { F.verif = null; redessinerReplays(); return; }
+  if (F.verif && F.verif.lienVerifie === lien && F.verif.etat !== 'erreur') return;
+  F.verif = { etat: 'en_cours', lienVerifie: lien };
+  const z = document.getElementById('rp-verif'); if (z) z.innerHTML = verifLienReplay();
+  try { const r = await appel('verifierLienReplay', lien, F.mode === 'modif' ? F.id : ''); if (REPLAY_FORM !== F) return; F.verif = Object.assign({ etat: 'ok', lienVerifie: lien }, r); }
+  catch (e) { if (REPLAY_FORM !== F) return; F.verif = { etat: 'erreur', message: messageErreur(e), lienVerifie: lien }; }
+  redessinerReplays();
+}
+async function envoyerReplay(bouton) {
+  const F = REPLAY_FORM; if (!F) return;
+  lireFormReplay();
+  const v = F.v, auto = F.origine === 'auto', manque = [];
+  if (!v.titre.trim()) manque.push('titre');
+  if (!auto && !v.date) manque.push('date du webinaire');
+  if (!auto && !v.lien.trim()) manque.push('lien du replay');
+  if (!auto && v.quiz === 'genere' && !v.transcription.trim()) manque.push('lien de la transcription');
+  if (manque.length) { F.erreur = 'À compléter : ' + manque.join(', ') + '.'; redessinerReplays(); return; }
+  if (F.verif && F.verif.doublon && F.verif.lienVerifie === v.lien.trim()) { F.erreur = 'Ce fichier est déjà dans l’AcademIA : « ' + F.verif.doublon + ' ».'; redessinerReplays(); return; }
+  const d = { titre: v.titre, date: v.date, lien: v.lien, description: v.description, intervenants: v.intervenants, poles: v.poles, transcription: v.transcription, garder: v.garder,
+    quiz: v.quiz, questions: v.quiz === 'manuel' ? v.questions.map((q) => Object.assign({}, q, { choix: q.choix.filter((c) => String(c).trim()) })) : [],
+    partager: !!(F.verif && F.verif.partage && (F.verif.partage.manquants || []).length && v.partager), annoncer: F.mode === 'ajout' && v.annoncer };
+  F.erreur = ''; bouton.disabled = true; bouton.textContent = 'Enregistrement…';
+  const action = F.mode === 'ajout' ? ['ajouterReplay', [d]] : ['modifierReplay', [F.id, d]];
+  try {
+    const r = await envoyerAvecReprise('ecrireUneFois', [nouvelleCle('admin-' + action[0]), 'actionLegere', action]);
+    REPLAY_FORM = null;
+    toast(F.mode === 'ajout' ? 'Replay ajouté ✓' : 'Replay modifié ✓', F.mode === 'ajout' ? 'Il apparaît dans la page Webinaires, avec les autres replays.' + (d.annoncer ? ' Annonce envoyée dans #kerogo-tools.' : '') : '');
+    if (adminValide(r)) dessinerAdmin(r, true); else { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); rafraichirAdminFond(); }
+  } catch (e) { if (REPLAY_FORM !== F) return; F.erreur = messageErreur(e); redessinerReplays(); }
+}
+function ligneReplayAdmin(r) {
+  const auto = r.origine === 'auto', P = r.partage || {}, M = P.manquants || [];
+  const conservation = r.garder ? 'gardé sans limite' : r.fin ? 'dans l’AcademIA jusqu’au ' + dateCourte(r.fin) : 'conservation des replays automatiques';
+  const quiz = r.quiz ? 'quiz de ' + r.quiz + ' questions' : r.quizBrouillon && r.quizBrouillon.etat === 'en_cours' ? 'quiz en cours de rédaction' : r.quizBrouillon && r.quizBrouillon.etat === 'pret' ? 'quiz à relire' : 'sans quiz';
+  const enRetrait = RETRAIT_REPLAY === r.id;
+  return `<div class="item-admin" style="flex-wrap:wrap;gap:10px" data-replay-admin="${esc(r.id)}"><span class="quand">${dateCourte(r.date + 'T12:00:00Z')}</span>
+    <span style="flex:1 1 280px;min-width:0;line-height:1.5"><strong>${esc(r.titre)}</strong><br><span class="doux" style="font-size:13px">${auto ? 'Webinaire créé depuis l’AcademIA' : 'Ajouté à la main'} · ${esc(quiz)} · ${esc(conservation)}${r.intervenants ? ' · avec ' + esc(r.intervenants) : ''}</span>
+      ${(r.poles || []).length ? `<br><span class="doux" style="font-size:13px">Pôles : ${esc(r.poles.join(', '))}</span>` : ''}
+      ${!auto && (P.connu === false || M.length || P.erreur) ? `<br><span class="alerte-corail" style="display:inline-block;margin-top:6px;font-size:13px">⚠️ ${P.erreur ? esc(P.erreur) : P.connu === false ? 'Droits du fichier illisibles : vérifie qu’il est ouvert aux domaines du groupe.' : 'Pas partagé avec ' + nbr(M.length) + ' domaine' + (M.length > 1 ? 's' : '') + ' du groupe : ces collaborateurs ne pourront pas l’ouvrir.'}</span>` : ''}</span>
+    <span class="boutons" style="gap:8px"><a class="btn btn-contour" href="${esc(r.lien)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Voir</a>
+      ${enRetrait ? '' : `<button type="button" class="btn btn-contour" data-modifier-replay="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Modifier</button>
+      <button type="button" class="btn btn-contour bouton-danger" data-retirer-replay="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Retirer</button>`}</span>
+    ${enRetrait ? `<div class="alerte-corail" role="alert" style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px"><span style="flex:1 1 260px">Retirer « ${esc(r.titre)} » de l’AcademIA ? Le fichier reste dans Google Drive.</span>
+      <button type="button" class="btn btn-citron bouton-danger" data-confirmer-retrait="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Oui, retirer</button><button type="button" class="btn btn-contour" data-annuler-retrait style="min-height:38px;padding:0 14px;font-size:13px">Annuler</button></div>` : ''}
+    ${!auto && r.quizBrouillon && r.quizBrouillon.etat !== 'publie' ? quizReplayAdmin({ id: r.id, quizBrouillon: r.quizBrouillon }) : ''}
+    ${REPLAY_FORM && REPLAY_FORM.mode === 'modif' && REPLAY_FORM.id === r.id ? `<div style="flex:1 1 100%">${formulaireReplay(ADMIN)}</div>` : ''}</div>`;
+}
+function blocReplaysAdmin(A) {
+  if (!fonctionAdmin(A, 'replaysManuels') || !Array.isArray(A.replaysAdmin)) return '';
+  const L = A.replaysAdmin, ajout = REPLAY_FORM && REPLAY_FORM.mode === 'ajout';
+  return `<section class="carte" style="display:flex;flex-direction:column;gap:14px" id="admin-replays">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 class="sous-titre-admin" style="margin:0">Replays</h2>
+      ${ajout ? '' : '<button type="button" class="btn btn-citron" id="replay-ajouter">Ajouter un replay</button>'}</div>
+    <p class="doux" style="font-size:14px;line-height:1.55;margin:0">Les replays de la page Webinaires, du plus récent au plus ancien : ceux des webinaires créés depuis l’AcademIA, et ceux que tu ajoutes ici (webinaire organisé en dehors, enregistré par quelqu’un d’autre, ancien webinaire). Aucun XP. « Retirer » enlève le replay de l’AcademIA sans toucher au fichier Drive.</p>
+    ${ajout ? formulaireReplay(A) : ''}
+    ${L.length ? `<div class="liste-admin">${L.map(ligneReplayAdmin).join('')}</div>` : '<p class="doux">Aucun replay pour le moment.</p>'}
+  </section>`;
+}
+function brancherReplaysAdmin() {
+  const aj = document.getElementById('replay-ajouter'); if (aj) aj.onclick = () => { ouvrirFormReplay('ajout'); RETRAIT_REPLAY = ''; redessinerReplays(); const t = document.getElementById('rp-titre'); if (t) t.focus(); };
+  document.querySelectorAll('[data-modifier-replay]').forEach((b) => { b.onclick = () => { const r = (ADMIN.replaysAdmin || []).find((x) => x.id === b.dataset.modifierReplay); if (!r) return; ouvrirFormReplay('modif', r); RETRAIT_REPLAY = ''; redessinerReplays(); }; });
+  document.querySelectorAll('[data-retirer-replay]').forEach((b) => { b.onclick = () => { RETRAIT_REPLAY = b.dataset.retirerReplay; if (REPLAY_FORM && REPLAY_FORM.id === RETRAIT_REPLAY) REPLAY_FORM = null; redessinerReplays(); }; });
+  document.querySelectorAll('[data-annuler-retrait]').forEach((b) => { b.onclick = () => { RETRAIT_REPLAY = ''; redessinerReplays(); }; });
+  document.querySelectorAll('[data-confirmer-retrait]').forEach((b) => { b.onclick = (ev) => {
+    const id = b.dataset.confirmerRetrait, r = (ADMIN.replaysAdmin || []).find((x) => x.id === id);
+    if (!r || !confirm('Dernière confirmation : retirer « ' + r.titre + ' » de l’AcademIA ?\n\nIl disparaît de la page Webinaires. Le fichier Google Drive n’est ni déplacé ni supprimé.')) return;
+    RETRAIT_REPLAY = '';
+    agirAdmin(ev.currentTarget, 'retirerReplay', [id], ['Replay retiré', 'Le fichier Drive est gardé.'], (copie) => { copie.replaysAdmin = (copie.replaysAdmin || []).filter((x) => x.id !== id); }); }; });
+  const z = document.getElementById('replay-form'); if (!z) return;
+  z.addEventListener('input', () => lireFormReplay());
+  z.querySelectorAll('input[name="rp-quiz"]').forEach((x) => { x.onchange = () => redessinerReplays(); });
+  const tr = document.getElementById('rp-transcription'); if (tr) tr.onchange = () => redessinerReplays();
+  const li = document.getElementById('rp-lien'); if (li) { li.onchange = () => verifierLienReplayPage(); li.onpaste = () => setTimeout(verifierLienReplayPage, 0); }
+  const an = document.getElementById('rp-annuler'); if (an) an.onclick = () => { REPLAY_FORM = null; redessinerReplays(); };
+  const en = document.getElementById('rp-envoyer'); if (en) en.onclick = (ev) => envoyerReplay(ev.currentTarget);
+}
+/* 16/12 · 2 (interrupteur « reglagesMeet ») : réglages relus dans Meet un par un, alerte si l'un n'a pas pris */
+function reglagesMeetDetail(r) {
+  const ko = r.details.filter((d) => !d.ok);
+  const p = (d) => `<span class="pastille-statut" style="background:${d.ok ? 'var(--bon)' : 'var(--faux)'};color:var(--texte)">${d.ok ? '✓' : '✕'} ${esc(d.libelle)}</span>`;
+  return `<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${r.details.map(p).join('')}</span>
+    ${ko.length ? `<span class="alerte-corail" role="alert" style="display:block;margin-top:6px;font-size:13px">⚠️ ${nbr(ko.length)} réglage${ko.length > 1 ? 's' : ''} n’${ko.length > 1 ? 'ont' : 'a'} pas pris dans Meet${r.retente === true ? ', même après un nouvel essai' : ''} : ${esc(ko.map((d) => d.libelle).join(', '))}. À régler à la main (liste ci-dessous).</span>` : ''}
+    <span class="doux" style="font-size:12px">Relu dans Google Meet le ${new Date(r.lu).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>`;
+}
+/* Liste « À régler dans Meet avant la séance » : ce que l'API ne permet pas, cases gardées par le serveur, rappels Slack */
+function listeAReglerMeet(w) {
+  const L = w.aReglerMeet || [];
+  if (!L.length || w.supprime || new Date(w.debut) <= new Date()) return '';
+  const reste = L.filter((x) => !x.fait).length;
+  return `<div class="a-regler-meet" data-a-regler="${esc(w.id)}" style="flex:1 1 100%;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;border:2px solid ${reste ? 'var(--accent, var(--ligne))' : 'var(--ligne)'}">
+    <p style="margin:0"><strong>À régler dans Meet avant la séance</strong> · <span class="${reste ? '' : 'fait-ok'}">${reste ? nbr(reste) + ' à faire' : 'tout est fait ✓'}</span></p>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">${L.map((x) => `<li><label style="display:flex;gap:10px;align-items:flex-start;line-height:1.45"><input type="checkbox" data-regler-meet="${esc(w.id)}" data-cle="${esc(x.cle)}" ${x.fait ? 'checked' : ''} style="margin-top:3px"><span>${esc(x.texte)}${x.fait && x.par ? ` <span class="doux" style="font-size:12px">· fait par ${esc(x.par)}</span>` : ''}</span></label></li>`).join('')}</ul>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">${w.options ? `<a class="btn btn-contour" href="${esc(w.options)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Ouvrir les options de la réunion</a>` : ''}${w.lien ? `<a class="btn btn-contour" href="${esc(w.lien)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Ouvrir la réunion Meet</a>` : ''}</p>
+    <p class="doux" style="font-size:12px;margin:0">Les options s’ouvrent dans Google Agenda (« Options de visioconférence ») ; la salle d’attente se règle aussi dans la réunion, avec les commandes de l’organisateur. ${reste ? 'Rappel en message privé Slack la veille et 1 h avant, tant qu’une case n’est pas cochée.' : ''}</p></div>`;
+}
+function brancherReglagesMeet() {
+  document.querySelectorAll('[data-regler-meet]').forEach((c) => { c.onchange = () => {
+    const id = c.dataset.reglerMeet, cle = c.dataset.cle, fait = c.checked;
+    agirAdmin(null, 'cocherReglageMeet', [id, cle, fait], [fait ? 'Réglage noté ✓' : 'Réglage décoché', ''], (copie) => {
+      const w = (copie.webinairesMeet || []).find((x) => x.id === id), x = w && (w.aReglerMeet || []).find((y) => y.cle === cle);
+      if (x) { x.fait = fait; x.par = fait ? ((ETAT && ETAT.joueur && ETAT.joueur.email) || '') : ''; } }); }; });
+}
 function blocWebinairesMeet(A) {
   if (!fonctionAdmin(A, 'webinairesMeet')) return '';
   const L = A.webinairesMeet || [];
@@ -8710,14 +9059,14 @@ function blocWebinairesMeet(A) {
     ${[0, 1, 2].map((c) => `<label style="display:flex;gap:8px;align-items:center"><input type="radio" name="wb${k}" value="${c}" ${c === 0 ? 'checked' : ''} aria-label="Bonne réponse"><input type="text" data-wc="${k}-${c}" placeholder="Choix ${'ABC'[c]}" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)"></label>`).join('')}</fieldset>`;
   return `<section class="carte" style="display:flex;flex-direction:column;gap:14px" id="admin-webinaires">
     <h2 class="sous-titre-admin">Créer un webinaire (Google Meet)</h2>
-    <p class="doux" style="font-size:14px;line-height:1.55">La réunion Meet est créée avec l’enregistrement automatique, et l’événement apparaît dans la page Webinaires. Après la séance : +30 XP pour qui est resté au moins la moitié du temps, replay envoyé aux inscrits absents, quiz de 3 questions sous le replay.</p>
+    <p class="doux" style="font-size:14px;line-height:1.55">${fonctionAdmin(A, 'reglagesMeet') ? 'La réunion Meet est créée avec l’accès « personnes de confiance », la gestion par l’organisateur (partage d’écran, réactions et chat permis), le suivi de la participation, l’enregistrement, la transcription et les notes Gemini. Ces réglages sont relus dans Meet juste après.' : 'La réunion Meet est créée avec l’enregistrement automatique.'} L’événement apparaît dans la page Webinaires. Après la séance : +30 XP pour qui est resté au moins la moitié du temps, replay envoyé aux inscrits absents, quiz de 3 questions sous le replay.</p>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
       <label class="champ" style="flex:2 1 280px">Titre de l’événement<input type="text" id="w-titre" maxlength="150" value="Kerogo Tools webinar : " placeholder="Kerogo Tools webinar : KeroBrief en 20 minutes"></label>
       <label class="champ" style="flex:1 1 200px">Date et heure<input type="datetime-local" id="w-debut" value="${prochainMidi()}"></label>
       <label class="champ" style="flex:0 1 140px">Durée (minutes)<input type="number" id="w-duree" value="15" min="15" max="240"></label>
       <label class="champ" style="flex:1 1 100%">Description<textarea id="w-description" rows="3" maxlength="1500"></textarea></label></div>
     <p class="doux" style="font-size:13px;line-height:1.5">${fonctionAdmin(A, 'quizReplay') ? 'Quiz du replay : après la séance, 3 questions sont rédigées à partir de la transcription (Dust, sinon Claude). Tu les relis et tu les publies ici.' : 'Quiz du replay : allume « Quiz du replay rédigé depuis la transcription » dans Réglages pour le préparer automatiquement.'}</p>
-    <div class="avant-apres"><p><strong>Avant la séance</strong> (à faire dans Meet : l’API ne le permet pas)</p><ul><li>Activer la <strong>salle d’attente</strong> avec « Accès automatique ».</li><li>Désigner un <strong>co-organisateur</strong> pour accepter les demandes d’entrée (la réunion est en accès restreint : seuls les invités entrent directement).</li></ul>
+    <div class="avant-apres"><p><strong>Avant la séance</strong> (à faire dans Meet : l’API ne le permet pas)</p>${fonctionAdmin(A, 'reglagesMeet') ? '<ul><li>La liste « <strong>À régler dans Meet avant la séance</strong> » sous chaque webinaire : salle d’attente avec « Accès automatique », sous-titres de l’enregistrement, partage des notes Gemini, réactions emoji, modules d’activité. Coche chaque réglage fait : sinon, rappel Slack la veille et 1 h avant.</li></ul>' : '<ul><li>Activer la <strong>salle d’attente</strong> avec « Accès automatique ».</li><li>Désigner un <strong>co-organisateur</strong> pour accepter les demandes d’entrée (la réunion est en accès restreint : seuls les invités entrent directement).</li></ul>'}
       <p><strong>Après la séance</strong></p><ul><li>« <strong>Mettre fin à l’appel pour tous</strong> »${fonctionAdmin(A, 'finWebinaireAuto') ? ' : l’AcademIA le fait d’elle-même 10 minutes après l’heure de fin prévue' : ''}.</li>${fonctionAdmin(A, 'presencesV2') ? '<li>Le lendemain matin : rapprocher les participants non reconnus, puis consulter le rapport de présence.</li>' : ''}</ul></div>
     <button type="button" class="btn btn-citron" id="creer-webinaire" style="align-self:flex-start">Créer le webinaire</button>
     ${L.length ? `<div class="liste-admin">${L.map((w) => `<div class="item-admin" style="flex-wrap:wrap;gap:10px"><span class="quand">${new Date(w.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>
@@ -8727,7 +9076,7 @@ function blocWebinairesMeet(A) {
         ${w.supprime ? '' : `<button type="button" class="btn btn-contour" data-relire-webinaire="${esc(w.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Relire les réglages</button>`}
         ${w.presences && w.presences.detail ? `<button type="button" class="btn ${w.presences.inconnus ? 'btn-citron' : 'btn-contour'}" data-rapport-presences="${esc(w.id)}" style="min-height:38px;padding:0 14px;font-size:13px">${w.presences.inconnus ? 'À rapprocher : ' + nbr(w.presences.inconnus) : 'Rapport de présence'}</button>` : ''}
         ${!w.supprime && new Date(w.debut) > new Date() ? `<button type="button" class="btn btn-contour bouton-danger" data-supprimer-webinaire="${esc(w.id)}" data-titre="${esc(w.titre)}" style="min-height:38px;padding:0 14px;font-size:13px">Supprimer</button>` : ''}</span>
-      ${quizReplayAdmin(w)}${RAPPORTS[w.id] ? rapportPresencesHtml(w.id, RAPPORTS[w.id]) : ''}</div>`).join('')}</div>` : ''}
+      ${listeAReglerMeet(w)}${quizReplayAdmin(w)}${RAPPORTS[w.id] ? rapportPresencesHtml(w.id, RAPPORTS[w.id]) : ''}</div>`).join('')}</div>` : ''}
   </section>`;
 }
 /* Rapport de présence d'un webinaire et participants à rapprocher (point 9 du 26 novembre 2026, interrupteur « presencesV2 ») */
@@ -8824,7 +9173,7 @@ function adminPublications(A) {
       <h3 class="titre" style="font-size:18px">Déjà publiées</h3>
       <div class="liste-admin">${A.publies.length ? A.publies.map((x) => `<div class="item-admin"><span class="quand">${x.publie ? new Date(x.publie).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : ''}</span><span><span class="doux" style="font-size:13px;font-weight:700">${esc(x.type)}</span><br>${esc(x.titre)}</span></div>`).join('') : '<p class="vide">Aucune publication pour l’instant.</p>'}</div>
     </section>
-    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocPresencesManuelles()}`;
+    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocReplaysAdmin(A) + blocPresencesManuelles()}`;
 }
 
 /* ---------- Quiz du mois ---------- */
@@ -9211,8 +9560,8 @@ const fonction = (id) => !!(ETAT && ETAT.fonctions && ETAT.fonctions[id]);
    l'enregistrement part en arrière-plan, et revient en arrière avec un message clair en cas d'échec */
 function ligneFonction(f) {
   return `<div class="ligne-fonction" id="fonction-${esc(f.id)}"><span class="ligne-fonction-texte"><strong>${esc(f.titre)}</strong>${f.regle ? '' : ' <span class="doux" style="font-size:13px">(réglage par défaut)</span>'}<br><span class="doux" style="font-size:13px;line-height:1.5">${esc(f.aide)}</span></span>
-    <button type="button" class="interrupteur-fonction" role="switch" aria-checked="${f.actif}" data-fonction="${esc(f.id)}" data-actif="${f.actif}" aria-label="${esc(f.titre)} : ${f.actif ? 'activé' : 'désactivé'}">
-      <span class="piste" aria-hidden="true"><span class="pouce"></span></span><span class="etat-interrupteur">${f.actif ? 'Activé' : 'Désactivé'}</span></button></div>`;
+    <button type="button" class="interrupteur-fonction" role="switch" aria-checked="${f.actif}" data-fonction="${esc(f.id)}" data-actif="${f.actif}" ${f.enCours ? 'aria-busy="true" disabled' : ''} aria-label="${esc(f.titre)} : ${f.enCours ? 'enregistrement en cours' : f.actif ? 'activé' : 'désactivé'}">
+      <span class="piste" aria-hidden="true"><span class="pouce"></span></span><span class="etat-interrupteur">${f.enCours ? 'Enregistrement…' : f.actif ? 'Activé' : 'Désactivé'}</span></button></div>`;
 }
 function blocFonctions(A) {
   const F = A.fonctions || [], b = A.beta || {};
@@ -9260,10 +9609,29 @@ function basculerFonction(id) {
   const f = (ADMIN.fonctions || []).find((x) => x.id === id);
   if (!f) return;
   const avant = { actif: f.actif, regle: f.regle };
+  if (f.enCours) return;
   const poser = (actif, regle) => { f.actif = actif; f.regle = regle; if (ETAT.fonctions) ETAT.fonctions[id] = actif; const z = document.getElementById('fonction-' + id); if (z) z.outerHTML = ligneFonction(f); };
-  poser(!f.actif, true);
-  appel('definirFonction', id, f.actif).then((A) => { if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); } })
-    .catch((e) => { poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
+  /* 14/12 · 1 (retours de Katia, point 2) : l'interrupteur affiche « Enregistrement… » jusqu'à la réponse du serveur, puis son nouvel état.
+     Avant, il passait à « Activé » au clic, alors que l'enregistrement arrivait quelques secondes plus tard (après la republication du
+     parcours et le recalcul de l'Admin) : une demande faite entre-temps partait encore avec l'ancien réglage. */
+  const voulu = !f.actif, debutBascule = maintenantMs();
+  f.enCours = true; poser(f.actif, f.regle);
+  appel('definirFonction', id, voulu).then((A) => {
+    f.enCours = false;
+    /* 14/12 · 3 : réponse légère du serveur (état des interrupteurs seulement) ; l'Admin complet se relit en arrière-plan */
+    if (A && A.leger && A.fonctions) { A.fonctions.forEach((x) => { const y = (ADMIN.fonctions || []).find((z) => z.id === x.id); if (y && y !== f) { y.actif = x.actif; y.regle = x.regle; } }); garderDonnees('admin', ADMIN); }
+    else if (A && A.fonctions) { ADMIN = A; garderDonnees('admin', A); }
+    poser(voulu, true);
+    /* 14/12 · 5 : où passent les secondes (réponse du serveur : t.serveur, t.jeton, t.action, t.declencheur) ; le reste est hors du
+       serveur : réveil d'Apps Script, chargement du code, redirection de Google et réseau. Les mesures vont aux Temps réels de l'Admin. */
+    const duree = maintenantMs() - debutBascule, T = (A && A.t) || null, s1 = (ms) => (Math.round(ms / 100) / 10).toLocaleString('fr-FR') + ' s';
+    toast((voulu ? 'Allumé' : 'Éteint') + ' : ' + f.titre, 'Enregistré en ' + s1(duree) + (T && typeof T.serveur === 'number' ? ' (serveur ' + s1(T.serveur) + ', dont session ' + s1(T.jeton || 0) + ' et déclencheur ' + s1(T.declencheur || 0) + ' ; hors serveur ' + s1(Math.max(0, duree - T.serveur)) + ')' : '') + '. Le réglage vaut dès maintenant pour toute nouvelle demande (page GitHub : d’ici deux minutes).');
+    noterMesure('admin:definirFonction', duree);
+    if (T && typeof T.serveur === 'number') {
+      noterMesure('admin:definirFonction:serveur', T.serveur); noterMesure('admin:definirFonction:session', T.jeton || 0);
+      noterMesure('admin:definirFonction:declencheur', T.declencheur || 0); noterMesure('admin:definirFonction:hors-serveur', Math.max(0, duree - T.serveur));
+    }
+  }).catch((e) => { f.enCours = false; poser(avant.actif, avant.regle); toast('Interrupteur non enregistré', messageErreur(e)); });
 }
 /* Admin › Résultats (28 novembre 2026, interrupteur « resultatsPersonne » ; outil d'accompagnement, pas d'évaluation, administrateurs seulement) :
    fiche par personne, liste « À accompagner » triable et exportable, questions les plus ratées (compteurs anonymes) */
@@ -9665,6 +10033,7 @@ function brancherAdmin(A) {
   document.querySelectorAll('[data-ecarter-cas]').forEach((b) => { b.onclick = (ev) => { const l = b.dataset.ecarterCas;
     deciderAdmin(ev.currentTarget, 'relireCasUsage', [/^base-/.test(l) ? l : Number(l), false], (A) => { A.casUsage = (A.casUsage || []).filter((c) => String(c.ligne) !== l); }, ['Cas écarté', '']); }; });
   if (document.getElementById('presences-admin')) { if (PRESENCES_ADMIN) dessinerPresencesAdmin(); else brancherPresencesAdmin(); }
+  brancherReplaysAdmin(); brancherReglagesMeet();
   document.querySelectorAll('[data-supprimer-webinaire]').forEach((b) => { b.onclick = (ev) => {
     if (!confirm('Supprimer le webinaire « ' + b.dataset.titre + ' » ?\n\nL’événement est retiré de l’agenda : chaque inscrit reçoit l’annulation par e-mail (Google Agenda) et un message Slack. L’annonce de #kerogo-tools reçoit une réponse « annulé » en fil.')) return;
     agirAdmin(ev.currentTarget, 'supprimerWebinaire', [b.dataset.supprimerWebinaire], ['Webinaire supprimé', 'Les inscrits sont prévenus.']); }; });
@@ -9677,7 +10046,7 @@ function brancherAdmin(A) {
   const cw = $('creer-webinaire'); if (cw) cw.onclick = (ev) => {
     const quiz = [0, 1, 2].map((k) => ({ q: ($('admin-webinaires').querySelector(`[data-wq="${k}"]`) || {}).value || '', choix: [0, 1, 2].map((c) => ($('admin-webinaires').querySelector(`[data-wc="${k}-${c}"]`) || {}).value || ''), bonne: Number((document.querySelector(`input[name="wb${k}"]:checked`) || {}).value || 0) })).filter((q) => q.q.trim());
     const d = $('w-debut').value;
-    agirAdmin(ev.currentTarget, 'creerWebinaire', [{ titre: $('w-titre').value, debut: d ? new Date(d).toISOString() : '', duree: Number($('w-duree').value), description: $('w-description').value, quiz }], ['Webinaire créé', 'Pense à activer la salle d’attente (« Accès automatique ») et à désigner un co-organisateur dans Meet : l’API ne le permet pas.']);
+    agirAdmin(ev.currentTarget, 'creerWebinaire', [{ titre: $('w-titre').value, debut: d ? new Date(d).toISOString() : '', duree: Number($('w-duree').value), description: $('w-description').value, quiz }], ['Webinaire créé', fonctionAdmin(A, 'reglagesMeet') ? 'Réglages relus dans Meet. Fais ensuite la liste « À régler dans Meet avant la séance ».' : 'Pense à activer la salle d’attente (« Accès automatique ») et à désigner un co-organisateur dans Meet : l’API ne le permet pas.']);
   };
   document.querySelectorAll('[data-valider-brouillon]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'validerBrouillonCompetence', [Number(b.dataset.validerBrouillon)], ['Brouillon validé', 'La question est ajoutée au quiz du mois prochain, en brouillon.']); });
   document.querySelectorAll('[data-ecarter-brouillon]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'ecarterBrouillonCompetence', [Number(b.dataset.ecarterBrouillon)], ['Brouillon écarté', '']); });
@@ -10075,25 +10444,71 @@ brancherHistorique();
 /* ---------- Métier obligatoire (1er décembre 2026, 14e message de Katia, interrupteur « metierListe ») ----------
    17 métiers (ETAT.postes, POSTES_ du serveur), chacun rattaché à une version du niveau 5 (« metier ») ; services du Catalogue
    montrés dans « Pour ton métier ». Correspondance validée par Katia le 1er décembre 2026 (Finance et RH : fonctions support internes). */
-const SERVICES_POSTE = {
-  'charge-mission': ['Relation client', 'Compta & banque', 'Fiscal'],
-  creation: ['Juridique', 'Fiscal', 'Commercial'],
-  direction: ['Pilotage', 'Qualité'],
-  'expert-comptable': ['Compta & banque', 'Fiscal', 'Juridique'],
-  finance: ['Facturation', 'Recouvrement', 'Pilotage'],
-  'gestion-projet': ['Pilotage', 'Qualité'],
-  'grand-compte': ['Relation client', 'Commercial', 'Compta & banque'],
-  'm-a': ['Juridique', 'Fiscal'],
-  'management-production': ['Pilotage', 'Compta & banque', 'Qualité'],
-  'office-management': ['Pilotage', 'Qualité'],
-  onboarding: ['Relation client', 'Commercial'],
-  reviseur: ['Compta & banque', 'Fiscal', 'Qualité'],
-  qualite: ['Qualité', 'Pilotage'],
-  rh: ['Pilotage', 'Qualité'],
-  'sales-marketing': ['Commercial', 'Courtage', 'Relation client'],
-  social: ['Social & paie'],
-  tech: ['Pilotage', 'Qualité']
-};
+/* 14/12 · 5 : la colonne « Service » de la liste Slack du Catalogue contient les PÔLES, en sélection multiple (« Direction, Management
+   Production »), et plus les familles (Pilotage, Qualité…). Une valeur multiple n'est jamais un filtre à part : chaque libellé est rapproché
+   d'un des 18 pôles (casse, accents et « & » ignorés ; anciens libellés « Grand compte », « Qualité »…), l'ordre ne compte pas.
+   Un libellé inconnu reste affiché tel quel. La correspondance par familles (SERVICES_POSTE, SERVICES_METIER) n'existe plus. */
+const normPole = (t) => sansAccents(t).replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, ' ').trim();
+const ALIAS_POLES = { 'grand compte': 'grand-compte', 'grands comptes': 'grand-compte', 'qualite': 'qualite', 'reclamation': 'qualite', 'expert comptable': 'expert-comptable', 'pole reviseur': 'reviseur', 'courtage et assurances': 'courtage-assurance', 'sales et marketing': 'sales-marketing' };
+const POLES_INCONNUS = {};
+const POLES_DE_TEXTE = new Map();
+function idPole(libelle) {
+  const n = normPole(libelle); if (!n) return '';
+  const p = (ETAT && ETAT.postes || []).find((x) => normPole(x.titre) === n || x.id === n.replace(/ /g, '-'));
+  if (p) return p.id;
+  if (ALIAS_POLES[n]) return ALIAS_POLES[n];
+  POLES_INCONNUS['?' + n] = String(libelle).trim();
+  return '?' + n;
+}
+function polesOutil(o) {
+  const t = String((o && o.service) || '');
+  if (!POLES_DE_TEXTE.has(t)) POLES_DE_TEXTE.set(t, [...new Set(t.split(/[,;\n]+/).map(idPole).filter(Boolean))]);
+  return POLES_DE_TEXTE.get(t);
+}
+const titrePoleId = (id) => { const p = posteDe(id); return p ? p.titre : POLES_INCONNUS[id] || String(id).replace(/^\?/, ''); };
+const aPole = (o, ids) => polesOutil(o).some((id) => ids.indexOf(id) !== -1);
+const titresPoles = (o) => polesOutil(o).map(titrePoleId).sort((a, b) => a.localeCompare(b, 'fr')).join(', ');
+/* Les pôles de la personne : son pôle ; sans la liste des pôles (interrupteur « metierListe » éteint), les pôles de sa version du niveau 5 */
+function polesMoi() {
+  const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
+  if (P) return [P.id];
+  if (metierListe() || !ETAT.joueur.metier) return [];
+  return (ETAT.postes || []).filter((x) => x.metier === ETAT.joueur.metier).map((x) => x.id);
+}
+/* Menu « Pôles » du Catalogue (14/12 · 5) : sélection multiple par cases à cocher, nombre d'outils par pôle, « Tous les pôles » par défaut.
+   Un outil s'affiche s'il a au moins un des pôles cochés. Clavier : Entrée ou Espace ouvre, Échap ferme et rend la main au bouton. */
+function menuPoles(C, dispo) {
+  const outils = (C.outils || []).filter(dispo), compte = {};
+  outils.forEach((o) => polesOutil(o).forEach((id) => { compte[id] = (compte[id] || 0) + 1; }));
+  const ids = Object.keys(compte).sort((a, b) => titrePoleId(a).localeCompare(titrePoleId(b), 'fr'));
+  CAT.poles = CAT.poles.filter((id) => compte[id]);
+  const resume = !CAT.poles.length ? 'Tous les pôles' : 'Pôles : ' + titrePoleId(CAT.poles[0]) + (CAT.poles.length > 1 ? ' +' + (CAT.poles.length - 1) : '');
+  return `<div class="cat-poles${CAT.polesOuvert ? ' ouvert' : ''}" id="cat-poles">
+    <button type="button" class="cat-poles-bouton" id="cat-poles-bouton" aria-haspopup="true" aria-expanded="${CAT.polesOuvert}" aria-controls="cat-poles-liste">${CAT.poles.length ? '' : '<span class="sr-only">Pôles : </span>'}<span>${esc(resume)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="cat-poles-liste" id="cat-poles-liste" role="group" aria-label="Pôles" ${CAT.polesOuvert ? '' : 'hidden'}>
+      <label class="cat-poles-tous"><input type="checkbox" data-cat-pole="" ${CAT.poles.length ? '' : 'checked'}><span>Tous les pôles</span><span class="cat-nb">${nbr(outils.length)}</span></label>
+      ${ids.map((id) => `<label><input type="checkbox" data-cat-pole="${esc(id)}" ${CAT.poles.indexOf(id) !== -1 ? 'checked' : ''}><span>${esc(titrePoleId(id))}</span><span class="cat-nb">${nbr(compte[id])}</span></label>`).join('')}
+    </div></div>`;
+}
+function brancherMenuPoles() {
+  const z = document.getElementById('cat-poles'), b = document.getElementById('cat-poles-bouton'), l = document.getElementById('cat-poles-liste');
+  if (!z || !b || !l) return;
+  const ouvrir = (oui) => { CAT.polesOuvert = oui; l.hidden = !oui; z.classList.toggle('ouvert', oui); b.setAttribute('aria-expanded', String(oui)); };
+  b.onclick = () => { ouvrir(l.hidden); if (!l.hidden) { const c = l.querySelector('input'); if (c) c.focus(); } };
+  z.onkeydown = (e) => { if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); ouvrir(false); b.focus(); } };
+  l.querySelectorAll('[data-cat-pole]').forEach((c) => { c.onchange = () => {
+    const id = c.dataset.catPole;
+    if (!id) CAT.poles = [];
+    else CAT.poles = c.checked ? CAT.poles.concat(id) : CAT.poles.filter((x) => x !== id);
+    CAT.page = 1; CAT.choisi = ''; CAT.polesOuvert = true;
+    document.body.classList.add('sans-anim'); dessinerCatalogue();
+    const n = document.querySelector('[data-cat-pole="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (n) n.focus();
+  }; });
+  if (!brancherMenuPoles.dehors) {
+    brancherMenuPoles.dehors = true;
+    document.addEventListener('pointerdown', (e) => { const zz = document.getElementById('cat-poles'); if (CAT.polesOuvert && zz && !zz.contains(e.target)) { CAT.polesOuvert = false; const ll = document.getElementById('cat-poles-liste'), bb = document.getElementById('cat-poles-bouton'); if (ll) ll.hidden = true; if (bb) bb.setAttribute('aria-expanded', 'false'); zz.classList.remove('ouvert'); } });
+  }
+}
 const metierListe = () => fonction('metierListe') && !!(ETAT.postes || []).length;
 const posteDe = (id) => (ETAT.postes || []).find((x) => x.id === id) || null;
 function choixPostes(actuel, attr) {
@@ -10258,7 +10673,7 @@ function rubriquesMh() {
     { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: 'atelier', si: fonction('atelier'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner')] },
-    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'), e('catalogue/outils', 'Trouver la bonne compétence', 'Trouver un outil', fonction('assistant'), 'assistant'),
+    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'),
       e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
       e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', fonction('murAstuces')), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
@@ -10364,7 +10779,6 @@ function allerAdresseMh(a, puis) {
   fermerPanneauMh();
   if (!ouvrirAdresse(a)) { rendreAccueil(); return; }
   window.scrollTo(0, 0);
-  if (puis === 'assistant') requestAnimationFrame(() => { const q = document.getElementById('assistant-question'); if (q) { q.scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); } });
   if (puis === 'replays') requestAnimationFrame(() => { const z = document.getElementById('replays'); if (z) z.scrollIntoView({ block: 'start' }); });
 }
 const survolPossible = () => !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -10668,6 +11082,7 @@ function noterPageComplete() { if (MESURE_COMPLETE_FAITE) return; MESURE_COMPLET
       if (change && surAccueil) { document.body.classList.add('sans-anim'); rendreAccueil(); }
     }
     renvoyerAttentes();
+    try { window.dispatchEvent(new Event('kta-etat-frais')); } catch (e) { }   /* 14/12 · 1 : une salle de l'escape game ouverte avec les données gardées se redessine */
     fermerSitePrecoce();
     if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { CHOIX_SITE = null; ouvrirPageDemandee(); proposerVisite(); }
     nettoyerAnciennesDonnees();
