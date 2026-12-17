@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 14/12 · 5';
+var KTA_VERSION = 'hébergée 16/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -6902,7 +6902,7 @@ const DEMANDE_TYPES = [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
-    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Accès', 'Accès', true, 'choix'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
     ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
@@ -7614,7 +7614,8 @@ function blocReplays() {
   if (!R.length) return '';
   return `<section class="carte" style="display:flex;flex-direction:column;gap:16px" id="replays"><p class="surtitre">En différé</p><h2 class="titre" style="font-size:28px">Les replays</h2>
     ${R.map((w) => { const E = QUIZ_REPLAY[w.id] || { rep: {}, C: null }; return `<article class="ch-carte" id="replay-${esc(w.id)}" style="display:flex;flex-direction:column;gap:12px">
-      <p class="titre" style="font-size:20px">${esc(w.titre)}</p><p class="doux">${dateCourte(w.debut)}</p>
+      <p class="titre" style="font-size:20px">${esc(w.titre)}</p><p class="doux">${dateCourte(w.debut)}${w.intervenants ? ' · avec ' + esc(w.intervenants) : ''}</p>
+      ${w.description ? `<p style="line-height:1.55">${esc(w.description)}</p>` : ''}${(w.poles || []).length ? `<p class="replay-poles" style="display:flex;flex-wrap:wrap;gap:6px">${w.poles.map((x) => `<span class="pastille-statut">${esc(x)}</span>`).join('')}</p>` : ''}
       <a class="btn btn-citron" href="${esc(w.replay)}" target="_blank" rel="noopener" style="align-self:flex-start">Voir le replay</a>
       ${w.quiz.length ? `<p style="font-weight:700">Trois questions pour vérifier l’essentiel</p>${w.quiz.map((q, i) => `<fieldset><legend>${esc(q.q)}</legend>${melanger('rp' + w.id + i, q.choix).map(([c, k]) => {
         let cls = E.rep[i] === k ? 'coche' : '';
@@ -8269,7 +8270,7 @@ const SECTIONS_ADMIN = [['tableau', 'Tableau de bord', [['tableau', 'Tableau de 
   ['statistiques', 'Statistiques', [['vue', 'Vue d’ensemble']]], ['reglages', 'Réglages', [['reglages', 'Réglages']]]];
 const ICONES_ADMIN = { tableau: '▦', personnes: '👥', resultats: '🧭', contenus: '📚', publications: '📣', webinaires: '🎥', catalogue: '🧰', statistiques: '📊', reglages: '⚙️' };
 /* Sections Webinaires et Catalogue de la nouvelle Admin (maquette du 26 novembre, terminées le 28 novembre) */
-function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocPresencesManuelles()}`; }
+function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocReplaysAdmin(A)}${blocPresencesManuelles()}`; }
 function ticketsAdmin() { const D = lireDonnees('tickets'); return D && D.d ? (D.d.tickets || []) : null; }
 function adminCatalogueV2(A) {
   const T = ticketsAdmin();
@@ -8298,6 +8299,7 @@ function blocControleFlux(A) {
       ${!C ? '<p class="doux" style="font-size:14px">Pas encore contrôlé : le contrôle se fait à la prochaine lecture du Catalogue (5 minutes au plus).</p>'
         : C.ecarts.length ? `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut relance-rouge">${nbr(C.ecarts.length)} écart(s)</span> Les administrateurs ont été prévenus par Slack.</p><ul style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">${C.ecarts.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`
         : `<p style="font-size:14px;line-height:1.55"><span class="pastille-statut">Alignés</span> Les dernières demandes du flux (${nbr(C.demandes)} en 30 jours) remplissent les mêmes colonnes que le formulaire.</p>`}
+      ${C && C.typeChange ? `<p class="doux" style="font-size:13px;line-height:1.5">${nbr(C.typeChange)} demande${C.typeChange > 1 ? 's' : ''} dont la catégorie a été changée à la main ${C.typeChange > 1 ? 'ne sont' : 'n’est'} pas comparée${C.typeChange > 1 ? 's' : ''} au flux de ${C.typeChange > 1 ? 'leur' : 'son'} nouveau type.</p>` : ''}
       <p class="doux" style="font-size:13px;line-height:1.5">Comparé à chaque lecture du Catalogue : les colonnes du formulaire existent-elles toujours ? Le flux remplit-il une colonne que le formulaire ne demande pas, ou laisse-t-il vide un champ obligatoire du formulaire ? Les choix (« Pour qui », « Service »…) sont relus dans la liste à chaque ouverture du formulaire.${C ? ' Dernier contrôle : ' + esc(ilYa(C.le)) + '.' : ''}</p>
     </section>`;
 }
@@ -8866,6 +8868,7 @@ function reglagesWebinaire(w) {
   const r = w.reglages;
   if (!r) return '<br><span class="doux" style="font-size:13px">Réglages Meet pas encore relus.</span>';
   if (r.erreur) return '<br><span class="doux" style="font-size:13px">Réglages Meet : ' + esc(r.erreur) + '.</span>';
+  if (Array.isArray(r.details)) return reglagesMeetDetail(r);
   const p = (ok, t) => `<span class="pastille-statut" style="background:${ok ? 'var(--bon)' : 'var(--faux)'};color:var(--texte)">${ok ? '✓' : '✕'} ${t}</span>`;
   return `<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${p(r.enregistrement, 'Enregistrement automatique')}${p(r.presence, 'Rapport de présence')}${p(r.transcription, 'Transcription')}${p(r.acces === 'TRUSTED', 'Réservé au groupe')}</span>
     <span class="doux" style="font-size:12px">Relu dans Google Meet le ${new Date(r.lu).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>`;
@@ -8886,6 +8889,184 @@ function quizReplayAdmin(w) {
       <input type="text" data-rx="${k}" value="${esc(q.explication || '')}" placeholder="Explication (une phrase)" class="champ-texte"></fieldset>`).join('')}</div>
     <button type="button" class="btn btn-citron" data-publier-quiz="${esc(w.id)}" style="margin-top:10px">${publie ? 'Mettre à jour le quiz' : 'Publier le quiz'}</button></details>`;
 }
+/* 16/12 · 2 : replays ajoutés à la main (interrupteur « replaysManuels ») ; Admin › Webinaires › Replays : « Ajouter un replay »,
+   « Modifier » et « Retirer » (double confirmation) pour chaque replay, ajouté à la main ou automatique */
+let REPLAY_FORM = null, RETRAIT_REPLAY = '';
+const POLES_REPLAY = () => DEMANDE_CHOIX['Service'] || [];
+function ouvrirFormReplay(mode, r) {
+  r = r || {};
+  REPLAY_FORM = { mode, id: r.id || '', origine: r.origine || 'manuel', erreur: '', verif: mode === 'modif' && r.origine === 'manuel' ? { etat: 'ok', nom: r.nomFichier || '', partage: r.partage || null, doublon: '', lienVerifie: r.lien } : null,
+    v: { titre: r.titre || '', date: r.date || '', lien: r.lien || '', description: r.description || '', intervenants: r.intervenants || '', poles: (r.poles || []).slice(), transcription: r.transcription || '',
+      quiz: mode === 'modif' ? 'garder' : 'aucun', questions: mode === 'modif' && r.quizBrouillon && r.quizBrouillon.etat === 'publie' ? JSON.parse(JSON.stringify(r.quizBrouillon.questions || [])) : [],
+      partager: true, garder: !!r.garder, annoncer: false } };
+}
+function formulaireReplay(A) {
+  const F = REPLAY_FORM, v = F.v, auto = F.origine === 'auto', ajout = F.mode === 'ajout', aujourdhui = new Date().toISOString().slice(0, 10);
+  const champ = 'font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)';
+  const Q = [0, 1, 2].map((k) => v.questions[k] || { q: '', choix: ['', '', ''], bonne: 0, explication: '' });
+  const question = (q, k) => `<fieldset class="item-admin" style="flex-direction:column;align-items:stretch;gap:6px"><legend style="font-weight:700">Question ${k + 1}</legend>
+    <input type="text" data-rpq="${k}" value="${esc(q.q)}" placeholder="La question" aria-label="Question ${k + 1}" style="${champ}">
+    ${[0, 1, 2, 3].map((c) => `<label style="display:flex;gap:8px;align-items:center"><input type="radio" name="rpb${k}" value="${c}" ${Number(q.bonne) === c ? 'checked' : ''} aria-label="Bonne réponse"><input type="text" data-rpc="${k}-${c}" value="${esc((q.choix || [])[c] || '')}" placeholder="${c === 3 ? 'Réponse D (facultative)' : 'Réponse ' + 'ABC'[c]}" style="flex:1;min-width:0;${champ}"></label>`).join('')}
+    <input type="text" data-rpx="${k}" value="${esc(q.explication || '')}" placeholder="Explication (une phrase, facultative)" style="${champ}"></fieldset>`;
+  const choixQuiz = [['garder', 'Garder le quiz actuel', !ajout], ['genere', 'Générer à partir de la transcription', true], ['manuel', 'Écrire les 3 questions moi-même', true], ['aucun', 'Sans quiz', true]].filter((x) => x[2]);
+  return `<div class="replay-form" id="replay-form" role="group" aria-label="${ajout ? 'Ajouter un replay' : 'Modifier le replay'}" style="display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;border:2px solid var(--ligne);background:var(--surface)">
+    <h3 style="margin:0;font-size:18px">${ajout ? 'Ajouter un replay' : 'Modifier le replay'}</h3>
+    ${auto ? '<p class="doux" style="font-size:13px;margin:0">Replay d’un webinaire créé depuis l’AcademIA : le lien et la date viennent de Google Meet. Le quiz se relit sous le webinaire.</p>' : ''}
+    <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
+      <label class="champ" style="flex:2 1 280px">Titre *<input type="text" id="rp-titre" maxlength="150" value="${esc(v.titre)}" placeholder="Par exemple : Ker’Meet pas à pas"></label>
+      ${auto ? '' : `<label class="champ" style="flex:1 1 180px">Date du webinaire *<input type="date" id="rp-date" max="${aujourdhui}" value="${esc(v.date)}"></label>`}</div>
+    ${auto ? '' : `<div style="display:flex;flex-direction:column;gap:8px"><label class="champ">Lien du replay sur Google Drive *<input type="url" id="rp-lien" value="${esc(v.lien)}" placeholder="https:/${''}/drive.google.com/file/d/…/view"></label>
+      <div id="rp-verif" aria-live="polite">${verifLienReplay()}</div></div>`}
+    <label class="champ">Courte description (facultative)<textarea id="rp-description" rows="2" maxlength="600">${esc(v.description)}</textarea></label>
+    <label class="champ">Intervenant(s) (facultatif)<input type="text" id="rp-intervenants" maxlength="200" value="${esc(v.intervenants)}" placeholder="Prénom Nom, Prénom Nom"></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Pôles concernés (facultatif)</legend>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px">${POLES_REPLAY().map((p) => `<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" data-rp-pole="${esc(p)}" ${v.poles.indexOf(p) !== -1 ? 'checked' : ''}>${esc(p)}</label>`).join('')}</div></fieldset>
+    ${auto ? '' : `<label class="champ">Lien de la transcription (Google Docs de Meet, facultatif)<input type="url" id="rp-transcription" value="${esc(v.transcription)}" placeholder="https:/${''}/docs.google.com/document/d/…"></label>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Quiz sous le replay</legend>
+      <div style="display:flex;flex-direction:column;gap:6px">${choixQuiz.map(([id, t]) => { const off = id === 'genere' && !v.transcription.trim();
+        return `<label style="display:flex;gap:8px;align-items:center;${off ? 'opacity:.55' : ''}"><input type="radio" name="rp-quiz" value="${id}" ${v.quiz === id ? 'checked' : ''} ${off ? 'disabled' : ''}>${t}${off ? ' <span class="doux" style="font-size:13px">(donne d’abord le lien de la transcription)</span>' : ''}</label>`; }).join('')}</div>
+      ${v.quiz === 'genere' ? '<p class="doux" style="font-size:13px">Dust (sinon Claude) rédige 3 questions à partir de la transcription. Tu les relis et tu les publies sous ce replay.</p>' : ''}
+      ${v.quiz === 'manuel' ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">${Q.map(question).join('')}</div>` : ''}</fieldset>`}
+    <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-garder" ${v.garder ? 'checked' : ''}><span>Garder sans limite de durée <span class="doux" style="font-size:13px">(replay de référence ; sinon ${nbr((A && A.replaysMois) || 12)} mois dans l’AcademIA, comme les autres replays)</span></span></label>
+    ${ajout ? `<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-annoncer" ${v.annoncer ? 'checked' : ''}><span>Annoncer dans #kerogo-tools <span class="doux" style="font-size:13px">(message court avec le lien vers l’AcademIA, jamais le lien Drive)</span></span></label>` : ''}
+    ${F.erreur ? `<p class="alerte-corail" role="alert" style="font-size:14px">${esc(F.erreur)}</p>` : ''}
+    <div class="boutons" style="gap:10px"><button type="button" class="btn btn-citron" id="rp-envoyer">${ajout ? 'Ajouter le replay' : 'Enregistrer'}</button><button type="button" class="btn btn-contour" id="rp-annuler">Annuler</button></div>
+  </div>`;
+}
+/* Résultat du contrôle du lien : fichier lisible, partage avec les domaines du groupe, doublon */
+function verifLienReplay() {
+  const F = REPLAY_FORM, V = F && F.verif;
+  if (!V) return '<p class="doux" style="font-size:13px;margin:0">Le lien est contrôlé dès que tu le colles : fichier vidéo lisible par l’AcademIA, partagé avec les domaines du groupe, pas déjà ajouté.</p>';
+  if (V.etat === 'en_cours') return '<p class="doux" style="font-size:13px;margin:0">Vérification du lien…</p>';
+  if (V.etat === 'erreur') return `<p class="alerte-corail" style="font-size:14px;margin:0">✕ ${esc(V.message)}</p>`;
+  const P = V.partage || {}, M = P.manquants || [];
+  return `<div style="display:flex;flex-direction:column;gap:6px;font-size:14px"><p style="margin:0">✓ Fichier lisible${V.nom ? ' : <strong>' + esc(V.nom) + '</strong>' : ''}</p>
+    ${V.doublon ? `<p class="alerte-corail" style="margin:0">✕ Ce fichier est déjà dans l’AcademIA : « ${esc(V.doublon)} ».</p>` : ''}
+    ${P.connu === false ? '<p class="alerte-corail" style="margin:0">⚠️ L’AcademIA ne voit pas les droits de ce fichier : vérifie qu’il est ouvert aux domaines du groupe, sinon les collaborateurs ne pourront pas l’ouvrir.</p>'
+      : P.public ? '<p class="doux" style="margin:0">Ouvert à toute personne qui a le lien.</p>'
+      : M.length ? `<p class="alerte-corail" style="margin:0">⚠️ Pas partagé avec ${nbr(M.length)} domaine${M.length > 1 ? 's' : ''} du groupe (${esc(M.slice(0, 4).join(', '))}${M.length > 4 ? '…' : ''}) : les collaborateurs de ${M.length > 1 ? 'ces domaines' : 'ce domaine'} ne pourront pas ouvrir le replay.</p>
+        <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="rp-partager" ${F.v.partager ? 'checked' : ''}><span>Partager avec les domaines du groupe <span class="doux" style="font-size:13px">(lecture seule, sans e-mail, comme les replays automatiques)</span></span></label>`
+      : '<p style="margin:0">✓ Partagé avec les domaines du groupe.</p>'}</div>`;
+}
+function lireFormReplay() {
+  const F = REPLAY_FORM, z = document.getElementById('replay-form');
+  if (!F || !z) return;
+  const val = (id) => { const e = document.getElementById(id); return e ? e.value : undefined; }, coche = (id) => { const e = document.getElementById(id); return e ? e.checked : undefined; };
+  const v = F.v;
+  ['titre', 'date', 'lien', 'description', 'intervenants', 'transcription'].forEach((k) => { const x = val('rp-' + k); if (x !== undefined) v[k] = x; });
+  v.poles = [...z.querySelectorAll('[data-rp-pole]')].filter((c) => c.checked).map((c) => c.dataset.rpPole);
+  const q = z.querySelector('input[name="rp-quiz"]:checked'); if (q) v.quiz = q.value;
+  if (z.querySelector('[data-rpq="0"]')) v.questions = [0, 1, 2].map((k) => ({ q: z.querySelector(`[data-rpq="${k}"]`).value, choix: [0, 1, 2, 3].map((c) => z.querySelector(`[data-rpc="${k}-${c}"]`).value),
+    bonne: Number((z.querySelector(`input[name="rpb${k}"]:checked`) || {}).value || 0), explication: z.querySelector(`[data-rpx="${k}"]`).value }));
+  ['garder', 'annoncer', 'partager'].forEach((k) => { const x = coche('rp-' + k); if (x !== undefined) v[k] = x; });
+}
+function redessinerReplays() { lireFormReplay(); document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); }
+async function verifierLienReplayPage() {
+  const F = REPLAY_FORM; if (!F) return;
+  lireFormReplay();
+  const lien = F.v.lien.trim();
+  if (!lien) { F.verif = null; redessinerReplays(); return; }
+  if (F.verif && F.verif.lienVerifie === lien && F.verif.etat !== 'erreur') return;
+  F.verif = { etat: 'en_cours', lienVerifie: lien };
+  const z = document.getElementById('rp-verif'); if (z) z.innerHTML = verifLienReplay();
+  try { const r = await appel('verifierLienReplay', lien, F.mode === 'modif' ? F.id : ''); if (REPLAY_FORM !== F) return; F.verif = Object.assign({ etat: 'ok', lienVerifie: lien }, r); }
+  catch (e) { if (REPLAY_FORM !== F) return; F.verif = { etat: 'erreur', message: messageErreur(e), lienVerifie: lien }; }
+  redessinerReplays();
+}
+async function envoyerReplay(bouton) {
+  const F = REPLAY_FORM; if (!F) return;
+  lireFormReplay();
+  const v = F.v, auto = F.origine === 'auto', manque = [];
+  if (!v.titre.trim()) manque.push('titre');
+  if (!auto && !v.date) manque.push('date du webinaire');
+  if (!auto && !v.lien.trim()) manque.push('lien du replay');
+  if (!auto && v.quiz === 'genere' && !v.transcription.trim()) manque.push('lien de la transcription');
+  if (manque.length) { F.erreur = 'À compléter : ' + manque.join(', ') + '.'; redessinerReplays(); return; }
+  if (F.verif && F.verif.doublon && F.verif.lienVerifie === v.lien.trim()) { F.erreur = 'Ce fichier est déjà dans l’AcademIA : « ' + F.verif.doublon + ' ».'; redessinerReplays(); return; }
+  const d = { titre: v.titre, date: v.date, lien: v.lien, description: v.description, intervenants: v.intervenants, poles: v.poles, transcription: v.transcription, garder: v.garder,
+    quiz: v.quiz, questions: v.quiz === 'manuel' ? v.questions.map((q) => Object.assign({}, q, { choix: q.choix.filter((c) => String(c).trim()) })) : [],
+    partager: !!(F.verif && F.verif.partage && (F.verif.partage.manquants || []).length && v.partager), annoncer: F.mode === 'ajout' && v.annoncer };
+  F.erreur = ''; bouton.disabled = true; bouton.textContent = 'Enregistrement…';
+  const action = F.mode === 'ajout' ? ['ajouterReplay', [d]] : ['modifierReplay', [F.id, d]];
+  try {
+    const r = await envoyerAvecReprise('ecrireUneFois', [nouvelleCle('admin-' + action[0]), 'actionLegere', action]);
+    REPLAY_FORM = null;
+    toast(F.mode === 'ajout' ? 'Replay ajouté ✓' : 'Replay modifié ✓', F.mode === 'ajout' ? 'Il apparaît dans la page Webinaires, avec les autres replays.' + (d.annoncer ? ' Annonce envoyée dans #kerogo-tools.' : '') : '');
+    if (adminValide(r)) dessinerAdmin(r, true); else { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); rafraichirAdminFond(); }
+  } catch (e) { if (REPLAY_FORM !== F) return; F.erreur = messageErreur(e); redessinerReplays(); }
+}
+function ligneReplayAdmin(r) {
+  const auto = r.origine === 'auto', P = r.partage || {}, M = P.manquants || [];
+  const conservation = r.garder ? 'gardé sans limite' : r.fin ? 'dans l’AcademIA jusqu’au ' + dateCourte(r.fin) : 'conservation des replays automatiques';
+  const quiz = r.quiz ? 'quiz de ' + r.quiz + ' questions' : r.quizBrouillon && r.quizBrouillon.etat === 'en_cours' ? 'quiz en cours de rédaction' : r.quizBrouillon && r.quizBrouillon.etat === 'pret' ? 'quiz à relire' : 'sans quiz';
+  const enRetrait = RETRAIT_REPLAY === r.id;
+  return `<div class="item-admin" style="flex-wrap:wrap;gap:10px" data-replay-admin="${esc(r.id)}"><span class="quand">${dateCourte(r.date + 'T12:00:00Z')}</span>
+    <span style="flex:1 1 280px;min-width:0;line-height:1.5"><strong>${esc(r.titre)}</strong><br><span class="doux" style="font-size:13px">${auto ? 'Webinaire créé depuis l’AcademIA' : 'Ajouté à la main'} · ${esc(quiz)} · ${esc(conservation)}${r.intervenants ? ' · avec ' + esc(r.intervenants) : ''}</span>
+      ${(r.poles || []).length ? `<br><span class="doux" style="font-size:13px">Pôles : ${esc(r.poles.join(', '))}</span>` : ''}
+      ${!auto && (P.connu === false || M.length || P.erreur) ? `<br><span class="alerte-corail" style="display:inline-block;margin-top:6px;font-size:13px">⚠️ ${P.erreur ? esc(P.erreur) : P.connu === false ? 'Droits du fichier illisibles : vérifie qu’il est ouvert aux domaines du groupe.' : 'Pas partagé avec ' + nbr(M.length) + ' domaine' + (M.length > 1 ? 's' : '') + ' du groupe : ces collaborateurs ne pourront pas l’ouvrir.'}</span>` : ''}</span>
+    <span class="boutons" style="gap:8px"><a class="btn btn-contour" href="${esc(r.lien)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Voir</a>
+      ${enRetrait ? '' : `<button type="button" class="btn btn-contour" data-modifier-replay="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Modifier</button>
+      <button type="button" class="btn btn-contour bouton-danger" data-retirer-replay="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Retirer</button>`}</span>
+    ${enRetrait ? `<div class="alerte-corail" role="alert" style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px"><span style="flex:1 1 260px">Retirer « ${esc(r.titre)} » de l’AcademIA ? Le fichier reste dans Google Drive.</span>
+      <button type="button" class="btn btn-citron bouton-danger" data-confirmer-retrait="${esc(r.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Oui, retirer</button><button type="button" class="btn btn-contour" data-annuler-retrait style="min-height:38px;padding:0 14px;font-size:13px">Annuler</button></div>` : ''}
+    ${!auto && r.quizBrouillon && r.quizBrouillon.etat !== 'publie' ? quizReplayAdmin({ id: r.id, quizBrouillon: r.quizBrouillon }) : ''}
+    ${REPLAY_FORM && REPLAY_FORM.mode === 'modif' && REPLAY_FORM.id === r.id ? `<div style="flex:1 1 100%">${formulaireReplay(ADMIN)}</div>` : ''}</div>`;
+}
+function blocReplaysAdmin(A) {
+  if (!fonctionAdmin(A, 'replaysManuels') || !Array.isArray(A.replaysAdmin)) return '';
+  const L = A.replaysAdmin, ajout = REPLAY_FORM && REPLAY_FORM.mode === 'ajout';
+  return `<section class="carte" style="display:flex;flex-direction:column;gap:14px" id="admin-replays">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 class="sous-titre-admin" style="margin:0">Replays</h2>
+      ${ajout ? '' : '<button type="button" class="btn btn-citron" id="replay-ajouter">Ajouter un replay</button>'}</div>
+    <p class="doux" style="font-size:14px;line-height:1.55;margin:0">Les replays de la page Webinaires, du plus récent au plus ancien : ceux des webinaires créés depuis l’AcademIA, et ceux que tu ajoutes ici (webinaire organisé en dehors, enregistré par quelqu’un d’autre, ancien webinaire). Aucun XP. « Retirer » enlève le replay de l’AcademIA sans toucher au fichier Drive.</p>
+    ${ajout ? formulaireReplay(A) : ''}
+    ${L.length ? `<div class="liste-admin">${L.map(ligneReplayAdmin).join('')}</div>` : '<p class="doux">Aucun replay pour le moment.</p>'}
+  </section>`;
+}
+function brancherReplaysAdmin() {
+  const aj = document.getElementById('replay-ajouter'); if (aj) aj.onclick = () => { ouvrirFormReplay('ajout'); RETRAIT_REPLAY = ''; redessinerReplays(); const t = document.getElementById('rp-titre'); if (t) t.focus(); };
+  document.querySelectorAll('[data-modifier-replay]').forEach((b) => { b.onclick = () => { const r = (ADMIN.replaysAdmin || []).find((x) => x.id === b.dataset.modifierReplay); if (!r) return; ouvrirFormReplay('modif', r); RETRAIT_REPLAY = ''; redessinerReplays(); }; });
+  document.querySelectorAll('[data-retirer-replay]').forEach((b) => { b.onclick = () => { RETRAIT_REPLAY = b.dataset.retirerReplay; if (REPLAY_FORM && REPLAY_FORM.id === RETRAIT_REPLAY) REPLAY_FORM = null; redessinerReplays(); }; });
+  document.querySelectorAll('[data-annuler-retrait]').forEach((b) => { b.onclick = () => { RETRAIT_REPLAY = ''; redessinerReplays(); }; });
+  document.querySelectorAll('[data-confirmer-retrait]').forEach((b) => { b.onclick = (ev) => {
+    const id = b.dataset.confirmerRetrait, r = (ADMIN.replaysAdmin || []).find((x) => x.id === id);
+    if (!r || !confirm('Dernière confirmation : retirer « ' + r.titre + ' » de l’AcademIA ?\n\nIl disparaît de la page Webinaires. Le fichier Google Drive n’est ni déplacé ni supprimé.')) return;
+    RETRAIT_REPLAY = '';
+    agirAdmin(ev.currentTarget, 'retirerReplay', [id], ['Replay retiré', 'Le fichier Drive est gardé.'], (copie) => { copie.replaysAdmin = (copie.replaysAdmin || []).filter((x) => x.id !== id); }); }; });
+  const z = document.getElementById('replay-form'); if (!z) return;
+  z.addEventListener('input', () => lireFormReplay());
+  z.querySelectorAll('input[name="rp-quiz"]').forEach((x) => { x.onchange = () => redessinerReplays(); });
+  const tr = document.getElementById('rp-transcription'); if (tr) tr.onchange = () => redessinerReplays();
+  const li = document.getElementById('rp-lien'); if (li) { li.onchange = () => verifierLienReplayPage(); li.onpaste = () => setTimeout(verifierLienReplayPage, 0); }
+  const an = document.getElementById('rp-annuler'); if (an) an.onclick = () => { REPLAY_FORM = null; redessinerReplays(); };
+  const en = document.getElementById('rp-envoyer'); if (en) en.onclick = (ev) => envoyerReplay(ev.currentTarget);
+}
+/* 16/12 · 2 (interrupteur « reglagesMeet ») : réglages relus dans Meet un par un, alerte si l'un n'a pas pris */
+function reglagesMeetDetail(r) {
+  const ko = r.details.filter((d) => !d.ok);
+  const p = (d) => `<span class="pastille-statut" style="background:${d.ok ? 'var(--bon)' : 'var(--faux)'};color:var(--texte)">${d.ok ? '✓' : '✕'} ${esc(d.libelle)}</span>`;
+  return `<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${r.details.map(p).join('')}</span>
+    ${ko.length ? `<span class="alerte-corail" role="alert" style="display:block;margin-top:6px;font-size:13px">⚠️ ${nbr(ko.length)} réglage${ko.length > 1 ? 's' : ''} n’${ko.length > 1 ? 'ont' : 'a'} pas pris dans Meet${r.retente === true ? ', même après un nouvel essai' : ''} : ${esc(ko.map((d) => d.libelle).join(', '))}. À régler à la main (liste ci-dessous).</span>` : ''}
+    <span class="doux" style="font-size:12px">Relu dans Google Meet le ${new Date(r.lu).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>`;
+}
+/* Liste « À régler dans Meet avant la séance » : ce que l'API ne permet pas, cases gardées par le serveur, rappels Slack */
+function listeAReglerMeet(w) {
+  const L = w.aReglerMeet || [];
+  if (!L.length || w.supprime || new Date(w.debut) <= new Date()) return '';
+  const reste = L.filter((x) => !x.fait).length;
+  return `<div class="a-regler-meet" data-a-regler="${esc(w.id)}" style="flex:1 1 100%;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;border:2px solid ${reste ? 'var(--accent, var(--ligne))' : 'var(--ligne)'}">
+    <p style="margin:0"><strong>À régler dans Meet avant la séance</strong> · <span class="${reste ? '' : 'fait-ok'}">${reste ? nbr(reste) + ' à faire' : 'tout est fait ✓'}</span></p>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">${L.map((x) => `<li><label style="display:flex;gap:10px;align-items:flex-start;line-height:1.45"><input type="checkbox" data-regler-meet="${esc(w.id)}" data-cle="${esc(x.cle)}" ${x.fait ? 'checked' : ''} style="margin-top:3px"><span>${esc(x.texte)}${x.fait && x.par ? ` <span class="doux" style="font-size:12px">· fait par ${esc(x.par)}</span>` : ''}</span></label></li>`).join('')}</ul>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">${w.options ? `<a class="btn btn-contour" href="${esc(w.options)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Ouvrir les options de la réunion</a>` : ''}${w.lien ? `<a class="btn btn-contour" href="${esc(w.lien)}" target="_blank" rel="noopener" style="min-height:38px;padding:0 14px;font-size:13px">Ouvrir la réunion Meet</a>` : ''}</p>
+    <p class="doux" style="font-size:12px;margin:0">Les options s’ouvrent dans Google Agenda (« Options de visioconférence ») ; la salle d’attente se règle aussi dans la réunion, avec les commandes de l’organisateur. ${reste ? 'Rappel en message privé Slack la veille et 1 h avant, tant qu’une case n’est pas cochée.' : ''}</p></div>`;
+}
+function brancherReglagesMeet() {
+  document.querySelectorAll('[data-regler-meet]').forEach((c) => { c.onchange = () => {
+    const id = c.dataset.reglerMeet, cle = c.dataset.cle, fait = c.checked;
+    agirAdmin(null, 'cocherReglageMeet', [id, cle, fait], [fait ? 'Réglage noté ✓' : 'Réglage décoché', ''], (copie) => {
+      const w = (copie.webinairesMeet || []).find((x) => x.id === id), x = w && (w.aReglerMeet || []).find((y) => y.cle === cle);
+      if (x) { x.fait = fait; x.par = fait ? ((ETAT && ETAT.joueur && ETAT.joueur.email) || '') : ''; } }); }; });
+}
 function blocWebinairesMeet(A) {
   if (!fonctionAdmin(A, 'webinairesMeet')) return '';
   const L = A.webinairesMeet || [];
@@ -8896,14 +9077,14 @@ function blocWebinairesMeet(A) {
     ${[0, 1, 2].map((c) => `<label style="display:flex;gap:8px;align-items:center"><input type="radio" name="wb${k}" value="${c}" ${c === 0 ? 'checked' : ''} aria-label="Bonne réponse"><input type="text" data-wc="${k}-${c}" placeholder="Choix ${'ABC'[c]}" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte)"></label>`).join('')}</fieldset>`;
   return `<section class="carte" style="display:flex;flex-direction:column;gap:14px" id="admin-webinaires">
     <h2 class="sous-titre-admin">Créer un webinaire (Google Meet)</h2>
-    <p class="doux" style="font-size:14px;line-height:1.55">La réunion Meet est créée avec l’enregistrement automatique, et l’événement apparaît dans la page Webinaires. Après la séance : +30 XP pour qui est resté au moins la moitié du temps, replay envoyé aux inscrits absents, quiz de 3 questions sous le replay.</p>
+    <p class="doux" style="font-size:14px;line-height:1.55">${fonctionAdmin(A, 'reglagesMeet') ? 'La réunion Meet est créée avec l’accès « personnes de confiance », la gestion par l’organisateur (partage d’écran, réactions et chat permis), le suivi de la participation, l’enregistrement, la transcription et les notes Gemini. Ces réglages sont relus dans Meet juste après.' : 'La réunion Meet est créée avec l’enregistrement automatique.'} L’événement apparaît dans la page Webinaires. Après la séance : +30 XP pour qui est resté au moins la moitié du temps, replay envoyé aux inscrits absents, quiz de 3 questions sous le replay.</p>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
       <label class="champ" style="flex:2 1 280px">Titre de l’événement<input type="text" id="w-titre" maxlength="150" value="Kerogo Tools webinar : " placeholder="Kerogo Tools webinar : KeroBrief en 20 minutes"></label>
       <label class="champ" style="flex:1 1 200px">Date et heure<input type="datetime-local" id="w-debut" value="${prochainMidi()}"></label>
       <label class="champ" style="flex:0 1 140px">Durée (minutes)<input type="number" id="w-duree" value="15" min="15" max="240"></label>
       <label class="champ" style="flex:1 1 100%">Description<textarea id="w-description" rows="3" maxlength="1500"></textarea></label></div>
     <p class="doux" style="font-size:13px;line-height:1.5">${fonctionAdmin(A, 'quizReplay') ? 'Quiz du replay : après la séance, 3 questions sont rédigées à partir de la transcription (Dust, sinon Claude). Tu les relis et tu les publies ici.' : 'Quiz du replay : allume « Quiz du replay rédigé depuis la transcription » dans Réglages pour le préparer automatiquement.'}</p>
-    <div class="avant-apres"><p><strong>Avant la séance</strong> (à faire dans Meet : l’API ne le permet pas)</p><ul><li>Activer la <strong>salle d’attente</strong> avec « Accès automatique ».</li><li>Désigner un <strong>co-organisateur</strong> pour accepter les demandes d’entrée (la réunion est en accès restreint : seuls les invités entrent directement).</li></ul>
+    <div class="avant-apres"><p><strong>Avant la séance</strong> (à faire dans Meet : l’API ne le permet pas)</p>${fonctionAdmin(A, 'reglagesMeet') ? '<ul><li>La liste « <strong>À régler dans Meet avant la séance</strong> » sous chaque webinaire : salle d’attente avec « Accès automatique », sous-titres de l’enregistrement, partage des notes Gemini, réactions emoji, modules d’activité. Coche chaque réglage fait : sinon, rappel Slack la veille et 1 h avant.</li></ul>' : '<ul><li>Activer la <strong>salle d’attente</strong> avec « Accès automatique ».</li><li>Désigner un <strong>co-organisateur</strong> pour accepter les demandes d’entrée (la réunion est en accès restreint : seuls les invités entrent directement).</li></ul>'}
       <p><strong>Après la séance</strong></p><ul><li>« <strong>Mettre fin à l’appel pour tous</strong> »${fonctionAdmin(A, 'finWebinaireAuto') ? ' : l’AcademIA le fait d’elle-même 10 minutes après l’heure de fin prévue' : ''}.</li>${fonctionAdmin(A, 'presencesV2') ? '<li>Le lendemain matin : rapprocher les participants non reconnus, puis consulter le rapport de présence.</li>' : ''}</ul></div>
     <button type="button" class="btn btn-citron" id="creer-webinaire" style="align-self:flex-start">Créer le webinaire</button>
     ${L.length ? `<div class="liste-admin">${L.map((w) => `<div class="item-admin" style="flex-wrap:wrap;gap:10px"><span class="quand">${new Date(w.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>
@@ -8913,7 +9094,7 @@ function blocWebinairesMeet(A) {
         ${w.supprime ? '' : `<button type="button" class="btn btn-contour" data-relire-webinaire="${esc(w.id)}" style="min-height:38px;padding:0 14px;font-size:13px">Relire les réglages</button>`}
         ${w.presences && w.presences.detail ? `<button type="button" class="btn ${w.presences.inconnus ? 'btn-citron' : 'btn-contour'}" data-rapport-presences="${esc(w.id)}" style="min-height:38px;padding:0 14px;font-size:13px">${w.presences.inconnus ? 'À rapprocher : ' + nbr(w.presences.inconnus) : 'Rapport de présence'}</button>` : ''}
         ${!w.supprime && new Date(w.debut) > new Date() ? `<button type="button" class="btn btn-contour bouton-danger" data-supprimer-webinaire="${esc(w.id)}" data-titre="${esc(w.titre)}" style="min-height:38px;padding:0 14px;font-size:13px">Supprimer</button>` : ''}</span>
-      ${quizReplayAdmin(w)}${RAPPORTS[w.id] ? rapportPresencesHtml(w.id, RAPPORTS[w.id]) : ''}</div>`).join('')}</div>` : ''}
+      ${listeAReglerMeet(w)}${quizReplayAdmin(w)}${RAPPORTS[w.id] ? rapportPresencesHtml(w.id, RAPPORTS[w.id]) : ''}</div>`).join('')}</div>` : ''}
   </section>`;
 }
 /* Rapport de présence d'un webinaire et participants à rapprocher (point 9 du 26 novembre 2026, interrupteur « presencesV2 ») */
@@ -9010,7 +9191,7 @@ function adminPublications(A) {
       <h3 class="titre" style="font-size:18px">Déjà publiées</h3>
       <div class="liste-admin">${A.publies.length ? A.publies.map((x) => `<div class="item-admin"><span class="quand">${x.publie ? new Date(x.publie).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : ''}</span><span><span class="doux" style="font-size:13px;font-weight:700">${esc(x.type)}</span><br>${esc(x.titre)}</span></div>`).join('') : '<p class="vide">Aucune publication pour l’instant.</p>'}</div>
     </section>
-    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocPresencesManuelles()}`;
+    ${fonction('adminV2') ? '' : blocWebinairesMeet(A) + blocReplaysAdmin(A) + blocPresencesManuelles()}`;
 }
 
 /* ---------- Quiz du mois ---------- */
@@ -9870,6 +10051,7 @@ function brancherAdmin(A) {
   document.querySelectorAll('[data-ecarter-cas]').forEach((b) => { b.onclick = (ev) => { const l = b.dataset.ecarterCas;
     deciderAdmin(ev.currentTarget, 'relireCasUsage', [/^base-/.test(l) ? l : Number(l), false], (A) => { A.casUsage = (A.casUsage || []).filter((c) => String(c.ligne) !== l); }, ['Cas écarté', '']); }; });
   if (document.getElementById('presences-admin')) { if (PRESENCES_ADMIN) dessinerPresencesAdmin(); else brancherPresencesAdmin(); }
+  brancherReplaysAdmin(); brancherReglagesMeet();
   document.querySelectorAll('[data-supprimer-webinaire]').forEach((b) => { b.onclick = (ev) => {
     if (!confirm('Supprimer le webinaire « ' + b.dataset.titre + ' » ?\n\nL’événement est retiré de l’agenda : chaque inscrit reçoit l’annulation par e-mail (Google Agenda) et un message Slack. L’annonce de #kerogo-tools reçoit une réponse « annulé » en fil.')) return;
     agirAdmin(ev.currentTarget, 'supprimerWebinaire', [b.dataset.supprimerWebinaire], ['Webinaire supprimé', 'Les inscrits sont prévenus.']); }; });
@@ -9882,7 +10064,7 @@ function brancherAdmin(A) {
   const cw = $('creer-webinaire'); if (cw) cw.onclick = (ev) => {
     const quiz = [0, 1, 2].map((k) => ({ q: ($('admin-webinaires').querySelector(`[data-wq="${k}"]`) || {}).value || '', choix: [0, 1, 2].map((c) => ($('admin-webinaires').querySelector(`[data-wc="${k}-${c}"]`) || {}).value || ''), bonne: Number((document.querySelector(`input[name="wb${k}"]:checked`) || {}).value || 0) })).filter((q) => q.q.trim());
     const d = $('w-debut').value;
-    agirAdmin(ev.currentTarget, 'creerWebinaire', [{ titre: $('w-titre').value, debut: d ? new Date(d).toISOString() : '', duree: Number($('w-duree').value), description: $('w-description').value, quiz }], ['Webinaire créé', 'Pense à activer la salle d’attente (« Accès automatique ») et à désigner un co-organisateur dans Meet : l’API ne le permet pas.']);
+    agirAdmin(ev.currentTarget, 'creerWebinaire', [{ titre: $('w-titre').value, debut: d ? new Date(d).toISOString() : '', duree: Number($('w-duree').value), description: $('w-description').value, quiz }], ['Webinaire créé', fonctionAdmin(A, 'reglagesMeet') ? 'Réglages relus dans Meet. Fais ensuite la liste « À régler dans Meet avant la séance ».' : 'Pense à activer la salle d’attente (« Accès automatique ») et à désigner un co-organisateur dans Meet : l’API ne le permet pas.']);
   };
   document.querySelectorAll('[data-valider-brouillon]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'validerBrouillonCompetence', [Number(b.dataset.validerBrouillon)], ['Brouillon validé', 'La question est ajoutée au quiz du mois prochain, en brouillon.']); });
   document.querySelectorAll('[data-ecarter-brouillon]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'ecarterBrouillonCompetence', [Number(b.dataset.ecarterBrouillon)], ['Brouillon écarté', '']); });
