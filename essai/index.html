@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 16/12 · 3';
+var KTA_VERSION = 'hébergée 17/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1335,6 +1335,50 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .retour-beta-actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 .retour-beta.statut-corrige{border-color:var(--citron)}.retour-beta.statut-pas-retenu{opacity:.8}
 .annexe2-liste{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:15px}
+/* 17/12 · 2 : maquette d'une astuce du Guide Slack (copie seulement) */
+.gsm-bandeau{margin:0;padding:10px 14px;border-radius:12px;background:var(--surface,rgba(255,255,255,.06));border:1px dashed var(--ligne-forte);font-size:14px;font-weight:600}
+.gsm-telephone{display:none}
+.fs-consigne{margin:8px 0 12px;line-height:1.5}.fs-consigne p{margin:0 0 4px}.fs-indice{color:var(--texte);font-weight:600}
+.fs-bravo{padding:10px 14px;border-radius:12px;background:var(--bon,#E3F3D2);color:#15142F}
+.fs{display:grid;grid-template-columns:96px 250px 1fr;min-height:380px;border-radius:14px;overflow:hidden;border:1px solid #2b0a2c;font-family:Inter,Arial,sans-serif;font-size:14px;position:relative}
+.fs-rail{background:#2b0a2c;display:flex;flex-direction:column;gap:4px;padding:10px 6px}
+.fs-onglet{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#E9DDE9;font-size:11px;padding:6px 2px;border-radius:8px;cursor:pointer;text-align:center}
+.fs-onglet.actif{background:rgba(255,255,255,.14);color:#fff}
+.fs-barre{background:#3F0E40;color:#E9DDE9;padding:12px 10px;position:relative}
+.fs-espace{margin:0 0 12px;color:#fff;font-weight:700}
+.fs-section{margin-bottom:12px;position:relative}.fs-section ul{list-style:none;margin:4px 0 0;padding:0}
+.fs-titre-section{display:flex;align-items:center;justify-content:space-between;margin:0;font-weight:700;color:#F4EDE4}
+.fs-options,.fs-plus{background:none;border:1px solid transparent;color:#fff;border-radius:6px;min-width:28px;min-height:28px;cursor:pointer;font-size:16px;line-height:1}
+.fs-options:hover,.fs-plus:hover{background:rgba(255,255,255,.14)}
+.fs-canal{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 8px;border-radius:6px;color:#CFC3CF;position:relative}
+.fs-canal[draggable="true"]{cursor:grab}.fs-canal:hover{background:rgba(255,255,255,.08)}.fs-range{color:#fff}
+.fs-perso{border:1px dashed rgba(255,255,255,.35);border-radius:8px;padding:6px}.fs-perso.survol{background:rgba(255,255,255,.12)}
+.fs-vide{padding:6px 8px;color:#CFC3CF;font-style:italic;font-size:13px}
+.fs-menu{position:absolute;left:60px;top:26px;z-index:5;background:#fff;color:#1D1C1D;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:200px}
+.fs-menu button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;color:#1D1C1D;font-size:14px}.fs-menu button:hover{background:#1264A3;color:#fff}
+.fs-pop{position:absolute;left:100%;top:0;z-index:5;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px}
+.fs-pop button{background:none;border:0;padding:8px 10px;white-space:nowrap;cursor:pointer;color:#1D1C1D;border-radius:6px}.fs-pop button:hover{background:#1264A3;color:#fff}
+.fs-conv{background:#fff;color:#1D1C1D;padding:14px 18px;position:relative}
+.fs-conv-titre{margin:0 0 14px;font-weight:700;border-bottom:1px solid #ddd;padding-bottom:10px}
+.fs-msg{display:flex;flex-direction:column;margin-bottom:12px}.fs-msg span{color:#1D1C1D}
+.fs-dialogue{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(340px,90%);background:#fff;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:16px;z-index:6;color:#1D1C1D}
+.fs-dialogue p{margin:0 0 10px}.fs-dialogue label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.fs-dialogue input{min-height:38px;border:1px solid #888;border-radius:6px;padding:0 10px;font-size:14px;color:#1D1C1D;background:#fff}
+.fs-dialogue-boutons{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.fs-dialogue-boutons button{min-height:36px;padding:0 14px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer;color:#1D1C1D}
+.fs-dialogue-boutons .fs-vert{background:#007A5A;border-color:#007A5A;color:#fff;font-weight:700}
+.fs-cible{outline:3px solid var(--citron);outline-offset:2px;animation:fs-pulse 1.2s ease-in-out infinite}
+@keyframes fs-pulse{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.fs-cible{animation:none}}
+.gsm-capture{margin:0}.gsm-image-zone{position:relative;max-width:640px;border-radius:12px;overflow:hidden;border:1px solid var(--ligne)}.gsm-image-zone svg{display:block;width:100%;height:auto}
+.gsm-annot{position:absolute;border:3px solid #F6C832;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.gsm-annot b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#F6C832;color:#0D0B4C;font-size:13px;display:flex;align-items:center;justify-content:center}
+.gsm-capture figcaption ol{margin:10px 0 6px;padding-left:22px;line-height:1.6}
+.gsm-etapes{line-height:1.7;padding-left:22px}
+.gsm-preuve{margin-top:14px;border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}.gsm-preuve summary{cursor:pointer;font-weight:700}
+.gsm-image{max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--ligne);margin-top:8px}
+@media (max-width:760px){.gsm-ordi{display:none}.gsm-telephone{display:block}}
+.cat-entree{display:inline-block;align-self:flex-start;margin:2px 0 4px;padding:2px 10px;border-radius:999px;background:var(--citron);color:#15142F;font-size:12px;font-weight:700;line-height:1.5}
+.cat-ailleurs{margin:0;font-size:14px;line-height:1.6}
 .cat-section{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--ligne-forte);font-size:12px;font-weight:700;color:var(--texte)}
 /* 16/12 · 3 (A2) : listes à choix opaques partout. Chaque carte animée (.entre) forme sa propre couche : la carte suivante passait
    par-dessus une liste ouverte (menu Pôles, menus de l'Admin) et on voyait son contenu à travers. La carte qui contient une liste ouverte
@@ -7535,8 +7579,11 @@ function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
+  /* 17/12 · 1 (A6) : onglet de Section sans l'interrupteur → « Outils » ; outil choisi ailleurs (robot, accueil) → l'onglet de sa Section */
+  if (!sectionsCat() && SECTIONS_CAT.some((x) => x[0] === CAT.onglet && x[0] !== 'outils')) CAT.onglet = 'outils';
+  if (sectionsCat() && ongletOutils(CAT.onglet) && CAT.choisi && CATALOGUE) { const o = (CATALOGUE.outils || []).find((x) => x.id === CAT.choisi); if (o && !o.rejete) CAT.onglet = ongletSection(o); }
   if (pageAffichee('catalogue')) majAdresseOnglet(adresseDe('rendreCatalogue', []));   /* 10/12 · 1 : onglet du Catalogue dans l'adresse */
-  if (CAT.onglet === 'outils' && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
+  if (ongletOutils(CAT.onglet) && fonction('catalogueV3')) { if (!TICKETS) { const D = lireDonnees('tickets'); if (D) TICKETS = D.d; } ticketsSiBesoin(); return dessinerOutilsV3(); }
   const C = CATALOGUE, cab = ETAT.joueur.cabinet || '';
   /* Kerogo (le groupe) : « Ma structure seulement » montre tous les outils, quelle que soit la colonne « Pour qui » */
   const vueGroupe = structureGroupe(cab);
@@ -7618,7 +7665,7 @@ function dessinerCatalogue(garderFocus) {
   brancherMenuPoles();
   document.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT[b.dataset.cat] = b.dataset.valeur; CAT.choisi = ''; dessinerCatalogue(); }; });
   document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: '', categorie: '', etat: '', choisi: '' }); dessinerCatalogue(); }; });
-  document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (CAT.onglet === 'outils') jouerAutoFiche(b.dataset.choisir); }; });
+  document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (ongletOutils(CAT.onglet)) jouerAutoFiche(b.dataset.choisir); }; });
   const f = document.getElementById('cat-fermer');
   if (f) f.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); };
 }
@@ -7636,9 +7683,20 @@ function ilYA(iso) {
   return 'le ' + new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 }
 const titreOutil = (o) => String(o.titre || '');
+/* 17/12 · 1 (A6, interrupteur « catalogueSections », avec le nouveau Catalogue) : un onglet par « Section » de la liste.
+   Outils en service, en pilote ou « bientôt » (le serveur ne sert qu'eux), sans « Proposition rejetée » (champ rejete).
+   Une fiche sans Section ou avec une Section inconnue va dans « Autres outils », un onglet affiché seulement s'il n'est pas vide. */
+const SECTIONS_CAT = [['outils', 'Compétences Slack', 'competence slack'], ['automatisations', 'Automatisations Slack', 'automatisation slack'], ['autres', 'Autres automatisations', 'autre automatisation'], ['sans-section', 'Autres outils', '']];
+const sectionsCat = () => fonction('catalogueSections') && fonction('catalogueV3');
+const ongletSection = (o) => { const s = sansAccents(o && o.section).replace(/\s+/g, ' ').trim(); const t = s && SECTIONS_CAT.find((x) => x[2] === s); return t ? t[0] : 'sans-section'; };
+const ongletOutils = (k) => k === 'outils' || (sectionsCat() && SECTIONS_CAT.some((x) => x[0] === k));
+const outilsVisibles = (C) => ((C && C.outils) || []).filter((o) => !sectionsCat() || !o.rejete);
+const estSlackbot = (o) => /^slackbot\b/.test(sansAccents(titreOutil(o)).replace(/^[^a-z0-9]+/, ''));
+const ENTREE_SLACKBOT = 'Le point d’entrée de toutes les compétences';
+const mentionSlackbot = (o) => sectionsCat() && estSlackbot(o) ? `<span class="cat-entree">${ENTREE_SLACKBOT}</span>` : '';
 function carteOutil(o) {
   return `<button type="button" class="cat-carte-outil" data-choisir="${esc(o.id)}" aria-current="${o.id === CAT.choisi}">
-    <span class="t">${esc(titreOutil(o))}</span>${o.role ? `<span class="r">${esc(o.role)}</span>` : ''}
+    <span class="t">${esc(titreOutil(o))}</span>${mentionSlackbot(o)}${o.role ? `<span class="r">${esc(o.role)}</span>` : ''}
     <span class="bas">${pastilleEtat(o.statut)}${o.type ? '<span>' + esc(o.type) + '</span>' : ''}${/réserv/i.test(o.acces || '') ? '<span>' + CADENAS + ' Réservé</span>' : ''}</span></button>`;
 }
 const ligneOutil = (o, C) => `<button type="button" class="cat-ligne" role="listitem" data-choisir="${esc(o.id)}" aria-current="${o.id === CAT.choisi}">
@@ -7650,21 +7708,28 @@ function dessinerOutilsV3() {
   const phrase = estPhrase(CAT.recherche), cherche = sansAccents(CAT.recherche).trim(), motsPhrase = phrase ? cherche.split(/[^a-z0-9]+/).filter((m) => m.length >= 4) : [];
   const correspond = (texte) => !cherche || (phrase ? motsPhrase.some((m) => texte.indexOf(m) !== -1) : texte.indexOf(cherche) !== -1);
   const dispoPourMoi = (o) => !CAT.monCabinet || !cab || vueGroupe || !o.pourQui || nomsCabinet(cab).some((n) => sansAccents(o.pourQui).indexOf(sansAccents(n)) !== -1) || /tous/i.test(o.pourQui);
-  const liste = C.outils.filter((o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
-    && correspond(sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' '))));
-  const valeurs = (k) => [...new Set(C.outils.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  /* 17/12 · 1 (A6) : avec « catalogueSections », seulement les outils de la Section de l'onglet ; Slackbot en premier dans « Compétences Slack » */
+  const section = sectionsCat() ? CAT.onglet : '', tousVisibles = outilsVisibles(C);
+  const dansSection = section ? tousVisibles.filter((o) => ongletSection(o) === section) : C.outils;
+  const filtreOutil = (o) => (!CAT.poles.length || aPole(o, CAT.poles)) && (!CAT.type || o.type === CAT.type) && (!CAT.statut || o.statut === CAT.statut) && dispoPourMoi(o)
+    && correspond(sansAccents([o.titre, titresPoles(o), o.role, o.lancer, o.outil].join(' ')));
+  const liste = dansSection.filter(filtreOutil);
+  if (section === 'outils') liste.sort((a, b) => estSlackbot(b) - estSlackbot(a));
+  const valeurs = (k) => [...new Set(dansSection.map((o) => o[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const choix = (cle, titre, tous, vals) => `<label><span class="sr-only">${titre}</span><select data-cat-choix="${cle}"><option value="">${tous}</option>${vals.map((v) => `<option value="${esc(v)}" ${CAT[cle] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   /* Pour ton métier : 4 à 6 outils des services du métier, ouverts à la structure, en service d'abord */
   const P = metierListe() ? posteDe(ETAT.joueur.poste) : null;
   const metier = metierListe() ? (P ? P.id : '') : ETAT.joueur.metier || '', poles = polesMoi();   /* 14/12 · 5 : les outils dont la colonne des pôles contient le pôle de la personne */
   const nomMetier = P ? P.titre : ((ETAT.metiers || []).find((m) => m.id === metier) || {}).titre || '';
   const ordreStatut = (o) => ['En service', 'Pilote', 'Bientôt'].indexOf(o.statut);
-  let pourMetier = C.outils.filter((o) => aPole(o, poles) && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
+  let pourMetier = dansSection.filter((o) => aPole(o, poles) && dispoPourMoi(o)).sort((a, b) => ordreStatut(a) - ordreStatut(b) || String(a.titre).localeCompare(String(b.titre), 'fr'));
   pourMetier = pourMetier.slice(0, 6);
+  /* 17/12 · 1 (A6) : pôle qui a des outils, mais pas dans cet onglet : pas de bloc « Pour ton pôle » (jamais « aucun outil » à tort) */
+  const poleAilleurs = section && !pourMetier.length && tousVisibles.some((o) => aPole(o, poles) && dispoPourMoi(o));
   /* 14/12 · 3 (point 5) : « Pour ton pôle » repliable ; ouvert par défaut, choix gardé dans le navigateur d'une visite à l'autre */
   const poleReplie = polePlie(), titrePole = (suite) => `<div class="cat-pole-titre"><h2 class="titre" style="font-size:22px">Pour ton pôle${suite || ''}</h2>
       <button type="button" class="lien-discret" id="cat-pole-plier" aria-expanded="${!poleReplie}" aria-controls="cat-pole-corps">${poleReplie ? 'Déplier' : 'Replier'}</button></div>`;
-  const blocMetier = !metier ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole()}
+  const blocMetier = poleAilleurs ? '' : !metier ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole()}
       <div id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}><div class="cat-v3-suggestion"><p>Indique ton pôle : les outils faits pour toi s’afficheront ici.</p><button type="button" class="btn btn-contour" data-choisir-metier style="min-height:40px;padding:0 14px;font-size:14px">Indiquer mon pôle</button></div></div></section>`
     : pourMetier.length ? `<section class="pile" style="gap:10px" id="cat-pour-metier">${titrePole(` <span class="doux" style="font-size:16px;font-weight:600">· ${esc(nomMetier)}</span>`)}
       <div class="cat-v3-metier cat-grille cat-grille-pole" role="list" id="cat-pole-corps" ${poleReplie ? 'hidden' : ''}>${pourMetier.map(carteOutil).join('')}</div></section>`
@@ -7698,7 +7763,7 @@ function dessinerOutilsV3() {
       <div class="carte-titre" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Les outils du groupe</p><h1 class="titre" style="font-size:40px">Catalogue Kerogo Tools</h1>
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p>${maj ? `<p class="cat-maj">${maj}${fonction('catalogueMinute') ? ' · vérifié chaque minute' : ''}</p>` : ''}</div>
         ${boutonFormulaire()}</div>
-      <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
+      <div class="cat-onglets" role="tablist">${(section ? SECTIONS_CAT.map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k).length]).filter(([k, , n]) => k !== 'sans-section' || n || CAT.onglet === k) : [['outils', 'Outils', C.outils.length]]).concat([['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']]).concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ce que tu cherches ou le nom d’un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -7706,7 +7771,10 @@ function dessinerOutilsV3() {
     </section>
     ${blocMetier}
     <section class="pile" style="gap:12px">
-      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2 class="titre" style="font-size:22px">Tous les outils</h2><p class="doux" id="cat-explication" style="font-weight:700">${nbr(liste.length)} ${accord(liste.length, 'outil', 'outils')}${cherche ? ' pour « ' + esc(CAT.recherche.trim()) + ' »' : ''}. Clique sur un outil pour voir le détail.</p></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px"><h2 class="titre" style="font-size:22px">${section ? esc((SECTIONS_CAT.find((x) => x[0] === section) || [])[1] || 'Tous les outils') : 'Tous les outils'}</h2><p class="doux" id="cat-explication" style="font-weight:700">${nbr(liste.length)} ${accord(liste.length, 'outil', 'outils')}${cherche ? ' pour « ' + esc(CAT.recherche.trim()) + ' »' : ''}. Clique sur un outil pour voir le détail.</p></div>
+      ${section === 'sans-section' ? '<p class="doux" id="cat-sans-section-note">Ces outils ne sont pas encore rangés dans une section.</p>' : ''}
+      ${section && cherche ? (() => { const ailleurs = SECTIONS_CAT.filter(([k]) => k !== section).map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k && filtreOutil(o)).length]).filter((x) => x[2]);
+        return ailleurs.length ? `<p class="cat-ailleurs" id="cat-ailleurs">Aussi dans : ${ailleurs.map(([k, l, n]) => `<button type="button" class="lien-discret" data-cat-onglet="${k}" data-garder-recherche="1">${esc(l)} (${nbr(n)})</button>`).join(' · ')}</p>` : ''; })() : ''}
       <div class="cat-filtres-ligne">${menuPoles(C, dispoPourMoi)}
       <div class="cat-v3-filtres">${choix('type', 'Type', 'Tous les types', valeurs('type'))}${choix('statut', 'Statut', 'Tous les statuts', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}${structure}
         ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div></div>
@@ -7731,16 +7799,16 @@ function dessinerOutilsV3() {
   if (vt) vt.onclick = () => { document.body.classList.add('sans-anim'); CAT.vueTableau = !CAT.vueTableau; dessinerCatalogue(); };
   document.querySelectorAll('[data-tri]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); if (CAT.tri === b.dataset.tri) CAT.sens = -CAT.sens; else { CAT.tri = b.dataset.tri; CAT.sens = 1; } dessinerCatalogue(); }; });
   document.querySelectorAll('details.cat-section').forEach((d) => { d.ontoggle = () => { CAT.replies[d.dataset.section] = !d.open; }; });
-  document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: '', categorie: '', etat: '', choisi: '' }); dessinerCatalogue(); }; });
-  document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (CAT.onglet === 'outils') jouerAutoFiche(b.dataset.choisir); }; });
+  document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: b.dataset.garderRecherche ? CAT.recherche : '', categorie: '', etat: '', choisi: '', page: 1 }); dessinerCatalogue(); }; });
+  document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (ongletOutils(CAT.onglet)) jouerAutoFiche(b.dataset.choisir); }; });
   const f = document.getElementById('cat-fermer');
   if (f) f.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); };
 }
 /* Détail d'un outil, d'une demande ou d'un ticket (panneau latéral ; en bas de l'écran sur téléphone) */
 function panneauCatalogue(x, C) {
   const fermer = '<button type="button" class="cat-fermer" id="cat-fermer" aria-label="Fermer le détail">×</button>';
-  if (CAT.onglet === 'outils') return `${fermer}
-    ${polesOutil(x).length ? `<p class="surtitre">${esc(titresPoles(x))}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>
+  if (ongletOutils(CAT.onglet)) return `${fermer}
+    ${polesOutil(x).length ? `<p class="surtitre">${esc(titresPoles(x))}</p>` : ''}<h2 class="titre" style="font-size:26px">${esc(x.titre)}</h2>${mentionSlackbot(x)}
     <div class="cat-etiquettes">${pastilleEtat(x.statut)}${x.section ? `<span class="cat-section">${esc(x.section)}</span>` : ''}</div>
     ${x.role ? `<p style="line-height:1.55">${esc(x.role)}</p>` : ''}
     ${x.lancer ? `<div class="cat-lancer"><strong>Comment le lancer</strong>${esc(x.lancer)}</div>` : ''}
@@ -8186,6 +8254,143 @@ function lexiqueCharte(C) {
   });
   res.lettres = res.lettres.filter((l) => l.mots.length);
   return res;
+}
+/* ------------------------- 17/12 · 2 : maquette d'une astuce du Guide Slack (interrupteur « guideSlackMaquette », copie seulement, éteint par défaut) -------------------------
+   Proposition : preparations/refonte-niveau-0/PROPOSITION.md (partie 8). Une astuce en 4 blocs : en deux phrases, faux Slack interactif,
+   capture annotée (annotations posées par-dessus l'image, en pourcentages), « À faire maintenant » et preuve par capture
+   (aperçu dans la page seulement : rien n'est envoyé ni enregistré). Canaux et personnes fictifs. */
+const maquetteGuideSlack = () => fonction('guideSlackMaquette') && fonction('copieTest');
+/* Libellés de Slack (aide Slack en français ; voir preparations/refonte-niveau-0/LIBELLES.md) */
+const LIB_FS = { onglets: [['accueil', 'Accueil', '🏠'], ['md', 'Messages directs', '💬'], ['activite', 'Activité', '🔔'], ['fichiers', 'Fichiers', '📁'], ['taches', 'Liste de tâches', '✅'], ['agents', 'Agents et outils', '🤖']],
+  canaux: 'Canaux', md: 'Messages directs', options: 'Options de la section Canaux (icône à trois points)', creer: 'Section du canal', bouton: 'Créer',
+  menu: ['Canal', 'Section du canal', 'Trier', 'Masquer la section'] };   /* vérifiés : « Section du canal », « Créer » ; « Canal », « Trier » et « Masquer la section » illustrent seulement le menu */
+const FS_CANAUX = ['equipe-fictive', 'kerogo-tools', 'communication-groupe-kerogo', 'projet-fictif', 'site-fictif'];
+const ETAPES_FS = ['', 'Survole « Canaux » et ouvre son menu (l’icône à trois points) : c’est là qu’on crée une section.', 'Dans le menu, choisis ce qui crée une section.', 'Donne un nom à ta section, celui de ton choix, puis « Créer ».', 'Range au moins 2 canaux dans ta section : fais-les glisser sur son nom, ou clique sur « ⋯ » à côté d’un canal.'];
+const INDICES_FS = ['', 'Regarde à côté du mot « Canaux », dans la barre de gauche : trois petits points.', 'Un seul choix du menu parle de section.', 'Écris un nom, puis « Créer ».', 'Le bouton « ⋯ » apparaît à côté de chaque canal.'];
+let FS = null;
+const nouveauFs = () => ({ etape: 1, erreurs: 0, nom: '', ranges: [], choisi: '', fini: false, message: '' });
+function rendreGuideSlackMaquette() {
+  if (!maquetteGuideSlack()) return rendreProgression();
+  arreterMinuteur();
+  navActive('guide-slack-maquette', 'parcours');
+  FS = nouveauFs();
+  vue.innerHTML = `<div class="pile gsm" style="max-width:1040px;margin:0 auto">
+    <p class="gsm-bandeau">Maquette (copie seulement) : rien n’est enregistré ni envoyé. Le faux Slack et la capture sont des dessins avec des canaux fictifs.</p>
+    <section class="carte entre">
+      <p class="surtitre">Guide Slack · S’organiser · 2 minutes</p>
+      <h1 class="titre" style="font-size:34px">Range tes canaux dans tes sections</h1>
+      <p style="line-height:1.6;max-width:760px">Une section regroupe des canaux sous un nom que <strong>tu</strong> choisis. Tu vois d’abord ce qui compte pour toi, et tu replies le reste.</p>
+    </section>
+    <section class="carte" id="gsm-essai">
+      <h2 class="titre" style="font-size:22px">1. Essaie dans le faux Slack</h2>
+      <p class="doux gsm-telephone">Le faux Slack se fait sur ordinateur. Sur téléphone, regarde la capture ci-dessous, puis fais la manipulation dans ton Slack.</p>
+      <div class="gsm-ordi"><div class="fs-consigne" aria-live="polite" id="fs-consigne"></div><div id="fs-zone"></div></div>
+    </section>
+    <section class="carte">
+      <h2 class="titre" style="font-size:22px">2. La capture annotée</h2>
+      ${captureAnnoteeB1()}
+    </section>
+    <section class="carte" id="gsm-faire">
+      <h2 class="titre" style="font-size:22px">3. À faire maintenant, dans ton Slack</h2>
+      <ol class="gsm-etapes"><li>Dans ta barre latérale, survole « Canaux », puis clique sur l’icône à trois points.</li><li>Choisis « ${LIB_FS.creer} », donne-lui le nom de ton choix, puis « ${LIB_FS.bouton} ».</li><li>Fais glisser au moins 2 de tes canaux dans ta section.</li></ol>
+      <div class="boutons"><button type="button" class="btn btn-citron" id="gsm-fait">C’est fait · +10 XP</button></div>
+      <details class="gsm-preuve" id="gsm-preuve"><summary>Ou envoie une capture comme preuve · +20 XP</summary>
+        <p><strong>Capture seulement ta barre latérale.</strong> Aucune donnée client, aucun message privé : si un nom de client ou un message apparaît, recadre ou recommence.</p>
+        <ul><li><strong>Mac</strong> : Cmd + Maj + 4, puis sélectionne la zone (Cmd + Maj + 5 pour plus d’options).</li><li><strong>Windows</strong> : Windows + Maj + S, puis sélectionne la zone.</li></ul>
+        <label class="champ">Ta capture (PNG ou JPG)<input type="file" id="gsm-fichier" accept="image/png,image/jpeg"></label>
+        <p class="doux" style="font-size:14px">Tu peux aussi la coller ici (Ctrl + V ou Cmd + V).</p>
+        <div id="gsm-apercu"></div>
+        <div class="boutons"><button type="button" class="btn btn-contour" id="gsm-envoyer" disabled>Envoyer ma capture</button></div>
+        <p class="doux" id="gsm-envoi" aria-live="polite"></p>
+      </details>
+    </section>
+  </div>`;
+  majFs();
+  document.getElementById('gsm-fait').onclick = () => toast('Maquette', 'Ici, « C’est fait » donnerait +10 XP, une fois. Rien n’est enregistré.');
+  const f = document.getElementById('gsm-fichier'), envoyer = document.getElementById('gsm-envoyer');
+  const montrer = (fichier) => {
+    if (!fichier || !/^image\/(png|jpeg)$/.test(fichier.type)) { document.getElementById('gsm-apercu').innerHTML = '<p class="doux">Choisis une image PNG ou JPG.</p>'; envoyer.disabled = true; return; }
+    const url = URL.createObjectURL(fichier);
+    document.getElementById('gsm-apercu').innerHTML = `<img src="${url}" alt="Aperçu de ta capture" class="gsm-image">`;
+    envoyer.disabled = false;
+  };
+  f.onchange = () => montrer(f.files && f.files[0]);
+  document.getElementById('gsm-preuve').onpaste = (ev) => { const it = [...((ev.clipboardData || {}).items || [])].find((x) => String(x.type).indexOf('image') === 0); if (it) { ev.preventDefault(); montrer(it.getAsFile()); } };
+  envoyer.onclick = () => { document.getElementById('gsm-envoi').textContent = 'Maquette : rien n’est envoyé. Avec Dust, la capture serait analysée puis effacée (« validée » ou « à refaire »). Sans crédits Dust : validation simple, comme « C’est fait ».'; };
+}
+function captureAnnoteeB1() {
+  const A = [{ n: 1, x: 47, y: 25, l: 10, h: 10, t: 'L’icône à trois points, au survol de « Canaux »' }, { n: 2, x: 53, y: 44, l: 43, h: 8.5, t: '« ' + LIB_FS.creer + ' »' }, { n: 3, x: 3, y: 62, l: 52, h: 31, t: 'Ta section, avec tes canaux glissés dedans' }];
+  const svg = `<svg viewBox="0 0 400 260" role="img" aria-label="Dessin de la barre latérale de Slack, avec le menu de la section Canaux ouvert et une section créée" xmlns="http:${'/'}/www.w3.org/2000/svg">
+    <rect width="400" height="260" fill="#3F0E40"/><rect x="230" width="170" height="260" fill="#FFFFFF"/>
+    <text x="14" y="28" fill="#FFFFFF" font-size="14" font-weight="700" font-family="Inter,Arial">Kerogo (fictif)</text>
+    <text x="14" y="80" fill="#F4EDE4" font-size="12" font-weight="700" font-family="Inter,Arial">▾ Canaux</text><text x="196" y="80" fill="#FFFFFF" font-size="14" font-family="Inter,Arial">⋮</text>
+    <text x="24" y="102" fill="#CFC3CF" font-size="11" font-family="Inter,Arial"># equipe-fictive</text><text x="24" y="120" fill="#CFC3CF" font-size="11" font-family="Inter,Arial"># kerogo-tools</text>
+    <rect x="210" y="88" width="178" height="74" rx="6" fill="#FFFFFF" stroke="#BBBBBB"/>
+    <text x="222" y="108" fill="#1D1C1D" font-size="11" font-family="Inter,Arial">${LIB_FS.menu[0]}</text><text x="222" y="128" fill="#1D1C1D" font-size="11" font-weight="700" font-family="Inter,Arial">${LIB_FS.creer}</text><text x="222" y="148" fill="#1D1C1D" font-size="11" font-family="Inter,Arial">${LIB_FS.menu[2]}</text>
+    <text x="14" y="180" fill="#F4EDE4" font-size="12" font-weight="700" font-family="Inter,Arial">▾ Le nom de ton choix</text>
+    <text x="24" y="202" fill="#FFFFFF" font-size="11" font-family="Inter,Arial"># projet-fictif</text><text x="24" y="220" fill="#FFFFFF" font-size="11" font-family="Inter,Arial"># site-fictif</text>
+  </svg>`;
+  return `<figure class="gsm-capture"><div class="gsm-image-zone">${svg}${A.map((a) => `<span class="gsm-annot" style="left:${a.x}%;top:${a.y}%;width:${a.l}%;height:${a.h}%" aria-hidden="true"><b>${a.n}</b></span>`).join('')}</div>
+    <figcaption><ol>${A.map((a) => `<li>${esc(a.t)}</li>`).join('')}</ol><p class="doux" style="font-size:13px">Dessin de la maquette, à remplacer par une vraie capture de Slack. Les encadrés sont posés par-dessus l’image : quand Slack change, on remplace l’image et on replace les encadrés dans l’Admin.</p></figcaption></figure>`;
+}
+function fauxSlackHtml() {
+  const S = FS, cible = (n) => (S.etape === n && S.erreurs >= 2 ? ' fs-cible' : '');
+  const libres = FS_CANAUX.filter((c) => S.ranges.indexOf(c) === -1);
+  const canal = (c) => `<li class="fs-canal" draggable="${S.etape === 4}" data-fs-canal="${c}"><span># ${esc(c)}</span>${S.etape === 4 ? `<button type="button" class="fs-plus${cible(4)}" data-fs-deplacer="${c}" aria-label="Déplacer # ${esc(c)}">⋯</button>` : ''}${S.choisi === c ? `<span class="fs-pop" role="menu"><button type="button" role="menuitem" data-fs-vers="${c}">Déplacer vers « ${esc(S.nom)} »</button></span>` : ''}</li>`;
+  return `<div class="fs" id="faux-slack">
+    <div class="fs-rail">${LIB_FS.onglets.map(([k, l, i], n) => `<button type="button" class="fs-onglet${n === 0 ? ' actif' : ''}" data-fs-zone="${k}"><span aria-hidden="true">${i}</span><span>${l}</span></button>`).join('')}</div>
+    <div class="fs-barre">
+      <p class="fs-espace">Kerogo (espace fictif)</p>
+      ${S.etape >= 4 ? `<div class="fs-section fs-perso" data-fs-section="1"><p class="fs-titre-section">▾ ${esc(S.nom)}</p><ul>${S.ranges.map((c) => `<li class="fs-canal fs-range"># ${esc(c)}</li>`).join('') || '<li class="fs-vide">Fais glisser un canal ici</li>'}</ul></div>` : ''}
+      <div class="fs-section"><p class="fs-titre-section">▾ ${LIB_FS.canaux}<button type="button" class="fs-options${cible(1)}" data-fs-options aria-label="${LIB_FS.options}" aria-expanded="${S.etape === 2}">⋮</button></p>
+        ${S.etape === 2 ? `<div class="fs-menu" role="menu">${LIB_FS.menu.map((m) => `<button type="button" role="menuitem" class="${m === LIB_FS.creer ? 'fs-bon' + cible(2) : ''}" ${m === LIB_FS.creer ? 'data-fs-bon' : 'data-fs-faux'}>${m}</button>`).join('')}</div>` : ''}
+        <ul>${libres.map(canal).join('')}</ul></div>
+      <div class="fs-section"><p class="fs-titre-section">▾ ${LIB_FS.md}</p><ul><li class="fs-canal">👤 Camille (fictif)</li><li class="fs-canal">👤 Sami (fictif)</li></ul></div>
+    </div>
+    <div class="fs-conv"><p class="fs-conv-titre"># equipe-fictive</p>
+      <div class="fs-msg"><b>Camille (fictif)</b><span>Bonjour à tous, le planning de la semaine est épinglé.</span></div>
+      <div class="fs-msg"><b>Sami (fictif)</b><span>Merci ! 👀</span></div>
+      ${S.etape === 3 ? `<div class="fs-dialogue" role="dialog" aria-label="Nouvelle section"><p><strong>Nouvelle section</strong></p><label>Nom de la section<input id="fs-nom" maxlength="40" placeholder="Le nom de ton choix" autocomplete="off"></label>
+        <div class="fs-dialogue-boutons"><button type="button" data-fs-annuler>Annuler</button><button type="button" class="fs-vert" data-fs-creer>${LIB_FS.bouton}</button></div></div>` : ''}
+    </div>
+  </div>`;
+}
+function majFs() {
+  const z = document.getElementById('fs-zone'), c = document.getElementById('fs-consigne');
+  if (!z || !c || !FS) return;
+  c.innerHTML = FS.fini ? `<p class="fs-bravo"><strong>Bravo !</strong> Ta section « ${esc(FS.nom)} » montre d’abord ce qui compte. Fais-le maintenant dans ton Slack (bloc 3).</p><button type="button" class="lien-discret" id="fs-recommencer">Recommencer</button>`
+    : `<p><strong>Étape ${FS.etape} sur 4.</strong> ${ETAPES_FS[FS.etape]}</p>${FS.message ? `<p class="fs-indice">${esc(FS.message)}</p>` : ''}`;
+  z.innerHTML = fauxSlackHtml();
+  const r = document.getElementById('fs-recommencer'); if (r) r.onclick = () => { FS = nouveauFs(); majFs(); };
+  const n = document.getElementById('fs-nom'); if (n) { n.focus(); n.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); creerSectionFs(); } }; }
+  const fs = document.getElementById('faux-slack');
+  fs.onclick = (ev) => {
+    const t = ev.target;
+    if (FS.fini) return;
+    if (t.closest('[data-fs-options]') && FS.etape === 1) return avancerFs(2);
+    if (t.closest('[data-fs-bon]') && FS.etape === 2) return avancerFs(3);
+    if (t.closest('[data-fs-creer]')) return creerSectionFs();
+    if (t.closest('[data-fs-annuler]')) return avancerFs(1, 'Tu as annulé : rouvre le menu de « Canaux ».');
+    if (t.closest('.fs-dialogue')) return;
+    const d = t.closest('[data-fs-deplacer]'); if (d && FS.etape === 4) { FS.choisi = FS.choisi === d.dataset.fsDeplacer ? '' : d.dataset.fsDeplacer; return majFs(); }
+    const v = t.closest('[data-fs-vers]'); if (v) return rangerFs(v.dataset.fsVers);
+    FS.erreurs++; FS.message = 'Pas tout à fait. ' + INDICES_FS[FS.etape] + (FS.erreurs >= 2 ? ' L’endroit est maintenant encadré.' : ''); majFs();
+  };
+  fs.querySelectorAll('[data-fs-canal][draggable="true"]').forEach((li) => { li.ondragstart = (ev) => { ev.dataTransfer.setData('text/plain', li.dataset.fsCanal); }; });
+  const s = fs.querySelector('[data-fs-section]');
+  if (s) { s.ondragover = (ev) => { ev.preventDefault(); s.classList.add('survol'); }; s.ondragleave = () => s.classList.remove('survol'); s.ondrop = (ev) => { ev.preventDefault(); rangerFs(ev.dataTransfer.getData('text/plain')); }; }
+}
+function avancerFs(etape, message) { FS.etape = etape; FS.erreurs = 0; FS.message = message || ''; majFs(); }
+function creerSectionFs() {
+  const n = document.getElementById('fs-nom'), nom = n ? n.value.trim() : '';
+  if (!nom) { FS.message = 'Écris d’abord le nom de ta section : celui que tu veux.'; majFs(); return; }
+  FS.nom = nom; avancerFs(4);
+}
+function rangerFs(c) {
+  if (FS.etape !== 4 || FS_CANAUX.indexOf(c) === -1 || FS.ranges.indexOf(c) !== -1) return;
+  FS.ranges.push(c); FS.choisi = ''; FS.erreurs = 0; FS.message = FS.ranges.length < 2 ? 'Un de rangé. Encore un !' : '';
+  if (FS.ranges.length >= 2) FS.fini = true;
+  majFs();
 }
 function rendreLexique() {
   arreterMinuteur();
@@ -10624,7 +10829,7 @@ const HISTORIQUE = [];
 let HISTORIQUE_PROF = 0;
 const PAGES_HISTORIQUE = ['rendreAccueil', 'rendreProgression', 'rendreClassement', 'rendreCatalogue', 'rendreWebinaires', 'rendreLexique', 'rendreCharteComplete',
   'rendreGuide', 'rendreDemande', 'rendreAtelier', 'rendreQuizMois', 'rendreProfil', 'rendreEquipe', 'rendreAdmin', 'rendrePratique', 'ouvrirMission',
-  'rendrePositionnement', 'rendreRecertification', 'rendreQuizAnnonce', 'rendreDefi'];
+  'rendrePositionnement', 'rendreRecertification', 'rendreQuizAnnonce', 'rendreDefi', 'rendreGuideSlackMaquette'];
 function brancherHistorique() {
   PAGES_HISTORIQUE.forEach((nom) => {
     const f = window[nom];
@@ -10678,6 +10883,7 @@ function adresseDe(nom, a) {
     case 'rendreCatalogue': return '#catalogue' + (CAT.onglet && CAT.onglet !== 'outils' ? '/' + CAT.onglet : '');
     case 'rendreWebinaires': return x && typeof a[0] === 'string' ? '#webinaire-' + x : '#webinaires';
     case 'rendreLexique': return '#lexique';
+    case 'rendreGuideSlackMaquette': return '#guide-slack-maquette';
     case 'rendreCharteComplete': return a && a[0] ? '#etape0' : '#charte';
     case 'rendreGuide': return '#guide';
     case 'rendreDemande': return '#demande';
@@ -10738,6 +10944,7 @@ function ouvrirAdresse(h) {
     parcours: () => rendreProgression(), progression: () => rendreProgression(), carte: () => rendreProgression(), classement: () => rendreClassement(), ligue: () => rendreClassement(),
     webinaires: () => rendreWebinaires(), lexique: () => rendreLexique(), charte: () => rendreCharteComplete(), etape0: () => rendreCharteComplete(true), guide: () => rendreGuide(),
     profil: () => rendreProfil(), quiz: () => ETAT.quiz ? rendreQuizMois() : false, defi: () => rendreDefi(),
+    'guide-slack-maquette': () => maquetteGuideSlack() ? rendreGuideSlackMaquette() : false,
     catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
     demande: () => fonction('formulaire') ? rendreDemande() : false,
     atelier: () => fonction('atelier') ? rendreAtelier() : false,
@@ -10999,7 +11206,7 @@ function rubriquesMh() {
   if (!ETAT) return [];
   const e = (a, t, g, si, puis) => (si === false ? null : { a, t, g, puis: puis || '' });
   const R = [
-    { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
+    { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('guide-slack-maquette', 'Guide Slack (maquette)', 'Slack', maquetteGuideSlack()), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: 'atelier', si: fonction('atelier'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner')] },
     { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'),
@@ -11015,7 +11222,7 @@ function rubriquesMh() {
 function rubriqueDe(h, nom) {
   const x = String(h || '').replace(/^#\/?/, '').split('/')[0];
   const P = { parcours: 'parcours', mission: 'parcours', charte: 'parcours', etape0: 'parcours', lexique: 'parcours', quiz: 'parcours', defi: 'parcours', positionnement: 'parcours', recertification: 'parcours',
-    pratique: 'parcours', 'quiz-annonce': 'parcours', atelier: 'atelier', catalogue: 'catalogue', demande: 'catalogue', webinaires: 'webinaires', classement: 'classement', equipe: 'classement', admin: 'admin',
+    pratique: 'parcours', 'quiz-annonce': 'parcours', 'guide-slack-maquette': 'parcours', atelier: 'atelier', catalogue: 'catalogue', demande: 'catalogue', webinaires: 'webinaires', classement: 'classement', equipe: 'classement', admin: 'admin',
     progression: 'parcours' };
   if (x) return /^webinaire-/.test(x) ? 'webinaires' : (P[x] || null);
   return P[nom] || null;
