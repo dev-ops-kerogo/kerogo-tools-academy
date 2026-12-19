@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 17/12 · 2';
+var KTA_VERSION = 'hébergée 18/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1147,7 +1147,7 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
 .q-repere{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
 .q-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 /* 12/12 · 2 : menu sans burger (interrupteur « menuHaut ») */
-body.menu-haut .burger,body.menu-haut #bouton-maison,body.menu-haut #nav-haut,body.menu-haut #bouton-admin,body.menu-haut #volet,body.menu-haut .volet-fond{display:none!important}
+body.menu-haut .burger,body.menu-haut #nav-haut,body.menu-haut #bouton-admin,body.menu-haut #volet,body.menu-haut .volet-fond{display:none!important}
 body.menu-haut .libelle-retour{display:none}body.menu-haut .bouton-retour-beta{padding:0 12px}
 body.menu-haut .entete{gap:14px;flex-wrap:nowrap}
 body.menu-haut .marque{flex:0 0 auto}
@@ -1266,8 +1266,8 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .accueil-vitrine{gap:36px}
 .vt-banniere{gap:6px;padding:0 4px}
 .vt-banniere-nom{font-size:clamp(26px,3.3vw,40px)}
-.vt-banniere-sig{font-size:clamp(17px,1.7vw,21px)}
-.vt-banniere-phrase{font-size:15px}
+.vt-banniere-sig{font-size:clamp(20px,2vw,25px)}
+.vt-banniere-phrase{font-size:17px}
 .vt-heros{gap:20px}
 .vt-heros-texte{padding:30px 36px;gap:12px;border-radius:26px}
 .vt-h1{font-size:clamp(28px,3vw,42px);line-height:1.08;margin:0}
@@ -1285,8 +1285,8 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
   .accueil-vitrine{gap:18px}
   .vt-banniere{gap:2px}
   .vt-banniere-nom{font-size:24px}
-  .vt-banniere-sig{font-size:15px}
-  .vt-banniere-phrase{font-size:13px;line-height:1.4}
+  .vt-banniere-sig{font-size:17px}
+  .vt-banniere-phrase{font-size:15px;line-height:1.4}
   .vt-heros{gap:12px}
   .vt-heros-texte{padding:16px 18px;gap:7px;border-radius:20px}
   .vt-h1{font-size:24px}
@@ -1335,44 +1335,101 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .retour-beta-actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 .retour-beta.statut-corrige{border-color:var(--citron)}.retour-beta.statut-pas-retenu{opacity:.8}
 .annexe2-liste{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:15px}
-/* 17/12 · 2 : maquette d'une astuce du Guide Slack (copie seulement) */
-.gsm-bandeau{margin:0;padding:10px 14px;border-radius:12px;background:var(--surface,rgba(255,255,255,.06));border:1px dashed var(--ligne-forte);font-size:14px;font-weight:600}
+/* 17/12 · 2, refaite le 18/12 · 1 (B) : maquette d'une astuce du Guide Slack (copie seulement), aux couleurs du vrai Slack de Kerogo Finance
+   (barre latérale aubergine, conversation sombre, menus sombres, boutons verts), d'après preparations/refonte-niveau-0/references-slack/ */
+.gsm-bandeau{margin:0;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--ligne-forte);font-size:14px;line-height:1.5}
 .gsm-telephone{display:none}
-.fs-consigne{margin:8px 0 12px;line-height:1.5}.fs-consigne p{margin:0 0 4px}.fs-indice{color:var(--texte);font-weight:600}
-.fs-bravo{padding:10px 14px;border-radius:12px;background:var(--bon,#E3F3D2);color:#15142F}
-.fs{display:grid;grid-template-columns:96px 250px 1fr;min-height:380px;border-radius:14px;overflow:hidden;border:1px solid #2b0a2c;font-family:Inter,Arial,sans-serif;font-size:14px;position:relative}
-.fs-rail{background:#2b0a2c;display:flex;flex-direction:column;gap:4px;padding:10px 6px}
-.fs-onglet{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#E9DDE9;font-size:11px;padding:6px 2px;border-radius:8px;cursor:pointer;text-align:center}
-.fs-onglet.actif{background:rgba(255,255,255,.14);color:#fff}
-.fs-barre{background:#3F0E40;color:#E9DDE9;padding:12px 10px;position:relative}
-.fs-espace{margin:0 0 12px;color:#fff;font-weight:700}
-.fs-section{margin-bottom:12px;position:relative}.fs-section ul{list-style:none;margin:4px 0 0;padding:0}
-.fs-titre-section{display:flex;align-items:center;justify-content:space-between;margin:0;font-weight:700;color:#F4EDE4}
-.fs-options,.fs-plus{background:none;border:1px solid transparent;color:#fff;border-radius:6px;min-width:28px;min-height:28px;cursor:pointer;font-size:16px;line-height:1}
-.fs-options:hover,.fs-plus:hover{background:rgba(255,255,255,.14)}
-.fs-canal{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 8px;border-radius:6px;color:#CFC3CF;position:relative}
-.fs-canal[draggable="true"]{cursor:grab}.fs-canal:hover{background:rgba(255,255,255,.08)}.fs-range{color:#fff}
-.fs-perso{border:1px dashed rgba(255,255,255,.35);border-radius:8px;padding:6px}.fs-perso.survol{background:rgba(255,255,255,.12)}
-.fs-vide{padding:6px 8px;color:#CFC3CF;font-style:italic;font-size:13px}
-.fs-menu{position:absolute;left:60px;top:26px;z-index:5;background:#fff;color:#1D1C1D;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:200px}
-.fs-menu button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;color:#1D1C1D;font-size:14px}.fs-menu button:hover{background:#1264A3;color:#fff}
-.fs-pop{position:absolute;left:100%;top:0;z-index:5;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px}
-.fs-pop button{background:none;border:0;padding:8px 10px;white-space:nowrap;cursor:pointer;color:#1D1C1D;border-radius:6px}.fs-pop button:hover{background:#1264A3;color:#fff}
-.fs-conv{background:#fff;color:#1D1C1D;padding:14px 18px;position:relative}
-.fs-conv-titre{margin:0 0 14px;font-weight:700;border-bottom:1px solid #ddd;padding-bottom:10px}
-.fs-msg{display:flex;flex-direction:column;margin-bottom:12px}.fs-msg span{color:#1D1C1D}
-.fs-dialogue{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(340px,90%);background:#fff;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:16px;z-index:6;color:#1D1C1D}
-.fs-dialogue p{margin:0 0 10px}.fs-dialogue label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
-.fs-dialogue input{min-height:38px;border:1px solid #888;border-radius:6px;padding:0 10px;font-size:14px;color:#1D1C1D;background:#fff}
-.fs-dialogue-boutons{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.fs-dialogue-boutons button{min-height:36px;padding:0 14px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer;color:#1D1C1D}
-.fs-dialogue-boutons .fs-vert{background:#007A5A;border-color:#007A5A;color:#fff;font-weight:700}
-.fs-cible{outline:3px solid var(--citron);outline-offset:2px;animation:fs-pulse 1.2s ease-in-out infinite}
+.gsm-avant{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:12px}
+.gsm-avant h2{font-size:18px;margin:0 0 8px}.gsm-avant ul{margin:0;padding-left:18px;line-height:1.55}.gsm-avant li{margin-bottom:4px}.gsm-avant p{margin:0;line-height:1.55}
+@media (max-width:900px){.gsm-avant{grid-template-columns:1fr}}
+.gsm-chemins{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.gsm-chemins button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--ligne-forte);background:var(--surface);color:var(--texte);font:inherit;font-weight:700;cursor:pointer}
+.gsm-chemins button span{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+.gsm-chemins button[aria-pressed="true"]{border-color:var(--citron);box-shadow:inset 0 0 0 1.5px var(--citron)}
+[data-theme="jour"] .gsm-chemins button[aria-pressed="true"]{border-color:#433FC1;box-shadow:inset 0 0 0 1.5px #433FC1}
+.fs-consigne{margin:4px 0 12px;line-height:1.5}.fs-consigne p{margin:0 0 6px}
+.fs-indice{background:var(--surface);border-left:4px solid var(--soleil);padding:6px 10px;border-radius:6px}
+.fs-bravo{padding:10px 14px;border-radius:12px;background:var(--bon,#E3F3D2);color:var(--texte)}
+.fs{position:relative;width:980px;max-width:100%;border-radius:12px;overflow:hidden;font:400 14px/1.35 Lato,'Segoe UI',Inter,Arial,sans-serif;color:#D1D2D3;background:#1A1D21;box-shadow:0 10px 30px rgba(0,0,0,.35);user-select:none;text-align:left}
+.fs.fs-fige{max-width:none}
+.fs-app{display:flex;align-items:center;gap:14px;height:34px;padding:0 12px;background:#3A0F3C}
+.fs-feux{display:flex;gap:6px}.fs-feux i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.fs-feux i:nth-child(2){background:#FEBC2E}.fs-feux i:nth-child(3){background:#28C840}
+.fs-recherche{flex:1;max-width:520px;margin:0 auto;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.18);color:#E8DCE8;font-size:12.5px}
+.fs-corps{display:grid;grid-template-columns:70px 250px minmax(0,1fr);min-height:600px}
+.fs-rail{background:#3A0F3C;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;color:#E8DCE8}
+.fs-k{width:36px;height:36px;border-radius:9px;background:#fff;color:#3A0F3C;font-weight:900;display:grid;place-items:center;font-size:20px;margin-bottom:6px}
+.fs-onglet{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;text-align:center;line-height:1.15;padding:2px;width:64px}
+.fs-onglet svg{padding:5px;border-radius:8px;box-sizing:content-box}.fs-onglet.actif svg{background:rgba(255,255,255,.22)}
+.fs-barre{position:relative;background:#4A1D4D;color:#D9CCDA;padding:10px 8px 14px;border-right:1px solid rgba(255,255,255,.08)}
+.fs-espace{margin:2px 8px 8px;color:#fff;font-weight:800;font-size:17px}
+.fs-trouver{margin:0 4px 10px;padding:5px 8px;border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:12.5px;color:#BDA9BE}
+.fs-haut{display:flex;flex-direction:column;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}.fs-haut span{padding:3px 10px;font-size:13.5px}
+.fs-section{position:relative;margin:6px 0;border-radius:8px;padding:2px 0}
+.fs-section.fs-survol{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.fs-section.fs-nouvelle{animation:fs-nouvelle 1.6s ease-out 1}
+.fs-sec-tete{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 2px 10px;border-radius:6px;min-height:26px}
+.fs-sec-tete:hover{background:rgba(255,255,255,.06)}
+.fs-sec-nom{display:flex;align-items:center;gap:8px;font-size:14px;color:#D9CCDA}
+.fs-sec-ic{display:inline-block;width:16px;text-align:center}
+.fs-sec-actions{display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .15s;color:#fff}
+.fs-sec-tete:hover .fs-sec-actions,.fs-sec-tete.fs-ouverte .fs-sec-actions,.fs-sec-actions:focus-within,.fs-fige .fs-sec-actions,.fs-sec-actions:has(.fs-cible){opacity:1}
+.fs-trois{background:none;border:0;color:#fff;font-size:16px;font-weight:800;width:24px;height:24px;border-radius:5px;cursor:pointer;line-height:1;padding:0}
+.fs-trois:hover,.fs-ouverte .fs-trois{background:rgba(255,255,255,.2)}
+.fs-canal{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#D9CCDA;font:inherit;font-size:14px;padding:3px 10px 3px 26px;border-radius:6px;text-align:left;cursor:pointer;min-height:26px}
+.fs-canal:hover{background:rgba(255,255,255,.08)}
+.fs-canal[draggable="true"]{cursor:grab}
+.fs-canal.fs-choisi{background:rgba(255,255,255,.16);color:#fff}
+.fs-ic{width:14px;text-align:center;font-size:12px;opacity:.85;flex:0 0 auto}
+.fs-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-personne{cursor:default}
+.fs-avatar{width:20px;height:20px;border-radius:5px;background:#7B5CA8;color:#fff;font-size:11px;font-weight:800;display:inline-grid;place-items:center;flex:0 0 auto}
+.fs-ajouter{margin:2px 0 0;padding:2px 10px 2px 26px;font-size:13.5px;color:#BDA9BE}
+.fs-menu{position:absolute;z-index:6;min-width:270px;background:#222529;color:#D1D2D3;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 0;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.fs-menu-canal{left:150px;top:30px}
+.fs-menu-section{left:180px;top:26px}
+.fs-sous{left:100%;top:96px;margin-left:2px;min-width:240px}.fs-menu.fs-sous button{justify-content:flex-start;gap:10px}
+.fs-menu button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:14px;text-align:left;padding:5px 22px;cursor:pointer}
+.fs-menu button:hover,.fs-menu button.fs-actif{background:#1264A3;color:#fff}
+.fs-menu hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 0}
+.fs-menu-t{margin:4px 22px 2px;font-size:12.5px;color:#9A9B9E}
+.fs-menu .fs-rouge{color:#E8676A}
+.fs-doux{color:#9A9B9E;font-size:12.5px}
+.fs-conv{position:relative;background:#1A1D21;color:#D1D2D3;display:flex;flex-direction:column}
+.fs-conv-tete{border-bottom:1px solid rgba(255,255,255,.1);padding:10px 16px 0}.fs-conv-tete p:first-child{margin:0 0 8px;font-weight:800;font-size:16px;color:#fff}
+.fs-onglets-conv{display:flex;gap:16px;margin:0;font-size:13px;color:#ABABAD}.fs-onglets-conv span{padding-bottom:8px}.fs-onglets-conv .actif{color:#fff;border-bottom:2px solid #fff}
+.fs-msg{display:flex;gap:10px;padding:10px 16px}.fs-msg p{margin:0}.fs-msg small{color:#9A9B9E}.fs-msg b{color:#fff}
+.fs-msg .fs-avatar{width:34px;height:34px;border-radius:8px;font-size:15px}
+.fs-saisie{margin:auto 16px 14px;padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#9A9B9E;font-size:13.5px}
+.fs-voile{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:8}
+.fs-modale{position:absolute;z-index:9;left:50%;top:90px;transform:translateX(-50%);width:500px;background:#1A1D21;color:#D1D2D3;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:20px 26px 0}
+.fs-modale-tete{display:flex;justify-content:space-between;align-items:flex-start}.fs-modale-tete p{margin:0 0 14px;font-size:21px;font-weight:800;color:#fff;display:flex;flex-direction:column}.fs-modale-tete small{font-size:14px;font-weight:400;color:#D1D2D3}
+.fs-x{background:none;border:0;color:#D1D2D3;font-size:18px;cursor:pointer}
+.fs-lib{display:block;margin:0 0 6px;font-weight:700;color:#fff}
+.fs-champ{display:flex;align-items:center;gap:8px;border:1px solid #1D9BD1;box-shadow:0 0 0 3px rgba(29,155,209,.3);border-radius:8px;padding:0 10px;margin-bottom:18px}
+.fs-champ input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:9px 0;outline:none}
+.fs-tri{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}.fs-tri label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.fs-badge{color:#1D9BD1;background:rgba(29,155,209,.15);border-radius:4px;padding:1px 4px;margin-left:6px}
+.fs-modale-pied{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -26px;padding:16px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.fs-vert{background:#007A5A;color:#fff;border:0;border-radius:6px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
+.fs-gris{background:none;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
+.fs-pied-boutons{display:flex;gap:10px}
+.fs-liste{max-height:270px;overflow:auto;border:1px solid rgba(255,255,255,.14);border-radius:6px;margin-bottom:16px}
+.fs-ligne{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer}.fs-ligne:hover{background:rgba(255,255,255,.06)}
+.fs-dans{margin-left:auto;font-size:12.5px;color:#ABABAD;white-space:nowrap}
+.fs-toast{position:absolute;z-index:7;right:16px;bottom:72px;max-width:300px;background:#2C2D30;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:12px 14px;line-height:1.45;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.fs-annuler{background:none;border:0;color:#fff;text-decoration:underline;padding:0;font:inherit;cursor:pointer}
+.fs-cible{outline:3px solid #BBE756!important;outline-offset:2px;animation:fs-pulse 1s ease-in-out infinite}
 @keyframes fs-pulse{50%{outline-color:transparent}}
-@media (prefers-reduced-motion:reduce){.fs-cible{animation:none}}
-.gsm-capture{margin:0}.gsm-image-zone{position:relative;max-width:640px;border-radius:12px;overflow:hidden;border:1px solid var(--ligne)}.gsm-image-zone svg{display:block;width:100%;height:auto}
-.gsm-annot{position:absolute;border:3px solid #F6C832;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
-.gsm-annot b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#F6C832;color:#0D0B4C;font-size:13px;display:flex;align-items:center;justify-content:center}
-.gsm-capture figcaption ol{margin:10px 0 6px;padding-left:22px;line-height:1.6}
+@keyframes fs-nouvelle{0%{background:rgba(187,231,86,.35)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.fs-cible,.fs-section.fs-nouvelle{animation:none}}
+.gsm-captures{display:flex;flex-direction:column;gap:28px;max-width:880px}
+.gsm-capture{margin:0;display:flex;flex-direction:column;gap:8px}
+.gsm-capture-titre{font-weight:800}
+.gsm-cadre{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--ligne)}
+.gsm-echelle{transform-origin:0 0;width:980px}
+.gsm-annot{position:absolute;border:3px solid #F6C832;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.45);pointer-events:none}
+.gsm-annot b{position:absolute;left:-13px;top:-13px;width:24px;height:24px;border-radius:50%;background:#F6C832;color:#0D0B4C;font-size:13px;display:grid;place-items:center}
+.gsm-legendes{margin:0;padding-left:22px;line-height:1.55}
 .gsm-etapes{line-height:1.7;padding-left:22px}
 .gsm-preuve{margin-top:14px;border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}.gsm-preuve summary{cursor:pointer;font-weight:700}
 .gsm-image{max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--ligne);margin-top:8px}
@@ -1459,6 +1516,52 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 .bandeau-maj-recharger{border:0;background:var(--violet,#4B1FD1);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:4px 12px;cursor:pointer}
 /* 10/12 · 1 (Katia) : « un as » dans la phrase de la bannière : la pastille épouse le texte (même ligne de base, peu de marge en haut et en bas), sans inclinaison */
 .vt-banniere-sig .surligne,.banniere-sig .surligne,.banniere-v4 .banniere-sig .surligne{display:inline-block;line-height:1.1;padding:.03em .3em .07em;margin:0 .04em;border-radius:.36em;transform:none;vertical-align:baseline}
+
+/* 18/12 · 1 : robot qui se signale (A1), mission 1.4 à réponses égales (A4), score en pastille (A6), confirmation dans la page (A7),
+   menu centré et panneau à la largeur de son contenu (A9), statuts des demandes (A10), listes dessinées par l'AcademIA (A2) */
+@keyframes robot-appel{0%,100%{transform:translateY(0)}20%{transform:translateY(-7px)}40%{transform:translateY(0)}55%{transform:translateY(-3px)}70%{transform:translateY(0)}}
+@keyframes robot-halo{0%{box-shadow:0 0 0 0 rgba(187,231,86,.55)}100%{box-shadow:0 0 0 16px rgba(187,231,86,0)}}
+.assistant-robot.appel{animation:robot-appel 1.3s ease-in-out .4s 3,robot-halo 1.3s ease-out .4s 3}
+@media (prefers-reduced-motion:reduce){.assistant-robot.appel{animation:none}}
+.choix-ligne.choix-egaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.choix-ligne.choix-egaux button{width:100%;min-height:52px;text-align:center;justify-content:center}
+.mission-pastilles{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pastille-score{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap}
+.pastille-score.score-complet{background:var(--citron);color:#14122E}
+.pastille-score.score-moyen{background:var(--soleil);color:#14122E}
+.pastille-score.score-a-refaire{background:#FFB4AB;color:#690005}
+[data-theme="jour"] .pastille-score.score-complet{background:#1E7444;color:#fff}[data-theme="jour"] .pastille-score.score-moyen{background:#9A4F00;color:#fff}[data-theme="jour"] .pastille-score.score-a-refaire{background:#FDDAD6;color:#8C1D18}
+.confirmation-fond{position:fixed;inset:0;z-index:2000;background:rgba(10,9,30,.55);display:grid;place-items:center;padding:20px}
+.confirmation-boite{background:var(--carte);color:var(--texte);border:1px solid var(--ligne-forte);border-radius:20px;padding:24px;max-width:460px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.mh-l1>:first-child{margin-left:auto}.mh-l1>:last-child{margin-right:auto}
+.mh-panneau.mh-ajuste{right:auto;width:max-content;max-width:100%;grid-template-columns:repeat(var(--mh-cols,3),max-content)}
+.mh-panneau.mh-ajuste.avec-tuile{grid-template-columns:repeat(var(--mh-cols,3),max-content) 240px}
+.mh-panneau.mh-ajuste{border-radius:0 0 18px 18px}
+@media (max-width:760px){.mh-panneau.mh-ajuste,.mh-panneau.mh-ajuste.avec-tuile{grid-template-columns:minmax(0,max-content)}}
+.cat-statut.st-non-demarre{background:#C9C6DD;color:#1E1B3A}.cat-statut.st-etude{background:var(--soleil);color:#14122E}.cat-statut.st-en-cours{background:var(--ciel);color:#14122E}
+.cat-statut.st-termine{background:var(--citron);color:#14122E}.cat-statut.st-rejete{background:#FFB4AB;color:#690005}.cat-statut.st-hors{background:#C7BCFF;color:#1E1B5C}
+/* thème clair : fonds pâles, avec une bordure foncée de la même couleur pour se détacher du blanc (contraste 3:1 des éléments d'interface) */
+[data-theme="jour"] .cat-statut.st-non-demarre{background:#E4E2F0;color:#2A286B;border:1.5px solid #5A577E}[data-theme="jour"] .cat-statut.st-etude{background:#FBE3B0;color:#6B3A00;border:1.5px solid #9A4F00}[data-theme="jour"] .cat-statut.st-en-cours{background:#CDEBF5;color:#06485C;border:1.5px solid #0A6A87}
+[data-theme="jour"] .cat-statut.st-termine{background:#D3F0C8;color:#155232;border:1.5px solid #1E7444}[data-theme="jour"] .cat-statut.st-rejete{background:#FDDAD6;color:#8C1D18;border:1.5px solid #B3261E}[data-theme="jour"] .cat-statut.st-hors{background:#E6E0FF;color:#2A286B;border:1.5px solid #433FC1}
+.cat-kcol h3 .cat-statut{font-size:13px}
+.lm-cache{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important}
+.lm-bouton{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-weight:600;font-size:15px;color:var(--texte);background:var(--carte);border:1.5px solid var(--ligne-forte);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;max-width:100%}
+.lm-bouton:disabled{opacity:.55;cursor:default}
+.lm-bouton:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.lm-bouton[aria-expanded="true"]{border-color:var(--violet)}
+.lm-texte{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lm-fleche{flex:0 0 10px;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);opacity:.75}
+.lm-liste{position:fixed;z-index:3000;background:var(--carte);color:var(--texte);border:1.5px solid var(--ligne-forte);border-radius:14px;padding:6px;overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.38);max-width:min(420px,calc(100vw - 16px))}
+[data-theme="sombre"] .lm-liste,html:not([data-theme="jour"]) .lm-liste{background:#1E1B4B}
+[data-theme="jour"] .lm-liste{background:#FFFFFF}
+.lm-option{padding:9px 12px;border-radius:9px;cursor:pointer;line-height:1.35;font-size:15px}
+.lm-option.actif{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ligne-forte)}
+.lm-option[aria-selected="true"]{font-weight:800}
+.lm-option[aria-selected="true"]::before{content:'✓ '}
+.lm-option[aria-disabled="true"]{opacity:.5;cursor:default}
+.lm-groupe{margin:8px 12px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.champ .lm-bouton{width:100%;background:var(--surface);font-weight:500}
+.cat-v3-filtres .lm-bouton{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -2149,7 +2252,7 @@ const KTA_FS = (() => {
         siteAPreciser: !!f.site && P.sites.indexOf(siteActuel(f.site)) === -1, cabinet: f.cabinet || '', xp: xp, theme: f.theme || 'sombre',
         charte: charte, charteVersion: charte ? f.charte.version : '', charteLe: charte ? f.charte.le || '' : '', metier: f.metier || '', poste: f.poste || '' },
       metiers: P.metiers || [], postes: P.postes || [], defi: P.defi || null,
-      niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null, prochainNiveau: P.prochainNiveau || null, atelierParJour: P.atelierParJour || 10,
+      niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null, prochainNiveau: P.prochainNiveau || null, atelierParJour: P.atelierParJour || 10, assistantParJour: P.assistantParJour || 5,
       quiz: P.quiz ? Object.assign({}, P.quiz, { fait: !!q, score: q ? Number(q.score) || 0 : null }) : null,
       videos: P.videos, sites: P.sites, cabinets: P.cabinets, implantations: P.implantations || [], documents: docs, liens: P.liens, fonctions: P.fonctions || {}, pratique: FICHE.pratique || {}, charteEnVigueur: P.charteEnVigueur,
       ligue: K.ligue || [], themePiste: P.themePiste || '', variantesValidees: P.variantesValidees || [], variantesEcartees: P.variantesEcartees || [], correctionsValidees: P.correctionsValidees || [], badgesSpeciaux: f.badgesSpeciaux || [], boost: boostDe(K, f), defiEquipe: K.defiEquipe || null, petitsSites: K.petitsSites || {}, semaine: K.semaine,
@@ -2695,16 +2798,143 @@ function envoiUnique(fn, args, cle) {
 const VOL_MS = 90000;
 function marquerVol(cle) { garderAttentes(lireAttentes().map((a) => (a.cle === cle ? Object.assign({}, a, { vol: Date.now() }) : a))); }
 /* siOk(réponse) ; siEchec(erreur) seulement pour un refus du serveur (pas pour un serveur saturé) */
-function ecrireServeur(fn, args, cle, siOk, siEchec) {
+function ecrireServeur(fn, args, cle, siOk, siEchec, direct) {
   garderAttentes(lireAttentes().concat([{ cle, fn, args, vol: Date.now() }]));
-  FILE_ENVOIS = FILE_ENVOIS.then(() => envoiUnique(fn, args, cle)
+  const envoi = () => envoiUnique(fn, args, cle)
     .then((r) => { retirerAttente(cle); if (siOk && !(r && r.deja)) siOk(r); })
     .catch((e) => {
       if (erreurPassagere(e)) { toast('Enregistrement en attente', 'Le serveur est très demandé : c’est gardé et ce sera envoyé dès que possible.'); return; }
       retirerAttente(cle); if (siEchec) siEchec(e);
-    }));
+    });
+  /* 18/12 · 1 : « direct » part tout de suite, hors de la file (gardé quand même jusqu'à la confirmation) */
+  if (direct) return envoi();
+  FILE_ENVOIS = FILE_ENVOIS.then(envoi);
   return FILE_ENVOIS;
 }
+/* 18/12 · 1 (A7) : confirmation dans la page, à la place de la fenêtre du navigateur (« … indique ») ; renvoie une promesse (vrai ou faux) */
+function confirmerPage(o) {
+  return new Promise((ok) => {
+    const ancien = document.getElementById('confirmation-page'); if (ancien) ancien.remove();
+    const avant = document.activeElement, z = document.createElement('div');
+    z.id = 'confirmation-page'; z.className = 'confirmation-fond';
+    z.innerHTML = `<div class="confirmation-boite" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte">
+      <p class="titre" id="confirmation-titre" style="font-size:20px">${esc(o.titre || 'Confirmer ?')}</p><p id="confirmation-texte" style="line-height:1.55">${esc(o.texte || '')}</p>
+      <div class="boutons"><button type="button" class="btn btn-citron" id="confirmation-ok">${esc(o.ok || 'Confirmer')}</button><button type="button" class="btn btn-contour" id="confirmation-annuler">${esc(o.annuler || 'Annuler')}</button></div></div>`;
+    document.body.appendChild(z);
+    const fin = (v) => { z.remove(); document.removeEventListener('keydown', clavier, true); if (avant && avant.focus) avant.focus(); ok(v); };
+    const clavier = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fin(false); } else if (e.key === 'Tab') { const b = [...z.querySelectorAll('button')], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } };
+    document.addEventListener('keydown', clavier, true);
+    z.addEventListener('click', (e) => { if (e.target === z) fin(false); });
+    document.getElementById('confirmation-ok').onclick = () => fin(true);
+    document.getElementById('confirmation-annuler').onclick = () => fin(false);
+    document.getElementById('confirmation-ok').focus();
+  });
+}
+
+/* 18/12 · 1 (A2, Katia, interrupteur « listesMaison ») : listes déroulantes dessinées par l'AcademIA, opaques en thème sombre et clair,
+   au lieu du menu du système (translucide sur Mac). Chaque <select> reste dans la page (valeur, formulaires, événements) mais caché ;
+   un bouton prend sa place et ouvre une liste : souris, doigt et clavier (flèches, Entrée, Échap, Début, Fin, première lettre).
+   Un choix met la valeur du <select> et déclenche « input » et « change », comme un vrai choix. */
+let LISTE_OUVERTE = null;
+function habillerListes() {
+  if (!(typeof ETAT !== 'undefined' && ETAT && fonction('listesMaison'))) return;
+  document.querySelectorAll('select:not([multiple]):not([size])').forEach((s) => {
+    if (!s.dataset.lm) habillerListe(s);
+    else majBoutonListe(s);
+  });
+}
+function texteListe(s) { const o = s.options[s.selectedIndex]; return o ? o.textContent : ''; }
+function libelleListe(s) {
+  if (s.getAttribute('aria-label')) return s.getAttribute('aria-label');
+  const l = (s.id && document.querySelector(`label[for="${CSS.escape(s.id)}"]`)) || s.closest('label');
+  return l ? [...l.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').trim() : '';
+}
+function majBoutonListe(s) {
+  const b = s.nextElementSibling; if (!b || !b.classList.contains('lm-bouton')) { delete s.dataset.lm; habillerListe(s); return; }
+  const t = texteListe(s); if (b.firstChild.textContent !== t) b.firstChild.textContent = t;
+  b.disabled = s.disabled;
+}
+function habillerListe(s) {
+  s.dataset.lm = '1';
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'lm-bouton ' + (s.className || ''); if (s.getAttribute('style')) b.setAttribute('style', s.getAttribute('style'));
+  b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false');
+  const lib = libelleListe(s); if (lib) b.setAttribute('aria-label', lib + ' : ' + texteListe(s));
+  b.innerHTML = '<span class="lm-texte"></span><span class="lm-fleche" aria-hidden="true"></span>';
+  b.firstChild.textContent = texteListe(s); b.disabled = s.disabled;
+  s.classList.add('lm-cache'); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true');
+  s.after(b);
+  s.addEventListener('focus', () => b.focus());
+  s.addEventListener('change', () => majBoutonListe(s));
+  b.addEventListener('click', () => (LISTE_OUVERTE && LISTE_OUVERTE.s === s ? fermerListe(true) : ouvrirListe(s, b)));
+  b.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].indexOf(e.key) !== -1 && !LISTE_OUVERTE) { e.preventDefault(); ouvrirListe(s, b); } });
+}
+function ouvrirListe(s, b) {
+  fermerListe(false);
+  const L = document.createElement('div');
+  L.className = 'lm-liste'; L.setAttribute('role', 'listbox'); L.tabIndex = -1; L.id = 'lm-liste';
+  const lib = libelleListe(s); if (lib) L.setAttribute('aria-label', lib);
+  const opts = [...s.options];
+  L.innerHTML = opts.map((o, i) => (o.parentElement && o.parentElement.tagName === 'OPTGROUP' && o === o.parentElement.querySelector('option') ? `<p class="lm-groupe">${esc(o.parentElement.label)}</p>` : '')
+    + `<div class="lm-option" role="option" id="lm-o${i}" data-i="${i}" aria-selected="${i === s.selectedIndex}"${o.disabled ? ' aria-disabled="true"' : ''}>${esc(o.textContent)}</div>`).join('');
+  document.body.appendChild(L);
+  LISTE_OUVERTE = { s, b, L, actif: s.selectedIndex };
+  b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-controls', 'lm-liste');
+  placerListe();
+  activerOption(Math.max(0, s.selectedIndex));
+  L.addEventListener('mousedown', (e) => e.preventDefault());
+  L.addEventListener('click', (e) => { const o = e.target.closest('.lm-option'); if (o && o.getAttribute('aria-disabled') !== 'true') choisirOption(Number(o.dataset.i)); });
+  L.addEventListener('mousemove', (e) => { const o = e.target.closest('.lm-option'); if (o) activerOption(Number(o.dataset.i), true); });
+}
+function placerListe() {
+  if (!LISTE_OUVERTE) return;
+  const { b, L } = LISTE_OUVERTE, r = b.getBoundingClientRect(), bas = window.innerHeight - r.bottom, haut = r.top;
+  L.style.minWidth = r.width + 'px'; L.style.left = Math.max(8, Math.min(r.left, window.innerWidth - L.offsetWidth - 8)) + 'px';
+  const h = Math.min(L.scrollHeight, 320);
+  if (bas < h + 12 && haut > bas) { L.style.top = ''; L.style.bottom = (window.innerHeight - r.top + 4) + 'px'; L.style.maxHeight = Math.min(320, haut - 12) + 'px'; }
+  else { L.style.bottom = ''; L.style.top = (r.bottom + 4) + 'px'; L.style.maxHeight = Math.min(320, Math.max(120, bas - 12)) + 'px'; }
+}
+function activerOption(i, souris) {
+  const X = LISTE_OUVERTE; if (!X) return;
+  const os = [...X.L.querySelectorAll('.lm-option')]; if (!os.length) return;
+  i = Math.max(0, Math.min(os.length - 1, i)); X.actif = i;
+  os.forEach((o, k) => o.classList.toggle('actif', k === i));
+  X.b.setAttribute('aria-activedescendant', 'lm-o' + i);
+  if (!souris) os[i].scrollIntoView({ block: 'nearest' });
+}
+function choisirOption(i) {
+  const X = LISTE_OUVERTE; if (!X) return;
+  const s = X.s, o = s.options[i]; if (!o || o.disabled) return;
+  const change = s.selectedIndex !== i;
+  fermerListe(true);
+  if (change) { s.selectedIndex = i; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); }
+  majBoutonListe(s);
+}
+function fermerListe(focus) {
+  const X = LISTE_OUVERTE; if (!X) return;
+  LISTE_OUVERTE = null; X.L.remove();
+  X.b.setAttribute('aria-expanded', 'false'); X.b.removeAttribute('aria-activedescendant');
+  if (focus && document.body.contains(X.b)) X.b.focus();
+}
+document.addEventListener('keydown', (e) => {
+  const X = LISTE_OUVERTE; if (!X) return;
+  const os = X.s.options, suivant = (pas) => { let i = X.actif; for (let k = 0; k < os.length; k++) { i += pas; if (i < 0 || i >= os.length) return; if (!os[i].disabled) return activerOption(i); } };
+  /* la touche est prise ici : le bouton ne la voit pas (sinon Entrée rouvrirait la liste qu'elle vient de fermer) */
+  if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' '].indexOf(e.key) !== -1) e.stopPropagation();
+  if (e.key === 'ArrowDown') { e.preventDefault(); suivant(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); suivant(-1); }
+  else if (e.key === 'Home') { e.preventDefault(); X.actif = -1; suivant(1); }
+  else if (e.key === 'End') { e.preventDefault(); X.actif = os.length; suivant(-1); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisirOption(X.actif); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fermerListe(true); }
+  else if (e.key === 'Tab') fermerListe(false);
+  else if (e.key.length === 1 && /\S/.test(e.key)) { const l = sansAccents(e.key); for (let k = 1; k <= os.length; k++) { const i = (X.actif + k) % os.length; if (!os[i].disabled && sansAccents(os[i].textContent.trim()).indexOf(l) === 0) { activerOption(i); break; } } }
+}, true);
+document.addEventListener('mousedown', (e) => { if (LISTE_OUVERTE && !e.target.closest('.lm-liste, .lm-bouton')) fermerListe(false); }, true);
+window.addEventListener('resize', () => fermerListe(false));
+document.addEventListener('scroll', (e) => { if (LISTE_OUVERTE && !(e.target && e.target.closest && e.target.closest('.lm-liste'))) placerListe(); }, true);
+new MutationObserver(() => { if (habillerListes.prevu) return; habillerListes.prevu = requestAnimationFrame(() => { habillerListes.prevu = 0; habillerListes(); }); })
+  .observe(document.documentElement, { childList: true, subtree: true });
 /* Au chargement : les écritures restées en attente sont réappliquées à l'affichage, puis renvoyées */
 function renvoyerAttentes() {
   const liste = lireAttentes();
@@ -2971,7 +3201,9 @@ const paysStructure = (cabinet) => { const c = cabinetActuelPage(cabinet); if (!
   return /tunisie/.test(n) ? 'TN' : /madagascar/.test(n) ? 'MG' : /keorise/.test(n) ? 'MU' : 'FR'; };
 const siteCab = (site, cabinet) => { if (!site) return ''; const s = nomStructure(cabinet, site); return s ? (s.endsWith(' ' + nomSite(site)) ? s : s + ' · ' + nomSite(site)) : nomSite(site); };
 /* Le même texte, avec le nom de la structure en violet et en gras */
-const lieuHtml = (texte) => { const t = String(texte || ''), i = t.lastIndexOf(' · '); return i === -1 ? esc(t) : '<b class="structure">' + esc(t.slice(0, i)) + '</b> · ' + esc(t.slice(i + 3)); };
+/* 18/12 · 1 (A10) : une structure seule (« Kerogo Madagascar », dont le site porte le nom) garde aussi sa couleur */
+const structureConnue = (t) => !!t && (Object.values(NOMS_STRUCTURES).indexOf(t) !== -1 || ((typeof ETAT !== 'undefined' && ETAT && ETAT.implantations) || []).some((x) => nomStructure(x[1], x[0]) === t));
+const lieuHtml = (texte) => { const t = String(texte || ''), i = t.lastIndexOf(' · '); return i === -1 ? (structureConnue(t) ? '<b class="structure">' + esc(t) + '</b>' : esc(t)) : '<b class="structure">' + esc(t.slice(0, i)) + '</b> · ' + esc(t.slice(i + 3)); };
 /* Sites qu'une personne peut encore choisir : sa structure est verrouillée après le premier choix */
 const cabinetVerrouille = () => (ETAT.joueur.cabinet && (ETAT.implantations || []).some((x) => x[1] === ETAT.joueur.cabinet) ? ETAT.joueur.cabinet : '');
 const monSite = () => siteCab(ETAT.joueur.site, ETAT.joueur.cabinet);
@@ -3076,7 +3308,7 @@ function rendreAccueil(ancre) {
     <section class="banniere entre" aria-label="Kerogo Tools AcademIA">
       <div class="banniere-halo" aria-hidden="true"></div>
       <div class="banniere-icone">${ICONE_ACADEMIE}</div>
-      <div class="banniere-texte"><p class="banniere-nom">Kerogo Tools <span>AcademIA</span></p><p class="banniere-sig">Les bons réflexes IA, 5 minutes par jour</p></div>
+      <div class="banniere-texte"><p class="banniere-nom">Kerogo Tools Academ<span>IA</span></p><p class="banniere-sig">Les bons réflexes IA, 5 minutes par jour</p></div>
     </section>
     <section class="heros heros-compact">
       <div class="heros-texte entre">
@@ -3208,7 +3440,7 @@ function vtHeros(j, n, p) {
       <div class="boutons"><button type="button" class="btn btn-contour" data-aller="progression">Voir mon parcours</button></div>`}${visuel}</div></section>`;
 }
 function vtBanniere() {
-  return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">Kerogo Tools <span>AcademIA</span></p>
+  return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">Kerogo Tools Academ<span>IA</span></p>
     <p class="vt-banniere-sig">Deviens <span class="surligne">un as</span> de l’IA, 5 minutes par jour</p>
     <p class="vt-banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></section>`;
 }
@@ -3554,11 +3786,13 @@ function rendreNouveautes(sansFocus) {
 
 /* 16/12 · 3 (B5, retour de la bêta du 15 décembre) : score de chaque mission validée (« 6/7 »), pour savoir lesquelles refaire.
    Meilleur score gardé par le serveur (Progression, colonne « Meilleur score ») ; rien pour une mission sans score ou validée par le test. */
+/* 18/12 · 1 (A6, Katia) : en pastille à côté de « Validée », couleur selon le meilleur score : complet, moyen (70 % et plus), à refaire */
 function scoreMission(m) {
   const s = m && m.reussie && m.score;
   if (!s || !(Number(s.total) > 0)) return '';
-  const plein = Number(s.meilleur) >= Number(s.total);
-  return ` · <span class="score-mission${plein ? ' plein' : ''}" title="Ton meilleur score : ${Number(s.meilleur)} bonne${Number(s.meilleur) > 1 ? 's' : ''} réponse${Number(s.meilleur) > 1 ? 's' : ''} sur ${Number(s.total)}">Score ${Number(s.meilleur)}/${Number(s.total)}</span>`;
+  const r = Number(s.meilleur) / Number(s.total), niveau = r >= 1 ? 'complet' : r >= 0.7 ? 'moyen' : 'a-refaire';
+  const mot = { complet: 'score complet', moyen: 'score moyen', 'a-refaire': 'à refaire pour progresser' }[niveau];
+  return `<span class="pastille-score score-${niveau}" title="Ton meilleur score : ${Number(s.meilleur)} sur ${Number(s.total)}, ${mot}"><span class="sr-only">Meilleur score : </span>${Number(s.meilleur)}/${Number(s.total)}</span>`;
 }
 function rendreProgression() {
   arreterMinuteur();
@@ -3652,10 +3886,10 @@ function blocNiveau(n, i) {
     ${n.requis ? `<p class="consigne-metier">${n.missionMetier ? '<strong>Ta mission</strong> (ton pôle) <strong>+ une au choix</strong> : 2 missions sur 4, dans l’ordre que tu veux.' : 'Deux missions au choix sur 4. <button type="button" class="lien-discret" data-choisir-metier>Indique ton pôle</button> : sa mission passera en premier.'}</p>` : ''}
     ${n.num === 0 && !n.complet ? blocSortieNiveau0(n) : ''}
     <ol class="parcours">${n.missions.map((m) => { const st = statutMission(m); return `<li class="mission-carte statut-${st.cle}">
-      <div class="mission-haut"><span class="mission-num">Mission ${m.numero || m.id}${m.tienne ? ' · <span class="ta-mission">★ Ta mission</span>' : n.requis && !m.reussie && !m.optionnelle ? ' · au choix' : ''}</span><span class="pastille-statut">${st.libelle}</span></div>
+      <div class="mission-haut"><span class="mission-num">Mission ${m.numero || m.id}${m.tienne ? ' · <span class="ta-mission">★ Ta mission</span>' : n.requis && !m.reussie && !m.optionnelle ? ' · au choix' : ''}</span><span class="mission-pastilles"><span class="pastille-statut">${st.libelle}</span>${scoreMission(m)}</span></div>
       <p class="titre mission-titre">${esc(m.titre)}</p>
       ${m.objectif ? `<p class="mission-objectif"><strong>Objectif :</strong> ${esc(m.objectif)}</p>` : ''}
-      <p class="doux mission-meta">${m.minutes} min · +50 XP${m.reussieLe ? ' · validée le ' + dateCourte(m.reussieLe) : ''}${scoreMission(m)}</p>
+      <p class="doux mission-meta">${m.minutes} min · +50 XP${m.reussieLe ? ' · validée le ' + dateCourte(m.reussieLe) : ''}</p>
       ${st.note ? `<p class="mission-note">${st.note}</p>` : ''}${st.bouton}</li>`; }).join('')}</ol>
     <div class="badge-niveau">${medaille(i, 56, badgeObtenu(n))}<div style="display:flex;flex-direction:column;gap:4px">
       <p class="titre" style="font-size:18px">Badge ${esc(n.badge)}${badgeObtenu(n) ? ' · obtenu' : ''}</p>${n.preuve ? `<p class="preuve-badge" style="text-align:left">${esc(n.preuve)}</p>` : ''}
@@ -3745,11 +3979,12 @@ function majBoutonRetourBeta() {
   envoyer.onclick = async () => {
     if (t.value.trim().length < 5) { toast('Ton retour', 'Écris ton retour en quelques mots.'); return; }
     /* 11/12 · 2 (L2) : fermé tout de suite, envoyé par la file d'envoi (gardé dans le navigateur jusqu'à la confirmation) */
-    const texte = t.value.trim();
+    const texte = t.value.trim(), debut = performance.now();
     t.value = ''; m.hidden = true; toast('Merci !', 'Ton retour part à l’équipe Dev Ops.');
-    ecrireServeur('envoyerRetourBeta', [texte, PAGE_ACTUELLE || ''], nouvelleCle('retour-beta'), null, (e) => {
+    /* 18/12 · 1 (A7) : envoyé tout de suite, sans attendre les autres envois de la file (le serveur l'écrit dans « Retours bêta » dès qu'il le reçoit) */
+    ecrireServeur('envoyerRetourBeta', [texte, PAGE_ACTUELLE || ''], nouvelleCle('retour-beta'), () => noterMesure('envoi:retour-beta', performance.now() - debut), (e) => {
       t.value = texte; m.hidden = false; toast('Retour non envoyé', messageErreur(e));
-    });
+    }, true);
   };
 }
 /* Boost d'XP en cours (points 18 et 19 du 25 novembre 2026).
@@ -4464,7 +4699,7 @@ async function verifierDefi(reponse, discret) {
     if (frais && frais.joueur) { ETAT = frais; majEntete(); }
     const r = (frais && frais.resultat) || {};
     if (r.reussie) toast('Défi relevé !', r.xpGagne ? '+' + r.xpGagne + ' XP.' : '');
-    else if (r.essai) { DEFI_ETAT.bonne = r.bonne || ''; toast('Ce n’est pas ça', r.bonne ? 'La bonne réponse : « ' + r.bonne + ' ».' : ''); }
+    else if (r.essai) { DEFI_ETAT.bonne = r.bonne || ''; toast('Ce n’est pas ça', r.bonne ? 'La bonne réponse : ' + entreGuillemets(r.bonne) + '.' : ''); }
   } catch (e) { if (!discret) DEFI_ETAT.message = messageErreur(e); }
   DEFI_ETAT.enCours = false; redessinerDefi();
 }
@@ -4817,7 +5052,7 @@ function rendreCharte() {
             if (etat.valide) cls = k === q.bonne ? 'bonne' : (etat.rep[i] === k ? 'mauvaise' : '');
             return `<label class="choix ${cls}"><input type="radio" name="q${i}" value="${k}" ${etat.rep[i] === k ? 'checked' : ''} ${etat.valide ? 'disabled' : ''}>${texteCorr('txt:chatgpt-charte', c)}</label>`;
           }).join('')}
-          ${etat.valide ? `<p class="explication"><strong>${etat.rep[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${q.explication}</p>${revoirCapsule('1.1', etat.rep[i] === q.bonne)}` : ''}
+          ${etat.valide ? `<p class="explication"><strong>${etat.rep[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${explV2('1.1', 'quiz', i, q.explication)}</p>${revoirCapsule('1.1', etat.rep[i] === q.bonne)}` : ''}
         </fieldset>`).join('')}
         ${etat.valide ? `<div class="verdict entre" style="background:${bonnes >= 2 ? 'var(--bon)' : 'var(--faux)'}">
             <div style="display:flex;flex-direction:column;gap:6px"><p class="titre" style="font-size:24px">${bonnes >= 2 ? 'Mission validée !' : 'Presque !'}</p>
@@ -5392,7 +5627,7 @@ function rendreMissionAnonymiser() {
           if (etat.valide !== null) cls = cacherReponses() && etat.valide === false ? (etat.rep[i] === k ? (k === q.bonne ? 'bonne' : 'mauvaise') : '') : (k === q.bonne ? 'bonne' : (etat.rep[i] === k ? 'mauvaise' : ''));
           return `<label class="choix ${cls}"><input type="radio" name="q${i}" value="${k}" ${etat.rep[i] === k ? 'checked' : ''} ${etat.valide !== null ? 'disabled' : ''}>${c}</label>`; }).join('')}
           ${etat.valide !== null ? (cacherReponses() && etat.valide === false && etat.rep[i] !== q.bonne ? `<div class="exo-retour"><p><strong>Pas tout à fait.</strong></p><p><strong>Indice :</strong> relis les encarts « À comprendre » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>`
-            : `<p class="explication"><strong>${etat.rep[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${q.explication}</p>${revoirCapsule(id, etat.rep[i] === q.bonne)}`) : ''}</fieldset>`).join('')}
+            : `<p class="explication"><strong>${etat.rep[i] === q.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${explV2('1.2', 'quiz', i, q.explication)}</p>${revoirCapsule(id, etat.rep[i] === q.bonne)}`) : ''}</fieldset>`).join('')}
         ${etat.valide !== null ? verdictMission(etat.valide, bonnes + '/3 bonnes réponses' + (etat.valide ? '.' : ' : il en faut 2. ' + (fonction('exercicesV2') ? 'Relis la leçon, puis refais la mission : les réponses changent d’ordre.' : 'Relis les explications et refais la mission.')), id)
           : `${blocAvis(id)}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button></div>`}
       </section>` : ''}
@@ -5425,8 +5660,86 @@ function rendreMissionAnonymiser() {
 
 /* 16/12 · 3 (B4) : réponses cachées après un échec seulement avec « exercicesV2 » et sans « bonnesReponses » */
 const cacherReponses = () => fonction('exercicesV2') && !fonction('bonnesReponses');
+/* 18/12 · 1 (A5, Katia, interrupteur « explicationsV2 ») : chaque explication dit POURQUOI la bonne réponse est la bonne et ce qui manque
+   aux autres, en une ou deux phrases concrètes. Niveaux 1 et 2 d'abord (à valider par Katia) ; les autres niveaux suivront.
+   Mission 2.4 : nouvelle situation 1 (bail de 60 pages) et situation 2 qui dit qu'on choisit la demande à écrire.
+   Interrupteur éteint : textes d'avant, rien ne change. Ces textes passent avant les variantes et les versions par pôle. */
+const EXPLICATIONS_V2 = {
+  '1.1': { quiz: [
+    'Slackbot est à l’annexe 1 et déjà dans ton compte Slack : aucune licence à demander. ChatGPT et l’extension ne sont pas dans l’annexe 1, et Claude n’est permis qu’avec une licence du groupe, jamais avec un abonnement personnel.',
+    'Partager une compétence, c’est la mettre entre les mains de collègues qui ne l’ont pas testée : le label Kerogo Tools vérifie d’abord qu’elle est fiable et sans risque pour les données. Ton essai ou celui de ton manager ne remplacent pas cette revue, et rien n’interdit de la partager une fois labellisée.',
+    'Refuser une mission engage le cabinet envers un client : la décision revient toujours à une personne, qui examine le dossier. Un label ou des sources rendent la réponse de l’IA plus fiable, mais ne lui donnent pas le droit de décider.'] },
+  '1.2': { quiz: [
+    'Le nom de la structure ou le SIREN situent le dossier, et la charte les permet dans un outil autorisé (article 2.3). « La société X » ne permet pas de s’y retrouver, les initiales et la ville non plus, et le nom et le téléphone du gérant sont des données personnelles inutiles.',
+    'Pour un entrepreneur individuel, le nom de l’entreprise est celui d’une personne : le SIREN désigne l’entreprise sans donnée personnelle. Le nom, la ville ou l’adresse renvoient directement à la personne.',
+    'La charte demande deux choses à la fois : un outil autorisé, et seulement ce dont la tâche a besoin. Tout le dossier, c’est trop ; retirer le nom ne rend pas acceptable un outil non autorisé ; et « jamais » empêcherait tout usage utile.'] },
+  '1.4': { sit: [
+    'Le fil est dans Slack et Slackbot le lit déjà : rien à copier ailleurs. Les autres outils te feraient recopier le fil, sans connaître tes conversations.',
+    'C’est une tâche qui revient chaque matin : la compétence KeroBrief la fait dans Slackbot, étape par étape, toujours de la même façon. Une demande libre te ferait tout réexpliquer chaque jour.',
+    'Les agents publiés par le groupe se trouvent dans Dust : Slackbot et Claude n’y donnent pas accès. Seule la création d’agents est réservée aux personnes habilitées.',
+    'L’IA intégrée à Pennylane (annexe 2) regarde directement les écritures, sans rien sortir du logiciel. Un autre outil ne voit pas ces écritures : il faudrait lui transmettre des données du client sans raison.',
+    'Le mail est dans Gmail : Gemini le reformule sur place, avec ton compte professionnel. Slackbot ou Claude t’obligeraient à copier le mail ailleurs.',
+    'ChatGPT n’est pas dans l’annexe 1 : il est interdit au travail, gratuit ou payant, et un bilan client n’y va jamais. Pour analyser un bilan, passe par un outil de la liste, avec le strict nécessaire.',
+    'Une extension d’IA lit les pages que tu ouvres, données clients comprises, et elle n’a pas été validée : elle est interdite (article 2.1). Slackbot et Gemini, eux, sont dans l’annexe 1.'] },
+  '2.1': { ex: [
+    'La phrase décrit le dossier (une boulangerie, un deuxième magasin) sans rien demander : c’est le contexte. Il n’y a ni verbe d’action (consigne), ni lecteur (cible), ni limite (contraintes), ni forme (canevas).',
+    '« Liste » dit à l’IA quoi faire et quel résultat rendre : c’est la consigne. La phrase ne parle ni du dossier, ni du lecteur, ni de la longueur, ni de la forme.',
+    'La phrase dit pour qui est la réponse (une collègue qui arrive) : c’est la cible. Elle ne demande rien et ne fixe ni limite ni forme.',
+    'Dix points au plus et pas d’abréviations : ce sont des limites à respecter, donc des contraintes. La phrase ne dit pas la forme (tableau, liste) : ce n’est pas le canevas.',
+    'Un tableau à deux colonnes, c’est la forme de la réponse : le canevas. Une contrainte limite la réponse (longueur, règle d’écriture) ; le canevas la met en forme.'],
+    quiz: [
+    '« Résume ce document » ne dit ni pour qui (la cible) ni sous quelle forme (le canevas) : l’IA choisit à ta place. La langue, le nombre de pages ou la date ne rendent pas le résumé plus utile.',
+    'Un exemple montre d’un coup la forme attendue ; une longue description laisse place à l’interprétation. Découper en plusieurs messages ou laisser l’IA choisir ne lui disent toujours pas ce que tu veux.',
+    'Pour une demande simple, deux ou trois C suffisent ; pour une tâche qui compte, les cinq évitent les allers-retours. Les 5 C ne garantissent pas la fiabilité et ne sont pas réservés aux compétences.'] },
+  '2.2': { ex: [
+    'La longueur (5 lignes) et le lecteur (un dirigeant) sont donnés : l’IA sait exactement quoi changer. « Trop long » ou « plus synthétique » ne disent pas jusqu’où couper, et le ton n’était pas le problème.',
+    'Après plusieurs corrections, la conversation garde les essais ratés et la réponse s’en ressent. Une nouvelle demande complète, qui reprend ce que tu as appris, repart sur de bonnes bases ; une correction de plus ajoute au désordre.',
+    'Cinq tâches dans une seule demande donnent cinq réponses superficielles et difficiles à vérifier. Une demande par tâche permet de contrôler chaque résultat ; numéroter ou demander « d’être complet » ne change rien au problème.',
+    '« Très court » et « tous les détails » se contredisent : l’IA ne peut pas faire les deux. Il faut choisir, ou dire quels détails comptent (dates, montants) ; les majuscules ou « sois précis » ne lèvent pas la contradiction.'],
+    quiz: [
+    'L’IA ne vérifie pas sa réponse à ta place : tu la lis, puis tu précises ce qui manque, souvent en une phrase. Une autre IA ou la même demande relancée ne te disent pas ce qui ne va pas.',
+    'On affine tant qu’une phrase suffit ; quand les corrections ne marchent plus, une demande complète fait gagner du temps. Repartir à chaque imperfection fait perdre du temps, et le nombre de messages n’est pas le bon signal.',
+    '« Regarde » ne dit pas le résultat attendu : résumer, vérifier ou mettre en forme ? Le format du fichier, un rôle ou une demande plus longue ne remplacent pas ce que tu veux obtenir.'] },
+  '2.3': { ex: [
+    'Une période (depuis le 20 octobre) et ce que tu veux en retirer (décisions et actions pour toi) : le résumé va droit à l’essentiel. « Sans rien oublier » ou la liste des 200 messages te redonnent tout à lire, et « quelque chose d’important » ne dit pas quoi.',
+    'Tu cherches un message précis : tu le nommes et tu demandes son lien, pour l’ouvrir en un clic. Une liste ou un résumé des échanges te fait chercher toi-même, et tous les fichiers du mois noient le bon.',
+    'Slackbot retrouve un message avec des mots exacts : un titre, un dossier, une date. « Urgent » n’aide pas à chercher, internet ne contient pas tes documents internes, et rien ne dit que le document a été supprimé.',
+    'Slackbot ne voit que ce que tu peux voir : si le message est dans un canal où tu n’es pas, il ne le trouvera pas. Un collègue qui a accès au canal, oui ; relancer ou lui demander d’ouvrir tous les canaux ne change rien à tes droits.'],
+    quiz: [
+    'La période, le sujet et ce qui te concerne délimitent le résumé : il reste court et utile. Le nombre de messages ou la liste des auteurs ne disent pas ce qui compte pour toi.',
+    'Slackbot respecte tes droits d’accès dans Slack : il cherche dans les canaux et les messages que tu peux ouvrir, pas plus. Il ne voit pas les canaux dont tu n’es pas membre, et ne se limite pas aux canaux publics ni au canal où tu lui écris.',
+    'Un titre (« planning des clôtures ») et une date (octobre) donnent à Slackbot des mots exacts à chercher. « Dont on a parlé », « partagé par l’équipe » ou « tous les fichiers » restent trop vagues.'] },
+  '2.4': { items: { 0: { s: 'Un client t’envoie son contrat de bail (60 pages) : tu cherches la date de fin, le préavis et les échéances. Avec le contrat joint, quelle demande écris-tu à Slackbot ?', bonne: 1,
+      options: ['« Résume ce contrat en une page. »', '« Liste la date de fin, le préavis et les échéances, avec la page de chacune. »', '« Quelles sont les clauses importantes de ce contrat ? »', '« Lis ce contrat et dis-moi s’il y a un problème. »'] },
+    1: { s: 'Un export CSV de 3 000 lignes : tu veux les factures impayées depuis plus de 60 jours. Quelle demande écris-tu à Slackbot ?' } },
+    ex: [
+    'Une demande précise donne une liste à vérifier, et la page de chaque date te permet de la contrôler en un clic. Un résumé d’une page, « les clauses importantes » ou « un problème » laissent l’IA choisir ce qui compte : tes dates risquent de ne pas y être.',
+    'Le critère (impayées depuis plus de 60 jours) et le tri (par montant) sont donnés : Slackbot fait le filtre pour toi. « Ce qui ne va pas » est trop vague, le résumé ligne par ligne te redonne 3 000 lignes, et le total ne distingue pas les impayés.',
+    'Slackbot lit les images : une capture et une question précise suffisent pour qu’il t’explique l’erreur. Redémarrer ne t’apprend rien, une IA gratuite en ligne est interdite, et décrire de mémoire perd le message exact.',
+    'Slackbot lit jusqu’à 100 pages ou 4,5 Mo : au-delà, il ne lit pas tout. Les parties utiles gardent ce qui compte ; compresser le fichier ou le découper en images ne réduit pas le nombre de pages à lire.'],
+    quiz: [
+    'Slackbot lit les PDF (jusqu’à 100 pages et 4,5 Mo), les CSV et TXT (jusqu’à 1 Mo), les images, les canevas et les listes. Il ne se limite ni aux messages ni à Word et Excel, et il a des limites de taille.',
+    'Un canevas partagé est lu par d’autres : Slackbot te demande de cliquer sur Confirmer avant d’y écrire. Il n’écrit jamais sans toi, ne passe pas par le créateur du canevas et ne crée pas de copie.',
+    'Une question précise (montants et échéances) et une forme (un tableau) donnent une réponse prête à vérifier. « Ce qu’il contient » ou « le plus fidèlement possible » laissent l’IA choisir, et elle ne peut pas garantir qu’un document est sans erreur.'] }
+};
+/* Explication d'un élément (missions 1.1, 1.2, 1.4) : la nouvelle si l'interrupteur est allumé, sinon celle d'avant */
+function explV2(id, partie, i, defaut) {
+  const t = fonction('explicationsV2') && EXPLICATIONS_V2[id] && EXPLICATIONS_V2[id][partie] && EXPLICATIONS_V2[id][partie][i];
+  return t || defaut;
+}
+/* Mission au modèle fiche avec les nouvelles explications (et les situations remplacées) ; copie, MISSIONS_DEF n'est jamais modifié */
+function missionV2(id, m) {
+  const E = fonction('explicationsV2') && EXPLICATIONS_V2[id];
+  if (!E || !m || !m.exercice) return m;
+  const items = m.exercice.items.map((x, i) => Object.assign({}, x, (E.items || {})[i] || {}, E.ex && E.ex[i] ? { explication: E.ex[i] } : {}));
+  const quiz = m.quiz.map((q, i) => (E.quiz && E.quiz[i] ? Object.assign({}, q, { explication: E.quiz[i] }) : q));
+  return Object.assign({}, m, { exercice: Object.assign({}, m.exercice, { items }), quiz });
+}
+
 /* Texte de la bonne option d'une situation du modèle fiche (options de la situation, sinon celles de l'exercice) */
 const bonneOption = (x, ex) => String(((x.options || ex.options || [])[x.bonne]) || '').replace(/<[^>]*>/g, '');
+/* 18/12 · 1 (A5) : « La bonne réponse : « … » » sans guillemets doublés quand la réponse en a déjà */
+const entreGuillemets = (t) => { t = String(t || '').trim(); return /^«/.test(t) && /»$/.test(t) ? t : '« ' + t + ' »'; };
 const OUTILS = ['Slackbot', 'Une compétence Kerogo Tools', 'Dust', 'IA de Pennylane', 'Gemini (compte Kerogo)', 'Interdit'];
 const SITUATIONS = [
   { s: 'Résumer un long fil de discussion Slack avant une réunion', bonne: 0, explication: 'Slackbot résume les conversations Slack : c’est son usage le plus simple.' },
@@ -5468,7 +5781,7 @@ function annexesCharte() {
    « Comment l'obtenir » : À VALIDER PAR KATIA (Dust en particulier : ouvert selon les cabinets). */
 const OUTILS_CHARTE_INFO = {
   slackbot: { sert: 'Résumer, retrouver, rédiger, et lancer les compétences Kerogo Tools.', obtenir: 'Déjà dans ton Slack : rien à demander.' },
-  gemini: { sert: 'Écrire, reformuler et résumer dans Gmail, Docs, Sheets et Meet.', obtenir: 'Seulement si ton cabinet est sur Google Workspace : sinon, il n’est pas encore dans ton cabinet.' },
+  gemini: { sert: 'Écrire, reformuler et résumer dans Gmail, Docs, Sheets et Meet.', obtenir: 'Avec Google Workspace (pas encore dans tous les cabinets).' },
   dust: { sert: 'Utiliser les agents spécialisés publiés par le groupe.', obtenir: 'Pas encore ouvert dans tous les cabinets : demande à ton manager. Créer un agent est réservé aux personnes habilitées.' },
   claude: { sert: 'Rédiger, analyser et synthétiser des documents de travail.', obtenir: 'Licence du groupe, en nombre limité : demande à ton manager. Jamais avec un compte personnel.' },
   cursor: { sert: 'Écrire et corriger du code.', obtenir: 'Réservé aux développeurs habilités par le groupe.' },
@@ -5479,21 +5792,24 @@ function obtenirOutilCharte(ligne) {
   const i = OUTILS_CHARTE_INFO[cleOutilCharte(ligne[0])]; if (i) return i.obtenir;
   const qui = sansAccents(ligne[1] || '');
   if (/^tous/.test(qui)) return 'Déjà disponible pour toi.';
-  if (/google workspace/.test(qui)) return 'Seulement si ton cabinet est sur Google Workspace.';
+  if (/google workspace/.test(qui)) return 'Avec Google Workspace (pas encore dans tous les cabinets).';
   if (/licence/.test(qui)) return 'Sur licence du groupe : demande à ton manager.';
   if (/habilit/.test(qui)) return 'Réservé aux personnes habilitées : demande à ton manager.';
   return 'Demande à ton manager.';
 }
 /* Exercice : 7 situations (total et seuil du serveur inchangés). La bonne réponse se calcule à partir des annexes :
    « a1:<outil> » (annexe 1), « competence » (comprise dans la ligne Slackbot), « a2:<logiciel> » (annexe 2), « interdit ». */
+/* 18/12 · 1 (A4, Katia) : situation 5 « une fois ton cabinet sur Google Workspace » ; situation 7 moins évidente (abonnement Claude personnel,
+   pas de licence du groupe : interdit) ; explications « pourquoi c'est la bonne, ce qui manque aux autres ». « source » remplace la ligne de l'annexe. */
 const SITUATIONS_CHARTE = [
-  { s: 'Résumer un long fil de discussion Slack avant une réunion', cle: 'a1:slackbot', pieges: ['a1:gemini', 'a1:claude'], pourquoi: 'Slackbot résume les conversations Slack : c’est son usage le plus simple.' },
-  { s: 'Préparer ta journée de chargé de mission : dossiers urgents, réponses clients, fiches de rendez-vous', cle: 'competence', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'KeroBrief, une compétence Kerogo Tools labellisée, fait exactement ce travail dans Slackbot.' },
-  { s: 'Interroger un agent spécialisé publié par le groupe', cle: 'a1:dust', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Dust sert à utiliser les agents publiés par le groupe ; leur création est réservée aux personnes habilitées.' },
-  { s: 'Repérer une erreur de saisie dans la comptabilité d’un client, dans Pennylane', cle: 'a2:pennylane', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'Pennylane est un logiciel métier : son IA relève de l’annexe 2, pas de l’annexe 1.' },
-  { s: 'Reformuler un mail que tu rédiges dans Gmail (ton cabinet est sur Google Workspace)', cle: 'a1:gemini', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Gemini est autorisé dans Google Workspace, avec ton compte professionnel.' },
-  { s: 'Faire analyser le bilan d’un client par la version gratuite de ChatGPT', cle: 'interdit', pieges: ['a1:claude', 'a1:dust'], pourquoi: 'ChatGPT n’est pas dans l’annexe 1 : il est interdit, gratuit ou payant. Aucune donnée client ne va dans un outil non autorisé.' },
-  { s: 'Tu as une licence Claude attribuée par le groupe : synthétiser un long document de travail', cle: 'a1:claude', pieges: ['a1:gemini', 'a1:dust'], pourquoi: 'Claude est autorisé avec une licence du groupe. Seuls les comptes personnels (gratuits ou payants) sont interdits.' }
+  { s: 'Résumer un long fil de discussion Slack avant une réunion', cle: 'a1:slackbot', pieges: ['a1:gemini', 'a1:claude'], pourquoi: 'Le fil est dans Slack et Slackbot le lit déjà : rien à copier ailleurs. Gemini travaille dans Google Workspace, et Claude te ferait recopier le fil sans connaître tes conversations.' },
+  { s: 'Préparer ta journée de chargé de mission : dossiers urgents, réponses clients, fiches de rendez-vous', cle: 'competence', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'C’est une tâche qui revient chaque matin : la compétence KeroBrief la fait dans Slackbot, étape par étape, toujours de la même façon. Avec Dust ou Claude, tu réexpliquerais tout chaque jour.' },
+  { s: 'Interroger un agent spécialisé publié par le groupe', cle: 'a1:dust', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Les agents publiés par le groupe se trouvent dans Dust : Slackbot et Claude n’y donnent pas accès. Seule la création d’agents est réservée aux personnes habilitées.' },
+  { s: 'Repérer une erreur de saisie dans la comptabilité d’un client, dans Pennylane', cle: 'a2:pennylane', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'L’IA intégrée à Pennylane (annexe 2) regarde directement les écritures, sans rien sortir du logiciel. Dust ou Claude ne voient pas ces écritures : il faudrait leur transmettre des données du client sans raison.' },
+  { s: 'Reformuler un mail que tu rédiges dans Gmail (une fois ton cabinet sur Google Workspace)', cle: 'a1:gemini', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Le mail est dans Gmail : Gemini le reformule sur place, avec ton compte professionnel. Slackbot ou Claude t’obligeraient à copier le mail ailleurs.' },
+  { s: 'Faire analyser le bilan d’un client par la version gratuite de ChatGPT', cle: 'interdit', pieges: ['a1:claude', 'a1:dust'], pourquoi: 'ChatGPT n’est pas dans l’annexe 1 : il est interdit au travail, gratuit ou payant, et un bilan client n’y va jamais. Claude et Dust sont autorisés, mais pas pour ce qui se passe dans ChatGPT.' },
+  { s: 'Synthétiser un long document de travail avec Claude : tu n’as pas de licence du groupe, mais un abonnement Claude Pro que tu paies toi-même', cle: 'interdit', pieges: ['a1:claude', 'a1:gemini'], source: 'Charte, annexe 1 : Claude (Anthropic), titulaires d’une licence du groupe. Les comptes personnels, gratuits ou payants, sont interdits.',
+    pourquoi: 'Claude n’est autorisé qu’avec une licence attribuée par le groupe : un abonnement personnel, même payant, est interdit. Pour synthétiser ce document, Slackbot (les mêmes modèles d’IA) est ouvert à tous.' }
 ];
 function cleReponseCharte(cle, A) {
   const a1 = A.a1.map((l) => cleOutilCharte(l[0])), a2 = A.a2.map((l) => cleOutilCharte(l[0]));
@@ -5503,13 +5819,15 @@ function cleReponseCharte(cle, A) {
   return 'interdit';
 }
 function libelleReponseCharte(cle, A) {
+  /* 18/12 · 1 (A4) : toutes les réponses de la même forme et de longueur voisine (un nom, sans parenthèse ni annexe) */
   if (cle === 'interdit') return 'Interdit';
-  if (cle === 'competence') return 'Une compétence Kerogo Tools';
-  if (cle === 'a2') return 'L’IA intégrée au logiciel (annexe 2)';
+  if (cle === 'competence') return 'Compétence Slack';
+  if (cle === 'a2') return 'IA du logiciel';
   const l = A.a1.find((x) => cleOutilCharte(x[0]) === cle.slice(3));
   return l ? l[0].replace(/\s*\(.*?\)\s*/g, ' ').trim() : cle;
 }
 function sourceReponseCharte(x, A) {
+  if (x.source) return x.source;
   const cle = cleReponseCharte(x.cle, A);
   if (cle === 'interdit') return x.cle === 'interdit' ? 'Absent de l’annexe 1 de la charte.' : 'Absent des annexes de la charte aujourd’hui : interdit.';
   const l = cle === 'a2' ? A.a2.find((y) => cleOutilCharte(y[0]) === x.cle.slice(3)) : A.a1.find((y) => cleOutilCharte(y[0]) === (cle === 'competence' ? 'slackbot' : cle.slice(3)));
@@ -5561,7 +5879,7 @@ function rendreMissionOutilsCharte() {
       <section class="carte" style="display:flex;flex-direction:column;gap:22px">
         <p class="surtitre">Exercice</p>
         <h2 class="titre" style="font-size:26px">Pour chaque situation, choisis le bon outil</h2>
-        ${melanger('1.4c-ordre', SITUATIONS_CHARTE).map(([x, i], pos) => { const bonne = cleReponseCharte(x.cle, A); return `<fieldset><legend>${pos + 1}. ${esc(x.s)}</legend><div class="choix-ligne">${melanger('1.4c' + i, optionsSituationCharte(x, A)).map(([k]) => {
+        ${melanger('1.4c-ordre', SITUATIONS_CHARTE).map(([x, i], pos) => { const bonne = cleReponseCharte(x.cle, A); return `<fieldset><legend>${pos + 1}. ${esc(x.s)}</legend><div class="choix-ligne choix-egaux">${melanger('1.4c' + i, optionsSituationCharte(x, A)).map(([k]) => {
           let style = '';
           if (etat.valide !== null) style = !voirReponses ? (etat.rep[i] === k ? (k === bonne ? 'background:var(--bon);border-color:var(--citron)' : 'background:var(--faux);border-color:var(--corail)') : '')
             : (k === bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : ''));
@@ -5625,7 +5943,7 @@ function rendreMissionOutils() {
             : (k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : ''));
           return `<button type="button" data-situation="${i}" data-outil="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.valide !== null ? 'disabled' : ''} style="${style}">${o}</button>`; }).join('')}</div>
           ${etat.valide !== null ? (cacherReponses() && etat.valide === false && etat.rep[i] !== x.bonne ? '<div class="exo-retour"><p><strong>À revoir.</strong> Indice : relis le tableau « Quel outil pour quoi » de la mission.</p><button type="button" class="lien-discret revoir" data-revoir-capsule="lecon" style="align-self:flex-start">↑ Relire la leçon</button></div>'
-            : `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>`) : ''}</fieldset>`).join('')}
+            : `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${explV2('1.4', 'sit', i, x.explication)}</p>`) : ''}</fieldset>`).join('')}
         ${etat.valide !== null ? verdictMission(etat.valide, bonnes + '/7 bonnes réponses' + (etat.valide ? '.' : ' : il en faut 5. ' + (fonction('exercicesV2') ? 'Relis la leçon, puis refais la mission : les réponses changent d’ordre.' : 'Relis les explications et refais la mission.')), id)
           : `${pret ? blocAvis(id) : ''}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${pret && avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button>
             <p class="doux" style="font-size:14px">${pret ? (avisComplet(id) ? 'Tout est prêt.' : 'Réponds aux deux questions ci-dessus.') : 'Réponds aux 7 situations.'}</p></div>`}
@@ -6508,7 +6826,7 @@ function missionPourMetier(d) {
 function rendreMissionFiche(id) {
   arreterMinuteur();
   navActive('progression', 'mission');
-  const d = missionPourMetier(missionAvecVariantes(id, missionCorrigee(id, MISSIONS_DEF[id]))), ex = d.exercice, total = ex.items.length + d.quiz.length;
+  const d = missionPourMetier(missionAvecVariantes(id, missionV2(id, missionCorrigee(id, MISSIONS_DEF[id])))), ex = d.exercice, total = ex.items.length + d.quiz.length;
   const etat = Object.assign({ rep: {}, verifie: false, quiz: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
   SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0),
     sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz }) };
@@ -6531,7 +6849,7 @@ function rendreMissionFiche(id) {
             if (etat.verifie) cls = montreReponse ? (k === x.bonne ? 'juste' : (etat.rep[i] === k ? 'faux' : '')) : (etat.rep[i] === k ? (juste ? 'juste' : 'faux') : '');
             return `<button type="button" class="${cls}" data-item="${i}" data-option="${k}" aria-pressed="${!etat.verifie && etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''}>${o}</button>`; }).join('')}</div>
           ${etat.verifie ? (juste ? `<div class="exo-retour"><p><strong>Bien vu !</strong>${montreReponse ? ' ' + x.explication : ''}</p></div>`
-            : `<div class="exo-retour"><p><strong>À revoir.</strong>${montreReponse ? ' La bonne réponse : « ' + bonneOption(x, ex) + ' ». ' + x.explication : ''}</p>${montreReponse ? '' : indiceLecon(d, x.explication + ' ' + x.s)}</div>`) : ''}
+            : `<div class="exo-retour"><p><strong>À revoir.</strong>${montreReponse ? ' La bonne réponse : ' + entreGuillemets(bonneOption(x, ex)) + '. ' + x.explication : ''}</p>${montreReponse ? '' : indiceLecon(d, x.explication + ' ' + x.s)}</div>`) : ''}
         </article>`; }).join('')}</div>
         ${carrousel ? `<div class="exo-pas" aria-hidden="true">${ordreSit.map((i) => `<span class="${etat.rep[i] !== undefined ? 'fait' : ''}"></span>`).join('')}</div>` : ''}`;
     };
@@ -7149,8 +7467,8 @@ const DEMANDE_TYPES = [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
-    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Accès', 'Accès (facultatif)', false, 'choix'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
-    ['Type', 'Type', true, 'choix'], ['Section', 'Section (facultatif)', false, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
+    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Accès', 'Accès (facultatif)', false, 'choix'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
     ['Titre', 'Nom de la compétence ou automatisation', true, 'texte'], ['Le problème', 'Le problème', true, 'long', 'Ce que tu as fait, ce qui s’est passé, ce que tu attendais'],
@@ -7336,7 +7654,8 @@ function dispoCabinets(o, tous) {
   return lignes.map(([t, l]) => `<p class="cat-dispo"><strong>${t} :</strong> ${esc(l)}</p>`).join('');
 }
 const EMOJI_DEMANDE = { 'Création': '🆕', 'Amélioration': '✨', 'Validation Kerogo Tools': '👍' };
-const CLASSE_ETAT = { 'Non démarré': 'bientot', 'Proposition à l’étude': 'pilote', 'En cours': 'en-cours', 'Terminé': 'en-service', 'Proposition rejetée': 'rejete',
+/* 18/12 · 1 (A10, Katia) : une couleur par statut de demande, « Proposition rejetée » en rouge clair */
+const CLASSE_ETAT = { 'Non démarré': 'st-non-demarre', 'Proposition à l’étude': 'st-etude', 'En cours': 'st-en-cours', 'Terminé': 'st-termine', 'Proposition rejetée': 'st-rejete', 'Hors catégorie - Team Dev Ops': 'st-hors',
   'Extrêmement urgent': 'rejete', 'Moyennement urgent': 'pilote', 'Peu urgent': 'bientot' };
 const pastilleEtat = (t) => t ? `<span class="cat-statut ${CLASSE_ETAT[t] || classeStatut(t)}">${esc(t)}</span>` : '';
 const dateFr = (d) => d && !isNaN(new Date(d)) ? new Date(d).toLocaleDateString('fr-FR') : esc(d || '');
@@ -7392,14 +7711,16 @@ let ASSISTANT_OUVERT = false;
    - mots de la question (4 lettres et plus, sans accents ni majuscules) surlignés dans l'outil proposé (titre, descriptif, « Comment l'activer »). */
 const cleBulleAssistant = () => 'kta-assistant-bulle-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
 const cleSessionAssistant = () => 'kta-assistant-derniere-' + ((ETAT && ETAT.joueur && ETAT.joueur.email) || '');
+/* 18/12 · 1 (A1, Katia) : la bulle revient à chaque visite (nouvel onglet de l'AcademIA), plus jamais « une fois pour toutes » ;
+   dans la visite, elle ne revient plus une fois fermée, le robot ouvert, ou après 12 secondes. Le robot fait un petit rebond pendant ce temps. */
 function bulleAssistantVisible() {
-  if (relire(cleBulleAssistant()) === true) return false;
-  try { const v = sessionStorage.getItem('kta-assistant-bulle-vue'); return !v || Date.now() - Number(v) < 12000; } catch (e) { return false; }
+  try { const v = sessionStorage.getItem('kta-assistant-bulle-vue'); return !v || (v !== 'fermee' && Date.now() - Number(v) < 12000); } catch (e) { return false; }
 }
+function bulleAssistantFermee() { try { sessionStorage.setItem('kta-assistant-bulle-vue', 'fermee'); } catch (e) { } }
 function bulleAssistantMontree() {
   try { if (!sessionStorage.getItem('kta-assistant-bulle-vue')) sessionStorage.setItem('kta-assistant-bulle-vue', String(Date.now())); } catch (e) { }
   clearTimeout(bulleAssistantMontree.t);
-  bulleAssistantMontree.t = setTimeout(() => { const b = document.getElementById('assistant-bulle'); if (b) b.remove(); }, 12000);
+  bulleAssistantMontree.t = setTimeout(() => { const b = document.getElementById('assistant-bulle'); if (b) b.remove(); const r = document.getElementById('assistant-robot'); if (r) r.classList.remove('appel'); }, 12000);
 }
 function garderAssistant() {
   try { sessionStorage.setItem(cleSessionAssistant(), JSON.stringify({ question: ASSISTANT.question, R: ASSISTANT.R })); } catch (e) { }
@@ -7471,7 +7792,6 @@ function dessinerAssistant() {
           ${polesOutil(x).length ? `<p class="surtitre" style="font-size:11px">${esc(titresPoles(x))}</p>` : ''}<p class="titre assistant-prop-titre"><span>${surligner(x.titre, mots)}</span>${pastilleEtat(x.statut)}</p>
           ${x.role ? `<p class="assistant-prop-role">${surligner(x.role, mots)}</p>` : ''}
           ${x.pourquoi && !/^Mots en commun/.test(x.pourquoi) && !/^Réponse simulée/.test(x.pourquoi) ? `<p class="assistant-prop-pourquoi"><strong>Pourquoi :</strong> ${surligner(x.pourquoi, mots)}</p>` : ''}
-          ${x.lancer ? `<div class="cat-lancer"><strong>Comment l’activer</strong>${surligner(x.lancer, mots)}</div>` : ''}
           <div class="boutons"><button type="button" class="btn btn-contour" data-assistant-fiche="${esc(x.id)}">Voir la fiche</button>
             ${/^https?:/.test(x.slack || '') ? `<a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a>` : ''}</div></article>`).join('')
           + (R.conseil ? `<p class="doux" style="line-height:1.5;font-size:14px">${esc(R.conseil)}</p>` : '')
@@ -7480,13 +7800,13 @@ function dessinerAssistant() {
       </div></section>`;
   z.innerHTML = fenetre + (bulle ? `<div class="assistant-bulle" id="assistant-bulle" role="note"><button type="button" class="assistant-bulle-texte" id="assistant-bulle-ouvrir">Tu cherches un outil ? Demande-moi</button><button type="button" class="assistant-bulle-fermer" id="assistant-bulle-fermer" aria-label="Masquer ce message">✕</button></div>` : '') + (reduit && !ASSISTANT_OUVERT
     ? `<button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence (réduit, afficher)" title="Assistant : trouver la bonne compétence"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button>`
-    : `<button type="button" class="assistant-robot" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
+    : `<button type="button" class="assistant-robot${bulle ? ' appel' : ''}" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
   const robot = document.getElementById('assistant-robot');
   if (bulle) bulleAssistantMontree();
   const bo = document.getElementById('assistant-bulle-ouvrir'); if (bo) bo.onclick = () => robot.click();
-  const bf = document.getElementById('assistant-bulle-fermer'); if (bf) bf.onclick = () => { memoriser(cleBulleAssistant(), true); dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
+  const bf = document.getElementById('assistant-bulle-fermer'); if (bf) bf.onclick = () => { bulleAssistantFermee(); dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
   robot.onclick = () => {
-    memoriser(cleBulleAssistant(), true);   /* 16/12 · 3 : la bulle d'appel ne revient plus une fois le robot ouvert */
+    bulleAssistantFermee();   /* 18/12 · 1 : la bulle ne revient plus pendant cette visite une fois le robot ouvert */
     if (reduit && !ASSISTANT_OUVERT) { memoriser(cleAssistantReduit(), false); ASSISTANT_OUVERT = true; }
     else ASSISTANT_OUVERT = !ASSISTANT_OUVERT;
     dessinerAssistant();
@@ -7571,7 +7891,7 @@ function kanbanCatalogue(liste, cellules) {
   liste.forEach((x) => { const st = x.statut || 'Sans statut'; if (!cols.some((c) => norme(c) === norme(st))) cols.push(st); });
   return `<div class="cat-kanban" role="list">${cols.map((c) => {
     const items = liste.filter((x) => norme(x.statut || 'Sans statut') === norme(c));
-    return `<section class="cat-kcol" role="listitem" aria-label="${esc(c)}"><h3><span>${esc(c)}</span><span class="cat-nb">${nbr(items.length)}</span></h3>
+    return `<section class="cat-kcol" role="listitem" aria-label="${esc(c)}"><h3>${CLASSE_ETAT[c] ? pastilleEtat(c) : `<span>${esc(c)}</span>`}<span class="cat-nb">${nbr(items.length)}</span></h3>
       ${items.map((x) => { const k = cellules(x); return `<button type="button" class="cat-kcarte" data-choisir="${esc(x.id)}" aria-current="${x.id === CAT.choisi}"><strong>${k[0]}</strong><span>${k[1]}</span><span>${k[3]}</span></button>`; }).join('') || '<p class="vide">Aucune pour l’instant.</p>'}</section>`;
   }).join('')}</div>`;
 }
@@ -8094,6 +8414,15 @@ function rendreGuide() {
         <p class="ch-texte">Les XP (points d’expérience) mesurent ta progression dans l’AcademIA. Ils s’additionnent sur ton profil et comptent aussi pour ton site dans le classement de la semaine.</p>
         <div class="ch-points">${points.map((p) => `<div class="ch-point" style="align-items:center"><span class="niv" style="flex:0 0 auto">${p[1]}</span><p style="line-height:1.5"><strong>${p[0]}</strong> · ${p[2]}</p></div>`).join('')}</div>
       </div>
+      ${fonction('assistant') ? `<div class="ch-section" id="guide-robot">
+        <p class="surtitre">Le robot</p><h2 class="titre ch-h2">Trouver la bonne compétence</h2>
+        <p class="ch-texte">Tu cherches un outil pour une tâche ? Le robot, en bas à droite de chaque page, cherche pour toi dans le Catalogue Kerogo Tools.</p>
+        <div class="ch-trio">
+          <div class="ch-carte"><span class="ch-marque" style="background:var(--citron)">1</span><p class="titre" style="font-size:20px">À quoi il sert</p><p class="doux" style="line-height:1.55">Tu décris ta tâche avec tes mots. Il te propose les compétences et les automatisations qui y répondent, en tenant compte de ton pôle.</p></div>
+          <div class="ch-carte"><span class="ch-marque" style="background:var(--soleil)">2</span><p class="titre" style="font-size:20px">Comment l’ouvrir</p><p class="doux" style="line-height:1.55">Clique sur le robot en bas à droite. « Réduire » le range en petite pastille, « Agrandir » donne plus de place. Ta dernière question reste affichée pendant ta visite.</p></div>
+          <div class="ch-carte"><span class="ch-marque" style="background:var(--ciel)">3</span><p class="titre" style="font-size:20px">${nbr(Number(ETAT.assistantParJour) || 5)} questions par jour</p><p class="doux" style="line-height:1.55">Le compteur sous la réponse te dit combien il t’en reste. Une recherche par mots-clés, quand l’IA ne répond pas, ne compte pas.</p></div>
+        </div>
+      </div>` : ''}
       <div class="ch-section">
         <p class="surtitre">Ensemble</p><h2 class="titre ch-h2">Ensemble, pour ton site</h2>
         <div class="ch-trio">
@@ -8255,44 +8584,264 @@ function lexiqueCharte(C) {
   res.lettres = res.lettres.filter((l) => l.mots.length);
   return res;
 }
-/* ------------------------- 17/12 · 2 : maquette d'une astuce du Guide Slack (interrupteur « guideSlackMaquette », copie seulement, éteint par défaut) -------------------------
-   Proposition : preparations/refonte-niveau-0/PROPOSITION.md (partie 8). Une astuce en 4 blocs : en deux phrases, faux Slack interactif,
-   capture annotée (annotations posées par-dessus l'image, en pourcentages), « À faire maintenant » et preuve par capture
-   (aperçu dans la page seulement : rien n'est envoyé ni enregistré). Canaux et personnes fictifs. */
+/* ------------------------- 17/12 · 2, refaite le 18/12 · 1 (B) : maquette d'une astuce du Guide Slack (interrupteur « guideSlackMaquette », copie seulement, éteint par défaut) -------------------------
+   Proposition : preparations/refonte-niveau-0/PROPOSITION.md. Retours de Katia du 18 décembre 2026 :
+   - visuels du vrai Slack de Kerogo Finance (références : preparations/refonte-niveau-0/references-slack/) : barre latérale aubergine,
+     colonne d'onglets (Aujourd'hui, Accueil, Activité, Messages directs, Fichiers, Listes de tâches, Agents et outils), conversation sombre,
+     vrais menus et vrais libellés ;
+   - noms fictifs pour les personnes et les canaux ; seuls « Kerogo Finance » et les sections par défaut (Favoris, Canaux, Messages directs) sont réels ;
+   - plus d'explications avant d'essayer ; les 3 chemins réels : clic droit › « Déplacer canal », trois points de la section ›
+     « Créer une nouvelle section » (étape 1 sur 2 : nom et tri ; étape 2 sur 2 : « Ajouter des conversations »), glisser-déposer
+     (message « Le canal … a été déplacé dans … » et « Annuler »).
+   Les captures annotées sont le même faux Slack, figé, avec les encadrés posés sur les éléments mesurés (rien à redessiner quand le faux Slack change).
+   Rien n'est enregistré ni envoyé. */
 const maquetteGuideSlack = () => fonction('guideSlackMaquette') && fonction('copieTest');
-/* Libellés de Slack (aide Slack en français ; voir preparations/refonte-niveau-0/LIBELLES.md) */
-const LIB_FS = { onglets: [['accueil', 'Accueil', '🏠'], ['md', 'Messages directs', '💬'], ['activite', 'Activité', '🔔'], ['fichiers', 'Fichiers', '📁'], ['taches', 'Liste de tâches', '✅'], ['agents', 'Agents et outils', '🤖']],
-  canaux: 'Canaux', md: 'Messages directs', options: 'Options de la section Canaux (icône à trois points)', creer: 'Section du canal', bouton: 'Créer',
-  menu: ['Canal', 'Section du canal', 'Trier', 'Masquer la section'] };   /* vérifiés : « Section du canal », « Créer » ; « Canal », « Trier » et « Masquer la section » illustrent seulement le menu */
-const FS_CANAUX = ['equipe-fictive', 'kerogo-tools', 'communication-groupe-kerogo', 'projet-fictif', 'site-fictif'];
-const ETAPES_FS = ['', 'Survole « Canaux » et ouvre son menu (l’icône à trois points) : c’est là qu’on crée une section.', 'Dans le menu, choisis ce qui crée une section.', 'Donne un nom à ta section, celui de ton choix, puis « Créer ».', 'Range au moins 2 canaux dans ta section : fais-les glisser sur son nom, ou clique sur « ⋯ » à côté d’un canal.'];
-const INDICES_FS = ['', 'Regarde à côté du mot « Canaux », dans la barre de gauche : trois petits points.', 'Un seul choix du menu parle de section.', 'Écris un nom, puis « Créer ».', 'Le bouton « ⋯ » apparaît à côté de chaque canal.'];
+const SVG_FS = {
+  aujourdhui: '<path d="M12 3v2M12 19v2M4.2 7l1.7 1M18.1 16l1.7 1M3 12h2M19 12h2M4.2 17l1.7-1M18.1 8l1.7-1"/><circle cx="12" cy="12" r="4"/>',
+  accueil: '<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>',
+  activite: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  md: '<path d="M5 6h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3z"/><path d="M17 10h2a1 1 0 0 1 1 1v8l-3-2h-5a1 1 0 0 1-1-1v-1"/>',
+  fichiers: '<rect x="5" y="7" width="11" height="13" rx="2"/><path d="M8 4h9a2 2 0 0 1 2 2v11"/>',
+  taches: '<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  agents: '<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/>'
+};
+const ico = (k, t) => `<svg width="${t || 18}" height="${t || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_FS[k] || ''}</svg>`;
+const FS_RAIL = [['aujourdhui', 'Aujourd’hui'], ['accueil', 'Accueil'], ['activite', 'Activité'], ['md', 'Messages directs'], ['fichiers', 'Fichiers'], ['taches', 'Listes de tâches'], ['agents', 'Agents et outils']];
+const FS_HAUT = ['Fils de discussion', 'Appels d’équipe', 'Récap', 'Brouillons et envoyés', 'Enregistré', 'Répertoires'];
+/* Libellés relevés sur les captures de Katia (18 décembre 2026) et dans l'aide Slack en français (LIBELLES.md) */
+const MENU_CANAL_FS = [['', 'Marquer comme lu(s)'], ['-'], ['', 'Informations du canal', '›'], ['', 'Copie', '›'], ['deplacer', 'Déplacer canal', '›'], ['-'], ['', 'Ajouter au récap'], ['', 'Résumer le canal', '›'],
+  ['-'], ['t', 'Vous notifier à propos de…'], ['', 'Toutes les nouvelles publications'], ['', '✓ Les mentions uniquement'], ['', 'Mettre en sourdine et masquer'], ['', 'Plus d’options', '›'], ['-'], ['quitter', 'Quitter le canal']];
+const CHEMINS_FS = {
+  1: { titre: 'Clic droit sur un canal', court: 'Clic droit', etapes: ['Fais un clic droit sur le canal « veille-ia » (bouton droit de la souris, ou deux doigts sur le pavé tactile du Mac).', 'Dans le menu, survole ou clique « Déplacer canal ».', 'Dans « Déplacer vers… », choisis la section « Mon équipe ».'],
+    indices: ['C’est le bouton DROIT de la souris, sur le canal « veille-ia », dans la section « Canaux ».', 'Cherche « Déplacer canal », au milieu du menu, avec une petite flèche.', 'La liste « Déplacer vers… » s’est ouverte à droite : clique « Mon équipe ».'],
+    fin: 'Le canal « veille-ia » est dans « Mon équipe ». Dans le même menu, « Créer une nouvelle section » crée une section et y range le canal d’un coup.' },
+  2: { titre: 'Les trois points d’une section', court: 'Trois points', etapes: ['Survole la section « Canaux » : trois icônes apparaissent à droite. Clique sur les trois points.', 'Dans le menu, sous « Gérer la section », choisis « Créer une nouvelle section ».', 'La fenêtre « Créer une section » s’ouvre : donne un nom à ta section, choisis comment trier les conversations, puis « Créer et ajouter des canaux ».', 'Dans « Ajouter des conversations », coche au moins deux canaux, puis le bouton vert « Ajouter des conversations ».'],
+    indices: ['Les trois points sont tout à droite de la ligne « Canaux », quand la souris est dessus.', '« Créer une nouvelle section » est sous le petit titre « Gérer la section ».', 'Écris un nom dans « Nom de la section », puis le bouton vert.', 'Coche les cases de deux canaux de la liste, puis le bouton vert « Ajouter des conversations ».'],
+    fin: 'Ta section est créée, avec ses canaux. « Ignorer » à l’étape 2 crée la section vide : tu la rempliras plus tard.' },
+  3: { titre: 'Glisser-déposer', court: 'Glisser-déposer', etapes: ['Attrape le canal « cafe-du-lundi » (bouton de la souris enfoncé) et lâche-le sur la section « Mon équipe ».'],
+    indices: ['Garde le bouton de la souris enfoncé sur « cafe-du-lundi », déplace-le jusqu’au titre « Mon équipe », puis lâche.'],
+    fin: 'Slack confirme en bas à droite : « Le canal … a été déplacé dans … ». Un clic sur « Annuler » le remet à sa place.' }
+};
 let FS = null;
-const nouveauFs = () => ({ etape: 1, erreurs: 0, nom: '', ranges: [], choisi: '', fini: false, message: '' });
+function nouveauFs(chemin) {
+  return { chemin: chemin || 1, etape: 1, erreurs: 0, message: '', fini: false, menu: null, modale: null, toast: null, survol: '',
+    sections: [
+      { id: 'favoris', nom: 'Favoris', ic: '☆', canaux: [{ n: 'equipe-paie', p: true }] },
+      { id: 'mon-equipe', nom: 'Mon équipe', ic: '😊', perso: true, canaux: [{ n: 'projet-clotures-2026', p: true }] },
+      { id: 'canaux', nom: 'Canaux', ic: '#', canaux: [{ n: 'annonces-site' }, { n: 'cafe-du-lundi' }, { n: 'veille-ia', p: true }, { n: 'outils-du-pole', p: true }, { n: 'questions-paie' }, { n: 'partage-astuces' }] }
+    ], md: ['Camille Martin', 'Léo Bernard', 'Inès Moreau'] };
+}
+const sectionFs = (F, id) => F.sections.find((s) => s.id === id);
+const ouEstFs = (F, n) => F.sections.find((s) => s.canaux.some((c) => c.n === n));
+function deplacerFs(F, n, vers) {
+  const de = ouEstFs(F, n), s = sectionFs(F, vers); if (!de || !s || de === s) return null;
+  const c = de.canaux.find((x) => x.n === n); de.canaux = de.canaux.filter((x) => x !== c); s.canaux.push(c); s.canaux.sort((a, b) => a.n.localeCompare(b.n));
+  return { c, de: de.id, vers };
+}
+/* Le faux Slack. statique : capture figée (aucune action), avec des repères data-annot posés sur les éléments à encadrer */
+function fauxSlackHtml(F, statique) {
+  const S = F || FS, cible = (sel) => (!statique && !S.fini && S.erreurs >= 2 && cibleFs(S) === sel ? ' fs-cible' : '');
+  const annot = (n) => (statique && S.annot && S.annot[n] ? ` data-annot="${S.annot[n]}"` : '');
+  const canal = (c, s) => `<button type="button" class="fs-canal${S.menu && S.menu.canal === c.n ? ' fs-choisi' : ''}${cible('canal:' + c.n)}" data-fs-canal="${esc(c.n)}" draggable="${!statique && S.chemin === 3 && !S.fini}" tabindex="${statique ? -1 : 0}"><span class="fs-ic" aria-hidden="true">${c.p ? '🔒' : '#'}</span><span class="fs-nom"${annot('canal:' + c.n)}>${esc(c.n)}</span></button>`;
+  const section = (s) => `<div class="fs-section${S.survol === s.id ? ' fs-survol' : ''}${S.nouvelle === s.id ? ' fs-nouvelle' : ''}" data-fs-section="${s.id}"${annot('section:' + s.id)}>
+      <div class="fs-sec-tete${S.menu && S.menu.section === s.id ? ' fs-ouverte' : ''}"><span class="fs-sec-nom"><span class="fs-sec-ic" aria-hidden="true">${s.ic}</span>${esc(s.nom)}</span>
+        ${s.id === 'canaux' ? `<span class="fs-sec-actions"><span aria-hidden="true">+</span><span aria-hidden="true">≡</span><button type="button" class="fs-trois${cible('options')}" data-fs-options="canaux" aria-label="Options de la section Canaux" tabindex="${statique ? -1 : 0}"${annot('options')}>⋮</button></span>` : ''}</div>
+      ${s.canaux.map((c) => canal(c, s)).join('')}${s.id === 'canaux' ? '<p class="fs-ajouter">+ Ajouter des canaux</p>' : ''}
+      ${S.menu && S.menu.canal && ouEstFs(S, S.menu.canal) === s ? menuCanal() : ''}${s.id === 'canaux' ? menuSection() : ''}</div>`;
+  const menuCanal = () => { const M = S.menu; if (!M || !M.canal) return ''; const de = ouEstFs(S, M.canal);
+    return `<div class="fs-menu fs-menu-canal" role="menu">${MENU_CANAL_FS.map(([k, t, f]) => (k === '-' ? '<hr>' : k === 't' ? `<p class="fs-menu-t">${t}</p>`
+      : `<button type="button" role="menuitem" class="${k === 'deplacer' && M.sous ? 'fs-actif' : ''}${k === 'quitter' ? ' fs-rouge' : ''}${k === 'deplacer' ? cible('deplacer') : ''}" data-fs-item="${k || 'autre'}"${k === 'deplacer' ? annot('deplacer') : ''} tabindex="${statique ? -1 : 0}">${t}${f ? `<span aria-hidden="true">${f}</span>` : ''}</button>`)).join('')}
+      ${M.sous ? `<div class="fs-menu fs-sous" role="menu"><p class="fs-menu-t">Déplacer vers…</p>${S.sections.filter((x) => x !== de).map((x) => `<button type="button" role="menuitem" class="${cible('vers:' + x.id)}" data-fs-vers="${x.id}"${annot('vers:' + x.id)} tabindex="${statique ? -1 : 0}"><span class="fs-sec-ic" aria-hidden="true">${x.ic}</span>${esc(x.nom)}</button>`).join('')}
+        <hr><button type="button" role="menuitem" data-fs-item="nouvelle-depuis-canal"${annot('nouvelle-canal')} tabindex="${statique ? -1 : 0}">+ Créer une nouvelle section</button><hr><button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}">Modifier toutes les sections</button></div>` : ''}</div>`; };
+  const menuSection = () => (!S.menu || S.menu.section !== 'canaux' ? '' : `<div class="fs-menu fs-menu-section" role="menu"><p class="fs-menu-t">Canaux</p>
+      <button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}">☑ Tout marquer comme lu</button><button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}"># Créer un canal</button><button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}">⌕ Parcourir les canaux</button><hr>
+      <p class="fs-menu-t">Gérer la section</p><button type="button" role="menuitem" class="fs-actif-doux${cible('creer')}" data-fs-item="creer"${annot('creer')} tabindex="${statique ? -1 : 0}">Créer une nouvelle section</button><hr>
+      <p class="fs-menu-t">Paramètres de section</p><button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}">Filtrer<span class="fs-doux">Actif uniquement ›</span></button><button type="button" role="menuitem" data-fs-item="autre" tabindex="${statique ? -1 : 0}">Trier<span class="fs-doux">A–Z ›</span></button></div>`);
+  const modale = () => { const D = S.modale; if (!D) return '';
+    if (D.etape === 1) return `<div class="fs-voile"></div><div class="fs-modale" role="dialog" aria-label="Créer une section"><div class="fs-modale-tete"><p>Créer une section</p><button type="button" class="fs-x" data-fs-item="fermer" aria-label="Fermer" tabindex="${statique ? -1 : 0}">✕</button></div>
+      <label class="fs-lib" for="fs-nom">Nom de la section</label><div class="fs-champ"${annot('nom')}><span aria-hidden="true">☺</span><input id="fs-nom" maxlength="40" autocomplete="off" value="${esc(D.nom || '')}" placeholder="Par exemple : Mes priorités"${statique ? ' tabindex="-1" readonly' : ''}></div>
+      <p class="fs-lib">Trier les conversations par</p><div class="fs-tri"${annot('tri')}>${[['az', 'A–Z', 'Vos paramètres par défaut'], ['recence', 'Récence', 'Recommandé'], ['priorite', 'Priorité', '']].map(([k, t, n]) => `<label><input type="radio" name="fs-tri" value="${k}" ${(D.tri || 'az') === k ? 'checked' : ''}${statique ? ' tabindex="-1" disabled' : ''}> ${t}${n ? `<span class="${k === 'recence' ? 'fs-badge' : 'fs-doux'}">${n}</span>` : ''}</label>`).join('')}</div>
+      <div class="fs-modale-pied"><span>Étape 1 sur 2</span><button type="button" class="fs-vert${cible('suivant')}" id="fs-creer-suivant" data-fs-item="suivant"${annot('suivant')} tabindex="${statique ? -1 : 0}">Créer et ajouter des canaux</button></div></div>`;
+    const tous = S.sections.flatMap((s) => s.canaux.map((c) => ({ c, s }))).sort((a, b) => a.c.n.localeCompare(b.c.n));
+    return `<div class="fs-voile"></div><div class="fs-modale fs-modale-liste" role="dialog" aria-label="Ajouter des conversations"><div class="fs-modale-tete"><p>Ajouter des conversations<small>${esc(D.nom)}</small></p><button type="button" class="fs-x" data-fs-item="fermer" aria-label="Fermer" tabindex="${statique ? -1 : 0}">✕</button></div>
+      <div class="fs-liste"${annot('liste')}>${tous.map(({ c, s }) => `<label class="fs-ligne"><input type="checkbox" data-fs-coche="${esc(c.n)}" ${(D.coches || []).indexOf(c.n) !== -1 ? 'checked' : ''}${statique ? ' tabindex="-1" disabled' : ''}><span class="fs-ic" aria-hidden="true">${c.p ? '🔒' : '#'}</span><span class="fs-nom">${esc(c.n)}</span>${s.id !== 'canaux' ? `<span class="fs-dans">Dans ${s.ic} ${esc(s.nom)}</span>` : ''}</label>`).join('')}</div>
+      <div class="fs-modale-pied"><span>Étape 2 sur 2</span><span class="fs-pied-boutons"><button type="button" class="fs-gris" data-fs-item="ignorer" tabindex="${statique ? -1 : 0}">Ignorer</button><button type="button" class="fs-vert${cible('ajouter')}" id="fs-ajouter" data-fs-item="ajouter"${annot('ajouter')} tabindex="${statique ? -1 : 0}">Ajouter des conversations</button></span></div></div>`; };
+  return `<div class="fs${statique ? ' fs-fige' : ''}"${statique ? ' aria-hidden="true"' : ' id="faux-slack"'}>
+    <div class="fs-app"><span class="fs-feux" aria-hidden="true"><i></i><i></i><i></i></span><span class="fs-recherche">⌕ Rechercher dans Kerogo Finance</span></div>
+    <div class="fs-corps">
+      <nav class="fs-rail" aria-label="Onglets de Slack (dessin)"><span class="fs-k" aria-hidden="true">K</span>${FS_RAIL.map(([k, l]) => `<span class="fs-onglet${k === 'accueil' ? ' actif' : ''}">${ico(k)}<span>${l}</span></span>`).join('')}</nav>
+      <div class="fs-barre"><p class="fs-espace">Kerogo Finance <span aria-hidden="true">⌄</span></p><p class="fs-trouver">Trouver une conversation…</p>
+        <div class="fs-haut">${FS_HAUT.map((t) => `<span>${t}</span>`).join('')}</div>
+        ${S.sections.map(section).join('')}
+        <div class="fs-section"><div class="fs-sec-tete"><span class="fs-sec-nom"><span class="fs-sec-ic" aria-hidden="true">💬</span>Messages directs</span></div>${S.md.map((p) => `<span class="fs-canal fs-personne"><span class="fs-avatar" aria-hidden="true">${esc(p.charAt(0))}</span><span class="fs-nom">${esc(p)}</span></span>`).join('')}</div>
+      </div>
+      <div class="fs-conv"><div class="fs-conv-tete"><p>🔒 projet-clotures-2026</p><p class="fs-onglets-conv"><span class="actif">Messages</span><span>Ajouter un canevas</span><span>Fichiers et liens</span></p></div>
+        <div class="fs-msg"><span class="fs-avatar" aria-hidden="true">C</span><div><p><b>Camille Martin</b> <small>10 h 42</small></p><p>Le planning des clôtures de janvier est épinglé en haut du canal.</p></div></div>
+        <div class="fs-msg"><span class="fs-avatar" aria-hidden="true">L</span><div><p><b>Léo Bernard</b> <small>11 h 05</small></p><p>Merci ! Je reprends les dossiers A à F.</p></div></div>
+        <div class="fs-saisie">Envoyer un message 🔒 projet-clotures-2026</div></div>
+    </div>
+    ${modale()}
+    ${S.toast ? `<div class="fs-toast" role="status"${annot('toast')}>Le canal ${S.toast.p ? '🔒' : '#'} <b>${esc(S.toast.n)}</b> a été déplacé dans ${esc(S.toast.ic)} <b>${esc(S.toast.nom)}</b>.<br><button type="button" class="fs-annuler" data-fs-item="annuler-toast" tabindex="${statique ? -1 : 0}">Annuler</button></div>` : ''}</div>`;
+}
+/* Ce qu'il faut toucher à l'étape en cours (pour l'encadré après deux erreurs) */
+function cibleFs(S) {
+  if (S.chemin === 1) return ['canal:veille-ia', 'deplacer', 'vers:mon-equipe'][S.etape - 1];
+  if (S.chemin === 2) return ['options', 'creer', 'suivant', 'ajouter'][S.etape - 1];
+  return 'canal:cafe-du-lundi';
+}
+function majFs() {
+  const z = document.getElementById('fs-zone'), c = document.getElementById('fs-consigne');
+  if (!z || !c || !FS) return;
+  const C = CHEMINS_FS[FS.chemin];
+  document.querySelectorAll('[data-fs-chemin]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.fsChemin) === FS.chemin)));
+  c.innerHTML = FS.fini ? `<p class="fs-bravo"><strong>Bravo !</strong> ${esc(C.fin)}</p><p class="boutons"><button type="button" class="lien-discret" id="fs-recommencer">Recommencer ce chemin</button>${FS.chemin < 3 ? `<button type="button" class="lien-discret" data-fs-chemin-suivant="${FS.chemin + 1}">Essayer le chemin ${FS.chemin + 1}</button>` : ''}</p>`
+    : `<p><strong>${C.etapes.length > 1 ? 'Étape ' + FS.etape + ' sur ' + C.etapes.length : 'Une seule étape'}.</strong> ${esc(C.etapes[FS.etape - 1])}</p>${FS.message ? `<p class="fs-indice">${esc(FS.message)}</p>` : ''}`;
+  z.innerHTML = fauxSlackHtml();
+  placerMenusFs(z);
+  const r = document.getElementById('fs-recommencer'); if (r) r.onclick = () => { FS = nouveauFs(FS.chemin); majFs(); };
+  const sv = c.querySelector('[data-fs-chemin-suivant]'); if (sv) sv.onclick = () => { FS = nouveauFs(Number(sv.dataset.fsCheminSuivant)); majFs(); };
+  const fs = document.getElementById('faux-slack'), n = document.getElementById('fs-nom');
+  if (n) { if (document.activeElement === document.body || !document.activeElement || document.activeElement.id !== 'fs-nom') n.focus(); n.oninput = () => { FS.modale.nom = n.value; }; n.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); suivantFs(); } }; }
+  fs.querySelectorAll('input[name="fs-tri"]').forEach((x) => { x.onchange = () => { FS.modale.tri = x.value; }; });
+  fs.querySelectorAll('[data-fs-coche]').forEach((x) => { x.onchange = () => { const L = FS.modale.coches; const i = L.indexOf(x.dataset.fsCoche); if (x.checked && i === -1) L.push(x.dataset.fsCoche); if (!x.checked && i !== -1) L.splice(i, 1); }; });
+  fs.oncontextmenu = (ev) => { const b = ev.target.closest('[data-fs-canal]'); if (!b) return; ev.preventDefault(); clicDroitFs(b); };
+  fs.onkeydown = (ev) => { const b = ev.target.closest && ev.target.closest('[data-fs-canal]'); if (b && (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10'))) { ev.preventDefault(); clicDroitFs(b); } if (ev.key === 'Escape' && (FS.menu || FS.modale)) { FS.menu = null; FS.modale = null; majFs(); } };
+  fs.onclick = (ev) => {
+    const t = ev.target, item = t.closest('[data-fs-item]'), k = item && item.dataset.fsItem;
+    if (k === 'annuler-toast') { if (FS.toast) { deplacerFs(FS, FS.toast.n, FS.toast.de); FS.toast = null; FS.fini = false; FS.message = 'Annulé : le canal est revenu à sa place. Tu peux recommencer.'; } return majFs(); }
+    if (FS.fini) return;
+    if (t.closest('input, label.fs-ligne, .fs-tri label')) return;
+    if (FS.chemin === 1) {
+      if (FS.etape === 2 && k === 'deplacer') { FS.menu.sous = true; return avancerFs(3); }
+      if (FS.etape === 3 && t.closest('[data-fs-vers]')) { const v = t.closest('[data-fs-vers]').dataset.fsVers; if (v === 'mon-equipe') { deplacerFs(FS, FS.menu.canal, v); FS.menu = null; FS.fini = true; return majFs(); } }
+      if (FS.etape === 1 && t.closest('[data-fs-canal="veille-ia"]')) return erreurFs('Presque : c’est un clic DROIT. ' + CHEMINS_FS[1].indices[0]);
+    }
+    if (FS.chemin === 2) {
+      if (FS.etape === 1 && t.closest('[data-fs-options]')) { FS.menu = { section: 'canaux' }; return avancerFs(2); }
+      if (FS.etape === 2 && k === 'creer') { FS.menu = null; FS.modale = { etape: 1, nom: '', tri: 'az', coches: [] }; return avancerFs(3); }
+      if (FS.etape === 3 && k === 'suivant') return suivantFs();
+      if (FS.etape >= 3 && k === 'fermer') { FS.modale = null; return avancerFs(1, 'Tu as fermé la fenêtre : rien n’est créé. Rouvre les trois points de « Canaux ».'); }
+      if (FS.etape === 4 && (k === 'ajouter' || k === 'ignorer')) return ajouterFs(k === 'ignorer');
+    }
+    if (FS.chemin === 3 && t.closest('[data-fs-canal]')) return erreurFs(CHEMINS_FS[3].indices[0]);
+    if (item || t.closest('button, [data-fs-canal]')) return erreurFs(CHEMINS_FS[FS.chemin].indices[FS.etape - 1]);
+  };
+  if (FS.chemin === 3 && !FS.fini) {
+    fs.querySelectorAll('[data-fs-canal][draggable="true"]').forEach((b) => { b.ondragstart = (ev) => { ev.dataTransfer.setData('text/plain', b.dataset.fsCanal); ev.dataTransfer.effectAllowed = 'move'; }; });
+    fs.querySelectorAll('[data-fs-section]').forEach((s) => {
+      s.ondragover = (ev) => { ev.preventDefault(); if (FS.survol !== s.dataset.fsSection) { FS.survol = s.dataset.fsSection; fs.querySelectorAll('[data-fs-section]').forEach((x) => x.classList.toggle('fs-survol', x === s)); } };
+      s.ondragleave = (ev) => { if (!s.contains(ev.relatedTarget)) { s.classList.remove('fs-survol'); if (FS.survol === s.dataset.fsSection) FS.survol = ''; } };
+      s.ondrop = (ev) => { ev.preventDefault(); FS.survol = ''; deposerFs(ev.dataTransfer.getData('text/plain'), s.dataset.fsSection); };
+    });
+  }
+}
+function clicDroitFs(b) {
+  if (FS.fini || FS.chemin !== 1) return erreurFs(FS.chemin === 2 ? CHEMINS_FS[2].indices[FS.etape - 1] : CHEMINS_FS[3].indices[0]);
+  if (FS.etape !== 1) return;
+  if (b.dataset.fsCanal !== 'veille-ia') return erreurFs('C’est bien un clic droit, mais sur un autre canal : vise « veille-ia ».');
+  FS.menu = { canal: 'veille-ia', sous: false }; avancerFs(2);
+}
+function erreurFs(t) { FS.erreurs++; FS.message = 'Pas tout à fait. ' + t + (FS.erreurs >= 2 ? ' L’endroit est maintenant encadré.' : ''); majFs(); }
+function avancerFs(etape, message) { FS.etape = etape; FS.erreurs = 0; FS.message = message || ''; majFs(); }
+function suivantFs() {
+  const nom = String(FS.modale && FS.modale.nom || '').trim();
+  if (!nom) { FS.message = 'Écris d’abord le nom de ta section : celui que tu veux.'; return majFs(); }
+  if (FS.sections.some((s) => sansAccents(s.nom) === sansAccents(nom))) { FS.message = 'Une section porte déjà ce nom : choisis-en un autre.'; return majFs(); }
+  FS.modale.etape = 2; FS.modale.nom = nom; avancerFs(4);
+}
+function ajouterFs(ignorer) {
+  const D = FS.modale, id = 'perso-' + FS.sections.length;
+  if (!ignorer && D.coches.length < 2) return erreurFs(CHEMINS_FS[2].indices[3]);
+  FS.sections.splice(FS.sections.findIndex((s) => s.id === 'canaux'), 0, { id, nom: D.nom, ic: '≡', perso: true, canaux: [] });
+  if (!ignorer) D.coches.forEach((n) => deplacerFs(FS, n, id));
+  FS.nouvelle = id; FS.modale = null; FS.fini = true; majFs();
+}
+function deposerFs(n, vers) {
+  if (FS.chemin !== 3 || FS.fini) return;
+  if (n !== 'cafe-du-lundi' || vers !== 'mon-equipe') { FS.survol = ''; return erreurFs(n !== 'cafe-du-lundi' ? 'C’est le canal « cafe-du-lundi » qu’il faut glisser.' : 'Lâche-le sur la section « Mon équipe ».'); }
+  const r = deplacerFs(FS, n, vers); if (!r) return;
+  const s = sectionFs(FS, vers); FS.toast = { n, p: !!r.c.p, nom: s.nom, ic: s.ic, de: r.de }; FS.fini = true; majFs();
+}
+/* Captures annotées : le faux Slack figé dans un état, les éléments repérés (data-annot) encadrés et numérotés */
+function etatCaptureFs(n) {
+  const F = nouveauFs(1);
+  if (n === 1) { F.menu = { canal: 'veille-ia', sous: true }; F.annot = { 'canal:veille-ia': 1, deplacer: 2, 'vers:mon-equipe': 3, 'nouvelle-canal': 4 }; }
+  if (n === 2) { F.menu = { section: 'canaux' }; F.annot = { options: 1, creer: 2 }; }
+  if (n === 3) { F.modale = { etape: 1, nom: 'Mes priorités', tri: 'az', coches: [] }; F.annot = { nom: 1, tri: 2, suivant: 3 }; }
+  if (n === 4) { F.modale = { etape: 2, nom: 'Mes priorités', coches: ['veille-ia', 'annonces-site'] }; F.annot = { liste: 1, ajouter: 2 }; }
+  if (n === 5) { deplacerFs(F, 'cafe-du-lundi', 'mon-equipe'); F.survol = 'mon-equipe'; F.toast = { n: 'cafe-du-lundi', p: false, nom: 'Mon équipe', ic: '😊', de: 'canaux' }; F.annot = { 'section:mon-equipe': 1, toast: 2 }; }
+  return F;
+}
+const CAPTURES_FS = [
+  [1, 'Chemin 1 · Clic droit sur un canal', ['Clic droit sur le canal', '« Déplacer canal »', 'La section de ton choix', 'Ou « Créer une nouvelle section »']],
+  [2, 'Chemin 2 · Les trois points de « Canaux »', ['Les trois points, au survol de « Canaux »', '« Créer une nouvelle section », sous « Gérer la section »']],
+  [3, 'Chemin 2 · Étape 1 sur 2', ['Le nom de ta section', 'Comment trier les conversations : A–Z, Récence ou Priorité', '« Créer et ajouter des canaux »']],
+  [4, 'Chemin 2 · Étape 2 sur 2', ['Coche les canaux à ranger', '« Ajouter des conversations » (ou « Ignorer » pour une section vide)']],
+  [5, 'Chemin 3 · Glisser-déposer', ['La section s’éclaire quand tu passes dessus avec le canal', 'Slack confirme, avec « Annuler »']]
+];
+function capturesAnnoteesFs() {
+  return `<div class="gsm-captures">${CAPTURES_FS.map(([n, t, legendes]) => `<figure class="gsm-capture"><figcaption class="gsm-capture-titre">${t}</figcaption>
+    <div class="gsm-cadre" data-capture="${n}"><div class="gsm-echelle">${fauxSlackHtml(etatCaptureFs(n), true)}</div></div>
+    <ol class="gsm-legendes">${legendes.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></figure>`).join('')}
+    <p class="doux" style="font-size:13px">Dessins du faux Slack, aux libellés du vrai Slack de Kerogo Finance, avec des canaux et des personnes fictifs. Les encadrés se posent tout seuls sur les éléments : quand Slack change, on change le dessin une fois, pas les captures.</p></div>`;
+}
+/* Le menu d'un canal s'ouvre à la hauteur du canal */
+function placerMenusFs(racine) {
+  (racine || document).querySelectorAll('.fs-menu-canal').forEach((m) => {
+    const row = m.parentElement.querySelector('.fs-canal.fs-choisi'), fs = m.closest('.fs'); if (!row || !fs) return;
+    m.style.top = (row.offsetTop + 4) + 'px';
+    /* sans sortir du faux Slack : le menu (et sa liste « Déplacer vers… ») remonte s'il dépasse en bas ; k = échelle d'une capture réduite */
+    const k = fs.getBoundingClientRect().width / fs.offsetWidth || 1, bas = fs.getBoundingClientRect().bottom - 8;
+    const sous = m.querySelector('.fs-sous'), depasse = Math.max(m.getBoundingClientRect().bottom, sous ? sous.getBoundingClientRect().bottom : 0) - bas;
+    if (depasse > 0) m.style.top = (row.offsetTop + 4 - depasse / k) + 'px';
+  });
+}
+function poserAnnotationsFs() {
+  placerMenusFs();
+  document.querySelectorAll('.gsm-cadre').forEach((cadre) => {
+    const e = cadre.querySelector('.gsm-echelle'), fs = e.firstElementChild; if (!fs) return;
+    const k = Math.min(1, cadre.clientWidth / 980);
+    e.style.transform = 'scale(' + k + ')'; cadre.style.height = Math.ceil(fs.offsetHeight * k) + 'px';
+    cadre.querySelectorAll('.gsm-annot').forEach((x) => x.remove());
+    const r0 = cadre.getBoundingClientRect();
+    cadre.querySelectorAll('[data-annot]').forEach((el) => {
+      const r = el.getBoundingClientRect(), a = document.createElement('span');
+      a.className = 'gsm-annot'; a.setAttribute('aria-hidden', 'true');
+      Object.assign(a.style, { left: (r.left - r0.left - 4) + 'px', top: (r.top - r0.top - 4) + 'px', width: (r.width + 8) + 'px', height: (r.height + 8) + 'px' });
+      a.innerHTML = '<b>' + el.dataset.annot + '</b>'; cadre.appendChild(a);
+    });
+  });
+}
+window.addEventListener('resize', () => { if (document.querySelector('.gsm-cadre')) poserAnnotationsFs(); });
 function rendreGuideSlackMaquette() {
   if (!maquetteGuideSlack()) return rendreProgression();
   arreterMinuteur();
   navActive('guide-slack-maquette', 'parcours');
-  FS = nouveauFs();
-  vue.innerHTML = `<div class="pile gsm" style="max-width:1040px;margin:0 auto">
-    <p class="gsm-bandeau">Maquette (copie seulement) : rien n’est enregistré ni envoyé. Le faux Slack et la capture sont des dessins avec des canaux fictifs.</p>
+  FS = nouveauFs(1);
+  vue.innerHTML = `<div class="pile gsm" style="max-width:1100px;margin:0 auto">
+    <p class="gsm-bandeau">Maquette (copie seulement) : rien n’est enregistré ni envoyé. Le faux Slack et les captures sont des dessins aux libellés du vrai Slack, avec des canaux et des personnes fictifs.</p>
     <section class="carte entre">
-      <p class="surtitre">Guide Slack · S’organiser · 2 minutes</p>
+      <p class="surtitre">Guide Slack · S’organiser · 3 minutes</p>
       <h1 class="titre" style="font-size:34px">Range tes canaux dans tes sections</h1>
-      <p style="line-height:1.6;max-width:760px">Une section regroupe des canaux sous un nom que <strong>tu</strong> choisis. Tu vois d’abord ce qui compte pour toi, et tu replies le reste.</p>
+      <div class="gsm-avant">
+        <div><h2 class="titre">À quoi servent les sections</h2><ul><li>Une section regroupe des canaux sous un nom que <strong>tu</strong> choisis : « Mon équipe », « Mes clients », « Veille ».</li><li>Tu vois d’abord ce qui compte, et tu replies le reste d’un clic sur le titre.</li><li>Les sections sont à toi : les autres ne voient pas les tiennes. Favoris, Canaux et Messages directs existent déjà.</li></ul></div>
+        <div><h2 class="titre">Ce qu’on va faire</h2><p>Ranger un canal dans une section. Slack propose trois chemins : essaie-les ici, puis garde celui qui te va.</p></div>
+        <div><h2 class="titre">Combien d’étapes</h2><ul><li><strong>Clic droit</strong> : 3 étapes, pour un canal.</li><li><strong>Trois points</strong> : 4 étapes, pour créer une section et y mettre plusieurs canaux d’un coup.</li><li><strong>Glisser-déposer</strong> : un seul geste.</li></ul></div>
+      </div>
     </section>
     <section class="carte" id="gsm-essai">
       <h2 class="titre" style="font-size:22px">1. Essaie dans le faux Slack</h2>
-      <p class="doux gsm-telephone">Le faux Slack se fait sur ordinateur. Sur téléphone, regarde la capture ci-dessous, puis fais la manipulation dans ton Slack.</p>
-      <div class="gsm-ordi"><div class="fs-consigne" aria-live="polite" id="fs-consigne"></div><div id="fs-zone"></div></div>
+      <p class="doux gsm-telephone">Le faux Slack se fait sur ordinateur. Sur téléphone, regarde les captures ci-dessous, puis fais la manipulation dans Slack sur ton ordinateur.</p>
+      <div class="gsm-ordi"><div class="gsm-chemins" role="group" aria-label="Choisis un chemin">${[1, 2, 3].map((n) => `<button type="button" data-fs-chemin="${n}" aria-pressed="${n === 1}"><span>Chemin ${n}</span>${CHEMINS_FS[n].titre}</button>`).join('')}</div>
+        <div class="fs-consigne" aria-live="polite" id="fs-consigne"></div><div id="fs-zone"></div></div>
     </section>
     <section class="carte">
-      <h2 class="titre" style="font-size:22px">2. La capture annotée</h2>
-      ${captureAnnoteeB1()}
+      <h2 class="titre" style="font-size:22px">2. Les captures annotées</h2>
+      ${capturesAnnoteesFs()}
     </section>
     <section class="carte" id="gsm-faire">
       <h2 class="titre" style="font-size:22px">3. À faire maintenant, dans ton Slack</h2>
-      <ol class="gsm-etapes"><li>Dans ta barre latérale, survole « Canaux », puis clique sur l’icône à trois points.</li><li>Choisis « ${LIB_FS.creer} », donne-lui le nom de ton choix, puis « ${LIB_FS.bouton} ».</li><li>Fais glisser au moins 2 de tes canaux dans ta section.</li></ol>
+      <ol class="gsm-etapes"><li>Crée une section pour ce qui compte le plus pour toi (ton équipe, tes dossiers, ta veille) : trois points de « Canaux » › « Créer une nouvelle section ».</li><li>Range-y au moins deux canaux, par le chemin de ton choix : clic droit › « Déplacer canal », ou glisser-déposer.</li><li>Replie les sections que tu lis moins souvent : un clic sur leur titre.</li></ol>
       <div class="boutons"><button type="button" class="btn btn-citron" id="gsm-fait">C’est fait · +10 XP</button></div>
       <details class="gsm-preuve" id="gsm-preuve"><summary>Ou envoie une capture comme preuve · +20 XP</summary>
         <p><strong>Capture seulement ta barre latérale.</strong> Aucune donnée client, aucun message privé : si un nom de client ou un message apparaît, recadre ou recommence.</p>
@@ -8306,6 +8855,8 @@ function rendreGuideSlackMaquette() {
     </section>
   </div>`;
   majFs();
+  requestAnimationFrame(poserAnnotationsFs); setTimeout(poserAnnotationsFs, 400);
+  document.querySelectorAll('.gsm-chemins [data-fs-chemin]').forEach((b) => { b.onclick = () => { FS = nouveauFs(Number(b.dataset.fsChemin)); majFs(); }; });
   document.getElementById('gsm-fait').onclick = () => toast('Maquette', 'Ici, « C’est fait » donnerait +10 XP, une fois. Rien n’est enregistré.');
   const f = document.getElementById('gsm-fichier'), envoyer = document.getElementById('gsm-envoyer');
   const montrer = (fichier) => {
@@ -8317,80 +8868,6 @@ function rendreGuideSlackMaquette() {
   f.onchange = () => montrer(f.files && f.files[0]);
   document.getElementById('gsm-preuve').onpaste = (ev) => { const it = [...((ev.clipboardData || {}).items || [])].find((x) => String(x.type).indexOf('image') === 0); if (it) { ev.preventDefault(); montrer(it.getAsFile()); } };
   envoyer.onclick = () => { document.getElementById('gsm-envoi').textContent = 'Maquette : rien n’est envoyé. Avec Dust, la capture serait analysée puis effacée (« validée » ou « à refaire »). Sans crédits Dust : validation simple, comme « C’est fait ».'; };
-}
-function captureAnnoteeB1() {
-  const A = [{ n: 1, x: 47, y: 25, l: 10, h: 10, t: 'L’icône à trois points, au survol de « Canaux »' }, { n: 2, x: 53, y: 44, l: 43, h: 8.5, t: '« ' + LIB_FS.creer + ' »' }, { n: 3, x: 3, y: 62, l: 52, h: 31, t: 'Ta section, avec tes canaux glissés dedans' }];
-  const svg = `<svg viewBox="0 0 400 260" role="img" aria-label="Dessin de la barre latérale de Slack, avec le menu de la section Canaux ouvert et une section créée" xmlns="http:${'/'}/www.w3.org/2000/svg">
-    <rect width="400" height="260" fill="#3F0E40"/><rect x="230" width="170" height="260" fill="#FFFFFF"/>
-    <text x="14" y="28" fill="#FFFFFF" font-size="14" font-weight="700" font-family="Inter,Arial">Kerogo (fictif)</text>
-    <text x="14" y="80" fill="#F4EDE4" font-size="12" font-weight="700" font-family="Inter,Arial">▾ Canaux</text><text x="196" y="80" fill="#FFFFFF" font-size="14" font-family="Inter,Arial">⋮</text>
-    <text x="24" y="102" fill="#CFC3CF" font-size="11" font-family="Inter,Arial"># equipe-fictive</text><text x="24" y="120" fill="#CFC3CF" font-size="11" font-family="Inter,Arial"># kerogo-tools</text>
-    <rect x="210" y="88" width="178" height="74" rx="6" fill="#FFFFFF" stroke="#BBBBBB"/>
-    <text x="222" y="108" fill="#1D1C1D" font-size="11" font-family="Inter,Arial">${LIB_FS.menu[0]}</text><text x="222" y="128" fill="#1D1C1D" font-size="11" font-weight="700" font-family="Inter,Arial">${LIB_FS.creer}</text><text x="222" y="148" fill="#1D1C1D" font-size="11" font-family="Inter,Arial">${LIB_FS.menu[2]}</text>
-    <text x="14" y="180" fill="#F4EDE4" font-size="12" font-weight="700" font-family="Inter,Arial">▾ Le nom de ton choix</text>
-    <text x="24" y="202" fill="#FFFFFF" font-size="11" font-family="Inter,Arial"># projet-fictif</text><text x="24" y="220" fill="#FFFFFF" font-size="11" font-family="Inter,Arial"># site-fictif</text>
-  </svg>`;
-  return `<figure class="gsm-capture"><div class="gsm-image-zone">${svg}${A.map((a) => `<span class="gsm-annot" style="left:${a.x}%;top:${a.y}%;width:${a.l}%;height:${a.h}%" aria-hidden="true"><b>${a.n}</b></span>`).join('')}</div>
-    <figcaption><ol>${A.map((a) => `<li>${esc(a.t)}</li>`).join('')}</ol><p class="doux" style="font-size:13px">Dessin de la maquette, à remplacer par une vraie capture de Slack. Les encadrés sont posés par-dessus l’image : quand Slack change, on remplace l’image et on replace les encadrés dans l’Admin.</p></figcaption></figure>`;
-}
-function fauxSlackHtml() {
-  const S = FS, cible = (n) => (S.etape === n && S.erreurs >= 2 ? ' fs-cible' : '');
-  const libres = FS_CANAUX.filter((c) => S.ranges.indexOf(c) === -1);
-  const canal = (c) => `<li class="fs-canal" draggable="${S.etape === 4}" data-fs-canal="${c}"><span># ${esc(c)}</span>${S.etape === 4 ? `<button type="button" class="fs-plus${cible(4)}" data-fs-deplacer="${c}" aria-label="Déplacer # ${esc(c)}">⋯</button>` : ''}${S.choisi === c ? `<span class="fs-pop" role="menu"><button type="button" role="menuitem" data-fs-vers="${c}">Déplacer vers « ${esc(S.nom)} »</button></span>` : ''}</li>`;
-  return `<div class="fs" id="faux-slack">
-    <div class="fs-rail">${LIB_FS.onglets.map(([k, l, i], n) => `<button type="button" class="fs-onglet${n === 0 ? ' actif' : ''}" data-fs-zone="${k}"><span aria-hidden="true">${i}</span><span>${l}</span></button>`).join('')}</div>
-    <div class="fs-barre">
-      <p class="fs-espace">Kerogo (espace fictif)</p>
-      ${S.etape >= 4 ? `<div class="fs-section fs-perso" data-fs-section="1"><p class="fs-titre-section">▾ ${esc(S.nom)}</p><ul>${S.ranges.map((c) => `<li class="fs-canal fs-range"># ${esc(c)}</li>`).join('') || '<li class="fs-vide">Fais glisser un canal ici</li>'}</ul></div>` : ''}
-      <div class="fs-section"><p class="fs-titre-section">▾ ${LIB_FS.canaux}<button type="button" class="fs-options${cible(1)}" data-fs-options aria-label="${LIB_FS.options}" aria-expanded="${S.etape === 2}">⋮</button></p>
-        ${S.etape === 2 ? `<div class="fs-menu" role="menu">${LIB_FS.menu.map((m) => `<button type="button" role="menuitem" class="${m === LIB_FS.creer ? 'fs-bon' + cible(2) : ''}" ${m === LIB_FS.creer ? 'data-fs-bon' : 'data-fs-faux'}>${m}</button>`).join('')}</div>` : ''}
-        <ul>${libres.map(canal).join('')}</ul></div>
-      <div class="fs-section"><p class="fs-titre-section">▾ ${LIB_FS.md}</p><ul><li class="fs-canal">👤 Camille (fictif)</li><li class="fs-canal">👤 Sami (fictif)</li></ul></div>
-    </div>
-    <div class="fs-conv"><p class="fs-conv-titre"># equipe-fictive</p>
-      <div class="fs-msg"><b>Camille (fictif)</b><span>Bonjour à tous, le planning de la semaine est épinglé.</span></div>
-      <div class="fs-msg"><b>Sami (fictif)</b><span>Merci ! 👀</span></div>
-      ${S.etape === 3 ? `<div class="fs-dialogue" role="dialog" aria-label="Nouvelle section"><p><strong>Nouvelle section</strong></p><label>Nom de la section<input id="fs-nom" maxlength="40" placeholder="Le nom de ton choix" autocomplete="off"></label>
-        <div class="fs-dialogue-boutons"><button type="button" data-fs-annuler>Annuler</button><button type="button" class="fs-vert" data-fs-creer>${LIB_FS.bouton}</button></div></div>` : ''}
-    </div>
-  </div>`;
-}
-function majFs() {
-  const z = document.getElementById('fs-zone'), c = document.getElementById('fs-consigne');
-  if (!z || !c || !FS) return;
-  c.innerHTML = FS.fini ? `<p class="fs-bravo"><strong>Bravo !</strong> Ta section « ${esc(FS.nom)} » montre d’abord ce qui compte. Fais-le maintenant dans ton Slack (bloc 3).</p><button type="button" class="lien-discret" id="fs-recommencer">Recommencer</button>`
-    : `<p><strong>Étape ${FS.etape} sur 4.</strong> ${ETAPES_FS[FS.etape]}</p>${FS.message ? `<p class="fs-indice">${esc(FS.message)}</p>` : ''}`;
-  z.innerHTML = fauxSlackHtml();
-  const r = document.getElementById('fs-recommencer'); if (r) r.onclick = () => { FS = nouveauFs(); majFs(); };
-  const n = document.getElementById('fs-nom'); if (n) { n.focus(); n.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); creerSectionFs(); } }; }
-  const fs = document.getElementById('faux-slack');
-  fs.onclick = (ev) => {
-    const t = ev.target;
-    if (FS.fini) return;
-    if (t.closest('[data-fs-options]') && FS.etape === 1) return avancerFs(2);
-    if (t.closest('[data-fs-bon]') && FS.etape === 2) return avancerFs(3);
-    if (t.closest('[data-fs-creer]')) return creerSectionFs();
-    if (t.closest('[data-fs-annuler]')) return avancerFs(1, 'Tu as annulé : rouvre le menu de « Canaux ».');
-    if (t.closest('.fs-dialogue')) return;
-    const d = t.closest('[data-fs-deplacer]'); if (d && FS.etape === 4) { FS.choisi = FS.choisi === d.dataset.fsDeplacer ? '' : d.dataset.fsDeplacer; return majFs(); }
-    const v = t.closest('[data-fs-vers]'); if (v) return rangerFs(v.dataset.fsVers);
-    FS.erreurs++; FS.message = 'Pas tout à fait. ' + INDICES_FS[FS.etape] + (FS.erreurs >= 2 ? ' L’endroit est maintenant encadré.' : ''); majFs();
-  };
-  fs.querySelectorAll('[data-fs-canal][draggable="true"]').forEach((li) => { li.ondragstart = (ev) => { ev.dataTransfer.setData('text/plain', li.dataset.fsCanal); }; });
-  const s = fs.querySelector('[data-fs-section]');
-  if (s) { s.ondragover = (ev) => { ev.preventDefault(); s.classList.add('survol'); }; s.ondragleave = () => s.classList.remove('survol'); s.ondrop = (ev) => { ev.preventDefault(); rangerFs(ev.dataTransfer.getData('text/plain')); }; }
-}
-function avancerFs(etape, message) { FS.etape = etape; FS.erreurs = 0; FS.message = message || ''; majFs(); }
-function creerSectionFs() {
-  const n = document.getElementById('fs-nom'), nom = n ? n.value.trim() : '';
-  if (!nom) { FS.message = 'Écris d’abord le nom de ta section : celui que tu veux.'; majFs(); return; }
-  FS.nom = nom; avancerFs(4);
-}
-function rangerFs(c) {
-  if (FS.etape !== 4 || FS_CANAUX.indexOf(c) === -1 || FS.ranges.indexOf(c) !== -1) return;
-  FS.ranges.push(c); FS.choisi = ''; FS.erreurs = 0; FS.message = FS.ranges.length < 2 ? 'Un de rangé. Encore un !' : '';
-  if (FS.ranges.length >= 2) FS.fini = true;
-  majFs();
 }
 function rendreLexique() {
   arreterMinuteur();
@@ -8778,7 +9255,7 @@ function blocRetoursBeta(A) {
   if (!Array.isArray(A.retoursListe)) return '';
   const L = A.retoursListe, n = (st) => L.filter((r) => r.statut === st).length;
   return `<div class="pile" id="retours-beta-liste" style="gap:12px">
-    <p class="doux" style="font-size:14px;line-height:1.5;margin:0">${STATUTS_RETOUR.map((st) => `${esc(st)} : <strong>${nbr(n(st))}</strong>`).join(' · ')}. « Répondre » envoie ta réponse en message privé Slack, par l’application AcademIA ; passer un retour à « Corrigé » prévient la personne.</p>
+    <p class="doux" style="font-size:14px;line-height:1.5;margin:0">${STATUTS_RETOUR.map((st) => `${esc(st)} : <strong>${nbr(n(st))}</strong>`).join(' · ')}. « Répondre » envoie ta réponse en message privé Slack, par l’application AcademIA ; passer un retour à « Corrigé » ou « Pas retenu » prévient la personne, avec ce que tu as écrit dans « Ta réponse » (obligatoire pour « Pas retenu ») ; « En cours » ne prévient pas.</p>
     ${L.map((r) => `<article class="retour-beta statut-${esc(sansAccents(r.statut).replace(/\s+/g, '-'))}" data-retour="${r.ligne}">
       <p class="retour-beta-tete"><strong>${esc(r.prenom || r.email)}</strong> <span class="doux">· ${r.date ? esc(new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ''}${r.page ? ' · page ' + esc(r.page) : ''}</span> <span class="pastille-statut">${esc(r.statut)}</span></p>
       <p class="retour-beta-texte">${esc(r.texte)}</p>
@@ -8794,16 +9271,22 @@ function blocRetoursBeta(A) {
 function brancherRetoursBeta() {
   const prenom = (l) => { const r = ((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === String(l)); return r ? (r.prenom || r.email) : 'la personne'; };
   const statut = (l) => { const s = document.querySelector(`[data-retour-statut="${l}"]`); return s ? s.value : 'Nouveau'; };
-  document.querySelectorAll('[data-retour-enregistrer]').forEach((b) => { b.onclick = (ev) => {
-    const l = b.dataset.retourEnregistrer, st = statut(l), avant = (((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === l) || {}).statut;
-    if (st === 'Corrigé' && avant !== 'Corrigé' && !confirm(prenom(l) + ' recevra un message privé Slack : « Ton retour est corrigé. Merci ! ». Continuer ?')) return;
-    agirAdmin(ev.currentTarget, 'suivreRetourBeta', [Number(l), st, ''], ['Statut enregistré', st === 'Corrigé' && avant !== 'Corrigé' ? 'La personne est prévenue.' : '']);
+  /* 18/12 · 1 (A7, Katia) : « Corrigé » et « Pas retenu » envoient le commentaire de « Ta réponse » dans le même message ; « Pas retenu » le demande ;
+     « En cours » ne prévient pas ; confirmation dans la page (plus la fenêtre du navigateur) */
+  const reponse = (l) => ((document.querySelector(`[data-retour-reponse="${l}"]`) || {}).value || '').trim();
+  document.querySelectorAll('[data-retour-enregistrer]').forEach((b) => { b.onclick = async () => {
+    const l = b.dataset.retourEnregistrer, st = statut(l), avant = (((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === l) || {}).statut || 'Nouveau';
+    const annonce = st !== avant && (st === 'Corrigé' || st === 'Pas retenu'), t = annonce ? reponse(l) : '';
+    if (annonce && st === 'Pas retenu' && t.length < 2) { toast('Commentaire obligatoire', 'Pour « Pas retenu », écris dans « Ta réponse » pourquoi : il part avec le message.'); const z = document.querySelector(`[data-retour-reponse="${l}"]`); if (z) z.focus(); return; }
+    if (annonce && !(await confirmerPage({ titre: st === 'Corrigé' ? 'Prévenir que c’est corrigé ?' : 'Prévenir que ce n’est pas retenu ?',
+      texte: prenom(l) + ' recevra un message privé Slack : « ' + (st === 'Corrigé' ? 'Ton retour est corrigé. Merci !' : 'Ton retour n’est pas retenu pour l’instant.') + ' »' + (t ? ', suivi de ton commentaire.' : '.'), ok: 'Enregistrer et prévenir' }))) return;
+    agirAdmin(b, 'suivreRetourBeta', [Number(l), st, t], ['Statut enregistré', annonce ? prenom(l) + ' est prévenu' + (t ? ', avec ton commentaire.' : '.') : '']);
   }; });
-  document.querySelectorAll('[data-retour-repondre]').forEach((b) => { b.onclick = (ev) => {
-    const l = b.dataset.retourRepondre, t = (document.querySelector(`[data-retour-reponse="${l}"]`) || {}).value || '';
-    if (t.trim().length < 2) { toast('Réponse vide', 'Écris ta réponse avant de l’envoyer.'); return; }
-    if (!confirm('Envoyer ta réponse en message privé Slack à ' + prenom(l) + ' ?')) return;
-    agirAdmin(ev.currentTarget, 'suivreRetourBeta', [Number(l), statut(l), t.trim()], ['Réponse envoyée', 'Message privé Slack à ' + prenom(l) + '.']);
+  document.querySelectorAll('[data-retour-repondre]').forEach((b) => { b.onclick = async () => {
+    const l = b.dataset.retourRepondre, t = reponse(l);
+    if (t.length < 2) { toast('Réponse vide', 'Écris ta réponse avant de l’envoyer.'); return; }
+    if (!(await confirmerPage({ titre: 'Envoyer ta réponse ?', texte: 'Elle part en message privé Slack à ' + prenom(l) + ', par l’application AcademIA.', ok: 'Envoyer' }))) return;
+    agirAdmin(b, 'suivreRetourBeta', [Number(l), statut(l), t], ['Réponse envoyée', 'Message privé Slack à ' + prenom(l) + '.']);
   }; });
 }
 function sectionsAdmin() { return SECTIONS_ADMIN.filter((x) => x[0] !== 'resultats' || fonction('resultatsPersonne')); }
@@ -11209,7 +11692,7 @@ function rubriquesMh() {
     { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('guide-slack-maquette', 'Guide Slack (maquette)', 'Slack', maquetteGuideSlack()), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: 'atelier', si: fonction('atelier'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner')] },
-    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [e('catalogue/outils', 'Outils', 'Trouver un outil'),
+    { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [...entreesSectionsMh(e),
       e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
       e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', fonction('murAstuces')), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
@@ -11217,6 +11700,14 @@ function rubriquesMh() {
     { id: 'admin', t: 'Admin', a: 'admin', si: !!ETAT.admin, s: (ETAT.admin ? sectionsAdmin() : []).map(([id, titre, ong]) => e('admin/' + ong[0][0], titre, GROUPES_ADMIN_MH[id] || 'Pilotage')) }
   ];
   return R.filter((r) => r.si !== false).map((r) => Object.assign(r, { s: r.s.filter(Boolean) }));
+}
+/* 18/12 · 1 (A11, bug vu par Katia) : avec le menu du haut, les onglets du Catalogue sont ceux de sa deuxième ligne (ceux de la page sont cachés) :
+   avec « Catalogue : un onglet par Section », une entrée par Section (« Autres outils » seulement s'il n'est pas vide) au lieu de « Outils » */
+function entreesSectionsMh(e) {
+  if (!sectionsCat()) return [e('catalogue/outils', 'Outils', 'Trouver un outil')];
+  const C = (typeof CATALOGUE !== 'undefined' && CATALOGUE) || ((lireDonnees('catalogue') || {}).d) || null;
+  const vides = (k) => k === 'sans-section' && !(C && outilsVisibles(C).some((o) => ongletSection(o) === k)) && CAT.onglet !== k;
+  return SECTIONS_CAT.filter(([k]) => !vides(k)).map(([k, l]) => e('catalogue/' + k, l, 'Trouver un outil'));
 }
 /* Rubrique d'une adresse ; sans adresse (début), d'après la page */
 function rubriqueDe(h, nom) {
@@ -11238,7 +11729,9 @@ function entreeActive(r, s, h) {
 function majMenuHaut(nom, h) {
   const actif = !!(ETAT && menuHaut());
   document.body.classList.toggle('menu-haut', actif);
-  ['mh', 'mh-zone', 'mh-logo'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !actif; });
+  /* 18/12 · 1 (A9) : plus de « Kerogo Tools AcademIA » dans la barre (le grand titre de l'accueil suffit) : la maison mène à l'accueil */
+  ['mh', 'mh-zone'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !actif; });
+  const logo = document.getElementById('mh-logo'); if (logo) logo.hidden = true;
   if (!actif) return;
   let adr = h;
   if (adr === undefined || adr === null) { try { adr = DERNIER_ECRAN !== null ? DERNIER_ECRAN : ADRESSE_ACTUELLE; } catch (e) { adr = ''; } }
@@ -11288,9 +11781,13 @@ function dessinerPanneauMh(id) {
   P.setAttribute('aria-label', r.t);
   P.style.setProperty('--mh-cols', String(groupes.length));
   P.classList.toggle('avec-tuile', !!tuile);
+  P.classList.add('mh-ajuste');
   P.innerHTML = groupes.map((g) => `<div class="mh-groupe"><p class="mh-titre">${g[0]}</p>${g[1].map((s) => `<button type="button" data-aller="adresse" data-adresse="${esc(s.a)}" data-puis="${esc(s.puis)}">${s.t}</button>`).join('')}</div>`).join('')
     + (id === 'admin' && ADMIN && ADMIN.urlTableur ? `<div class="mh-groupe"><p class="mh-titre">Données</p><a href="${esc(ADMIN.urlTableur)}" target="_blank" rel="noopener">Tableur de suivi ↗</a></div>` : '') + tuile;
   P.hidden = false;
+  /* 18/12 · 1 (A9) : panneau à la largeur de son contenu, sous la rubrique cliquée, sans sortir de l'écran */
+  const zone = document.getElementById('mh-zone'), b = document.querySelector(`#mh-l1 [data-rubrique="${id}"]`);
+  if (zone && b) { P.style.left = '0px'; const zr = zone.getBoundingClientRect(), br = b.getBoundingClientRect(); P.style.left = Math.max(0, Math.min(br.left - zr.left, zr.width - P.offsetWidth)) + 'px'; }
 }
 function ouvrirPanneauMh(id, focus) {
   clearTimeout(MINUTEUR_MH);
@@ -11326,20 +11823,13 @@ function brancherMh() {
   l1.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-rubrique]'); if (!b) return;
     const id = b.dataset.rubrique, r = rubriquesMh().find((x) => x.id === id);
-    /* Souris sur ordinateur : la rubrique ouvre sa page. Doigt, stylet ou clavier (detail 0) : le clic ouvre ou ferme le panneau */
-    if (POINTEUR_MH === 'mouse' && ev.detail > 0 && survolPossible()) { fermerPanneauMh(); if (r) { quitterEcranMh(); allerAdresseMh(r.a); } return; }
+    /* 18/12 · 1 (A9, Katia) : pour tout le monde, le clic ouvre ou ferme le panneau de la rubrique (plus rien au survol) ;
+       une rubrique sans sous-page (Atelier) ouvre sa page */
+    if (r && r.s.length <= 1) { fermerPanneauMh(); quitterEcranMh(); allerAdresseMh(r.a); return; }
     if (PANNEAU_MH === id) fermerPanneauMh(); else ouvrirPanneauMh(id, ev.detail === 0);
     POINTEUR_MH = 'mouse';
   });
-  l1.addEventListener('mouseover', (ev) => {
-    const b = ev.target.closest('[data-rubrique]'); if (!b || !survolPossible()) return;
-    clearTimeout(MINUTEUR_MH); const id = b.dataset.rubrique;
-    MINUTEUR_MH = setTimeout(() => ouvrirPanneauMh(id, false), PANNEAU_MH ? 0 : 140);
-  });
-  const quitter = () => { if (!survolPossible()) return; clearTimeout(MINUTEUR_MH); MINUTEUR_MH = setTimeout(fermerPanneauMh, 260); };
-  const rester = () => clearTimeout(MINUTEUR_MH);
-  l1.addEventListener('mouseleave', quitter);
-  const P = document.getElementById('mh-panneau'); P.addEventListener('mouseleave', quitter); P.addEventListener('mouseenter', rester);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && PANNEAU_MH) { const b = document.querySelector(`#mh-l1 [data-rubrique="${PANNEAU_MH}"]`); fermerPanneauMh(); if (b) b.focus(); } });
   l1.addEventListener('keydown', (ev) => {
     const b = ev.target.closest('[data-rubrique]'); if (!b) return;
     const tous = [...l1.querySelectorAll('[data-rubrique]')], i = tous.indexOf(b);
