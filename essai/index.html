@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 18/12 · 1';
+var KTA_VERSION = 'hébergée 19/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -5804,10 +5804,13 @@ function obtenirOutilCharte(ligne) {
 const SITUATIONS_CHARTE = [
   { s: 'Résumer un long fil de discussion Slack avant une réunion', cle: 'a1:slackbot', pieges: ['a1:gemini', 'a1:claude'], pourquoi: 'Le fil est dans Slack et Slackbot le lit déjà : rien à copier ailleurs. Gemini travaille dans Google Workspace, et Claude te ferait recopier le fil sans connaître tes conversations.' },
   { s: 'Préparer ta journée de chargé de mission : dossiers urgents, réponses clients, fiches de rendez-vous', cle: 'competence', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'C’est une tâche qui revient chaque matin : la compétence KeroBrief la fait dans Slackbot, étape par étape, toujours de la même façon. Avec Dust ou Claude, tu réexpliquerais tout chaque jour.' },
-  { s: 'Interroger un agent spécialisé publié par le groupe', cle: 'a1:dust', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Les agents publiés par le groupe se trouvent dans Dust : Slackbot et Claude n’y donnent pas accès. Seule la création d’agents est réservée aux personnes habilitées.' },
   { s: 'Repérer une erreur de saisie dans la comptabilité d’un client, dans Pennylane', cle: 'a2:pennylane', pieges: ['a1:dust', 'a1:claude'], pourquoi: 'L’IA intégrée à Pennylane (annexe 2) regarde directement les écritures, sans rien sortir du logiciel. Dust ou Claude ne voient pas ces écritures : il faudrait leur transmettre des données du client sans raison.' },
   { s: 'Reformuler un mail que tu rédiges dans Gmail (une fois ton cabinet sur Google Workspace)', cle: 'a1:gemini', pieges: ['a1:slackbot', 'a1:claude'], pourquoi: 'Le mail est dans Gmail : Gemini le reformule sur place, avec ton compte professionnel. Slackbot ou Claude t’obligeraient à copier le mail ailleurs.' },
   { s: 'Faire analyser le bilan d’un client par la version gratuite de ChatGPT', cle: 'interdit', pieges: ['a1:claude', 'a1:dust'], pourquoi: 'ChatGPT n’est pas dans l’annexe 1 : il est interdit au travail, gratuit ou payant, et un bilan client n’y va jamais. Claude et Dust sont autorisés, mais pas pour ce qui se passe dans ChatGPT.' },
+  /* 19/12 · 1 (Katia) : les deux cas Claude, toujours 7 situations ; la situation Dust (« un agent publié par le groupe », réponse dans la question) laisse sa place */
+  { s: 'Tu as une licence Claude du groupe. Le rapport de 40 pages que tu dois synthétiser cite le nom de la structure du client et ses chiffres clés : peux-tu le donner à Claude ?', cle: 'a1:claude', pieges: ['interdit', 'a1:gemini'],
+    source: 'Charte, annexe 1 : Claude (Anthropic), titulaires d’une licence du groupe. Article 2.3 : dans un outil autorisé, le nom de la structure ou le SIREN sont permis, avec le strict nécessaire.',
+    pourquoi: 'Avec la licence du groupe, Claude est un outil autorisé, et la charte y permet le nom de la structure et les chiffres utiles à la tâche. « Interdit » serait la bonne réponse avec un compte personnel ; Gemini ne lit pas un document hors de Google Workspace.' },
   { s: 'Synthétiser un long document de travail avec Claude : tu n’as pas de licence du groupe, mais un abonnement Claude Pro que tu paies toi-même', cle: 'interdit', pieges: ['a1:claude', 'a1:gemini'], source: 'Charte, annexe 1 : Claude (Anthropic), titulaires d’une licence du groupe. Les comptes personnels, gratuits ou payants, sont interdits.',
     pourquoi: 'Claude n’est autorisé qu’avec une licence attribuée par le groupe : un abonnement personnel, même payant, est interdit. Pour synthétiser ce document, Slackbot (les mêmes modèles d’IA) est ouvert à tous.' }
 ];
