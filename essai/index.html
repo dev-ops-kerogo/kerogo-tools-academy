@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 19/12 · 1';
+var KTA_VERSION = 'hébergée 19/12 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1562,6 +1562,47 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 .lm-groupe{margin:8px 12px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
 .champ .lm-bouton{width:100%;background:var(--surface);font-weight:500}
 .cat-v3-filtres .lm-bouton{width:100%;min-width:0}
+
+/* 19/12 · 2 : photos (C4), retour urgent (C2), témoignages (C3), Admin V3 (C6, C7) */
+.photo-pers{display:inline-grid;place-items:center;width:var(--t,32px);height:var(--t,32px);border-radius:50%;overflow:hidden;background:var(--violet);color:#fff;font-weight:800;font-size:calc(var(--t,32px) * .42);vertical-align:middle;flex:0 0 auto}
+.photo-pers img{width:100%;height:100%;object-fit:cover;display:block}
+#avatar.avec-photo{padding:0;overflow:hidden}#avatar.avec-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.case-urgent{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.4}.case-urgent[hidden]{display:none}.case-urgent input{width:20px;height:20px}
+.retour-urgent{margin:0;font-weight:800;color:var(--corail)}
+.partage-temoignage{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--ligne)}
+
+.onglets-atelier{display:flex;gap:6px;flex-wrap:wrap}.onglets-atelier button{border:1.5px solid var(--ligne-forte);background:var(--surface);color:var(--texte);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.onglets-atelier button[aria-current="page"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.tm-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tm-carte{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:var(--carte);border:1px solid var(--ligne-forte);min-width:0}
+.tm-tete{display:flex;align-items:center;gap:12px}.tm-nom{margin:0;font-weight:800}.tm-lieu{margin:0;font-size:13px;color:var(--doux)}
+.tm-texte{margin:0;line-height:1.55}.tm-bas{display:flex;flex-wrap:wrap;gap:8px}
+.tm-competence,.tm-temps{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--ligne)}
+.tm-temps{background:var(--citron);color:#14122E;border:0}[data-theme="jour"] .tm-temps{background:#1E7444;color:#fff}
+.tm-video{font-weight:800}
+.vt-temoignages{display:flex;flex-direction:column;gap:12px}.vt-temoignages[hidden]{display:none}
+.tm-defile{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,360px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.tm-defile>.tm-carte{scroll-snap-align:start}
+.tm-admin{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--ligne);background:var(--surface)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--ligne-forte);min-width:0}
+.kpi-titre{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+.kpi-valeur{margin:0;font:800 30px/1.1 var(--titre)}.kpi-tendance{margin:0;font-size:13px;font-weight:800;color:var(--vert-texte,var(--citron))}.kpi-tendance.bas{color:var(--corail)}
+[data-theme="jour"] .kpi-tendance{color:#1E7444}[data-theme="jour"] .kpi-tendance.bas{color:#B3261E}
+.kpi-texte{margin:0;font-size:13px;line-height:1.45;color:var(--doux)}.kpi-detail summary{cursor:pointer;font-weight:700;font-size:13px}
+.kpi-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.kpi-table th,.kpi-table td{text-align:left;padding:4px 6px;border-top:1px solid var(--ligne)}
+.kpi-liste{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.5}
+.pv3-filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.pv3-filtre{flex:1 1 150px;min-width:0;margin:0}
+.pv3-grille{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.pv3-grille.avec-fiche{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
+@media (max-width:1000px){.pv3-grille.avec-fiche{grid-template-columns:minmax(0,1fr)}}
+.pv3-table{width:100%;border-collapse:collapse;font-size:14px}.pv3-table th{text-align:left;font-size:12px;color:var(--doux);text-transform:uppercase;letter-spacing:.05em;padding:8px}
+.pv3-table td{padding:8px;border-top:1px solid var(--ligne)}.pv3-table tbody tr{cursor:pointer}.pv3-table tbody tr:hover,.pv3-table tbody tr.choisie{background:var(--surface)}
+.pv3-table tbody tr:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
+.pv3-fiche{display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:90px}
+.pv3-fiche-tete{display:flex;align-items:center;gap:12px}.pv3-fiche-tete>div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.pv3-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}.pv3-dl dt{color:var(--doux)}.pv3-dl dd{margin:0}
+.pv3-nom{display:inline-flex;align-items:center;gap:8px}
+.pv3-mission{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--ligne);font-size:12px;font-weight:700;margin:1px 0}
 </style>
 </head>
 <body>
@@ -1642,10 +1683,11 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 
 <div class="modale" id="modale-retour-beta" hidden>
   <div class="carte entre" role="dialog" aria-modal="true" aria-labelledby="titre-retour-beta">
-    <p class="surtitre">Bêta de l’AcademIA</p>
+    <p class="surtitre" id="surtitre-retour-beta">Bêta de l’AcademIA</p>
     <h2 class="titre" id="titre-retour-beta" style="font-size:30px">Un retour, une idée, un bug ?</h2>
-    <p class="doux" style="line-height:1.55">Dis-nous ce qui t’a plu, ce qui t’a gêné ou ce qui manque. Chaque retour compte : à la fin de la bêta, ceux qui en ont fait au moins un reçoivent le badge Bêta-testeur et +150 XP.</p>
+    <p class="doux" style="line-height:1.55" id="texte-aide-retour">Dis-nous ce qui t’a plu, ce qui t’a gêné ou ce qui manque. Chaque retour compte : à la fin de la bêta, ceux qui en ont fait au moins un reçoivent le badge Bêta-testeur et +150 XP.</p>
     <label class="champ">Ton retour<textarea id="texte-retour-beta" rows="5" maxlength="2000" placeholder="Sur cette page, j’ai remarqué que…"></textarea></label>
+    <label class="case-urgent" id="bloc-urgent-retour" hidden><input type="checkbox" id="urgent-retour"> C’est urgent : ça m’empêche de continuer</label>
     <div class="boutons"><button type="button" class="btn btn-citron" id="envoyer-retour-beta">Envoyer</button><button type="button" class="btn btn-contour" id="annuler-retour-beta">Annuler</button></div>
   </div>
 </div>
@@ -1969,7 +2011,7 @@ const KTA_FS = (() => {
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
   /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage', 'lireReserve', 'getQuizMois'];
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage', 'lireReserve', 'getQuizMois', 'getPhotos'];
   const SIX_HEURES = 6 * 3600 * 1000;
   let NOM_CONNEXION = '', NOM_PRET = null;
   let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null, BETA_VU = '', REPRENDRE = false;
@@ -2288,6 +2330,11 @@ const KTA_FS = (() => {
     const cab = FICHE.cabinet || '';
     const champion = (E.niveaux || []).some((n) => n.num === 7 && n.complet);
     return { cas: (d.cas || []).filter((c) => !c.pour || c.pour.indexOf(cab) !== -1).map((c) => { const o = Object.assign({}, c); delete o.pour; return o; }), metiers: d.metiers || [], peutProposer: champion };
+  };
+  /* 19/12 · 2 (C4) : photos Slack publiées dans Firestore (public/photos), rangées par une clé calculée : jamais d'adresse */
+  F.getPhotos = async () => {
+    await pret_();
+    try { const d = await commun('photos'); return d.photos || {}; } catch (e) { return appelApi('getPhotos'); }
   };
   F.noterVisite = async () => {
     await pret_();
@@ -2980,6 +3027,44 @@ function precharger() {
   if (window.requestIdleCallback) requestIdleCallback(lancer, { timeout: 3000 }); else setTimeout(lancer, 300);
 }
 
+
+/* 19/12 · 2 (C4, interrupteur « photosSlack ») : photo Slack de chaque inscrit. Le serveur range les photos par une clé calculée
+   (clePhoto, la même que clePhoto_ du serveur) : jamais d'adresse dans les données publiques. Un élément [data-photo-cle] reçoit sa
+   photo dès qu'elle est connue ; sinon l'initiale reste. */
+function clePhoto(email) {
+  const s = 'kta|' + String(email || '').trim().toLowerCase();
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+let PHOTOS = null;
+const urlPhoto = (cle) => (fonction('photosSlack') && PHOTOS && cle && /^https:/.test(PHOTOS[cle] || '') ? PHOTOS[cle] : '');
+function avatarPhoto(cle, nom, taille) {
+  const u = urlPhoto(cle), init = esc(String(nom || '?').trim().charAt(0).toUpperCase() || '?');
+  return `<span class="photo-pers" data-photo-cle="${esc(cle || '')}" data-initiale="${init}" style="--t:${taille || 32}px" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : init}</span>`;
+}
+function majPhotos(racine) {
+  (racine || document).querySelectorAll('[data-photo-cle]').forEach((z) => {
+    const u = urlPhoto(z.dataset.photoCle), img = z.querySelector('img');
+    if (u && (!img || img.getAttribute('src') !== u)) { z.innerHTML = `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`; z.querySelector('img').onerror = () => { z.textContent = z.dataset.initiale || '?'; }; }
+    if (!u && img) z.textContent = z.dataset.initiale || '?';
+  });
+  const a = document.getElementById('avatar');
+  if (a && ETAT && ETAT.joueur) {
+    const u = urlPhoto(clePhoto(ETAT.joueur.email)), init = (ETAT.joueur.prenom || '?').charAt(0).toUpperCase();
+    if (u) { if (!a.querySelector('img')) { a.innerHTML = `<img src="${esc(u)}" alt="">`; a.querySelector('img').onerror = () => { a.textContent = init; a.classList.remove('avec-photo'); }; } a.classList.add('avec-photo'); }
+    else { a.classList.remove('avec-photo'); if (a.querySelector('img')) a.textContent = init; }
+  }
+}
+function chargerPhotos() {
+  if (!fonction('photosSlack') || !ETAT || !ETAT.joueur) return;
+  const D = lireDonnees('photos'); if (D && !PHOTOS) { PHOTOS = D.d || {}; majPhotos(); }
+  if (D && !donneesVieilles('photos')) return;
+  if (EN_COURS.photos) return;
+  chargerDonnees('photos', 'getPhotos').then((P) => { PHOTOS = P || {}; majPhotos(); }).catch(() => {});
+}
 function majEntete() {
   retenirUtilisateur(ETAT.joueur.email);
   noterGainSite();
@@ -2988,6 +3073,7 @@ function majEntete() {
   const cle = cleEtatDurable();
   if (cle && !ETAT_PROVISOIRE) memoriser(cle, { t: Date.now(), v: KTA_VERSION, e: ETAT });
   document.getElementById('avatar').textContent = (ETAT.joueur.prenom || '?').charAt(0).toUpperCase();
+  if (fonction('photosSlack')) { majPhotos(); chargerPhotos(); }   /* 19/12 · 2 (C4) */
   const mpn = document.getElementById('mp-nom'); if (mpn) mpn.textContent = nomComplet(ETAT.joueur) || ETAT.joueur.prenom || '';
   const mpm = document.getElementById('mp-mail'); if (mpm) mpm.textContent = ETAT.joueur.email || '';
   const sd = document.getElementById('se-deconnecter'); if (sd) sd.hidden = typeof window.ktaDeconnecter !== 'function';
@@ -3194,7 +3280,7 @@ const structureGroupe = (cab) => STRUCTURES_GROUPE.includes(cabinetActuelPage(ca
 const NOMS_SITES = { 'Kerogo Tunis': 'Tunis', 'Kerogo Nabeul': 'Nabeul', 'Kerogo Bizerte': 'Bizerte', 'Kerogo Madagascar': 'Madagascar', 'Keorise': 'Île Maurice', 'Saint-Etienne': 'Saint-Étienne' };
 const nomSite = (site) => NOMS_SITES[site] || site || '';
 /* Seulement la structure choisie, jamais déduite du site : une fiche sans structure rouvre « Où travailles-tu ? » */
-const nomStructure = (cabinet) => NOMS_STRUCTURES[cabinet] || cabinet || '';
+const nomStructure = (cabinet) => { const c = cabinetActuelPage(cabinet); return NOMS_STRUCTURES[c] || c || ''; };   /* 22/12 : un ancien nom s'affiche sous le nom actuel */
 /* Pays d'une structure, déduit de son nom (lot 2, décision de Katia du 7 décembre 2026 ; même règle que paysDuCabinet_ du serveur) */
 const PAYS = { FR: 'France', MU: 'Île Maurice', MG: 'Madagascar', TN: 'Tunisie' }, ORDRE_PAYS = ['FR', 'MU', 'MG', 'TN'];
 const paysStructure = (cabinet) => { const c = cabinetActuelPage(cabinet); if (!c) return ''; const n = (c + ' ' + nomStructure(c)).toLowerCase();
@@ -3481,6 +3567,7 @@ function accueilVitrineHtml(j, n, p) {
     ${charteBloque() ? '' : carteEtape0()}
     <div class="vt-ligne">${vtHeros(j, n, p)}<div id="carte-webinaire">${carteWebinaire(true)}</div></div>
     <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
+    ${carrouselTemoignages()}
     ${carteRecertification()}
     ${carteDocuments()}
     <section class="vt-semaine"><h2 class="vt-h2">À faire cette semaine</h2>
@@ -3496,7 +3583,7 @@ function banniereAccueil() {
   return `<section class="banniere banniere-v4 entre" aria-label="Kerogo Tools AcademIA">
       <div class="banniere-halo" aria-hidden="true"></div>
       <div class="banniere-icone">${ICONE_ACADEMIE}</div>
-      <div class="banniere-texte"><h2 class="banniere-nom">Kerogo Tools <span>AcademIA</span></h2>
+      <div class="banniere-texte"><h2 class="banniere-nom">Kerogo Tools Academ<span>IA</span></h2>
         <p class="banniere-sig">Deviens <span class="surligne">un as</span> de l’IA, 5 minutes par jour</p>
         <p class="banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></div>
     </section>`;
@@ -3972,7 +4059,15 @@ function blocSaison() {
 function majBoutonRetourBeta() {
   const b = document.getElementById('bouton-retour-beta');
   if (!b) return;
-  b.hidden = !(fonction('beta') && fonction('retoursBeta'));
+  /* 19/12 · 2 (C2) : « Un retour ? » pour tous après la bêta (retoursOuverts), avec la case « urgent » ; pendant la bêta, comme avant */
+  const beta = fonction('beta') && fonction('retoursBeta'), ouvert = fonction('retoursOuverts');
+  b.hidden = !(beta || ouvert);
+  const lib = beta ? 'Un retour sur la bêta ?' : 'Un retour ?';
+  b.setAttribute('aria-label', lib); b.title = lib; const lr = b.querySelector('.libelle-retour'); if (lr) lr.textContent = lib;
+  const st = document.getElementById('surtitre-retour-beta'); if (st) st.textContent = beta ? 'Bêta de l’AcademIA' : 'Ton avis sur l’AcademIA';
+  const ta = document.getElementById('texte-aide-retour'); if (ta) ta.textContent = beta ? 'Dis-nous ce qui t’a plu, ce qui t’a gêné ou ce qui manque. Chaque retour compte : à la fin de la bêta, ceux qui en ont fait au moins un reçoivent le badge Bêta-testeur et +150 XP.'
+    : 'Dis-nous ce qui t’a plu, ce qui t’a gêné ou ce qui manque. L’équipe Dev Ops lit chaque retour, et un retour jugé utile rapporte +10 XP.';
+  const bu = document.getElementById('bloc-urgent-retour'); if (bu) bu.hidden = beta || !ouvert;
   b.onclick = () => { const m = document.getElementById('modale-retour-beta'); m.hidden = false; document.getElementById('texte-retour-beta').focus(); };
   const m = document.getElementById('modale-retour-beta'), envoyer = document.getElementById('envoyer-retour-beta'), t = document.getElementById('texte-retour-beta');
   document.getElementById('annuler-retour-beta').onclick = () => { m.hidden = true; };
@@ -3982,7 +4077,8 @@ function majBoutonRetourBeta() {
     const texte = t.value.trim(), debut = performance.now();
     t.value = ''; m.hidden = true; toast('Merci !', 'Ton retour part à l’équipe Dev Ops.');
     /* 18/12 · 1 (A7) : envoyé tout de suite, sans attendre les autres envois de la file (le serveur l'écrit dans « Retours bêta » dès qu'il le reçoit) */
-    ecrireServeur('envoyerRetourBeta', [texte, PAGE_ACTUELLE || ''], nouvelleCle('retour-beta'), () => noterMesure('envoi:retour-beta', performance.now() - debut), (e) => {
+    const u = document.getElementById('urgent-retour'), urgent = !!(u && u.checked && !document.getElementById('bloc-urgent-retour').hidden); if (u) u.checked = false;
+    ecrireServeur('envoyerRetourBeta', [texte, PAGE_ACTUELLE || '', urgent], nouvelleCle('retour-beta'), () => noterMesure('envoi:retour-beta', performance.now() - debut), (e) => {
       t.value = texte; m.hidden = false; toast('Retour non envoyé', messageErreur(e));
     }, true);
   };
@@ -4134,7 +4230,7 @@ function carteKerogoat(lieu) {
     ${etincelles}
     <div class="goat-couronne">${COURONNE_GOAT}</div>
     <p class="surtitre">${tenant ? 'Tenant du titre · Kerogoat ' + esc(deMois(moisSeul(tenant.mois))) : 'Kerogoat ' + esc(deMois(moisCourse)) + ' · en tête'}</p>
-    ${qui ? `<p class="titre goat-nom">${esc(nomComplet(qui))}</p>
+    ${qui ? `<p class="titre goat-nom">${fonction('photosSlack') && qui.cle ? avatarPhoto(qui.cle, qui.prenom, 44) + ' ' : ''}${esc(nomComplet(qui))}</p>
     <p class="goat-detail">${qui.site ? `<span>${lieuHtml(qui.site)}</span>` : ''}<span class="goat-xp">${nbr(qui.xp)} XP ${tenant ? 'en ' + esc(moisSeul(tenant.mois)) : 'ce mois-ci'}</span></p>`
       : `<p class="titre goat-nom">Titre à prendre</p><p class="goat-detail">Valide une mission ce mois-ci pour prendre la couronne.</p>`}
     <p class="goat-course"><span>${course}</span>${lien}</p>
@@ -4146,7 +4242,7 @@ function tableauHonneur() {
   return `<section class="carte entre" id="tableau-honneur" style="display:flex;flex-direction:column;gap:12px">
     <h2 class="titre" style="font-size:22px">Tableau d’honneur des Kerogoat</h2>
     ${h.length ? `<ol class="honneur">${h.map((x, i) => `<li class="${i === 0 && x.prenom ? 'recent' : ''}">${COURONNE_GOAT}
-      <span><span class="mois">${esc(moisLong(x.mois))}</span>${x.prenom ? `<span class="qui">${esc(nomComplet(x))}</span>${x.site ? `<span class="ou">${lieuHtml(x.site)}</span>` : ''}` : '<span class="vacant">Titre vacant</span>'}</span>
+      <span><span class="mois">${esc(moisLong(x.mois))}</span>${x.prenom ? `<span class="qui">${fonction('photosSlack') && x.cle ? avatarPhoto(x.cle, x.prenom, 26) + ' ' : ''}${esc(nomComplet(x))}</span>${x.site ? `<span class="ou">${lieuHtml(x.site)}</span>` : ''}` : '<span class="vacant">Titre vacant</span>'}</span>
       <span class="xp">${x.prenom ? nbr(x.xp) + ' XP' : ''}</span></li>`).join('')}</ol>`
       : `<ol class="honneur"><li class="attente">${COURONNE_GOAT}
       <span><span class="mois">${esc(moisLong(PREMIER_MOIS_KEROGOAT))}</span><span class="qui">À conquérir</span><span class="ou">Le premier nom de ce tableau, couronné début janvier</span></span>
@@ -4180,7 +4276,7 @@ function rendreProfil() {
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <h2 class="titre" style="font-size:24px">Mes badges</h2>
         <div class="medailles-mini">${niveauxAffiches().map((x) => `<div class="medaille-mini">${medaille(idxBadge(x), 64, badgeObtenu(x))}<span>${esc(x.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(x) ? 'Obtenu' : x.faites + '/' + x.missions.length}</span>${x.preuve ? `<span class="preuve-badge">${esc(x.preuve)}</span>` : ''}</div>`).join('')}</div>
-        ${(ETAT.badgesSpeciaux || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.map((b) => `<span class="badge-special">🧪 ${esc(b)}<span class="doux" style="font-weight:600">Merci pour tes retours pendant la bêta</span></span>`).join('')}</div>` : ''}
+        ${(ETAT.badgesSpeciaux || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.map((b) => `<span class="badge-special">${b === 'Ambassadeur' ? '🎤' : '🧪'} ${esc(b)}<span class="doux" style="font-weight:600">Merci pour tes retours pendant la bêta</span></span>`).join('')}</div>` : ''}
       </section>
     </div>
     ${blocMetier()}
@@ -4189,6 +4285,7 @@ function rendreProfil() {
       ${faites.length ? `<ul class="liste-simple">${faites.map((m) => `<li><span><strong>Mission ${esc(String(m.numero || m.id))}</strong> · ${esc(m.titre)}</span><span class="doux">${dateCourte(m.reussieLe)}</span></li>`).join('')}</ul>` : '<p class="vide">Aucune mission validée pour l’instant. La première prend 5 minutes.</p>'}
     </section>
     ${blocDocuments()}
+    ${blocMesTemoignages()}
   </div>`;
   window.scrollTo(0, 0);
 }
@@ -4268,18 +4365,125 @@ function casAtelier(m, avancer) {
   if (avancer) { i = avant === null ? 0 : (i + 1) % l.length; memoriser('kta-atelier-' + m, i); }   /* première visite : le premier cas */
   return l[i % l.length];
 }
+
+/* ---------- 19/12 · 2 (C3) : « Ils l'utilisent », dans l'Atelier, à l'accueil et dans le profil ---------- */
+let TEMOIGNAGES = null, ATELIER_VUE = 'pratique';
+let TEMOIN = { type: 'temoignage', competence: '', temps: '', texte: '', lien: '', accord: false, envoye: false };
+function chargerTemoignages() {
+  if (!fonction('temoignages')) return Promise.resolve(null);
+  const D = lireDonnees('temoignages'); if (D && !TEMOIGNAGES) TEMOIGNAGES = D.d;
+  if (D && !donneesVieilles('temoignages')) return Promise.resolve(TEMOIGNAGES);
+  return chargerDonnees('temoignages', 'getTemoignages').then((T) => {
+    TEMOIGNAGES = T || { liste: [], miens: [] };
+    if (pageAffichee('atelier') && ATELIER_VUE === 'temoignages') { document.body.classList.add('sans-anim'); dessinerAtelier(); }
+    const z = document.getElementById('tm-accueil'); if (z) { z.outerHTML = carrouselTemoignages(); majPhotos(); }
+    const p = document.getElementById('mes-temoignages'); if (p) p.outerHTML = blocMesTemoignages();
+    return TEMOIGNAGES;
+  }).catch(() => null);
+}
+const tempsLisible = (t) => (t ? 'Gagne ' + String(t).replace(/^Une /, 'une ').replace(/^Plus /, 'plus ') : '');
+function carteTemoignage(t) {
+  const outil = (((typeof CATALOGUE !== 'undefined' && CATALOGUE) || ((lireDonnees('catalogue') || {}).d) || {}).outils || []).find((o) => t.competence && sansAccents(titreOutil(o)) === sansAccents(t.competence));
+  return `<article class="tm-carte">
+    <div class="tm-tete">${avatarPhoto(t.cle, t.prenom, 44)}<div><p class="tm-nom">${esc(t.prenom)}</p><p class="tm-lieu">${t.lieu ? lieuHtml(t.lieu) : ''}${t.pole ? ' · ' + esc(t.pole) : ''}</p></div></div>
+    ${t.video && fonction('temoignagesVideo') ? `<a class="tm-video" href="${esc(t.video)}" target="_blank" rel="noopener">▶ Voir la vidéo</a>` : ''}
+    <p class="tm-texte">« ${esc(t.texte)} »</p>
+    <div class="tm-bas">${t.competence ? `<span class="tm-competence">🧩 ${esc(t.competence)}</span>` : '<span class="tm-competence">💡 Astuce</span>'}${t.temps ? `<span class="tm-temps">⏱ ${esc(tempsLisible(t.temps))}</span>` : ''}</div>
+    ${outil ? `<button type="button" class="lien-discret" data-tm-outil="${esc(outil.id)}" style="align-self:flex-start">Voir la compétence ›</button>` : ''}
+  </article>`;
+}
+/* Accueil : 5 au plus, ceux du pôle de la personne d'abord */
+function carrouselTemoignages() {
+  if (!fonction('temoignages')) return '';
+  if (!TEMOIGNAGES) { chargerTemoignages(); return '<section class="vt-temoignages" id="tm-accueil" hidden></section>'; }
+  const pole = ETAT.joueur.poste || '', L = (TEMOIGNAGES.liste || []).filter((t) => t.type !== 'astuce').slice().sort((a, b) => Number(b.poleId === pole) - Number(a.poleId === pole)).slice(0, 5);
+  if (!L.length) return '<section class="vt-temoignages" id="tm-accueil" hidden></section>';
+  return `<section class="vt-temoignages" id="tm-accueil" aria-label="Ils l’utilisent"><div class="carte-titre"><h2 class="vt-h2">Ils l’utilisent</h2><button type="button" class="lien-discret" data-aller="adresse" data-adresse="atelier/temoignages">Tous les témoignages ›</button></div>
+    <div class="tm-defile" tabindex="0" aria-label="Témoignages, fais défiler">${L.map(carteTemoignage).join('')}</div></section>`;
+}
+function blocMesTemoignages() {
+  if (!fonction('temoignages')) return '';
+  const M = (TEMOIGNAGES && TEMOIGNAGES.miens) || [];
+  if (!TEMOIGNAGES) chargerTemoignages();
+  return `<section class="carte pile" style="gap:12px" id="mes-temoignages"><h2 class="titre" style="font-size:22px;margin:0">Mes témoignages</h2>
+    ${M.length ? M.map((t) => `<div class="item-admin" style="flex-wrap:wrap;gap:10px"><span style="flex:1 1 260px;line-height:1.5"><strong>${esc(t.competence || 'Astuce')}</strong> · <span class="doux">${esc(t.statut)}</span><br>${esc(String(t.texte).slice(0, 140))}${String(t.texte).length > 140 ? '…' : ''}</span>
+      <button type="button" class="btn btn-contour" data-tm-mien-retirer="${t.id}" style="min-height:40px">Retirer</button></div>`).join('')
+      : '<p class="doux" style="margin:0">Tu n’as encore rien raconté. <button type="button" class="lien-discret" data-aller="adresse" data-adresse="atelier/temoignages">Raconte ton usage</button></p>'}
+  </section>`;
+}
+function vueTemoignages() {
+  const T = TEMOIGNAGES, L = (T && T.liste) || [], video = fonction('temoignagesVideo');
+  const titres = [...new Set((((typeof CATALOGUE !== 'undefined' && CATALOGUE) || ((lireDonnees('catalogue') || {}).d) || {}).outils || []).map((o) => titreOutil(o)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const types = [['temoignage', 'Un témoignage', '+30 XP'], ['astuce', 'Une astuce en deux phrases', '+10 XP']].concat(video ? [['video', 'Une vidéo', '+50 XP']] : []);
+  return `<section class="carte pile" style="gap:14px" id="raconte">
+      <p class="surtitre">Raconte ton usage</p>
+      <h2 class="titre" style="font-size:26px;margin:0">Comment l’IA t’aide au travail ?</h2>
+      <p class="doux" style="line-height:1.55;margin:0">Ce que tu fais avec une compétence, ce que ça t’apporte, le temps gagné. L’équipe Dev Ops relit avant publication. <strong>Aucune donnée client, aucun nom de personne.</strong></p>
+      ${TEMOIN.envoye ? '<p class="fs-bravo"><strong>Merci !</strong> Ton témoignage part en relecture. Tu recevras un message privé dès qu’il sera publié.</p><button type="button" class="lien-discret" id="tm-encore" style="align-self:flex-start">En raconter un autre</button>' : `
+      <div class="pastilles-choix" role="group" aria-label="Que veux-tu partager ?">${types.map(([k, l, x]) => `<label class="pastille-choix ${TEMOIN.type === k ? 'coche' : ''}"><input type="radio" name="tm-type" value="${k}" ${TEMOIN.type === k ? 'checked' : ''}>${l} · ${x}</label>`).join('')}</div>
+      <label class="champ">La compétence ou l’outil${TEMOIN.type === 'astuce' ? ' (facultatif)' : ''}<input id="tm-competence" list="tm-outils" maxlength="120" value="${esc(TEMOIN.competence)}" placeholder="Par exemple : KeroBrief"><datalist id="tm-outils">${titres.map((t) => `<option value="${esc(t)}">`).join('')}</datalist></label>
+      ${TEMOIN.type !== 'astuce' ? `<label class="champ">Le temps gagné<select id="tm-temps"><option value="">Je ne sais pas</option>${CHOIX_TEMPS.map((o) => `<option ${TEMOIN.temps === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : ''}
+      <label class="champ">${TEMOIN.type === 'astuce' ? 'Ton astuce' : 'Ce que tu fais, et ce que ça t’apporte'}<textarea id="tm-texte" rows="${TEMOIN.type === 'astuce' ? 3 : 5}" maxlength="1200" placeholder="${TEMOIN.type === 'astuce' ? 'Je demande à Slackbot de… et ça me permet de…' : 'Chaque lundi, je lance… Avant, je passais… Maintenant…'}">${esc(TEMOIN.texte)}</textarea></label>
+      ${TEMOIN.type === 'video' ? `<label class="champ">Le lien Google Drive de ta vidéo (30 à 60 secondes, verticale)<input id="tm-lien" maxlength="300" value="${esc(TEMOIN.lien)}" placeholder="${'https:' + '/' + '/drive.google.com/…'}"></label>
+        <label class="case-urgent"><input type="checkbox" id="tm-accord" ${TEMOIN.accord ? 'checked' : ''}> J’accepte que cette vidéo soit montrée dans l’AcademIA pendant 12 mois. Je peux la retirer à tout moment.</label>` : ''}
+      <button type="button" class="btn btn-citron" id="tm-envoyer" style="align-self:flex-start">Envoyer en relecture</button>`}
+    </section>
+    <section class="carte pile" style="gap:14px" id="ils-utilisent"><h2 class="titre" style="font-size:24px;margin:0">Ils l’utilisent</h2>
+      ${!T ? '<p class="chargement">Chargement des témoignages…</p>' : L.length ? `<div class="tm-grille">${L.map(carteTemoignage).join('')}</div>` : '<p class="vide">Pas encore de témoignage publié. Le premier peut être le tien.</p>'}
+    </section>
+    ${blocMesTemoignages()}`;
+}
+function brancherTemoignages() {
+  const z = vue;
+  z.querySelectorAll('input[name="tm-type"]').forEach((r) => { r.onchange = () => { lireTemoin(); TEMOIN.type = r.value; dessinerAtelier(); }; });
+  const e = document.getElementById('tm-envoyer');
+  if (e) e.onclick = () => {
+    lireTemoin();
+    const o = Object.assign({}, TEMOIN); delete o.envoye;
+    if (o.type !== 'astuce' && !o.competence.trim()) { toast('La compétence', 'Choisis la compétence ou l’outil dont tu parles.'); return; }
+    if (o.texte.trim().length < (o.type === 'astuce' ? 15 : 40)) { toast('Ton texte', o.type === 'astuce' ? 'Ton astuce en une ou deux phrases.' : 'Raconte en quelques phrases ce que tu fais et ce que ça t’apporte.'); return; }
+    if (o.type === 'video' && !o.accord) { toast('Ta vidéo', 'Coche l’accord sur l’utilisation de ton image.'); return; }
+    TEMOIN.envoye = true; dessinerAtelier(); toast('Merci !', 'Ton témoignage part en relecture.');
+    ecrireServeur('proposerTemoignage', [o], nouvelleCle('temoignage'), () => { oublierDonnees('temoignages'); chargerTemoignages(); }, (er) => { TEMOIN.envoye = false; dessinerAtelier(); toast('Témoignage non envoyé', messageErreur(er)); });
+  };
+  const n = document.getElementById('tm-encore'); if (n) n.onclick = () => { TEMOIN = { type: 'temoignage', competence: '', temps: '', texte: '', lien: '', accord: false, envoye: false }; dessinerAtelier(); };
+  majPhotos();
+}
+function lireTemoin() {
+  const v = (id) => { const x = document.getElementById(id); return x ? (x.type === 'checkbox' ? x.checked : x.value) : undefined; };
+  if (v('tm-competence') !== undefined) TEMOIN.competence = v('tm-competence');
+  if (v('tm-temps') !== undefined) TEMOIN.temps = v('tm-temps');
+  if (v('tm-texte') !== undefined) TEMOIN.texte = v('tm-texte');
+  if (v('tm-lien') !== undefined) TEMOIN.lien = v('tm-lien');
+  if (v('tm-accord') !== undefined) TEMOIN.accord = v('tm-accord');
+}
+function brancherOngletsAtelier() {
+  document.querySelectorAll('[data-atelier-vue]').forEach((b) => { b.onclick = () => { ATELIER_VUE = b.dataset.atelierVue; dessinerAtelier(); if (typeof majAdresse === 'function') majAdresse(); window.scrollTo(0, 0); }; });
+}
+function ongletsAtelier() {
+  if (!fonction('temoignages')) return '';
+  return `<nav class="onglets onglets-atelier" aria-label="Atelier">${fonction('atelier') ? `<button type="button" data-atelier-vue="pratique" aria-current="${ATELIER_VUE === 'pratique' ? 'page' : 'false'}">Atelier de pratique</button>` : ''}<button type="button" data-atelier-vue="temoignages" aria-current="${ATELIER_VUE === 'temoignages' ? 'page' : 'false'}">Ils l’utilisent</button></nav>`;
+}
 function rendreAtelier() {
   arreterMinuteur();
   navActive('atelier');
+  if (!fonction('atelier') && fonction('temoignages')) ATELIER_VUE = 'temoignages';
   if (!ATELIER.metier) ATELIER.metier = ATELIER_CAS[ETAT.joueur.metier] ? ETAT.joueur.metier : 'compta';
   ATELIER = { metier: ATELIER.metier, cas: casAtelier(ATELIER.metier, true), demande: ATELIER.demande || '', envoi: false, resultat: null, erreur: '', essais: ATELIER.essais || 0 };
   dessinerAtelier();
   window.scrollTo(0, 0);
 }
 function dessinerAtelier() {
+  /* 19/12 · 2 (C3) : vue « Ils l'utilisent » */
+  if (fonction('temoignages') && ATELIER_VUE === 'temoignages') {
+    if (!TEMOIGNAGES) chargerTemoignages();
+    vue.innerHTML = `<div class="pile" style="max-width:1000px;margin:0 auto">${ongletsAtelier()}${vueTemoignages()}</div>`;
+    brancherOngletsAtelier(); brancherTemoignages(); return;
+  }
   const cas = ATELIER_CAS[ATELIER.cas] || ATELIER_CAS[ATELIER.metier], R = ATELIER.resultat, metiers = (ETAT.metiers || []).filter((m) => ATELIER_CAS[m.id]);
   const coach = R && R.coach;
   vue.innerHTML = `<div class="pile" style="max-width:900px;margin:0 auto">
+    ${ongletsAtelier()}
     <section class="carte entre pile" style="gap:14px">
       <p class="surtitre">Atelier de pratique · sans enjeu</p>
       <h1 class="titre" style="font-size:34px">Écris ta demande, l’IA répond, le coach t’aide à l’améliorer</h1>
@@ -4324,6 +4528,7 @@ function dessinerAtelier() {
   if (autre) autre.onclick = () => { ATELIER = { metier: ATELIER.metier, cas: casAtelier(ATELIER.metier, true), demande: '', envoi: false, resultat: null, erreur: '', essais: ATELIER.essais || 0 }; dessinerAtelier(); };
   const z = document.getElementById('atelier-demande'); if (z) z.oninput = () => { ATELIER.demande = z.value; };
   const env = document.getElementById('atelier-envoyer'); if (env) env.onclick = envoyerAtelier;
+  brancherOngletsAtelier();
 }
 /* 13/12 · 1 (interrupteur « atelier21 ») : obtenir les 5 C dans l'Atelier valide la mission 2.1 « La méthode des 5 C », si elle n'est pas
    déjà faite et qu'elle est ouverte (mêmes contrôles qu'une mission faite : ordre, file d'envoi, XP, badge) */
@@ -4492,8 +4697,12 @@ async function rendreQuizAnnonce(id) {
 /* Mur des astuces (point 22 du 25 novembre 2026, interrupteur « murAstuces ») */
 let ASTUCES = null;
 const PARTAGE = {};
+/* 19/12 · 2 (C8) : avec les témoignages, le mur des astuces disparaît ; la fin d'un « À toi de jouer » propose « Raconte ton usage » */
+function murAstucesActif() { return fonction('murAstuces') && !fonction('temoignages'); }
 function blocPartageAstuce(id) {
-  if (!fonction('murAstuces')) return '';
+  if (fonction('temoignages')) return `<div class="partage-temoignage"><p style="margin:0;line-height:1.55"><strong>Ça t’a servi ?</strong> Raconte ton usage à tes collègues : un témoignage ou une astuce en deux phrases (+10 à +30 XP).</p>
+    <button type="button" class="btn btn-contour" data-aller="adresse" data-adresse="atelier/temoignages" style="align-self:flex-start">Raconte ton usage</button></div>`;
+  if (!murAstucesActif()) return '';
   const p = PARTAGE[id] || {}, lieu = monSite();
   if (p.envoye) return '<p class="fait-ok">✓ Astuce envoyée : l’équipe Dev Ops la relit avant de la publier sur le mur (+10 XP à la publication).</p>';
   return `<details class="partage-astuce" ${p.ouvert ? 'open' : ''} data-partage="${id}"><summary>💡 Partager mon astuce sur le mur (facultatif)</summary>
@@ -4876,7 +5085,7 @@ function dessinerEquipe() {
     <section class="carte" style="display:flex;flex-direction:column;gap:14px">
       <h2 class="titre" style="font-size:24px">Collaborateurs <span class="doux" style="font-size:15px;font-weight:600">${nbr(listes.length)}</span></h2>
       <div class="tableau-defilant"><table class="table-admin"><thead><tr><th>Nom</th><th>Manager</th><th>Site</th><th>Charte</th><th>Avancement</th><th>XP</th><th>Dernière visite</th></tr></thead><tbody id="equipe-lignes">
-        ${listes.slice(0, EQUIPE_VUES).map((x) => `<tr><td><strong>${esc(nomComplet(x))}</strong>${x.poste ? `<br><span class="doux" style="font-size:12px">${esc(x.poste)}</span>` : ''}</td><td>${esc(x.manager || '—')}</td>
+        ${listes.slice(0, EQUIPE_VUES).map((x) => `<tr><td>${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 28) + ' ' : ''}<strong>${esc(nomComplet(x))}</strong>${x.poste ? `<br><span class="doux" style="font-size:12px">${esc(x.poste)}</span>` : ''}</td><td>${esc(x.manager || '—')}</td>
           <td>${x.inscrit ? `${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}<br><button type="button" class="btn-mini" data-corriger="${esc(x.email)}" aria-label="Modifier la structure et le site de ${esc(nomComplet(x))}">Modifier</button>` : '<span class="pastille-statut">Pas encore inscrit</span>'}</td><td>${x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' <span class="doux">(v' + esc(x.charteVersion) + ')</span>' : '') : '<span class="doux">—</span>'}</td>
           <td>${x.inscrit ? esc(niveauDe(x)) + '<br><span class="doux" style="font-size:12px">' + nbr(x.missions.length) + ' ' + accord(x.missions.length, 'mission', 'missions') + '</span>' : '—'}</td><td>${x.inscrit ? nbr(x.xp) : '—'}</td><td>${x.visite ? dateCourte(x.visite) : '—'}</td></tr>`).join('') || '<tr><td colspan="7" class="doux">Personne dans ce périmètre pour l’instant.</td></tr>'}
       </tbody></table></div>
@@ -7453,7 +7662,7 @@ const DEMANDE_CHOIX = {
   /* 14/12 · 5 : la colonne « Service » de la liste contient les pôles (choix de départ ; remplacés à l'ouverture par ceux de la liste) */
   'Service': ['Chargé de mission', 'Comptabilité', 'Courtage & assurance', 'Création', 'Direction', 'Finance', 'Gestion de projet', 'Grands comptes', 'M&A', 'Management Production', 'Office Management', 'Onboarding', 'Réclamation', 'Réviseur', 'RH', 'Sales & Marketing', 'Social', 'Tech'],
   /* Choix de départ (colonne « Pour qui » relue le 28 novembre 2026, 4e message) ; remplacés à chaque ouverture par les choix actuels de la liste (getChoixDemande) */
-  'Pour qui': ['Keobiz', 'Audit Conseils', 'Cabinet Joël Pruvost', 'ECLA · EXA alliance', 'Cabinet Experfinance', 'Cabinet Jacques Rozenbaum', 'Kerogo Madagascar', 'Ozeo', 'Tamet', 'Cabinet Arditti (AHA)', 'Kerogo Tunisie', 'Keorise'],
+  'Pour qui': ['Keobiz', 'Audit Conseils', 'Cabinet Joël Pruvost', 'ECLA · EXA alliance', 'Cabinet Experfinance', 'Cabinet Jacques Rozenbaum', 'Kerogo Madagascar', 'Ozeo', 'Tamet', 'Cabinet AHA', 'Kerogo Tunisie', 'Keorise'],
   'Accès': ['Ouvert à tous', '🔒 Réservé'],
   /* 16/12 · 3 (A5) : colonne « Section » de la liste (relue le 17 décembre 2026) */
   'Section': ['Automatisation Slack', 'Compétence Slack', 'Autre automatisation'],
@@ -7528,11 +7737,18 @@ function relireChoixDemande() {
 function demandeType() { return DEMANDE_TYPES.find((t) => t.id === DEMANDE.type) || null; }
 function demandeManque() {
   const T = demandeType(); if (!T) return ['type'];
-  return T.champs.filter(([c, , obl]) => { const v = DEMANDE.rep[c]; return obl && !(Array.isArray(v) ? v.length : String(v || '').trim()); }).map((c) => c[1]);
+  return champsDemande(T).filter(([c, , obl]) => { const v = DEMANDE.rep[c]; return obl && !(Array.isArray(v) ? v.length : String(v || '').trim()); }).map((c) => c[1]);
 }
+/* 19/12 · 2 (C5, indicateur 3, interrupteur « tempsChoix », décision de Katia) : « Temps passé » reste un texte libre ; une création ou une
+   validation donne aussi le « Temps gagné estimé » par semaine (liste de choix), écrit dans sa propre colonne */
+const champsDemande = (T) => !T ? [] : fonction('tempsChoix') && (T.id === 'creation' || T.id === 'validation')
+  ? T.champs.reduce((l, c) => l.concat([c], c[0] === 'Temps passé' ? [['Temps gagné estimé', 'Temps gagné estimé par semaine', true, 'choix']] : []), []) : T.champs;
+const CHOIX_TEMPS = ['15 min par semaine', '30 min par semaine', '1 h par semaine', '2 h par semaine', 'Une demi-journée par semaine', 'Plus d’une demi-journée par semaine'];
 function champDemande([col, libelle, obligatoire, forme, aide]) {
   const v = DEMANDE.rep[col], id = 'dem-' + col.replace(/[^a-z]/gi, '');
   const etoile = obligatoire ? ' <span aria-hidden="true">*</span>' : '';
+  if (col === 'Temps gagné estimé') return `<label class="champ"><span>${esc(libelle)}${etoile}</span><select id="${id}" data-dem-champ="${esc(col)}" ${obligatoire ? 'required' : ''}>
+      <option value="">Choisis…</option>${CHOIX_TEMPS.map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
   if (forme === 'choix') return `<label class="champ"><span>${esc(libelle)}${etoile}</span><select id="${id}" data-dem-champ="${esc(col)}" ${obligatoire ? 'required' : ''}>
       <option value="">Choisis…</option>${DEMANDE_CHOIX[col].map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
   if (forme === 'plusieurs') {
@@ -7582,7 +7798,7 @@ function dessinerDemande() {
     </section>` : ''}
     ${T && !etapeGrille ? `<form class="carte pile" style="gap:14px" id="dem-form" novalidate>
       <h2 class="titre" style="font-size:24px">${esc(T.titre)}</h2>
-      ${T.champs.map(champDemande).join('')}
+      ${champsDemande(T).map(champDemande).join('')}
       <p class="doux" style="font-size:14px">* obligatoire. Envoyée en ton nom : ${esc(ETAT.joueur.prenom || '')} ${esc(ETAT.joueur.nom || '')}, ${esc(ETAT.joueur.email || '')}.</p>
       ${DEMANDE.erreur ? `<p role="alert" style="line-height:1.5;font-weight:700">⚠️ ${esc(DEMANDE.erreur)}</p>` : ''}
       <button type="submit" class="btn btn-citron" id="dem-envoyer" style="align-self:flex-start" ${DEMANDE.envoi ? 'disabled' : ''}>${DEMANDE.envoi ? 'Envoi…' : 'Envoyer ma demande'}</button>
@@ -7639,7 +7855,7 @@ async function rendreCatalogue() {
   await pageAvecCache('catalogue', 'getCatalogue', (C) => { CATALOGUE = C; dessinerCatalogue(); }, (C) => !!(C && Array.isArray(C.outils)));
 }
 // Un cabinet renommé garde son ancien nom dans la colonne « Pour qui » du catalogue tant qu’elle n’est pas mise à jour
-const ANCIENS_NOMS_CABINET = { 'Cabinet Jacques Rozenbaum': ['Cabinet JR'], 'Tunisie': ['Offshore Tunisie', 'Kerogo Tunisie'], 'Karlit (Madagascar)': ['Kerogo Madagascar'], 'Keorise (Maurice)': ['Keorise'] };
+const ANCIENS_NOMS_CABINET = { 'Cabinet Jacques Rozenbaum': ['Cabinet JR'], 'Tunisie': ['Offshore Tunisie', 'Kerogo Tunisie'], 'Karlit (Madagascar)': ['Kerogo Madagascar'], 'Keorise (Maurice)': ['Keorise'], 'Cabinet AHA': ['Cabinet Arditti (AHA)'] };   /* 22 décembre 2026 : ancien nom lu */
 function cabinetActuelPage(c) { c = String(c || ''); return Object.keys(ANCIENS_NOMS_CABINET).find((n) => ANCIENS_NOMS_CABINET[n].includes(c)) || c; }
 const nomsCabinet = (cab) => [cab].concat(ANCIENS_NOMS_CABINET[cab] || []);
 /* Cabinets d'une colonne du catalogue (liste séparée par des virgules), sous leur nom actuel */
@@ -7900,7 +8116,7 @@ function kanbanCatalogue(liste, cellules) {
 }
 function dessinerCatalogue(garderFocus) {
   if (CAT.onglet === 'cas' && !fonction('casUsage')) CAT.onglet = 'outils';
-  if (CAT.onglet === 'astuces' && !fonction('murAstuces')) CAT.onglet = 'outils';
+  if (CAT.onglet === 'astuces' && !murAstucesActif()) CAT.onglet = 'outils';
   if (CAT.onglet === 'astuces') chargerAstuces();
   /* 17/12 · 1 (A6) : onglet de Section sans l'interrupteur → « Outils » ; outil choisi ailleurs (robot, accueil) → l'onglet de sa Section */
   if (!sectionsCat() && SECTIONS_CAT.some((x) => x[0] === CAT.onglet && x[0] !== 'outils')) CAT.onglet = 'outils';
@@ -7953,7 +8169,7 @@ function dessinerCatalogue(garderFocus) {
       <div class="carte-titre" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Les outils du groupe</p><h1 class="titre" style="font-size:40px">Catalogue Kerogo Tools</h1>
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p></div>
         ${boutonFormulaire()}</div>
-      <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
+      <div class="cat-onglets" role="tablist">${[['outils', 'Outils', C.outils.length], ['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']].concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(murAstucesActif() ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       <label class="champ">Rechercher<input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="${CAT.onglet === 'outils' ? 'Un outil, une tâche, un mot…' : CAT.onglet === 'demandes' ? 'Une demande, une personne, une structure…' : 'Un ticket, un outil…'}" autocomplete="off"></label>
@@ -8086,7 +8302,7 @@ function dessinerOutilsV3() {
       <div class="carte-titre" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Les outils du groupe</p><h1 class="titre" style="font-size:40px">Catalogue Kerogo Tools</h1>
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p>${maj ? `<p class="cat-maj">${maj}${fonction('catalogueMinute') ? ' · vérifié chaque minute' : ''}</p>` : ''}</div>
         ${boutonFormulaire()}</div>
-      <div class="cat-onglets" role="tablist">${(section ? SECTIONS_CAT.map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k).length]).filter(([k, , n]) => k !== 'sans-section' || n || CAT.onglet === k) : [['outils', 'Outils', C.outils.length]]).concat([['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']]).concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(fonction('murAstuces') ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
+      <div class="cat-onglets" role="tablist">${(section ? SECTIONS_CAT.map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k).length]).filter(([k, , n]) => k !== 'sans-section' || n || CAT.onglet === k) : [['outils', 'Outils', C.outils.length]]).concat([['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']]).concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(murAstucesActif() ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
         `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ce que tu cherches ou le nom d’un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -9202,10 +9418,19 @@ function carteDocuments() {
 
 let ADMIN = null, ADMIN_ONGLET = 'vue', ADMIN_V2_VU = false;
 /* [section, titre, onglets] : chaque section regroupe des onglets de l'ancienne Admin, choisis par une ligne de pastilles */
-const SECTIONS_ADMIN = [['tableau', 'Tableau de bord', [['tableau', 'Tableau de bord']]], ['personnes', 'Personnes', [['acces', 'Accès'], ['sites', 'Sites'], ['attestations', 'Attestations']]],
+const SECTIONS_ADMIN_V2 = [['tableau', 'Tableau de bord', [['tableau', 'Tableau de bord']]], ['personnes', 'Personnes', [['acces', 'Accès'], ['sites', 'Sites'], ['attestations', 'Attestations']]],
   ['resultats', 'Résultats', [['resultats', 'Résultats par personne']]], ['contenus', 'Missions et contenus', [['missions', 'Missions'], ['quiz', 'Quiz du mois']]],
   ['publications', 'Publications', [['publications', 'Publications']]], ['webinaires', 'Webinaires', [['webinaires', 'Webinaires']]], ['catalogue', 'Catalogue', [['catalogueAdmin', 'Catalogue']]],
   ['statistiques', 'Statistiques', [['vue', 'Vue d’ensemble']]], ['reglages', 'Réglages', [['reglages', 'Réglages']]]];
+/* 19/12 · 2 (C6, interrupteur « adminV3 ») : 5 rubriques. Tableau de bord (indicateurs clés et « À traiter », puis les statistiques),
+   Personnes (tableau filtrable et fiche, puis accès, sites, attestations et résultats), Contenus, Catalogue, Réglages */
+function sectionsAdminBase() {
+  if (!fonction('adminV3')) return SECTIONS_ADMIN_V2;
+  return [['tableau', 'Tableau de bord', [['tableau', 'Tableau de bord'], ['vue', 'Statistiques']]],
+    ['personnes', 'Personnes', [['personnesV3', 'Personnes'], ['acces', 'Accès'], ['sites', 'Sites'], ['attestations', 'Attestations']].concat(fonction('resultatsPersonne') ? [['resultats', 'Résultats']] : [])],
+    ['contenus', 'Contenus', [['missions', 'Missions'], ['quiz', 'Quiz du mois'], ['publications', 'Publications'], ['webinaires', 'Webinaires']].concat(fonction('temoignages') ? [['temoignages', 'Témoignages']] : [])],
+    ['catalogue', 'Catalogue', [['catalogueAdmin', 'Catalogue']]], ['reglages', 'Réglages', [['reglages', 'Réglages']]]];
+}
 const ICONES_ADMIN = { tableau: '▦', personnes: '👥', resultats: '🧭', contenus: '📚', publications: '📣', webinaires: '🎥', catalogue: '🧰', statistiques: '📊', reglages: '⚙️' };
 /* Sections Webinaires et Catalogue de la nouvelle Admin (maquette du 26 novembre, terminées le 28 novembre) */
 function adminWebinairesV2(A) { return `${blocWebinairesMeet(A)}${blocReplaysAdmin(A)}${blocPresencesManuelles()}`; }
@@ -9262,12 +9487,14 @@ function blocRetoursBeta(A) {
     ${L.map((r) => `<article class="retour-beta statut-${esc(sansAccents(r.statut).replace(/\s+/g, '-'))}" data-retour="${r.ligne}">
       <p class="retour-beta-tete"><strong>${esc(r.prenom || r.email)}</strong> <span class="doux">· ${r.date ? esc(new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ''}${r.page ? ' · page ' + esc(r.page) : ''}</span> <span class="pastille-statut">${esc(r.statut)}</span></p>
       <p class="retour-beta-texte">${esc(r.texte)}</p>
+      ${r.urgent ? '<p class="retour-urgent">🚨 Marqué urgent</p>' : ''}${r.recompense ? `<p class="doux" style="font-size:13px;margin:0">🎁 +10 XP donnés le ${esc(dateCourte(r.recompense))}</p>` : ''}
       ${r.reponse ? `<p class="retour-beta-reponse"><strong>Répondu${r.reponduLe ? ' le ' + esc(dateCourte(r.reponduLe)) : ''} :</strong> ${esc(r.reponse)}</p>` : ''}
       <div class="retour-beta-actions">
         <label class="champ" style="flex:0 1 200px;margin:0">Statut<select data-retour-statut="${r.ligne}">${STATUTS_RETOUR.map((st) => `<option ${st === r.statut ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></label>
         <button type="button" class="btn btn-contour" data-retour-enregistrer="${r.ligne}" style="min-height:44px">Enregistrer le statut</button>
         <label class="champ" style="flex:1 1 320px;margin:0">Ta réponse<textarea rows="2" maxlength="2500" data-retour-reponse="${r.ligne}" placeholder="Merci pour ton retour : …"></textarea></label>
         <button type="button" class="btn btn-citron" data-retour-repondre="${r.ligne}" style="min-height:44px">Répondre</button>
+        ${A.retoursOuverts && !r.recompense ? `<button type="button" class="btn btn-contour" data-retour-recompenser="${r.ligne}" style="min-height:44px">Pertinent · +10 XP</button>` : ''}
       </div></article>`).join('') || '<p class="doux" style="font-size:14px">Aucun retour pour l’instant.</p>'}
   </div>`;
 }
@@ -9285,6 +9512,12 @@ function brancherRetoursBeta() {
       texte: prenom(l) + ' recevra un message privé Slack : « ' + (st === 'Corrigé' ? 'Ton retour est corrigé. Merci !' : 'Ton retour n’est pas retenu pour l’instant.') + ' »' + (t ? ', suivi de ton commentaire.' : '.'), ok: 'Enregistrer et prévenir' }))) return;
     agirAdmin(b, 'suivreRetourBeta', [Number(l), st, t], ['Statut enregistré', annonce ? prenom(l) + ' est prévenu' + (t ? ', avec ton commentaire.' : '.') : '']);
   }; });
+  /* 19/12 · 2 (C2) : +10 XP pour un retour jugé pertinent (une fois par retour, 3 par personne et par mois) */
+  document.querySelectorAll('[data-retour-recompenser]').forEach((b) => { b.onclick = async () => {
+    const l = b.dataset.retourRecompenser;
+    if (!(await confirmerPage({ titre: 'Donner 10 XP pour ce retour ?', texte: prenom(l) + ' reçoit +10 XP et un message privé Slack de remerciement. Une seule fois par retour, 3 retours par personne et par mois au plus.', ok: 'Donner 10 XP' }))) return;
+    agirAdmin(b, 'recompenserRetour', [Number(l)], ['10 XP donnés', 'Message privé Slack à ' + prenom(l) + '.']);
+  }; });
   document.querySelectorAll('[data-retour-repondre]').forEach((b) => { b.onclick = async () => {
     const l = b.dataset.retourRepondre, t = reponse(l);
     if (t.length < 2) { toast('Réponse vide', 'Écris ta réponse avant de l’envoyer.'); return; }
@@ -9292,8 +9525,8 @@ function brancherRetoursBeta() {
     agirAdmin(b, 'suivreRetourBeta', [Number(l), statut(l), t], ['Réponse envoyée', 'Message privé Slack à ' + prenom(l) + '.']);
   }; });
 }
-function sectionsAdmin() { return SECTIONS_ADMIN.filter((x) => x[0] !== 'resultats' || fonction('resultatsPersonne')); }
-function sectionDe(onglet) { return (SECTIONS_ADMIN.find((x) => x[2].some((o) => o[0] === onglet)) || SECTIONS_ADMIN[0])[0]; }
+function sectionsAdmin() { return sectionsAdminBase().filter((x) => x[0] !== 'resultats' || fonction('resultatsPersonne')); }
+function sectionDe(onglet) { return (sectionsAdminBase().find((x) => x[2].some((o) => o[0] === onglet)) || sectionsAdminBase()[0])[0]; }
 /* « À faire » : une ligne par sujet qui attend une action, avec l'endroit où agir */
 /* Seuil de l'alerte charte, envoyé par le serveur (CONFIG.JOURS_OUVRES_ALERTE_CHARTE, 7 jours ouvrés depuis le 30 novembre 2026) */
 const joursAlerteCharte = (x) => Number(x && (x.joursAlerteCharte || (x.chiffres || {}).joursAlerteCharte)) || 7;
@@ -9304,6 +9537,8 @@ function aFaireAdmin(A) {
   /* Corrections des questions (30 novembre 2026 : Katia ne trouvait pas le bloc) : premier bloc de Missions et contenus › Missions */
   const C = A.corrections || { validees: [], ecartees: [] }, corr = CORRECTIONS_QUESTIONS.filter((x) => C.validees.indexOf(x.id) === -1 && C.ecartees.indexOf(x.id) === -1).length;
   ajouter(corr, nbr(corr) + ' correction' + (corr > 1 ? 's' : '') + ' de questions à valider', 'Missions et contenus › Missions · Corrections des questions', 'missions', 'Ouvrir', '✏️');
+  const tmr = (A.temoignages || []).filter((t) => t.statut === 'À relire').length;   /* 19/12 · 2 (C3) */
+  ajouter(tmr, nbr(tmr) + ' témoignage(s) à relire', 'Contenus · Témoignages', fonction('adminV3') ? 'temoignages' : 'missions', 'Relire', '🎤');
   ajouter(((A.astuces || {}).aValider || []).length, nbr(((A.astuces || {}).aValider || []).length) + ' astuce(s) à modérer', 'Missions et contenus · mur des astuces', 'missions', 'Ouvrir', '💡');
   const qa = (A.quizAnnonces || []).filter((q) => q.etat === 'pret').length;
   ajouter(qa, nbr(qa) + ' quiz d’annonce à relire', 'Publications · quiz des annonces', 'publications', 'Ouvrir', '❓');
@@ -9345,8 +9580,133 @@ function adminTableau(A) {
       </div>
     </div>`;
 }
+
+/* ---------- 19/12 · 2 (C5, C6) : tableau de bord avec les 5 indicateurs clés ---------- */
+function adminTableauV3(A) {
+  const I = A.indicateurs, todo = aFaireAdmin(A), fonctions = (A.fonctions || []).filter((f) => f.actif);
+  const pts = (a, b) => (a === null || b === null || a === undefined || b === undefined ? '' : (a - b >= 0 ? '▲ ' : '▼ ') + String(Math.abs(Math.round((a - b) * 10) / 10)).replace('.', ',') + ' pt' + (Math.abs(a - b) >= 2 ? 's' : ''));
+  const pc = (x) => (x === null || x === undefined ? '—' : String(x).replace('.', ',') + ' %');
+  const tuile = (n, titre, valeur, tendance, texte, detail, id) => `<article class="kpi" id="${id}"><p class="kpi-titre">${n} · ${titre}</p><p class="kpi-valeur">${valeur}</p>${tendance ? `<p class="kpi-tendance${/▼/.test(tendance) ? ' bas' : ''}">${tendance}</p>` : ''}<p class="kpi-texte">${texte}</p>${detail ? `<details class="kpi-detail"><summary>Détail</summary>${detail}</details>` : ''}</article>`;
+  const kpi = !I ? '<p class="doux">Les indicateurs se calculent au prochain chargement de l’Admin.</p>' : `<div class="kpis">
+    ${tuile(1, 'Adoption', pc(I.adoption.taux), pts(I.adoption.taux, I.adoption.tauxAvant) + (I.adoption.tauxAvant !== null ? ' vs mois dernier' : ''), nbr(I.adoption.actifs) + ' actif' + (I.adoption.actifs > 1 ? 's' : '') + ' ce mois sur ' + nbr(I.effectif) + ' ' + (I.base === 'attendus' ? 'personnes attendues' : 'inscrits'),
+      `<table class="kpi-table"><thead><tr><th>Structure</th><th>Actifs</th><th>Inscrits</th><th>Taux</th></tr></thead><tbody>${I.adoption.parStructure.map((x) => `<tr><td><b class="structure">${esc(x.structure)}</b></td><td>${nbr(x.actifs)}</td><td>${nbr(x.inscrits)}</td><td>${pc(x.taux)}</td></tr>`).join('')}</tbody></table>`, 'kpi-adoption')}
+    ${tuile(2, 'Usage des compétences', nbr(I.usage.personnes), '', 'personne' + (I.usage.personnes > 1 ? 's ont' : ' a') + ' déclaré utiliser une compétence ce mois (« À toi de jouer » et Pratique)',
+      I.usage.outils.length ? `<ol class="kpi-liste">${I.usage.outils.map((o) => `<li>${esc(o.outil)} <span class="doux">· ${nbr(o.n)}</span></li>`).join('')}</ol>` : '<p class="doux">Aucun outil cité ce mois.</p>', 'kpi-usage')}
+    ${tuile(3, 'Temps gagné estimé', I.temps.complet ? '≈ ' + String(I.temps.heuresSemaine).replace('.', ',') + ' h' : 'À compléter', I.temps.total && !I.temps.complet ? nbr(I.temps.fiches) + ' sur ' + nbr(I.temps.total) + ' renseignés' : '',
+      I.temps.complet ? 'par semaine et par utilisateur, pour ' + nbr(I.temps.total) + ' outil' + (I.temps.total > 1 ? 's' : '') + ' terminé' + (I.temps.total > 1 ? 's' : '') + ' (estimation des parrains)'
+      : I.temps.total ? 'en attente du « Temps gagné estimé » des parrains, dans la colonne du même nom' : 'aucun outil terminé avec un temps passé',
+      (I.temps.aCompleter || []).length ? `<ul class="kpi-liste">${I.temps.aCompleter.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '', 'kpi-temps')}
+    ${tuile(4, 'Formation', pc(I.formation.charteTaux), '', 'ont signé la charte · ' + pc(I.formation.niveau1Taux) + ' ont fini le niveau 1 · ' + pc(I.formation.toutTaux) + ' tout le parcours', '', 'kpi-formation')}
+    ${tuile(5, 'Demandes et outils', nbr(I.demandes.mois) + ' · ' + nbr(I.demandes.enService), I.demandes.moisAvant ? nbr(I.demandes.moisAvant) + ' demandes le mois dernier' : '', 'demandes ce mois · outils passés en service' + (I.demandes.delaiJours !== null ? ' · délai moyen ' + nbr(I.demandes.delaiJours) + ' jours' : ''), '', 'kpi-demandes')}
+  </div><p class="doux" style="font-size:13px;margin:0">Calculés le ${esc(dateCourte(I.calculeLe))}, sans aucun nom de personne. Base : ${I.base === 'attendus' ? 'les personnes attendues (membres de #kerogo-tools)' : 'les inscrits (allume « Population » pour rapporter à l’effectif attendu)'}.</p>`;
+  return `<section class="carte pile" style="gap:14px" id="indicateurs-cles"><h2 class="titre" style="font-size:24px;margin:0">Les indicateurs clés</h2>${kpi}</section>
+    <div class="grille-tableau">
+      <section class="carte pile" style="gap:12px" id="a-faire"><h2 class="titre" style="font-size:24px;margin:0">À traiter ${todo.length ? `<span class="pastille-compte">${nbr(todo.reduce((a, x) => a + x.n, 0))}</span>` : ''}</h2>
+        ${todo.length ? todo.map((x) => `<div class="ligne-afaire"><span class="icone-afaire" aria-hidden="true">${x.icone}</span><div style="flex:1 1 auto;min-width:0"><p style="margin:0;font-weight:800">${esc(x.titre)}</p><p class="doux" style="margin:0;font-size:13px">${esc(x.detail)}</p></div>
+          <button type="button" class="btn btn-contour" data-aller-onglet="${x.onglet}" style="min-height:40px;padding:0 14px;font-size:14px">${esc(x.bouton)}</button></div>`).join('') : '<p class="vide">Rien n’attend : tout est à jour.</p>'}
+      </section>
+      <div class="pile" style="gap:18px">${blocTempsReels(A, true)}
+        <section class="carte pile" style="gap:10px"><h2 class="titre" style="font-size:22px;margin:0">État des fonctions</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${fonctions.length ? fonctions.map((f) => `<span class="pastille-fonction">${esc(f.titre)}</span>`).join('') : '<span class="doux">Aucune nouvelle fonction allumée.</span>'}</div></section></div>
+    </div>`;
+}
+/* ---------- 19/12 · 2 (C7) : Personnes, un tableau filtrable et la fiche de chaque personne ---------- */
+let PV3 = { pays: '', structure: '', site: '', pole: '', niveau: '', actif: '', charte: '', manager: '', cherche: '', fiche: '' };
+function personnesV3() {
+  const D = lireDonnees('equipe');
+  if (!D || donneesVieilles('equipe')) chargerDonnees('equipe', 'getEquipe').then(() => { if (pageAffichee('admin') && ADMIN_ONGLET === 'personnesV3') { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); } }).catch(() => {});
+  const E = D && D.d ? D.d : { missions: [] }, prets = (E.missions || []).map((m) => m.id);
+  const niv = (ETAT.niveaux || []).filter((n) => n.num >= 1).map((n) => ({ num: n.num, ids: n.missions.map((m) => m.id).filter((id) => prets.indexOf(id) !== -1) })).filter((n) => n.ids.length);
+  const niveau = (x) => { const n = niv.find((v) => !v.ids.every((id) => (x.missions || []).indexOf(id) !== -1)); return n ? n.num : 'fini'; };
+  const postes = (ADMIN && ADMIN.postes) || ETAT.postes || [], titrePole = (id) => (postes.find((p) => p.id === id) || {}).titre || '';
+  const tous = collaborateursConnus().filter((x) => x.inscrit).map((x) => Object.assign({}, x, { niveauN: niveau(x), pays: x.cabinet ? paysStructure(x.cabinet) : '', structure: nomStructure(x.cabinet) || '', siteN: nomSite(x.site) || '', poleT: titrePole(x.pole),
+    actif30: !!(x.visite && Date.now() - new Date(x.visite) < 30 * 86400000) }));
+  return { tous, niveaux: niv.map((n) => n.num), postes, titrePole, E };
+}
+const frPV3 = (a, b) => String(a).localeCompare(String(b), 'fr', { sensitivity: 'base' });
+const gardePV3 = (x, sauf) => ['pays', 'structure', 'site', 'pole', 'niveau', 'actif', 'charte', 'manager'].every((k) => k === sauf || !PV3[k] || ({ pays: x.pays, structure: x.structure, site: x.siteN, pole: x.poleT || '—', niveau: String(x.niveauN), actif: x.actif30 ? 'oui' : 'non', charte: x.charte ? 'oui' : 'non', manager: x.manager || '—' })[k] === PV3[k]);
+function selectionPV3(tous) {
+  const q = sansAccents(PV3.cherche).trim();
+  return tous.filter((x) => gardePV3(x) && (!q || sansAccents(nomComplet(x) + ' ' + x.email).indexOf(q) !== -1)).sort((a, b) => frPV3(nomComplet(a), nomComplet(b)));
+}
+function adminPersonnesV3() {
+  const { tous, niveaux } = personnesV3(), fr = frPV3, garde = gardePV3;
+  const valeurs = (k, f) => [...new Set(tous.filter((x) => garde(x, k)).map(f).filter(Boolean))].sort(fr);
+  const choix = (k, libelle, liste, noms) => `<label class="champ pv3-filtre">${libelle}<select data-pv3="${k}"><option value="">Tous</option>${liste.map((v) => `<option value="${esc(v)}" ${PV3[k] === v ? 'selected' : ''}>${esc(noms ? noms(v) : v)}</option>`).join('')}</select></label>`;
+  const liste = selectionPV3(tous);
+  const fiche = PV3.fiche ? tous.find((x) => x.email === PV3.fiche) : null;
+  return `<section class="carte pile" style="gap:14px" id="personnes-v3">
+    <h2 class="titre" style="font-size:24px;margin:0">Personnes · ${nbr(tous.length)} inscrits · <span id="pv3-nombre">${nbr(liste.length)}</span> dans la sélection</h2>
+    <div class="pv3-filtres">
+      <label class="champ pv3-filtre">Chercher<input type="search" id="pv3-cherche" value="${esc(PV3.cherche)}" placeholder="Nom ou adresse"></label>
+      ${choix('pays', 'Pays', valeurs('pays', (x) => x.pays), (v) => PAYS[v] || v)}${choix('structure', 'Structure', valeurs('structure', (x) => x.structure))}${choix('site', 'Site', valeurs('site', (x) => x.siteN))}
+      ${choix('pole', 'Pôle', valeurs('pole', (x) => x.poleT || '—'))}${choix('niveau', 'Niveau', niveaux.map(String).concat(['fini']), (v) => (v === 'fini' ? 'Parcours terminé' : 'Niveau ' + v))}
+      ${choix('actif', 'Actif 30 jours', ['oui', 'non'])}${choix('charte', 'Charte signée', ['oui', 'non'])}${choix('manager', 'Manager', valeurs('manager', (x) => x.manager || '—'))}
+      <button type="button" class="btn btn-contour" id="pv3-vider" style="min-height:44px">Tout afficher</button>
+      <button type="button" class="btn btn-contour" id="pv3-exporter" style="min-height:44px">Exporter (CSV)</button>
+    </div>
+    <div class="pv3-grille${fiche ? ' avec-fiche' : ''}">
+      <div class="tableau-defile"><table class="pv3-table"><thead><tr><th>Nom</th><th>Structure · Site</th><th>Pôle</th><th>Niveau</th><th>XP</th><th>Charte</th><th>Dernière visite</th></tr></thead>
+        <tbody>${liste.slice(0, 300).map((x) => `<tr data-pv3-fiche="${esc(x.email)}" tabindex="0" class="${PV3.fiche === x.email ? 'choisie' : ''}"><td><span class="pv3-nom">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 26) : ''}<strong>${esc(nomComplet(x) || x.email)}</strong></span></td>
+          <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}</td><td>${esc(x.poleT || '—')}</td><td>${x.niveauN === 'fini' ? 'Terminé' : 'Niveau ' + x.niveauN}</td><td>${nbr(Number(x.xp) || 0)}</td>
+          <td>${x.charte ? esc(dateCourte(x.charte)) : '<span class="doux">non</span>'}</td><td>${x.visite ? esc(dateCourte(x.visite)) : '—'}</td></tr>`).join('') || '<tr><td colspan="7">Personne ne correspond à ces filtres.</td></tr>'}</tbody></table>
+        ${liste.length > 300 ? `<p class="doux" style="font-size:13px">Les 300 premières sur ${nbr(liste.length)} : affine les filtres, ou exporte la sélection.</p>` : ''}</div>
+      ${fiche ? fichePersonneV3(fiche) : ''}
+    </div></section>`;
+}
+function fichePersonneV3(x) {
+  const titres = {}; ((personnesV3().E || {}).missions || []).forEach((m) => { titres[m.id] = m.titre; });
+  return `<aside class="pv3-fiche carte" id="fiche-personne" aria-label="Fiche de ${esc(nomComplet(x))}">
+    <div class="pv3-fiche-tete">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 56) : ''}<div><p class="titre" style="font-size:22px;margin:0">${esc(nomComplet(x) || x.email)}</p><p class="doux" style="margin:0;font-size:13px">${esc(x.email)}</p></div>
+      <button type="button" class="assistant-fermer" id="pv3-fermer" aria-label="Fermer la fiche">✕</button></div>
+    <dl class="pv3-dl"><dt>Structure · site</dt><dd>${lieuHtml(siteCab(x.site, x.cabinet)) || '—'}</dd><dt>Pôle</dt><dd>${esc(x.poleT || '—')}</dd><dt>Manager</dt><dd>${esc(x.manager || '—')}</dd>
+      <dt>XP · niveau</dt><dd>${nbr(Number(x.xp) || 0)} XP · ${x.niveauN === 'fini' ? 'parcours terminé' : 'niveau ' + x.niveauN + ' en cours'}</dd>
+      <dt>Charte</dt><dd>${x.charte ? 'signée le ' + esc(dateCourte(x.charte)) + (x.charteVersion ? ' (v' + esc(x.charteVersion) + ')' : '') : 'non signée'}</dd>
+      <dt>Dernière visite</dt><dd>${x.visite ? esc(dateCourte(x.visite)) : 'jamais'}</dd>
+      <dt>Missions validées</dt><dd>${(x.missions || []).length ? `${nbr(x.missions.length)} : ${x.missions.map((id) => `<span class="pv3-mission" title="${esc(titres[id] || '')}">${esc(numeroAdmin(id))}</span>`).join(' ')}` : 'aucune'}</dd></dl>
+    <div class="boutons"><button type="button" class="btn btn-contour" data-corriger="${esc(x.email)}" style="min-height:44px">Corriger la structure et le site</button></div>
+    <p class="doux" style="font-size:13px;margin:0">Jamais le détail des réponses.${fonction('resultatsPersonne') ? ' Les résultats détaillés sont dans l’onglet « Résultats ».' : ''}</p></aside>`;
+}
+function brancherPersonnesV3() {
+  const z = document.getElementById('personnes-v3'); if (!z) return;
+  const redessiner = (focus) => { document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); if (focus) { const f = document.querySelector(focus); if (f) f.focus(); } };
+  z.querySelectorAll('[data-pv3]').forEach((s) => { s.onchange = () => { PV3[s.dataset.pv3] = s.value; redessiner(); }; });
+  const c = document.getElementById('pv3-cherche'); if (c) c.oninput = () => { PV3.cherche = c.value; const pos = c.selectionStart; redessiner(); const c2 = document.getElementById('pv3-cherche'); if (c2) { c2.focus(); c2.setSelectionRange(pos, pos); } };
+  const v = document.getElementById('pv3-vider'); if (v) v.onclick = () => { PV3 = { pays: '', structure: '', site: '', pole: '', niveau: '', actif: '', charte: '', manager: '', cherche: '', fiche: '' }; redessiner(); };
+  z.querySelectorAll('[data-pv3-fiche]').forEach((tr) => { const ouvrir = () => { PV3.fiche = PV3.fiche === tr.dataset.pv3Fiche ? '' : tr.dataset.pv3Fiche; redessiner(); const f = document.getElementById('fiche-personne'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    tr.onclick = ouvrir; tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } }; });
+  const f = document.getElementById('pv3-fermer'); if (f) f.onclick = () => { PV3.fiche = ''; redessiner(); };
+  const ex = document.getElementById('pv3-exporter'); if (ex) ex.onclick = () => {
+    const sel = selectionPV3(personnesV3().tous);
+    const qq = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const csv = [['Prénom', 'Nom', 'Adresse', 'Structure', 'Site', 'Pôle', 'Manager', 'Niveau', 'XP', 'Charte signée le', 'Dernière visite', 'Missions validées']]
+      .concat(sel.map((x) => [x.prenom, x.nom, x.email, x.structure, x.siteN, x.poleT, x.manager, x.niveauN === 'fini' ? 'Terminé' : x.niveauN, x.xp, x.charte ? dateCourte(x.charte) : '', x.visite ? dateCourte(x.visite) : '', (x.missions || []).length]))
+      .map((l) => l.map(qq).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'personnes-academia.csv'; a.click();
+  };
+}
+/* ---------- 19/12 · 2 (C3, C9) : témoignages dans l'Admin ---------- */
+function adminTemoignages(A) { return blocTemoignagesAdmin(A); }
+function blocTemoignagesAdmin(A) {
+  if (!Array.isArray(A.temoignages)) return '';
+  const L = A.temoignages, aRelire = L.filter((t) => t.statut === 'À relire'), publies = L.filter((t) => t.statut === 'Publié'), slack = fonctionAdmin(A, 'publications3');
+  const carte = (t, relire) => `<article class="tm-admin" data-tm="${t.id}"><p style="margin:0"><strong>${esc(t.prenom)}</strong> <span class="doux">· ${esc(t.lieu || '')} · ${t.type === 'astuce' ? 'astuce' : t.type === 'video' ? 'vidéo' : 'témoignage'} · ${esc(dateCourte(t.date))}</span></p>
+      ${t.competence ? `<p style="margin:0">🧩 ${esc(t.competence)}${t.temps ? ' · ⏱ ' + esc(t.temps) : ''}</p>` : ''}
+      ${t.video ? `<p style="margin:0"><a href="${esc(t.video)}" target="_blank" rel="noopener">Voir la vidéo ↗</a></p>` : ''}
+      ${relire ? `<label class="champ" style="margin:0">Texte (tu peux corriger avant de publier)<textarea rows="4" maxlength="1200" data-tm-texte="${t.id}">${esc(t.texte)}</textarea></label>
+        <div class="boutons"><button type="button" class="btn btn-citron" data-tm-publier="${t.id}" style="min-height:44px">Publier · +${t.type === 'astuce' ? 10 : t.type === 'video' ? 50 : 30} XP</button><button type="button" class="btn btn-contour" data-tm-ecarter="${t.id}" style="min-height:44px">Écarter</button></div>`
+      : `<p style="margin:0;line-height:1.55">« ${esc(t.texte)} »</p><div class="boutons">${slack && !t.slack ? `<button type="button" class="btn btn-contour" data-tm-slack="${t.id}" style="min-height:40px">Proposer dans #kerogo-tools</button>` : t.slack ? `<span class="doux" style="font-size:13px">Dans le calendrier des publications depuis le ${esc(dateCourte(t.slack))}</span>` : ''}
+        <button type="button" class="btn btn-contour" data-tm-retirer="${t.id}" style="min-height:40px">Retirer</button></div>`}</article>`;
+  return `<section class="carte pile" style="gap:14px" id="temoignages-admin">
+    <h2 class="sous-titre-admin">Témoignages à relire${aRelire.length ? ' : ' + nbr(aRelire.length) : ''}</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55;margin:0">Vérifie qu’il n’y a aucune donnée client ni nom de personne, et que le temps gagné est vraisemblable. Publier donne les XP à l’auteur et un message privé ; le badge Ambassadeur arrive au 3ᵉ témoignage publié.</p>
+    ${aRelire.length ? aRelire.map((t) => carte(t, true)).join('') : '<p class="vide">Rien à relire.</p>'}
+    <h2 class="sous-titre-admin" style="margin-top:10px">Publiés : ${nbr(publies.length)}</h2>
+    ${publies.length ? publies.map((t) => carte(t, false)).join('') : '<p class="vide">Aucun témoignage publié.</p>'}
+  </section>`;
+}
 function dessinerAdminV2(A, contenu) {
-  const sections = sectionsAdmin(), sec = sectionDe(ADMIN_ONGLET), S = SECTIONS_ADMIN.find((x) => x[0] === sec), todo = aFaireAdmin(A);
+  const sections = sectionsAdmin(), sec = sectionDe(ADMIN_ONGLET), S = sectionsAdminBase().find((x) => x[0] === sec), todo = aFaireAdmin(A);
   const compte = (id) => todo.filter((x) => sectionDe(x.onglet) === id).reduce((a, x) => a + x.n, 0);
   return `<div class="admin-v2">
     <nav class="menu-admin" aria-label="Sections de l’admin"><p class="titre-menu-admin">Admin <span>AcademIA</span></p>
@@ -9379,12 +9739,14 @@ function dessinerAdmin(A, garderDefilement) {
   ADMIN = A;
   const defil = window.scrollY;
   if (ADMIN_ONGLET === 'resultats' && !fonction('resultatsPersonne')) ADMIN_ONGLET = 'vue';
-  if (/^(tableau|webinaires|catalogueAdmin)$/.test(ADMIN_ONGLET) && !fonction('adminV2')) ADMIN_ONGLET = 'vue';
-  if (fonction('adminV2') && !ADMIN_V2_VU) { ADMIN_V2_VU = true; ADMIN_ONGLET = 'tableau'; }
+  const v2 = fonction('adminV2') || fonction('adminV3');
+  if (/^(tableau|webinaires|catalogueAdmin)$/.test(ADMIN_ONGLET) && !v2) ADMIN_ONGLET = 'vue';
+  if (/^(personnesV3|temoignages)$/.test(ADMIN_ONGLET) && !(fonction('adminV3') && (ADMIN_ONGLET !== 'temoignages' || fonction('temoignages')))) ADMIN_ONGLET = fonction('adminV3') ? 'tableau' : 'vue';
+  if (v2 && !ADMIN_V2_VU) { ADMIN_V2_VU = true; ADMIN_ONGLET = 'tableau'; }
   if (pageAffichee('admin')) majAdresseOnglet(adresseAdmin());   /* 10/12 · 1 : onglet de l'Admin dans l'adresse */
-  const contenu = { tableau: adminTableau, webinaires: adminWebinairesV2, catalogueAdmin: adminCatalogueV2, vue: adminVue, publications: adminPublications, quiz: adminQuiz, missions: adminMissions, acces: adminAcces, sites: adminSites, attestations: adminAttestations, reglages: adminReglages, resultats: adminResultats }[ADMIN_ONGLET] || adminVue;
+  const contenu = { tableau: fonction('adminV3') ? adminTableauV3 : adminTableau, personnesV3: adminPersonnesV3, temoignages: adminTemoignages, webinaires: adminWebinairesV2, catalogueAdmin: adminCatalogueV2, vue: adminVue, publications: adminPublications, quiz: adminQuiz, missions: adminMissions, acces: adminAcces, sites: adminSites, attestations: adminAttestations, reglages: adminReglages, resultats: adminResultats }[ADMIN_ONGLET] || adminVue;
   const onglets = fonction('resultatsPersonne') ? ONGLETS_ADMIN.slice(0, -1).concat([['resultats', 'Résultats'], ONGLETS_ADMIN[ONGLETS_ADMIN.length - 1]]) : ONGLETS_ADMIN;
-  if (fonction('adminV2')) vue.innerHTML = dessinerAdminV2(A, contenu(A));
+  if (v2) vue.innerHTML = dessinerAdminV2(A, contenu(A));
   else vue.innerHTML = `<div class="pile">
     <section class="carte entre" style="display:flex;flex-direction:column;gap:18px">
       <div class="carte-titre"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Réservé à l’équipe Dev Ops</p><h1 class="titre" style="font-size:40px">Espace admin</h1></div>
@@ -9397,6 +9759,7 @@ function dessinerAdmin(A, garderDefilement) {
   replierSectionsAdmin();
   if (ADMIN_ONGLET === 'reglages') { brancherReglages(); brancherIdentifiants(); }
   if (ADMIN_ONGLET === 'resultats') brancherResultats();
+  if (ADMIN_ONGLET === 'personnesV3') brancherPersonnesV3();
   if (garderDefilement) window.scrollTo(0, defil);
   document.querySelectorAll('[data-onglet]').forEach((b) => { b.onclick = () => { ADMIN_ONGLET = b.dataset.onglet; dessinerAdmin(ADMIN, false); window.scrollTo(0, 0); }; });
   document.querySelectorAll('[data-aller-onglet]').forEach((b) => { b.onclick = () => { ADMIN_ONGLET = b.dataset.allerOnglet; if (ADMIN_ONGLET === 'reglages') { REGLAGES_SOUS = 'beta'; memoriser('kta-retours-beta-vus', (A.retoursBeta || {}).retours || 0); } dessinerAdmin(ADMIN, false); window.scrollTo(0, 0); }; });
@@ -10317,7 +10680,7 @@ function blocPreuvesAdmin(A) {
 }
 function adminMissions(A) {
   const videos = {}; (A.videos || []).forEach((v) => { videos[v.id] = v.lien; });
-  return `${blocCorrectionsAdmin(A)}${blocVariantesAdmin(A)}${blocPreuvesAdmin(A)}${blocAstucesAdmin(A)}${blocEscapeAdmin(A)}<section class="carte" style="display:flex;flex-direction:column;gap:14px">
+  return `${fonction('adminV3') ? '' : blocTemoignagesAdmin(A)}${blocCorrectionsAdmin(A)}${blocVariantesAdmin(A)}${blocPreuvesAdmin(A)}${blocAstucesAdmin(A)}${blocEscapeAdmin(A)}<section class="carte" style="display:flex;flex-direction:column;gap:14px">
     <h2 class="sous-titre-admin">Calendrier des niveaux</h2>
     <p class="doux" style="font-size:14px;line-height:1.55">Un niveau par mois sur 6 mois. Avant sa date, un niveau est visible mais fermé (« Ouvre le … »). Sans date, il est ouvert dès que ses missions sont prêtes.</p>
     <div class="liste-admin">${(A.niveaux || []).map((n) => `<div class="item-admin" style="flex-wrap:wrap">
@@ -10368,7 +10731,7 @@ function blocCorrections() {
       && (!PERS.pays || paysDe(x) === PERS.pays) && (!PERS.structure || nomStructure(x.cabinet) === PERS.structure) && (!PERS.site || nomSite(x.site) === PERS.site))
     .sort((a, b) => fr(nomComplet(a) || a.email, nomComplet(b) || b.email));
   const choix = (id, libelle, valeur, options) => `<label class="champ" style="flex:1 1 170px">${libelle}<select id="${id}"><option value="">Tous</option>${options.map(([v, t]) => `<option value="${esc(v)}"${v === valeur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
-  const ligne = (x) => `<tr class="ligne-personne"><td><strong>${esc(nomComplet(x) || x.email)}</strong><br><span class="doux" style="font-size:12px">${esc(x.email)}</span></td>
+  const ligne = (x) => `<tr class="ligne-personne"><td>${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 28) + ' ' : ''}<strong>${esc(nomComplet(x) || x.email)}</strong><br><span class="doux" style="font-size:12px">${esc(x.email)}</span></td>
       <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}<br><button type="button" class="btn-mini" data-corriger="${esc(x.email)}" aria-label="Changer la structure et le site de ${esc(nomComplet(x) || x.email)}">Changer</button></td>
       <td><select data-pole="${esc(x.email)}" aria-label="Pôle de ${esc(nomComplet(x) || x.email)}" class="choix-pole"><option value=""${x.pole ? '' : ' selected'} disabled>${x.pole ? '' : 'Pas choisi'}</option>${postes.map((p) => `<option value="${esc(p.id)}"${p.id === x.pole ? ' selected' : ''}>${esc(p.titre)}</option>`).join('')}</select></td>
       <td>${esc(PAYS[paysDe(x)] || '—')}</td><td>${nbr(Number(x.xp) || 0)}</td>
@@ -10922,6 +11285,11 @@ function blocConso(A) {
 function brancherAdmin(A) {
   const $ = (id) => document.getElementById(id);
   const on = (sel, fn) => document.querySelectorAll(sel).forEach((b) => { b.onclick = (ev) => fn(b, ev); });
+  /* 19/12 · 2 (C3, C9) : témoignages */
+  on('[data-tm-publier]', (b) => { const id = Number(b.dataset.tmPublier), t = (document.querySelector(`[data-tm-texte="${id}"]`) || {}).value || ''; agirAdmin(b, 'relireTemoignage', [id, true, t], ['Témoignage publié', 'XP donnés et message privé à l’auteur.']); });
+  on('[data-tm-ecarter]', async (b) => { if (!(await confirmerPage({ titre: 'Écarter ce témoignage ?', texte: 'Il n’est pas publié, et l’auteur ne reçoit pas d’XP.', ok: 'Écarter' }))) return; agirAdmin(b, 'relireTemoignage', [Number(b.dataset.tmEcarter), false, ''], ['Témoignage écarté', '']); });
+  on('[data-tm-retirer]', async (b) => { if (!(await confirmerPage({ titre: 'Retirer ce témoignage ?', texte: 'Il disparaît de l’AcademIA. L’auteur garde ses XP.', ok: 'Retirer' }))) return; agirAdmin(b, 'retirerTemoignage', [Number(b.dataset.tmRetirer)], ['Témoignage retiré', '']); });
+  on('[data-tm-slack]', (b) => agirAdmin(b, 'proposerTemoignageSlack', [Number(b.dataset.tmSlack)], ['Ajouté au calendrier', 'Publications : il part le prochain jour ouvré à 10 h, tu peux le relire avant.']));
   const ex = $('exporter-admin'); if (ex) ex.onclick = (ev) => exporterAttestations(ev.currentTarget);
   if (ADMIN_ONGLET === 'vue') brancherStatistiques();
   /* Recherche : seule la zone des résultats se redessine, la frappe n'est jamais interrompue */
@@ -11100,7 +11468,7 @@ function brancherAdmin(A) {
 const IMPLANTATIONS_PAGE = [['Paris', 'Keobiz'], ['Rouen', 'Keobiz'], ['Sélestat', 'Audit Conseils'], ['Mulhouse', 'Audit Conseils'], ['Strasbourg', 'Audit Conseils'],
   ['Douai - Waziers', 'Cabinet Joël Pruvost'], ['Courbevoie', 'ECLA · EXA alliance'], ['Paris', 'Cabinet Experfinance'], ['Paris', 'Cabinet Jacques Rozenbaum'],
   ['Nantes', 'Ozeo'], ['Saint-Sébastien-sur-Loire', 'Ozeo'], ['Ancenis', 'Ozeo'], ['La Rochelle', 'Ozeo'], ['Orvault', 'Ozeo'],
-  ['Saint-Etienne', 'Tamet'], ['Marseille', 'Cabinet Arditti (AHA)'],
+  ['Saint-Etienne', 'Tamet'], ['Marseille', 'Cabinet AHA'],
   ['Kerogo Tunis', 'Tunisie'], ['Kerogo Nabeul', 'Tunisie'], ['Kerogo Bizerte', 'Tunisie'], ['Kerogo Madagascar', 'Karlit (Madagascar)'], ['Keorise', 'Keorise (Maurice)'],
   ['Paris', 'Kerogo']];
 let CHOIX_SITE = null, SITE_PRECOCE = false;
@@ -11373,7 +11741,7 @@ function adresseDe(nom, a) {
     case 'rendreCharteComplete': return a && a[0] ? '#etape0' : '#charte';
     case 'rendreGuide': return '#guide';
     case 'rendreDemande': return '#demande';
-    case 'rendreAtelier': return '#atelier';
+    case 'rendreAtelier': return ATELIER_VUE === 'temoignages' && fonction('temoignages') ? '#atelier/temoignages' : '#atelier';
     case 'rendreQuizMois': return x ? null : '#quiz';
     case 'rendreProfil': return '#profil';
     case 'rendreEquipe': return '#equipe';
@@ -11433,7 +11801,7 @@ function ouvrirAdresse(h) {
     'guide-slack-maquette': () => maquetteGuideSlack() ? rendreGuideSlackMaquette() : false,
     catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
     demande: () => fonction('formulaire') ? rendreDemande() : false,
-    atelier: () => fonction('atelier') ? rendreAtelier() : false,
+    atelier: () => { ATELIER_VUE = a === 'temoignages' && fonction('temoignages') ? 'temoignages' : 'pratique'; return fonction('atelier') || ATELIER_VUE === 'temoignages' ? rendreAtelier() : false; },
     pratique: () => fonction('pratique') ? rendrePratique() : false,
     equipe: () => ETAT.manager ? rendreEquipe() : false,
     admin: () => { if (!ETAT.admin) return false; if (a) { ADMIN_ONGLET = a; ADMIN_V2_VU = true; } if (b) REGLAGES_SOUS = b; return rendreAdmin(); },
@@ -11646,6 +12014,21 @@ document.addEventListener('click', (ev) => {
   if (ancre) { const cible = document.getElementById(ancre.dataset.ancre); if (cible) { if (cible.tagName === 'DETAILS') cible.open = true; cible.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (ev.target.closest('#volet-fond')) { fermerMenu(); return; }
   if (ev.target.closest('#bouton-menu')) { ouvrirMenu(); return; }
+  /* 19/12 · 2 (C3) : « Voir la compétence » d'un témoignage, et retrait de son propre témoignage */
+  const tmo = ev.target.closest('[data-tm-outil]');
+  if (tmo && ETAT) { CAT.choisi = tmo.dataset.tmOutil; CAT.recherche = ''; ouvrirAdresse('catalogue/outils'); window.scrollTo(0, 0); return; }
+  const tmr = ev.target.closest('[data-tm-mien-retirer]');
+  if (tmr && ETAT) {
+    (async () => {
+      if (!(await confirmerPage({ titre: 'Retirer ton témoignage ?', texte: 'Il disparaît de l’AcademIA. Tu gardes les XP déjà reçus.', ok: 'Retirer' }))) return;
+      tmr.disabled = true;
+      try { TEMOIGNAGES = await appel('retirerTemoignage', Number(tmr.dataset.tmMienRetirer)); garderDonnees('temoignages', TEMOIGNAGES); toast('Témoignage retiré', ''); }
+      catch (e) { toast('Retrait impossible', messageErreur(e)); }
+      const p = document.getElementById('mes-temoignages'); if (p) p.outerHTML = blocMesTemoignages();
+      if (pageAffichee('atelier') && ATELIER_VUE === 'temoignages') dessinerAtelier();
+    })();
+    return;
+  }
   const corriger = ev.target.closest('[data-corriger]');
   if (corriger && ETAT) { ouvrirCorrection(corriger.dataset.corriger); return; }
   const theme = ev.target.closest('[data-theme-choix]');
@@ -11694,10 +12077,10 @@ function rubriquesMh() {
   const R = [
     { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('guide-slack-maquette', 'Guide Slack (maquette)', 'Slack', maquetteGuideSlack()), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
-    { id: 'atelier', t: 'Atelier', a: 'atelier', si: fonction('atelier'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner')] },
+    { id: 'atelier', t: 'Atelier', a: fonction('atelier') ? 'atelier' : 'atelier/temoignages', si: fonction('atelier') || fonction('temoignages'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner', fonction('atelier')), e('atelier/temoignages', 'Ils l’utilisent', 'Partager', fonction('temoignages'))] },
     { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [...entreesSectionsMh(e),
       e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
-      e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', fonction('murAstuces')), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
+      e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', murAstucesActif()), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
     { id: 'classement', t: 'Classement', a: 'classement', s: [e('classement', 'Classement des sites', 'Cette semaine'), e('equipe', 'Mon équipe', 'Mon équipe', !!ETAT.manager)] },
     { id: 'admin', t: 'Admin', a: 'admin', si: !!ETAT.admin, s: (ETAT.admin ? sectionsAdmin() : []).map(([id, titre, ong]) => e('admin/' + ong[0][0], titre, GROUPES_ADMIN_MH[id] || 'Pilotage')) }
@@ -11723,7 +12106,7 @@ function rubriqueDe(h, nom) {
 }
 function entreeActive(r, s, h) {
   const x = String(h || '').replace(/^#\/?/, '');
-  if (r.id === 'admin') return s.a === 'admin/' + ((SECTIONS_ADMIN.find((z) => z[0] === sectionDe(ADMIN_ONGLET)) || [0, 0, [['']]])[2][0][0]);
+  if (r.id === 'admin') return s.a === 'admin/' + ((sectionsAdminBase().find((z) => z[0] === sectionDe(ADMIN_ONGLET)) || [0, 0, [['']]])[2][0][0]);
   if (r.id === 'catalogue' && /^catalogue/.test(s.a)) return !s.puis && /^catalogue/.test(x) && s.a === 'catalogue/' + (CAT.onglet || 'outils');
   if (s.puis) return false;
   const base = x.split('/')[0] === 'mission' ? 'parcours' : x.split('/')[0];
