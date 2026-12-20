@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 19/12 · 3';
+var KTA_VERSION = 'hébergée 20/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -305,6 +305,9 @@ mark.assistant-mot{background:rgba(239,188,54,.35);color:inherit;border-radius:4
 .assistant-bulle-fermer{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--doux);font:inherit;cursor:pointer}
 .assistant-bulle-texte:focus-visible,.assistant-bulle-fermer:focus-visible{outline:3px solid var(--citron);outline-offset:2px}
 .assistant-flottant.cede .assistant-bulle{display:none}
+/* 20/12 · 1 (Katia) : la bulle ne cache jamais un bouton : elle s'efface (sans bouger la mise en page) dès qu'elle en recouvre un ; plus petite sur téléphone */
+.assistant-flottant.bulle-cede .assistant-bulle{visibility:hidden;pointer-events:none}
+@media (max-width:600px){.assistant-bulle{max-width:min(200px,calc(100vw - 70px));padding:2px 2px 2px 10px;gap:2px;border-radius:14px 14px 4px 14px}.assistant-bulle-texte{font-size:13px;padding:4px 0;line-height:1.3}.assistant-flottant{gap:8px}}
 @keyframes bulle-entree{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.assistant-bulle{animation:none}}
 .assistant-fenetre::-webkit-scrollbar,.assistant-saisie textarea::-webkit-scrollbar{width:8px;height:8px;background:transparent}
@@ -856,6 +859,13 @@ button.defile-item,a.defile-item{cursor:pointer}button.defile-item:hover,a.defil
 .score-mission{font-weight:700;color:var(--texte)}.score-mission.plein{color:var(--vert-texte,var(--texte))}
 .mission-note{font-size:13px;font-weight:700;color:var(--doux)}
 .pastille-statut{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--piste);color:var(--texte)}
+/* 20/12 · 1 : retours bêta, une couleur par statut (clair et sombre), barre du filtre, « Traités » repliés */
+.rb-pastille.rb-nouveau{background:#E4E1FF;color:#2A286B;border:1px solid #433FC1}.rb-pastille.rb-en-cours{background:#FBEBC4;color:#6E4300;border:1px solid #A86F00}
+.rb-pastille.rb-corrige{background:#E3F1CF;color:#3C5A0E;border:1px solid #557516}.rb-pastille.rb-pas-retenu{background:#FCE0DB;color:#A3261C;border:1px solid #C0362A}
+[data-theme="sombre"] .rb-pastille.rb-nouveau{background:rgba(201,188,255,.16);color:#D9D0FF;border-color:#C9BCFF}[data-theme="sombre"] .rb-pastille.rb-en-cours{background:rgba(239,188,54,.16);color:#F3CB6A;border-color:#EFBC36}
+[data-theme="sombre"] .rb-pastille.rb-corrige{background:rgba(196,233,84,.14);color:#D6F08A;border-color:#B5DB4A}[data-theme="sombre"] .rb-pastille.rb-pas-retenu{background:rgba(241,97,81,.16);color:#FF8A7D;border-color:#F16151}
+.rb-barre{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}.rb-compteurs{display:flex;flex-wrap:wrap;gap:6px}
+.rb-titre{font-size:17px;font-weight:800;margin:6px 0 0}.rb-traites>summary{cursor:pointer;list-style-position:inside}
 .statut-ok{border-color:color-mix(in srgb,var(--citron) 60%,transparent)}
 .statut-ok .pastille-statut{background:var(--citron);color:var(--encre)}
 .statut-afaire{border-color:var(--violet)}
@@ -1151,9 +1161,13 @@ body.menu-haut .burger,body.menu-haut #nav-haut,body.menu-haut #bouton-admin,bod
 body.menu-haut .libelle-retour{display:none}body.menu-haut .bouton-retour-beta{padding:0 12px}
 body.menu-haut .entete{gap:14px;flex-wrap:nowrap}
 body.menu-haut .marque{flex:0 0 auto}
-.mh[hidden],.mh-zone[hidden],.mh-logo[hidden]{display:none!important}
-.mh-logo{font:800 20px/1 var(--titre);color:var(--texte);background:none;border:0;padding:6px 2px;cursor:pointer;white-space:nowrap}
+.mh[hidden],.mh-zone[hidden],.mh-logo[hidden],.bouton-maison[hidden]{display:none!important}
+.mh-logo{display:inline-flex;align-items:center;gap:8px;font:800 19px/1 var(--titre);color:var(--texte);background:none;border:0;padding:6px 4px;cursor:pointer;white-space:nowrap;flex:0 0 auto;border-radius:12px}
+.mh-logo:hover .mh-texte{text-decoration:underline;text-underline-offset:4px}.mh-logo-icone{width:30px;height:30px;flex:0 0 30px;display:block}
+/* 20/12 · 1 : la maison et la flèche ne rétrécissent jamais (maison coupée contre le bord gauche, vue par Katia) */
+.entete .marque>*{flex-shrink:0}.entete .marque{min-width:fit-content;padding-left:max(0px,env(safe-area-inset-left))}
 .mh-logo b{color:var(--citron)}[data-theme="jour"] .mh-logo b{color:var(--violet)}
+.mh-logo.court .mh-long{display:none}@media (max-width:420px){.mh-logo .mh-texte{display:none}}
 .mh{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
 .mh-l1{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
 .mh-l1::-webkit-scrollbar{display:none}
@@ -1185,7 +1199,7 @@ body.menu-haut .marque{flex:0 0 auto}
 body.menu-haut .cat-onglets,body.menu-haut .cat-onglets-indice,body.menu-haut .admin-v2>.menu-admin{display:none}
 body.menu-haut .admin-v2{grid-template-columns:minmax(0,1fr)}
 @media (max-width:1199px){body.menu-haut .entete{flex-wrap:wrap;row-gap:4px}.mh{order:3;flex:1 1 100%}.mh-panneau,.mh-panneau.avec-tuile{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}.mh-tuile{grid-column:1/-1;min-height:110px}}
-@media (max-width:760px){.mh-logo{font-size:18px}.mh-long{display:none}body.menu-haut .outils{gap:6px}.mh-l1 button{padding:12px 10px 11px;font-size:13px}.mh-panneau,.mh-panneau.avec-tuile{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:0 0 18px 18px}}
+@media (max-width:760px){.mh-logo{font-size:17px}.mh-long{display:none}body.menu-haut .outils{gap:6px}.mh-l1 button{padding:12px 10px 11px;font-size:13px}.mh-panneau,.mh-panneau.avec-tuile{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:0 0 18px 18px}}
 /* 12/12 · 2 : niveau 8, escape game */
 .esc-barre{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;padding:16px 20px}
 .esc-temps{display:flex;flex-direction:column;gap:2px;flex:1 1 130px}
@@ -1314,8 +1328,16 @@ body.large #bandeau-haut{padding-left:clamp(32px,4vw,72px);padding-right:clamp(3
 .cat-filtres-ligne{display:flex;align-items:center;gap:10px 16px;min-width:0}
 .cat-filtres-ligne .cat-services{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:30px}
 .cat-filtres-ligne .cat-services::-webkit-scrollbar{display:none}
+.cat-filtres-ligne.avec-sections{flex-wrap:wrap;gap:10px 10px}.cat-filtres-ligne.avec-sections .cat-v3-filtres{display:contents}.cat-filtres-ligne.avec-sections .cat-v3-filtres label{max-width:180px}
+.cat-sections{display:flex;gap:2px;padding:3px;border:1.5px solid var(--ligne-forte);border-radius:999px;background:var(--surface);flex:0 0 auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.cat-sections::-webkit-scrollbar{display:none}
+.cat-sections button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--texte);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.cat-sections button[aria-selected="true"]{background:var(--violet);color:#fff}
+.cat-sections button:not([aria-selected="true"]):hover{background:var(--carte)}
+.cat-sections .cat-nb{background:var(--carte);color:var(--texte)}.cat-sections button[aria-selected="true"] .cat-nb{background:#1E1B5C;color:#fff}
 /* 14/12 · 5 : menu « Pôles » à sélection multiple */
 .cat-poles{position:relative;flex:0 0 auto}
+.dem-poles .cat-poles-bouton{max-width:none;min-width:260px;justify-content:space-between}.dem-poles .cat-poles-liste{min-width:280px}
 .cat-poles-bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ligne);background:var(--carte);color:var(--texte);font:inherit;font-weight:700;font-size:14px;cursor:pointer;max-width:260px}
 .cat-poles-bouton>span:not(.sr-only){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cat-poles.ouvert .cat-poles-bouton svg{transform:rotate(180deg)}
@@ -1544,6 +1566,13 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 [data-theme="jour"] .cat-statut.st-non-demarre{background:#E4E2F0;color:#2A286B;border:1.5px solid #5A577E}[data-theme="jour"] .cat-statut.st-etude{background:#FBE3B0;color:#6B3A00;border:1.5px solid #9A4F00}[data-theme="jour"] .cat-statut.st-en-cours{background:#CDEBF5;color:#06485C;border:1.5px solid #0A6A87}
 [data-theme="jour"] .cat-statut.st-termine{background:#D3F0C8;color:#155232;border:1.5px solid #1E7444}[data-theme="jour"] .cat-statut.st-rejete{background:#FDDAD6;color:#8C1D18;border:1.5px solid #B3261E}[data-theme="jour"] .cat-statut.st-hors{background:#E6E0FF;color:#2A286B;border:1.5px solid #433FC1}
 .cat-kcol h3 .cat-statut{font-size:13px}
+/* 20/12 · 1 (Katia) : comme le tableau de la liste Slack, toute la colonne prend la couleur de son statut, en pastel (fond et contour) */
+.cat-kcol.kcol-st-non-demarre{background:rgba(201,198,221,.16);border:1.5px solid rgba(201,198,221,.5)}.cat-kcol.kcol-st-etude{background:rgba(239,188,54,.12);border:1.5px solid rgba(239,188,54,.45)}
+.cat-kcol.kcol-st-en-cours{background:rgba(110,197,230,.12);border:1.5px solid rgba(110,197,230,.45)}.cat-kcol.kcol-st-termine{background:rgba(196,233,84,.11);border:1.5px solid rgba(196,233,84,.42)}
+.cat-kcol.kcol-st-rejete{background:rgba(255,138,125,.13);border:1.5px solid rgba(255,138,125,.48)}.cat-kcol.kcol-st-hors{background:rgba(199,188,255,.12);border:1.5px solid rgba(199,188,255,.45)}
+[data-theme="jour"] .cat-kcol.kcol-st-non-demarre{background:#F3F2F8;border-color:#C9C6DD}[data-theme="jour"] .cat-kcol.kcol-st-etude{background:#FEF6E3;border-color:#F0C97A}
+[data-theme="jour"] .cat-kcol.kcol-st-en-cours{background:#EEF8FB;border-color:#9FD3E6}[data-theme="jour"] .cat-kcol.kcol-st-termine{background:#F0F9EC;border-color:#A9DA97}
+[data-theme="jour"] .cat-kcol.kcol-st-rejete{background:#FEF0EE;border-color:#F2AAA2}[data-theme="jour"] .cat-kcol.kcol-st-hors{background:#F4F1FF;border-color:#C7BCFF}
 .lm-cache{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important}
 .lm-bouton{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-weight:600;font-size:15px;color:var(--texte);background:var(--carte);border:1.5px solid var(--ligne-forte);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;max-width:100%}
 .lm-bouton:disabled{opacity:.55;cursor:default}
@@ -1613,7 +1642,7 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
       <button type="button" class="burger" id="bouton-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="volet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button type="button" class="aide bouton-maison" id="bouton-maison" data-aller="accueil" aria-label="Accueil" title="Accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v10h4.5v-6h3v6H18V10"/></svg></button>
       <button type="button" class="aide bouton-retour" id="bouton-retour" data-aller="retour" aria-label="Revenir à la page précédente" title="Revenir à la page précédente" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="mh-logo" id="mh-logo" data-aller="accueil" aria-label="Kerogo Tools AcademIA, accueil" hidden><span class="mh-long">Kerogo Tools </span><b>AcademIA</b></button>
+      <button type="button" class="mh-logo" id="mh-logo" data-aller="accueil" aria-label="Kerogo Tools AcademIA, accueil" title="Accueil" hidden><img class="mh-logo-icone" alt="" width="30" height="30" src="data:image/png;base64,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"><span class="mh-texte"><span class="mh-long">Kerogo Tools </span>Academ<b>IA</b></span></button>
     </div>
     <nav class="mh" id="mh" aria-label="Rubriques de l’AcademIA" hidden><div class="mh-l1" id="mh-l1"></div><button type="button" class="mh-fleche" id="mh-fleche" aria-label="Voir les autres rubriques" hidden>›</button></nav>
     <nav class="nav-haut" id="nav-haut" aria-label="Rubriques" hidden>
@@ -4157,7 +4186,7 @@ function rendreClassement() {
         ${fonction('kerogoat') ? tableauHonneur() : `<section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
           <div class="carte-titre"><h2 class="titre" style="font-size:24px">Kerogoat ${de}${mois}</h2>
             <svg width="36" height="30" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 28L2 8l10 8 8-14 8 14 10-8-2 20z" fill="var(--soleil)"/><rect x="4" y="29" width="32" height="5" rx="2" fill="var(--soleil)"/></svg></div>
-          ${k ? `<p class="titre" style="font-size:38px;line-height:1">${esc(nomComplet(k))}</p><p class="doux" style="font-weight:600">${k.site ? lieuHtml(k.site) + ' · ' : ''}${nbr(k.xp)} XP ce mois-ci</p>` : '<p class="vide">Le titre est vacant : valide une mission ce mois-ci pour prendre la couronne.</p>'}
+          ${k ? `<p class="titre" style="font-size:38px;line-height:1">${fonction('photosSlack') && k.cle ? avatarPhoto(k.cle, k.prenom, 40) + ' ' : ''}${esc(nomComplet(k))}</p><p class="doux" style="font-weight:600">${k.site ? lieuHtml(k.site) + ' · ' : ''}${nbr(k.xp)} XP ce mois-ci</p>` : '<p class="vide">Le titre est vacant : valide une mission ce mois-ci pour prendre la couronne.</p>'}
           <p style="font-size:14px;line-height:1.55">La personne qui gagne le plus d’XP dans le mois. Le titre est annoncé dans #kerogo-tools le premier jour ouvré du mois suivant.</p>
         </section>`}
         <section class="carte entre" style="display:flex;flex-direction:column;gap:10px">
@@ -4259,7 +4288,7 @@ function rendreProfil() {
   const j = ETAT.joueur, n = niveauCourantObj(), faites = toutesMissions().filter((m) => m.reussie);
   vue.innerHTML = `<div class="pile" style="max-width:1040px;margin:0 auto">
     <section class="carte entre profil-entete">
-      <span class="avatar avatar-grand" aria-hidden="true">${esc((j.prenom || '?').charAt(0).toUpperCase())}</span>
+      ${fonction('photosSlack') ? avatarPhoto(clePhoto(j.email), j.prenom, 72).replace('class="photo-pers"', 'class="photo-pers avatar-grand"') : `<span class="avatar avatar-grand" aria-hidden="true">${esc((j.prenom || '?').charAt(0).toUpperCase())}</span>`}
       <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><p class="surtitre">Mon profil</p><h1 class="titre" style="font-size:40px">${esc(nomComplet(j))}</h1>
         <p class="doux">${j.site ? lieuHtml(siteCab(j.site, j.cabinet)) + ' · ' : ''}Niveau ${n.num} · ${esc(n.titre)}</p>
         <p class="doux" style="font-size:14px">Pour changer de structure ou de site, contacte ton manager ou l’équipe Dev Ops.</p></div>
@@ -6021,7 +6050,7 @@ const SITUATIONS_CHARTE = [
     source: 'Charte, annexe 1 : Claude (Anthropic), titulaires d’une licence du groupe. Article 2.3 : dans un outil autorisé, le nom de la structure ou le SIREN sont permis, avec le strict nécessaire.',
     pourquoi: 'Avec la licence du groupe, Claude est un outil autorisé, et la charte y permet le nom de la structure et les chiffres utiles à la tâche. « Interdit » serait la bonne réponse avec un compte personnel ; Gemini ne lit pas un document hors de Google Workspace.' },
   { s: 'Synthétiser un long document de travail avec Claude : tu n’as pas de licence du groupe, mais un abonnement Claude Pro que tu paies toi-même', cle: 'interdit', pieges: ['a1:claude', 'a1:gemini'], source: 'Charte, annexe 1 : Claude (Anthropic), titulaires d’une licence du groupe. Les comptes personnels, gratuits ou payants, sont interdits.',
-    pourquoi: 'Claude n’est autorisé qu’avec une licence attribuée par le groupe : un abonnement personnel, même payant, est interdit. Pour synthétiser ce document, Slackbot (les mêmes modèles d’IA) est ouvert à tous.' }
+    pourquoi: 'Claude n’est autorisé qu’avec une licence attribuée par le groupe : un abonnement personnel, même payant, est interdit. Pour synthétiser ce document, Slackbot est ouvert à tous.' }
 ];
 function cleReponseCharte(cle, A) {
   const a1 = A.a1.map((l) => cleOutilCharte(l[0])), a2 = A.a2.map((l) => cleOutilCharte(l[0]));
@@ -6082,7 +6111,7 @@ function rendreMissionOutilsCharte() {
           <p class="titre" style="font-size:20px">${esc(l[0])}</p><p style="line-height:1.45">${esc(i ? i.sert : l[2])}</p>
           <p class="doux" style="font-size:13px;line-height:1.45"><strong>Qui :</strong> ${esc(l[1])}</p><p class="ch-regle">${esc(obtenirOutilCharte(l))}</p></article>`; }).join('')}</div>
         <div class="parente" id="parente-slackbot-claude"><p class="parente-titre"><span>Slackbot</span><span class="parente-egal">&amp;</span><span>Claude</span></p>
-          <p style="line-height:1.55"><strong>Les mêmes modèles d’IA.</strong> Slackbot connaît en plus tes conversations et tes compétences Kerogo Tools.</p></div>
+          <p style="line-height:1.55">Slackbot connaît tes conversations et tes compétences Kerogo Tools.</p></div>
         <p class="surtitre" style="margin-top:6px">L’IA dans tes logiciels · annexe 2</p>
         <ul class="annexe2-liste" id="annexe2-liste">${A.a2.map((l) => `<li><strong>${esc(l[0])}</strong> : ${esc(/^[A-Z][a-z]+[A-Z]|^(Slackbot|Gemini|Google|Slack)\b/.test(l[1]) ? l[1] : sansMajuscule(l[1]))}. <span class="doux">${esc(l[2])}</span></li>`).join('')}</ul>
         <p class="doux" style="font-size:13px;line-height:1.5">Un logiciel ou une fonction d’IA qui n’est pas dans cette liste ne s’active pas. La liste évolue : le Comité IA la tient à jour, et cette mission la suit.</p>
@@ -6143,7 +6172,7 @@ function rendreMissionOutils() {
         <div class="ch-outils">${CHARTE_OUTILS.map((o) => `<article class="ch-outil">
           <p class="titre" style="font-size:20px">${o[0]}</p><p class="doux" style="line-height:1.45">${o[1]}</p><p class="ch-regle">${o[2]}</p></article>`).join('')}</div>
         <div class="parente" id="parente-slackbot-claude"><p class="parente-titre"><span>Slackbot</span><span class="parente-egal">&amp;</span><span>Claude</span></p>
-          <p style="line-height:1.55"><strong>Les mêmes modèles d’IA.</strong> Slackbot connaît en plus tes conversations et tes compétences Kerogo Tools.</p></div>
+          <p style="line-height:1.55">Slackbot connaît tes conversations et tes compétences Kerogo Tools.</p></div>
         ${encadreInterdits()}
       </section>
       <section class="carte" style="display:flex;flex-direction:column;gap:22px">
@@ -7679,7 +7708,7 @@ const DEMANDE_TYPES = [
     ['Titre', 'Titre', true, 'texte', 'Le nom de l’outil et l’amélioration en quelques mots'], ['Le problème', 'Ce qu’il faudrait améliorer', true, 'long', 'Ce qui ne va pas aujourd’hui, et ce que tu attends']] },
   { id: 'validation', titre: 'Soumettre une automatisation à la validation Kerogo Tools', aide: 'Tu as créé une compétence ou une automatisation : l’équipe la relit avec la grille de revue.', grille: true, champs: [
     ['Titre', 'Titre', true, 'texte', 'Le nom de ta compétence ou automatisation'], ['Lien de la compétence', 'Lien de la compétence', true, 'lien', 'https:' + '/' + '/…'],
-    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche', true, 'texte', 'Par exemple : 2 heures par semaine'],
+    ['À quoi ça sert', 'À quoi ça sert', true, 'long'], ['Pour qui', 'Pour qui', true, 'plusieurs'], ['Temps passé', 'Temps passé sur la tâche (facultatif)', false, 'texte', 'Par exemple : 2 heures par semaine'],
     ['Type', 'Type', true, 'choix'], ['Service', 'Pôles concernés', true, 'plusieurs'], ['Accès', 'Accès (facultatif)', false, 'choix'], ['Comment le lancer', 'Comment le lancer (facultatif)', false, 'long', 'Les étapes pour s’en servir, et ce qu’il faut activer avant'],
     ['Logiciel(s) à connecter', 'Logiciel(s) à connecter (facultatif)', false, 'texte']] },
   { id: 'support', titre: 'Ticket support ou incident Kerogo Tools', aide: 'Un outil du Catalogue ne marche pas comme prévu.', champs: [
@@ -7751,6 +7780,17 @@ function champDemande([col, libelle, obligatoire, forme, aide]) {
       <option value="">Choisis…</option>${CHOIX_TEMPS.map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
   if (forme === 'choix') return `<label class="champ"><span>${esc(libelle)}${etoile}</span><select id="${id}" data-dem-champ="${esc(col)}" ${obligatoire ? 'required' : ''}>
       <option value="">Choisis…</option>${DEMANDE_CHOIX[col].map((o) => `<option ${v === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  /* 20/12 · 1 (Katia) : « Pôles concernés » en liste déroulante à choix multiple, comme le menu « Pôles » du Catalogue */
+  if (forme === 'plusieurs' && col === 'Service') {
+    const choisis = (v || []).filter((o) => DEMANDE_CHOIX[col].includes(o)), ouvert = !!DEMANDE.polesOuvert;
+    const resume = !choisis.length ? 'Choisis un ou plusieurs pôles' : choisis[0] + (choisis.length > 1 ? ' +' + (choisis.length - 1) : '');
+    return `<div class="champ"><span id="dem-poles-libelle">${esc(libelle)}${etoile}</span>
+      <div class="cat-poles dem-poles${ouvert ? ' ouvert' : ''}" id="dem-poles">
+        <button type="button" class="cat-poles-bouton" id="dem-poles-bouton" aria-haspopup="true" aria-expanded="${ouvert}" aria-controls="dem-poles-liste" aria-describedby="dem-poles-libelle"><span>${esc(resume)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="cat-poles-liste" id="dem-poles-liste" role="group" aria-label="${esc(libelle)}" ${ouvert ? '' : 'hidden'}>
+          ${DEMANDE_CHOIX[col].map((o) => `<label><input type="checkbox" data-dem-plusieurs="${esc(col)}" value="${esc(o)}" ${choisis.includes(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}
+        </div></div>${choisis.length > 1 ? `<span class="doux" style="font-size:13px">${esc(choisis.join(', '))}</span>` : ''}</div>`;
+  }
   if (forme === 'plusieurs') {
     const options = (col === 'Pour qui' ? [TOUS_CABINETS] : []).concat(DEMANDE_CHOIX[col]), tous = col === 'Pour qui' && DEMANDE_CHOIX[col].every((o) => (v || []).includes(o));
     return `<fieldset class="pile" style="gap:8px"><legend class="etiquette-choix">${esc(libelle)}${etoile}</legend>${col === 'Service' ? '<p class="doux" style="font-size:14px;margin:0">Plusieurs choix possibles.</p>' : ''}
@@ -7819,7 +7859,20 @@ function dessinerDemande() {
     const col = c.dataset.demPlusieurs;
     if (c.value === TOUS_CABINETS) DEMANDE.rep[col] = c.checked ? DEMANDE_CHOIX[col].slice() : [];
     else { const l = (DEMANDE.rep[col] || []).filter((x) => x !== c.value); if (c.checked) l.push(c.value); DEMANDE.rep[col] = l; }
-    const y = window.scrollY; dessinerDemande(); window.scrollTo(0, y); }; });
+    if (col === 'Service') DEMANDE.polesOuvert = true;
+    const y = window.scrollY; dessinerDemande(); window.scrollTo(0, y);
+    if (col === 'Service') { const n = document.querySelector('[data-dem-plusieurs="Service"][value="' + (window.CSS && CSS.escape ? CSS.escape(c.value) : c.value) + '"]'); if (n) n.focus(); } }; });
+  /* Menu « Pôles concernés » : ouvrir et fermer (bouton, Échap, clic ailleurs) */
+  const zp = document.getElementById('dem-poles'), bp = document.getElementById('dem-poles-bouton'), lp = document.getElementById('dem-poles-liste');
+  if (zp && bp && lp) {
+    const ouvrirP = (oui) => { DEMANDE.polesOuvert = oui; lp.hidden = !oui; zp.classList.toggle('ouvert', oui); bp.setAttribute('aria-expanded', String(oui)); };
+    bp.onclick = () => { ouvrirP(lp.hidden); if (!lp.hidden) { const c = lp.querySelector('input'); if (c) c.focus(); } };
+    zp.onkeydown = (e) => { if (e.key === 'Escape' && !lp.hidden) { e.preventDefault(); ouvrirP(false); bp.focus(); } };
+    if (!dessinerDemande.dehors) {
+      dessinerDemande.dehors = true;
+      document.addEventListener('pointerdown', (e) => { const z = document.getElementById('dem-poles'); if (DEMANDE.polesOuvert && z && !z.contains(e.target)) { DEMANDE.polesOuvert = false; const l = document.getElementById('dem-poles-liste'), b = document.getElementById('dem-poles-bouton'); if (l) l.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); z.classList.remove('ouvert'); } });
+    }
+  }
   const f = document.getElementById('dem-form'); if (f) f.onsubmit = (ev) => { ev.preventDefault(); soumettreDemande(); };
 }
 async function soumettreDemande() {
@@ -8055,10 +8108,22 @@ function placerAssistant() {
   if (placerAssistant.att) return;
   placerAssistant.att = requestAnimationFrame(() => {
     placerAssistant.att = 0;
-    const r = document.getElementById('assistant-robot'); if (!r || ASSISTANT_OUVERT) { z.classList.remove('cede'); return; }
+    const r = document.getElementById('assistant-robot'); if (!r || ASSISTANT_OUVERT) { z.classList.remove('cede', 'bulle-cede'); return; }
+    const cliquable = (x, y) => document.elementsFromPoint(x, y).some((el) => !z.contains(el) && el.id !== 'bandeau-essai' && !!el.closest('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])') && !el.closest('#assistant-flottant'));
     const c = r.getBoundingClientRect(), pts = [[c.left + 2, c.top + 2], [c.right - 2, c.top + 2], [c.left + 2, c.bottom - 2], [c.right - 2, c.bottom - 2], [c.left + c.width / 2, c.top + c.height / 2]];
-    const couvre = pts.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !z.contains(el) && el.id !== 'bandeau-essai' && !!el.closest('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])') && !el.closest('#assistant-flottant')));
-    z.classList.toggle('cede', couvre);
+    z.classList.toggle('cede', pts.some(([x, y]) => cliquable(x, y)));
+    /* 20/12 · 1 : la bulle d'appel s'efface dès que son cadre touche celui d'un bouton ou d'un lien visible de la page */
+    const bu = document.getElementById('assistant-bulle');
+    let bulleCouvre = false;
+    if (bu) {
+      const k = bu.getBoundingClientRect();
+      bulleCouvre = [...document.querySelectorAll('button, a[href], input, select, textarea, summary, [role="button"]')].some((el) => {
+        if (z.contains(el) || el.closest('#bandeau-essai')) return false;
+        const t = el.getBoundingClientRect();
+        return t.width > 0 && t.height > 0 && t.left < k.right && t.right > k.left && t.top < k.bottom && t.bottom > k.top && getComputedStyle(el).visibility !== 'hidden';
+      });
+    }
+    z.classList.toggle('bulle-cede', bulleCouvre);
   });
 }
 function brancherAssistant() {
@@ -8110,7 +8175,7 @@ function kanbanCatalogue(liste, cellules) {
   liste.forEach((x) => { const st = x.statut || 'Sans statut'; if (!cols.some((c) => norme(c) === norme(st))) cols.push(st); });
   return `<div class="cat-kanban" role="list">${cols.map((c) => {
     const items = liste.filter((x) => norme(x.statut || 'Sans statut') === norme(c));
-    return `<section class="cat-kcol" role="listitem" aria-label="${esc(c)}"><h3>${CLASSE_ETAT[c] ? pastilleEtat(c) : `<span>${esc(c)}</span>`}<span class="cat-nb">${nbr(items.length)}</span></h3>
+    return `<section class="cat-kcol ${CLASSE_ETAT[c] && /^st-/.test(CLASSE_ETAT[c]) ? 'kcol-' + CLASSE_ETAT[c] : ''}" role="listitem" aria-label="${esc(c)}"><h3>${CLASSE_ETAT[c] ? pastilleEtat(c) : `<span>${esc(c)}</span>`}<span class="cat-nb">${nbr(items.length)}</span></h3>
       ${items.map((x) => { const k = cellules(x); return `<button type="button" class="cat-kcarte" data-choisir="${esc(x.id)}" aria-current="${x.id === CAT.choisi}"><strong>${k[0]}</strong><span>${k[1]}</span><span>${k[3]}</span></button>`; }).join('') || '<p class="vide">Aucune pour l’instant.</p>'}</section>`;
   }).join('')}</div>`;
 }
@@ -8227,6 +8292,11 @@ const titreOutil = (o) => String(o.titre || '');
    Une fiche sans Section ou avec une Section inconnue va dans « Autres outils », un onglet affiché seulement s'il n'est pas vide. */
 const SECTIONS_CAT = [['outils', 'Compétences Slack', 'competence slack'], ['automatisations', 'Automatisations Slack', 'automatisation slack'], ['autres', 'Autres automatisations', 'autre automatisation'], ['sans-section', 'Autres outils', '']];
 const sectionsCat = () => fonction('catalogueSections') && fonction('catalogueV3');
+/* 20/12 · 1 (Katia) : les onglets par Section sont dans la page, sur la ligne des filtres (plus dans la deuxième ligne du menu du haut) */
+function ongletsSectionsCat(tous) {
+  return `<div class="cat-sections" role="tablist" aria-label="Sections du Catalogue">${SECTIONS_CAT.map(([k, l]) => [k, l, tous.filter((o) => ongletSection(o) === k).length]).filter(([k, , n]) => k !== 'sans-section' || n || CAT.onglet === k)
+    .map(([k, l, n]) => `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${esc(l)}<span class="cat-nb">${nbr(n)}</span></button>`).join('')}</div>`;
+}
 const ongletSection = (o) => { const s = sansAccents(o && o.section).replace(/\s+/g, ' ').trim(); const t = s && SECTIONS_CAT.find((x) => x[2] === s); return t ? t[0] : 'sans-section'; };
 const ongletOutils = (k) => k === 'outils' || (sectionsCat() && SECTIONS_CAT.some((x) => x[0] === k));
 const outilsVisibles = (C) => ((C && C.outils) || []).filter((o) => !sectionsCat() || !o.rejete);
@@ -8302,8 +8372,8 @@ function dessinerOutilsV3() {
       <div class="carte-titre" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px"><p class="surtitre">Les outils du groupe</p><h1 class="titre" style="font-size:40px">Catalogue Kerogo Tools</h1>
         <p class="doux" style="line-height:1.6;max-width:720px">Les outils en service, les demandes de création et d’amélioration, et tes tickets de support.</p>${maj ? `<p class="cat-maj">${maj}${fonction('catalogueMinute') ? ' · vérifié chaque minute' : ''}</p>` : ''}</div>
         ${boutonFormulaire()}</div>
-      <div class="cat-onglets" role="tablist">${(section ? SECTIONS_CAT.map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k).length]).filter(([k, , n]) => k !== 'sans-section' || n || CAT.onglet === k) : [['outils', 'Outils', C.outils.length]]).concat([['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']]).concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(murAstucesActif() ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
-        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
+      <div class="cat-onglets" role="tablist">${[['outils', 'Outils', section ? tousVisibles.length : C.outils.length]].concat([['demandes', 'Demandes', demandes.length], ['tickets', 'Tickets support', TICKETS ? tickets.length : '']]).concat(fonction('casUsage') ? [['cas', 'Cas d’usage', '']] : []).concat(murAstucesActif() ? [['astuces', 'Mur des astuces', '']] : []).map(([k, l, n]) =>
+        `<button type="button" role="tab" data-cat-onglet="${k}" aria-selected="${CAT.onglet === k || (k === 'outils' && !!section)}">${l}${n !== '' ? `<span class="cat-nb">${nbr(n)}</span>` : ''}</button>`).join('')}</div><p class="cat-onglets-indice" aria-hidden="true">Fais glisser pour voir les autres onglets ›</p>
       ${choixVueCatalogue()}
       <label class="cat-v3-barre"><span class="sr-only">Décris ce que tu cherches ou le nom d’un outil</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="Décris ce que tu cherches ou le nom d’un outil" autocomplete="off"></label>
@@ -8314,7 +8384,7 @@ function dessinerOutilsV3() {
       ${section === 'sans-section' ? '<p class="doux" id="cat-sans-section-note">Ces outils ne sont pas encore rangés dans une section.</p>' : ''}
       ${section && cherche ? (() => { const ailleurs = SECTIONS_CAT.filter(([k]) => k !== section).map(([k, l]) => [k, l, tousVisibles.filter((o) => ongletSection(o) === k && filtreOutil(o)).length]).filter((x) => x[2]);
         return ailleurs.length ? `<p class="cat-ailleurs" id="cat-ailleurs">Aussi dans : ${ailleurs.map(([k, l, n]) => `<button type="button" class="lien-discret" data-cat-onglet="${k}" data-garder-recherche="1">${esc(l)} (${nbr(n)})</button>`).join(' · ')}</p>` : ''; })() : ''}
-      <div class="cat-filtres-ligne">${menuPoles(C, dispoPourMoi)}
+      <div class="cat-filtres-ligne${section ? ' avec-sections' : ''}">${section ? ongletsSectionsCat(tousVisibles) : ''}${menuPoles(C, dispoPourMoi)}
       <div class="cat-v3-filtres">${choix('type', 'Type', 'Tous les types', valeurs('type'))}${choix('statut', 'Statut', 'Tous les statuts', ['En service', 'Pilote', 'Bientôt'].filter((x) => C.outils.some((o) => o.statut === x)))}${structure}
         ${ETAT.admin && !fonction('catalogueVues') ? `<button type="button" class="btn btn-contour" id="cat-vue-tableau" aria-pressed="${CAT.vueTableau}">${CAT.vueTableau ? 'Vue en cartes' : 'Vue tableau'}</button>` : ''}</div></div>
       <div class="cat-corps${choisi ? ' avec-panneau' : ''}">
@@ -9478,39 +9548,69 @@ function blocSansSection() {
   return `<p class="doux" style="font-size:13px;line-height:1.5" id="sans-section"><strong>Section :</strong> ${Object.keys(parSection).sort().map((k) => esc(k) + ' ' + nbr(parSection[k])).join(' · ') || 'aucun outil classé'}${sans.length ? ` · <strong>${nbr(sans.length)} fiche${sans.length > 1 ? 's' : ''} sans Section</strong> (${sans.slice(0, 8).map(esc).join(', ')}${sans.length > 8 ? '…' : ''})` : ' · toutes les fiches ont une Section'}.</p>`;
 }
 /* 16/12 · 3 (B7, interrupteur « retoursReponses ») : chaque retour de la bêta, son statut et « Répondre » (message privé Slack par l'application AcademIA) */
-const STATUTS_RETOUR = ['Nouveau', 'En cours', 'Corrigé', 'Pas retenu'];
-function blocRetoursBeta(A) {
-  if (!Array.isArray(A.retoursListe)) return '';
-  const L = A.retoursListe, n = (st) => L.filter((r) => r.statut === st).length;
-  return `<div class="pile" id="retours-beta-liste" style="gap:12px">
-    <p class="doux" style="font-size:14px;line-height:1.5;margin:0">${STATUTS_RETOUR.map((st) => `${esc(st)} : <strong>${nbr(n(st))}</strong>`).join(' · ')}. « Répondre » envoie ta réponse en message privé Slack, par l’application AcademIA ; passer un retour à « Corrigé » ou « Pas retenu » prévient la personne, avec ce que tu as écrit dans « Ta réponse » (obligatoire pour « Pas retenu ») ; « En cours » ne prévient pas.</p>
-    ${L.map((r) => `<article class="retour-beta statut-${esc(sansAccents(r.statut).replace(/\s+/g, '-'))}" data-retour="${r.ligne}">
-      <p class="retour-beta-tete"><strong>${esc(r.prenom || r.email)}</strong> <span class="doux">· ${r.date ? esc(new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ''}${r.page ? ' · page ' + esc(r.page) : ''}</span> <span class="pastille-statut">${esc(r.statut)}</span></p>
+const STATUTS_RETOUR = ['Nouveau', 'En cours', 'Corrigé', 'Pas retenu'], RETOURS_A_TRAITER = ['Nouveau', 'En cours'];
+/* 20/12 · 1 (Katia) : statut enregistré dès le choix (plus de bouton), « À traiter » d'abord, « Traités » repliés dessous, une pastille
+   de couleur par statut qui suit le vrai statut (mise à jour tout de suite dans la page), filtre par statut */
+/* RB.local : statuts choisis dans cette page, gardés 15 minutes tant que l'Admin relue (données gardées ou réserve) ne les montre pas encore :
+   la pastille ne revient jamais à l'ancien statut (bug vu par Katia le 20 décembre : « Nouveau » en haut, « Corrigé » dans la liste) */
+const RB = { filtre: '', traitesOuverts: false, local: {} };
+const classeStatutRetour = (st) => 'rb-' + sansAccents(String(st || 'Nouveau')).toLowerCase().replace(/\s+/g, '-');
+function carteRetourBeta(r, A) {
+  return `<article class="retour-beta statut-${esc(sansAccents(r.statut).replace(/\s+/g, '-'))}" data-retour="${r.ligne}">
+      <p class="retour-beta-tete"><strong>${esc(r.prenom || r.email)}</strong> <span class="doux">· ${r.date ? esc(new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ''}${r.page ? ' · page ' + esc(r.page) : ''}</span> <span class="pastille-statut rb-pastille ${classeStatutRetour(r.statut)}" data-retour-pastille="${r.ligne}">${esc(r.statut)}</span></p>
       <p class="retour-beta-texte">${esc(r.texte)}</p>
       ${r.urgent ? '<p class="retour-urgent">🚨 Marqué urgent</p>' : ''}${r.recompense ? `<p class="doux" style="font-size:13px;margin:0">🎁 +10 XP donnés le ${esc(dateCourte(r.recompense))}</p>` : ''}
       ${r.reponse ? `<p class="retour-beta-reponse"><strong>Répondu${r.reponduLe ? ' le ' + esc(dateCourte(r.reponduLe)) : ''} :</strong> ${esc(r.reponse)}</p>` : ''}
       <div class="retour-beta-actions">
-        <label class="champ" style="flex:0 1 200px;margin:0">Statut<select data-retour-statut="${r.ligne}">${STATUTS_RETOUR.map((st) => `<option ${st === r.statut ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></label>
-        <button type="button" class="btn btn-contour" data-retour-enregistrer="${r.ligne}" style="min-height:44px">Enregistrer le statut</button>
+        <label class="champ" style="flex:0 1 200px;margin:0">Statut<select data-retour-statut="${r.ligne}" data-avant="${esc(r.statut)}">${STATUTS_RETOUR.map((st) => `<option ${st === r.statut ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></label>
         <label class="champ" style="flex:1 1 320px;margin:0">Ta réponse<textarea rows="2" maxlength="2500" data-retour-reponse="${r.ligne}" placeholder="Merci pour ton retour : …"></textarea></label>
         <button type="button" class="btn btn-citron" data-retour-repondre="${r.ligne}" style="min-height:44px">Répondre</button>
         ${A.retoursOuverts && !r.recompense ? `<button type="button" class="btn btn-contour" data-retour-recompenser="${r.ligne}" style="min-height:44px">Pertinent · +10 XP</button>` : ''}
-      </div></article>`).join('') || '<p class="doux" style="font-size:14px">Aucun retour pour l’instant.</p>'}
+      </div></article>`;
+}
+function blocRetoursBeta(A) {
+  if (!Array.isArray(A.retoursListe)) return '';
+  const L = A.retoursListe.map((r) => {
+    const x = Object.assign({}, r, { statut: STATUTS_RETOUR.indexOf(r.statut) !== -1 ? r.statut : 'Nouveau' }), loc = RB.local[r.ligne];
+    if (loc && Date.now() - loc.le > 15 * 60000) delete RB.local[r.ligne];
+    else if (loc) { x.statut = loc.st; if (loc.t) { x.reponse = loc.t; x.reponduLe = new Date(loc.le).toISOString(); } }
+    return x;
+  }), n = (st) => L.filter((r) => r.statut === st).length;
+  const vus = RB.filtre ? L.filter((r) => r.statut === RB.filtre) : L;
+  const aTraiter = vus.filter((r) => RETOURS_A_TRAITER.indexOf(r.statut) !== -1), traites = vus.filter((r) => RETOURS_A_TRAITER.indexOf(r.statut) === -1);
+  const ouverts = RB.traitesOuverts || (RB.filtre && RETOURS_A_TRAITER.indexOf(RB.filtre) === -1);
+  return `<div class="pile" id="retours-beta-liste" style="gap:12px">
+    <p class="doux" style="font-size:14px;line-height:1.5;margin:0">Le statut s’enregistre dès que tu le choisis. « Corrigé » ou « Pas retenu » prévient la personne, avec ce que tu as écrit dans « Ta réponse » (obligatoire pour « Pas retenu ») ; « En cours » ne prévient pas. « Répondre » envoie ta réponse en message privé Slack, par l’application AcademIA.</p>
+    <div class="rb-barre"><p class="rb-compteurs" style="margin:0">${STATUTS_RETOUR.map((st) => `<span class="pastille-statut rb-pastille ${classeStatutRetour(st)}">${esc(st)} · ${nbr(n(st))}</span>`).join(' ')}</p>
+      <label class="champ" style="flex:0 1 220px;margin:0">Filtrer<select id="rb-filtre"><option value="">Tous les statuts</option>${STATUTS_RETOUR.map((st) => `<option value="${esc(st)}" ${RB.filtre === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></label></div>
+    ${L.length ? `<h3 class="rb-titre" id="rb-a-traiter">À traiter <span class="doux">(${nbr(aTraiter.length)})</span></h3>
+    ${aTraiter.map((r) => carteRetourBeta(r, A)).join('') || '<p class="doux" style="font-size:14px;margin:0">Rien à traiter' + (RB.filtre ? ' pour ce filtre' : '') + '.</p>'}
+    <details class="rb-traites" id="rb-traites" ${ouverts ? 'open' : ''}><summary class="rb-titre">Traités <span class="doux">(${nbr(traites.length)})</span></summary>
+      <div class="pile" style="gap:12px;margin-top:10px">${traites.map((r) => carteRetourBeta(r, A)).join('') || '<p class="doux" style="font-size:14px;margin:0">Aucun retour traité' + (RB.filtre ? ' pour ce filtre' : '') + '.</p>'}</div></details>`
+    : '<p class="doux" style="font-size:14px">Aucun retour pour l’instant.</p>'}
   </div>`;
 }
 function brancherRetoursBeta() {
   const prenom = (l) => { const r = ((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === String(l)); return r ? (r.prenom || r.email) : 'la personne'; };
   const statut = (l) => { const s = document.querySelector(`[data-retour-statut="${l}"]`); return s ? s.value : 'Nouveau'; };
   /* 18/12 · 1 (A7, Katia) : « Corrigé » et « Pas retenu » envoient le commentaire de « Ta réponse » dans le même message ; « Pas retenu » le demande ;
-     « En cours » ne prévient pas ; confirmation dans la page (plus la fenêtre du navigateur) */
+     « En cours » ne prévient pas ; confirmation dans la page avant un message. 20/12 · 1 : enregistré dès le choix dans la liste */
   const reponse = (l) => ((document.querySelector(`[data-retour-reponse="${l}"]`) || {}).value || '').trim();
-  document.querySelectorAll('[data-retour-enregistrer]').forEach((b) => { b.onclick = async () => {
-    const l = b.dataset.retourEnregistrer, st = statut(l), avant = (((ADMIN && ADMIN.retoursListe) || []).find((x) => String(x.ligne) === l) || {}).statut || 'Nouveau';
-    const annonce = st !== avant && (st === 'Corrigé' || st === 'Pas retenu'), t = annonce ? reponse(l) : '';
-    if (annonce && st === 'Pas retenu' && t.length < 2) { toast('Commentaire obligatoire', 'Pour « Pas retenu », écris dans « Ta réponse » pourquoi : il part avec le message.'); const z = document.querySelector(`[data-retour-reponse="${l}"]`); if (z) z.focus(); return; }
+  const filtre = document.getElementById('rb-filtre');
+  if (filtre) filtre.onchange = () => { RB.filtre = filtre.value; if (ADMIN) dessinerAdmin(ADMIN, true); };
+  const traites = document.getElementById('rb-traites');
+  if (traites) traites.ontoggle = () => { RB.traitesOuverts = traites.open; };
+  document.querySelectorAll('[data-retour-statut]').forEach((s) => { s.onchange = async () => {
+    const l = s.dataset.retourStatut, st = s.value, avant = s.dataset.avant || 'Nouveau';
+    if (st === avant) return;
+    const annonce = st === 'Corrigé' || st === 'Pas retenu', t = annonce ? reponse(l) : '';
+    const remettre = () => { s.value = avant; if (s.dataset.lm && typeof majBoutonListe === 'function') majBoutonListe(s); };   /* liste dessinée par l'AcademIA : son bouton suit */
+    if (st === 'Pas retenu' && t.length < 2) { remettre(); toast('Commentaire obligatoire', 'Pour « Pas retenu », écris d’abord dans « Ta réponse » pourquoi, puis choisis le statut : le commentaire part avec le message.'); const z = document.querySelector(`[data-retour-reponse="${l}"]`); if (z) z.focus(); return; }
     if (annonce && !(await confirmerPage({ titre: st === 'Corrigé' ? 'Prévenir que c’est corrigé ?' : 'Prévenir que ce n’est pas retenu ?',
-      texte: prenom(l) + ' recevra un message privé Slack : « ' + (st === 'Corrigé' ? 'Ton retour est corrigé. Merci !' : 'Ton retour n’est pas retenu pour l’instant.') + ' »' + (t ? ', suivi de ton commentaire.' : '.'), ok: 'Enregistrer et prévenir' }))) return;
-    agirAdmin(b, 'suivreRetourBeta', [Number(l), st, t], ['Statut enregistré', annonce ? prenom(l) + ' est prévenu' + (t ? ', avec ton commentaire.' : '.') : '']);
+      texte: prenom(l) + ' recevra un message privé Slack : « ' + (st === 'Corrigé' ? 'Ton retour est corrigé. Merci !' : 'Ton retour n’est pas retenu pour l’instant.') + ' »' + (t ? ', suivi de ton commentaire.' : '.'), ok: 'Enregistrer et prévenir' }))) { remettre(); return; }
+    RB.local[l] = { st, t, le: Date.now() };
+    agirAdmin(null, 'suivreRetourBeta', [Number(l), st, t], ['Statut enregistré', annonce ? prenom(l) + ' est prévenu' + (t ? ', avec ton commentaire.' : '.') : st],
+      (copie) => { (copie.retoursListe || []).forEach((r) => { if (String(r.ligne) === String(l)) { r.statut = st; if (t) { r.reponse = t; r.reponduLe = new Date().toISOString(); } } }); if (ADMIN && ADMIN.retoursListe) ADMIN.retoursListe = copie.retoursListe; });
   }; });
   /* 19/12 · 2 (C2) : +10 XP pour un retour jugé pertinent (une fois par retour, 3 par personne et par mois) */
   document.querySelectorAll('[data-retour-recompenser]').forEach((b) => { b.onclick = async () => {
@@ -12090,10 +12190,8 @@ function rubriquesMh() {
 /* 18/12 · 1 (A11, bug vu par Katia) : avec le menu du haut, les onglets du Catalogue sont ceux de sa deuxième ligne (ceux de la page sont cachés) :
    avec « Catalogue : un onglet par Section », une entrée par Section (« Autres outils » seulement s'il n'est pas vide) au lieu de « Outils » */
 function entreesSectionsMh(e) {
-  if (!sectionsCat()) return [e('catalogue/outils', 'Outils', 'Trouver un outil')];
-  const C = (typeof CATALOGUE !== 'undefined' && CATALOGUE) || ((lireDonnees('catalogue') || {}).d) || null;
-  const vides = (k) => k === 'sans-section' && !(C && outilsVisibles(C).some((o) => ongletSection(o) === k)) && CAT.onglet !== k;
-  return SECTIONS_CAT.filter(([k]) => !vides(k)).map(([k, l]) => e('catalogue/' + k, l, 'Trouver un outil'));
+  /* 20/12 · 1 (Katia) : les Sections sont des onglets de la page, sur la ligne des filtres : une seule entrée « Outils » dans le menu */
+  return [e('catalogue/outils', 'Outils', 'Trouver un outil')];
 }
 /* Rubrique d'une adresse ; sans adresse (début), d'après la page */
 function rubriqueDe(h, nom) {
@@ -12107,7 +12205,7 @@ function rubriqueDe(h, nom) {
 function entreeActive(r, s, h) {
   const x = String(h || '').replace(/^#\/?/, '');
   if (r.id === 'admin') return s.a === 'admin/' + ((sectionsAdminBase().find((z) => z[0] === sectionDe(ADMIN_ONGLET)) || [0, 0, [['']]])[2][0][0]);
-  if (r.id === 'catalogue' && /^catalogue/.test(s.a)) return !s.puis && /^catalogue/.test(x) && s.a === 'catalogue/' + (CAT.onglet || 'outils');
+  if (r.id === 'catalogue' && /^catalogue/.test(s.a)) return !s.puis && /^catalogue/.test(x) && s.a === 'catalogue/' + (ongletOutils(CAT.onglet || 'outils') ? 'outils' : CAT.onglet);
   if (s.puis) return false;
   const base = x.split('/')[0] === 'mission' ? 'parcours' : x.split('/')[0];
   return s.a.split('/')[0] === base;
@@ -12115,9 +12213,12 @@ function entreeActive(r, s, h) {
 function majMenuHaut(nom, h) {
   const actif = !!(ETAT && menuHaut());
   document.body.classList.toggle('menu-haut', actif);
-  /* 18/12 · 1 (A9) : plus de « Kerogo Tools AcademIA » dans la barre (le grand titre de l'accueil suffit) : la maison mène à l'accueil */
+  /* 18/12 · 1 (A9) : plus de nom dans la barre. 20/12 · 1 (Katia) : petit logo et « Kerogo Tools AcademIA » à gauche du menu, qui ramènent
+     à l'accueil, sur toutes les pages sauf l'accueil (le grand titre y suffit) */
   ['mh', 'mh-zone'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !actif; });
-  const logo = document.getElementById('mh-logo'); if (logo) logo.hidden = true;
+  const logo = document.getElementById('mh-logo'); if (logo) logo.hidden = !actif || PAGE_ACTUELLE === 'accueil';
+  /* 20/12 · 1 (Katia) : la maison disparaît quand le logo est là (les deux mènent à l'accueil) */
+  const bm = document.getElementById('bouton-maison'); if (bm) bm.hidden = !!(logo && !logo.hidden);
   if (!actif) return;
   let adr = h;
   if (adr === undefined || adr === null) { try { adr = DERNIER_ECRAN !== null ? DERNIER_ECRAN : ADRESSE_ACTUELLE; } catch (e) { adr = ''; } }
@@ -12148,6 +12249,9 @@ function compteAdminMh(a) {
 function majFlecheMh() {
   const l1 = document.getElementById('mh-l1'), f = document.getElementById('mh-fleche');
   if (!l1 || !f) return;
+  /* 20/12 · 1 : si les rubriques ne tiennent pas, le titre de gauche se réduit à « AcademIA » avant de faire défiler le menu */
+  const logo = document.getElementById('mh-logo');
+  if (logo && !logo.hidden) { logo.classList.remove('court'); if (l1.scrollWidth > l1.clientWidth + 2) logo.classList.add('court'); }
   const deborde = l1.scrollWidth > l1.clientWidth + 2, fin = l1.scrollLeft + l1.clientWidth >= l1.scrollWidth - 2;
   f.hidden = !deborde || fin; l1.classList.toggle('mh-deborde', deborde && !fin);
 }
