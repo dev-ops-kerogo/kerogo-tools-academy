@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 20/12 · 1';
+var KTA_VERSION = 'hébergée 20/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1182,6 +1182,8 @@ body.menu-haut .marque{flex:0 0 auto}
 .mh-zone{position:relative;margin:-14px 0 18px}
 .mh-l2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 10px;border-bottom:1px solid var(--ligne)}
 .mh-l2[hidden]{display:none}
+/* 21/12 · 1 (Katia) : avec le menu du haut, « Atelier de pratique » et « Ils l’utilisent » ne sont que dans sa deuxième ligne, plus en onglets dans la page */
+body.menu-haut .onglets-atelier{display:none}
 .mh-l2::-webkit-scrollbar{display:none}
 .mh-l2 button,.mh-l2 .mh-lien{flex:0 0 auto;font:500 15px/1 Inter,Arial,sans-serif;color:var(--texte);background:none;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .mh-l2 button:hover{background:var(--surface)}
@@ -4253,7 +4255,7 @@ function carteKerogoat(lieu) {
   const annonce = auj < jourAnnonce ? `le Kerogoat sera annoncé le ${jourAnnonce.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}.`
     : auj.getTime() === jourAnnonce.getTime() ? 'le Kerogoat est annoncé aujourd’hui dans #kerogo-tools.' : 'le Kerogoat va être annoncé dans #kerogo-tools.';
   const course = !enCours ? `Course ${deMois(moisCourse)} terminée : ${annonce}`
-    : tenant ? (k ? `Course ${deMois(moisCourse)} : <strong>${esc(nomComplet(k))}</strong> est en tête avec ${nbr(k.xp)} XP.` : `Le titre ${deMois(moisCourse)} est à prendre : valide une mission pour entrer dans la course.`)
+    : tenant ? (k ? `Course ${deMois(moisCourse)} : <strong>${esc(nomComplet(k))}</strong> est en tête avec ${nbr(k.xp)} XP ce mois-ci.` : `Le titre ${deMois(moisCourse)} est à prendre : valide une mission pour entrer dans la course.`)
     : `Titre vacant en ${esc(moisSeul(t.mois))}. Celui ${deMois(moisCourse)} est à prendre.`;
   return `<section class="carte entre carte-goat${anime ? ' goat-annonce' : ''}" id="kerogoat-${lieu}" aria-label="Kerogoat">
     ${etincelles}
@@ -4299,7 +4301,7 @@ function rendreProfil() {
     <div class="grille-2">
       <section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
         <h2 class="titre" style="font-size:24px">Mes XP</h2>
-        <p class="chiffre-cle">${nbr(j.xp)} XP</p>
+        <p class="chiffre-cle">${nbr(j.xp)} XP au total</p>
         <p style="line-height:1.6">Les XP (points d’expérience) mesurent ta progression dans l’AcademIA. Tu en gagnes en validant une mission (+50), en terminant un niveau (+100), au quiz du mois (+10 par bonne réponse) et en suivant un webinaire Kerogo Tools (+30). Ils comptent aussi pour ton site dans le classement de la semaine.</p>
       </section>
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
@@ -5113,7 +5115,7 @@ function dessinerEquipe() {
     </div>
     <section class="carte" style="display:flex;flex-direction:column;gap:14px">
       <h2 class="titre" style="font-size:24px">Collaborateurs <span class="doux" style="font-size:15px;font-weight:600">${nbr(listes.length)}</span></h2>
-      <div class="tableau-defilant"><table class="table-admin"><thead><tr><th>Nom</th><th>Manager</th><th>Site</th><th>Charte</th><th>Avancement</th><th>XP</th><th>Dernière visite</th></tr></thead><tbody id="equipe-lignes">
+      <div class="tableau-defilant"><table class="table-admin"><thead><tr><th>Nom</th><th>Manager</th><th>Site</th><th>Charte</th><th>Avancement</th><th>XP total</th><th>Dernière visite</th></tr></thead><tbody id="equipe-lignes">
         ${listes.slice(0, EQUIPE_VUES).map((x) => `<tr><td>${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 28) + ' ' : ''}<strong>${esc(nomComplet(x))}</strong>${x.poste ? `<br><span class="doux" style="font-size:12px">${esc(x.poste)}</span>` : ''}</td><td>${esc(x.manager || '—')}</td>
           <td>${x.inscrit ? `${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}<br><button type="button" class="btn-mini" data-corriger="${esc(x.email)}" aria-label="Modifier la structure et le site de ${esc(nomComplet(x))}">Modifier</button>` : '<span class="pastille-statut">Pas encore inscrit</span>'}</td><td>${x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' <span class="doux">(v' + esc(x.charteVersion) + ')</span>' : '') : '<span class="doux">—</span>'}</td>
           <td>${x.inscrit ? esc(niveauDe(x)) + '<br><span class="doux" style="font-size:12px">' + nbr(x.missions.length) + ' ' + accord(x.missions.length, 'mission', 'missions') + '</span>' : '—'}</td><td>${x.inscrit ? nbr(x.xp) : '—'}</td><td>${x.visite ? dateCourte(x.visite) : '—'}</td></tr>`).join('') || '<tr><td colspan="7" class="doux">Personne dans ce périmètre pour l’instant.</td></tr>'}
@@ -5229,7 +5231,7 @@ async function telechargerEquipe(liste, bouton) {
     };
     doc.autoTable({
       startY: 29, margin: { top: 29, left: 14, right: 14, bottom: 16 },
-      head: [['Prénom et nom', 'Structure', 'Site', 'Pôle', 'Charte lue le', 'Missions validées', 'Dernière mission validée', 'XP', 'Dernière visite']],
+      head: [['Prénom et nom', 'Structure', 'Site', 'Pôle', 'Charte lue le', 'Missions validées', 'Dernière mission validée', 'XP total', 'Dernière visite']],
       body: liste.map((x) => [propre(nomComplet(x)), propre(nomStructure(x.cabinet, x.site)), propre(x.inscrit ? nomSite(x.site) : 'Pas encore inscrit'), propre(x.poste),
         x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' (v' + x.charteVersion + ')' : '') : '', x.inscrit ? String(x.missions.length) : '',
         propre(x.inscrit ? derniere(x) : ''), x.inscrit ? nbr(x.xp).replace(/\s/g, ' ') : '', x.visite ? dateCourte(x.visite) : '']),
@@ -8109,21 +8111,22 @@ function placerAssistant() {
   placerAssistant.att = requestAnimationFrame(() => {
     placerAssistant.att = 0;
     const r = document.getElementById('assistant-robot'); if (!r || ASSISTANT_OUVERT) { z.classList.remove('cede', 'bulle-cede'); return; }
-    const cliquable = (x, y) => document.elementsFromPoint(x, y).some((el) => !z.contains(el) && el.id !== 'bandeau-essai' && !!el.closest('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])') && !el.closest('#assistant-flottant'));
-    const c = r.getBoundingClientRect(), pts = [[c.left + 2, c.top + 2], [c.right - 2, c.top + 2], [c.left + 2, c.bottom - 2], [c.right - 2, c.bottom - 2], [c.left + c.width / 2, c.top + c.height / 2]];
-    z.classList.toggle('cede', pts.some(([x, y]) => cliquable(x, y)));
-    /* 20/12 · 1 : la bulle d'appel s'efface dès que son cadre touche celui d'un bouton ou d'un lien visible de la page */
-    const bu = document.getElementById('assistant-bulle');
-    let bulleCouvre = false;
-    if (bu) {
-      const k = bu.getBoundingClientRect();
-      bulleCouvre = [...document.querySelectorAll('button, a[href], input, select, textarea, summary, [role="button"]')].some((el) => {
-        if (z.contains(el) || el.closest('#bandeau-essai')) return false;
-        const t = el.getBoundingClientRect();
-        return t.width > 0 && t.height > 0 && t.left < k.right && t.right > k.left && t.top < k.bottom && t.bottom > k.top && getComputedStyle(el).visibility !== 'hidden';
-      });
-    }
-    z.classList.toggle('bulle-cede', bulleCouvre);
+    /* 21/12 · 1 (Katia) : le robot et sa bulle s'effacent dès que leur cadre touche celui d'un bouton ou d'un lien visible de la page
+       (avant, le robot ne regardait que 5 points : un petit lien comme « Replier » de « Pour ton pôle » passait entre eux, sur téléphone) */
+    const cibles = [];
+    document.querySelectorAll('button, a[href], input, select, textarea, summary, label, [role="button"], [tabindex]:not([tabindex="-1"])').forEach((el) => {
+      if (z.contains(el) || el.closest('#bandeau-essai')) return;
+      const t = el.getBoundingClientRect();
+      /* un grand bloc cliquable (carte entière, carrousel) n'est pas une cible : au-delà d'un quart de l'écran, il est ignoré */
+      if (t.width > 0 && t.height > 0 && t.width * t.height < innerWidth * innerHeight / 4 && getComputedStyle(el).visibility !== 'hidden') cibles.push(t);
+    });
+    const touche = (el) => {
+      if (!el) return false;
+      const k = el.getBoundingClientRect();
+      return k.width > 0 && k.height > 0 && cibles.some((t) => t.left < k.right && t.right > k.left && t.top < k.bottom && t.bottom > k.top);
+    };
+    z.classList.toggle('cede', touche(r));
+    z.classList.toggle('bulle-cede', touche(document.getElementById('assistant-bulle')));
   });
 }
 function brancherAssistant() {
@@ -9746,7 +9749,7 @@ function adminPersonnesV3() {
       <button type="button" class="btn btn-contour" id="pv3-exporter" style="min-height:44px">Exporter (CSV)</button>
     </div>
     <div class="pv3-grille${fiche ? ' avec-fiche' : ''}">
-      <div class="tableau-defile"><table class="pv3-table"><thead><tr><th>Nom</th><th>Structure · Site</th><th>Pôle</th><th>Niveau</th><th>XP</th><th>Charte</th><th>Dernière visite</th></tr></thead>
+      <div class="tableau-defile"><table class="pv3-table"><thead><tr><th>Nom</th><th>Structure · Site</th><th>Pôle</th><th>Niveau</th><th>XP total</th><th>Charte</th><th>Dernière visite</th></tr></thead>
         <tbody>${liste.slice(0, 300).map((x) => `<tr data-pv3-fiche="${esc(x.email)}" tabindex="0" class="${PV3.fiche === x.email ? 'choisie' : ''}"><td><span class="pv3-nom">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 26) : ''}<strong>${esc(nomComplet(x) || x.email)}</strong></span></td>
           <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}</td><td>${esc(x.poleT || '—')}</td><td>${x.niveauN === 'fini' ? 'Terminé' : 'Niveau ' + x.niveauN}</td><td>${nbr(Number(x.xp) || 0)}</td>
           <td>${x.charte ? esc(dateCourte(x.charte)) : '<span class="doux">non</span>'}</td><td>${x.visite ? esc(dateCourte(x.visite)) : '—'}</td></tr>`).join('') || '<tr><td colspan="7">Personne ne correspond à ces filtres.</td></tr>'}</tbody></table>
@@ -9754,13 +9757,19 @@ function adminPersonnesV3() {
       ${fiche ? fichePersonneV3(fiche) : ''}
     </div></section>`;
 }
+/* 21/12 · 1 (Katia) : le pôle se complète ou se corrige dans la fiche (même enregistrement que la liste « Personnes » : corrigerPoste) */
+function selectPoleV3(x) {
+  const postes = (ADMIN && ADMIN.postes) || ETAT.postes || [];
+  if (!postes.length) return esc(x.poleT || '—');
+  return `<select data-pole="${esc(x.email)}" aria-label="Pôle de ${esc(nomComplet(x) || x.email)}" class="choix-pole" style="min-height:40px"><option value=""${x.pole ? '' : ' selected'} disabled>${x.pole ? '' : 'À compléter'}</option>${postes.map((p) => `<option value="${esc(p.id)}"${p.id === x.pole ? ' selected' : ''}>${esc(p.titre)}</option>`).join('')}</select>`;
+}
 function fichePersonneV3(x) {
   const titres = {}; ((personnesV3().E || {}).missions || []).forEach((m) => { titres[m.id] = m.titre; });
   return `<aside class="pv3-fiche carte" id="fiche-personne" aria-label="Fiche de ${esc(nomComplet(x))}">
     <div class="pv3-fiche-tete">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 56) : ''}<div><p class="titre" style="font-size:22px;margin:0">${esc(nomComplet(x) || x.email)}</p><p class="doux" style="margin:0;font-size:13px">${esc(x.email)}</p></div>
       <button type="button" class="assistant-fermer" id="pv3-fermer" aria-label="Fermer la fiche">✕</button></div>
-    <dl class="pv3-dl"><dt>Structure · site</dt><dd>${lieuHtml(siteCab(x.site, x.cabinet)) || '—'}</dd><dt>Pôle</dt><dd>${esc(x.poleT || '—')}</dd><dt>Manager</dt><dd>${esc(x.manager || '—')}</dd>
-      <dt>XP · niveau</dt><dd>${nbr(Number(x.xp) || 0)} XP · ${x.niveauN === 'fini' ? 'parcours terminé' : 'niveau ' + x.niveauN + ' en cours'}</dd>
+    <dl class="pv3-dl"><dt>Structure · site</dt><dd>${lieuHtml(siteCab(x.site, x.cabinet)) || '—'}</dd><dt>Pôle</dt><dd>${selectPoleV3(x)}</dd><dt>Manager</dt><dd>${esc(x.manager || '—')}</dd>
+      <dt>XP total · niveau</dt><dd>${nbr(Number(x.xp) || 0)} XP · ${x.niveauN === 'fini' ? 'parcours terminé' : 'niveau ' + x.niveauN + ' en cours'}</dd>
       <dt>Charte</dt><dd>${x.charte ? 'signée le ' + esc(dateCourte(x.charte)) + (x.charteVersion ? ' (v' + esc(x.charteVersion) + ')' : '') : 'non signée'}</dd>
       <dt>Dernière visite</dt><dd>${x.visite ? esc(dateCourte(x.visite)) : 'jamais'}</dd>
       <dt>Missions validées</dt><dd>${(x.missions || []).length ? `${nbr(x.missions.length)} : ${x.missions.map((id) => `<span class="pv3-mission" title="${esc(titres[id] || '')}">${esc(numeroAdmin(id))}</span>`).join(' ')}` : 'aucune'}</dd></dl>
@@ -9779,11 +9788,12 @@ function brancherPersonnesV3() {
   const ex = document.getElementById('pv3-exporter'); if (ex) ex.onclick = () => {
     const sel = selectionPV3(personnesV3().tous);
     const qq = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const csv = [['Prénom', 'Nom', 'Adresse', 'Structure', 'Site', 'Pôle', 'Manager', 'Niveau', 'XP', 'Charte signée le', 'Dernière visite', 'Missions validées']]
+    const csv = [['Prénom', 'Nom', 'Adresse', 'Structure', 'Site', 'Pôle', 'Manager', 'Niveau', 'XP total', 'Charte signée le', 'Dernière visite', 'Missions validées']]
       .concat(sel.map((x) => [x.prenom, x.nom, x.email, x.structure, x.siteN, x.poleT, x.manager, x.niveauN === 'fini' ? 'Terminé' : x.niveauN, x.xp, x.charte ? dateCourte(x.charte) : '', x.visite ? dateCourte(x.visite) : '', (x.missions || []).length]))
       .map((l) => l.map(qq).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'personnes-academia.csv'; a.click();
   };
+  z.querySelectorAll('[data-pole]').forEach((e) => { e.onchange = () => corrigerPolePage(e); });
 }
 /* ---------- 19/12 · 2 (C3, C9) : témoignages dans l'Admin ---------- */
 function adminTemoignages(A) { return blocTemoignagesAdmin(A); }
@@ -10848,7 +10858,7 @@ function blocCorrections() {
         ${choix('personnes-site', 'Site', PERS.site, sitesListe.map((x) => [x, x]))}
       </div>
       <div id="resultats-personne">${D ? `<p class="doux" style="font-size:13px;margin:0 0 8px">${nbr(liste.length)} ${accord(liste.length, 'personne', 'personnes')}${liste.length !== tous.length ? ' sur ' + nbr(tous.length) : ''}</p>
-        ${liste.length ? `<div class="tableau-defilant"><table class="table-admin table-personnes"><thead><tr><th>Personne</th><th>Structure · site</th><th>Pôle</th><th>Pays</th><th>XP</th><th>Charte</th></tr></thead><tbody>${vues.map(ligne).join('')}</tbody></table></div>
+        ${liste.length ? `<div class="tableau-defilant"><table class="table-admin table-personnes"><thead><tr><th>Personne</th><th>Structure · site</th><th>Pôle</th><th>Pays</th><th>XP total</th><th>Charte</th></tr></thead><tbody>${vues.map(ligne).join('')}</tbody></table></div>
         ${liste.length > vues.length ? `<button type="button" class="btn btn-contour" id="personnes-suite" style="min-height:42px;margin-top:10px">Afficher ${nbr(Math.min(50, liste.length - vues.length))} de plus</button>` : ''}` : '<p class="vide">Aucun collaborateur inscrit ne correspond.</p>'}`
         : '<div class="squelette-lignes"><span></span><span></span><span></span></div>'}</div>
     </section>`;
