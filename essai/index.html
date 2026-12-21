@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 20/12 · 2';
+var KTA_VERSION = 'hébergée 20/12 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -934,6 +934,44 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 /* Exercices v2 (25 novembre 2026, interrupteur « exercicesV2 ») : une situation par bloc, la question en couleur, de grands boutons */
 .exo-liste{display:flex;flex-direction:column;gap:18px}
 .exo-situation{display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:22px;border:1px solid var(--ligne);background:var(--surface)}
+/* 20/12 · 3 : niveau 9, document à fouiller (pièce à conviction, passages à sélectionner) */
+.doc-fouille{display:flex;flex-direction:column;gap:14px}
+.doc-consigne{line-height:1.55;font-weight:600}
+.doc-piece{margin:0;background:var(--carte);border:1px solid var(--ligne-forte);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.doc-piece figcaption{font-size:13px;color:var(--doux);font-weight:600;letter-spacing:.02em}
+.doc-genre{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--ligne);margin-right:6px;color:var(--texte)}
+.doc-bloc{display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:12px 14px;min-width:0}
+.doc-prompt{align-self:flex-end;max-width:94%;background:rgba(99,69,240,.09);border:1px solid rgba(99,69,240,.35);border-bottom-right-radius:4px}
+.doc-reponse{align-self:flex-start;max-width:94%;background:var(--surface);border:1px solid var(--ligne-forte);border-bottom-left-radius:4px}
+.doc-extrait{background:var(--surface);border:1px solid var(--ligne);border-left:4px solid var(--soleil);border-radius:8px}
+.doc-tableau{border-collapse:collapse;width:100%;font-size:14px}
+.doc-tableau th,.doc-tableau td{padding:6px 8px;border-bottom:1px solid var(--ligne);text-align:left;white-space:nowrap}
+.doc-tableau th{font-weight:700;color:var(--doux);font-size:13px}
+.doc-tableau-defile{overflow-x:auto}
+.doc-note{border:1px dashed var(--ligne-forte)}
+.doc-qui{margin:0;font-size:13px;color:var(--doux);line-height:1.5}
+.doc-etiquette{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:800;font-size:12px;background:var(--carte);border:1px solid var(--ligne-forte);color:var(--texte);margin-right:4px}
+.doc-texte{display:flex;flex-direction:column;gap:8px;line-height:1.7}.doc-texte p{margin:0;overflow-wrap:anywhere}
+.doc-zone{font:inherit;color:inherit;text-align:left;display:inline;padding:1px 3px;margin:0 -1px;border:0;border-radius:6px;background:none;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  border-bottom:2px dotted var(--ligne-forte);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.doc-zone:hover{background:var(--surface)}
+.doc-zone:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.doc-zone.pris{background:rgba(239,188,54,.35);border-bottom:2px solid var(--soleil);box-shadow:inset 0 0 0 1px var(--soleil)}
+.doc-zone.indice{background:rgba(187,231,86,.38);border-bottom:2px solid var(--citron-ombre);cursor:default}
+.doc-zone.leurre{background:rgba(128,128,150,.18);border-bottom:2px dashed var(--doux);color:var(--doux);cursor:default}
+.doc-zone.leurre.pris{text-decoration:line-through;text-decoration-thickness:1px}
+.doc-num{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:4px;border-radius:999px;font-size:11px;font-weight:800;background:var(--encre);color:#fff;vertical-align:2px}
+.doc-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.doc-actions [aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.doc-bilan{margin:0;padding:12px 14px;border-radius:12px;line-height:1.55}.doc-bilan.juste{background:var(--bon)}.doc-bilan.faux{background:var(--faux)}
+.doc-explications{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
+.doc-explications li.indice::marker{color:var(--citron-ombre);font-weight:800}.doc-explications li.leurre{color:var(--doux)}
+[data-theme="sombre"] .doc-zone.indice{background:rgba(187,231,86,.22);border-bottom-color:var(--citron)}
+[data-theme="sombre"] .doc-explications li.indice::marker{color:var(--citron)}
+[data-theme="sombre"] .doc-num{background:#fff;color:var(--encre)}
+[data-theme="sombre"] .doc-zone{border-bottom-color:rgba(255,255,255,.55)}
+.affaire-classee{display:flex;flex-direction:column;gap:8px;border:2px solid var(--soleil)}
+@media (max-width:600px){.doc-piece{padding:12px 10px}.doc-bloc{max-width:100%;padding:10px 10px}.doc-texte{line-height:1.8}.doc-zone{padding:3px 3px}}
 .exo-situation.juste{border-color:var(--citron);box-shadow:inset 4px 0 0 var(--citron)}
 .exo-situation.faux{border-color:var(--corail);box-shadow:inset 4px 0 0 var(--corail)}
 .exo-num{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
@@ -1841,12 +1879,12 @@ const MANCHES = [
 const DUREE_MANCHE = 30;
 const COULEURS = ['#BBE756', '#EFBC36', '#F16151', '#37CEEF', '#A793F6'];
 const ICONES_BADGES = ['M24 8l5 11 11 2-8 8 2 12-10-6-10 6 2-12-8-8 11-2z', 'M10 12h28v18H22l-8 7v-7h-4z', 'M27 6L13 27h10l-3 15 15-22H25z',
-  'M14 16h10v-4a4 4 0 0 1 8 0v4h6v10h-4a4 4 0 0 0 0 8h4v8H14z', 'M10 18h28v20H10zM18 18v-5h12v5M10 27h28', 'M12 36l3-1 20-20-4-4-20 20zM29 15l4 4M10 40h14', 'M24 6l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z', 'M17 24a7 7 0 1 0 .01 0zM23 29l15 0M33 29v6M38 29v5'];
-const FONDS_BADGES = ['#EFBC36', '#BBE756', '#A793F6', '#37CEEF', '#E9E7F7', '#F16151', '#F6C832', '#F6C832'];   /* 12/12 · 2 : Clé d’or (niveau 8) */
+  'M14 16h10v-4a4 4 0 0 1 8 0v4h6v10h-4a4 4 0 0 0 0 8h4v8H14z', 'M10 18h28v20H10zM18 18v-5h12v5M10 27h28', 'M12 36l3-1 20-20-4-4-20 20zM29 15l4 4M10 40h14', 'M24 6l4 10h10l-8 7 3 11-9-6-9 6 3-11-8-7h10z', 'M17 24a7 7 0 1 0 .01 0zM23 29l15 0M33 29v6M38 29v5', 'M21 9a12 12 0 1 0 .01 0zM30 30l10 10M15 21h12'];
+const FONDS_BADGES = ['#EFBC36', '#BBE756', '#A793F6', '#37CEEF', '#E9E7F7', '#F16151', '#F6C832', '#F6C832', '#37CEEF'];   /* 20/12 · 3 : Détective (niveau 9), loupe */   /* 12/12 · 2 : Clé d’or (niveau 8) */
 /* Icônes proposées avec les nouveaux noms (interrupteur « badgesV2 ») : bouclier coché, bulle étincelante, éclair, engrenage, mallette, crayon, flamme */
 /* Niveaux 3 et 4 inversés le 26 novembre 2026 : engrenage pour « Maître des compétences » (niveau 3), éclair pour « Pro de l’efficacité » (niveau 4) */
 const ICONES_BADGES_V2 = ['M24 6l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19V11zM17 24l5 5 9-10', 'M10 12h28v18H22l-8 7v-7h-4zM24 15l1.6 3.9 3.9 1.6-3.9 1.6L24 26l-1.6-3.9-3.9-1.6 3.9-1.6z',
-  'M24 17a7 7 0 1 0 .01 0zM24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36', 'M27 6L13 27h10l-3 15 15-22H25z', 'M10 18h28v20H10zM18 18v-5h12v5M10 27h28', 'M12 36l3-1 20-20-4-4-20 20zM29 15l4 4M10 40h14', 'M24 6c6 7 9 12 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 4 2 6 4 6-1-5 0-10 1-15zM19 41h10', 'M17 24a7 7 0 1 0 .01 0zM23 29l15 0M33 29v6M38 29v5'];
+  'M24 17a7 7 0 1 0 .01 0zM24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36', 'M27 6L13 27h10l-3 15 15-22H25z', 'M10 18h28v20H10zM18 18v-5h12v5M10 27h28', 'M12 36l3-1 20-20-4-4-20 20zM29 15l4 4M10 40h14', 'M24 6c6 7 9 12 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 4 2 6 4 6-1-5 0-10 1-15zM19 41h10', 'M17 24a7 7 0 1 0 .01 0zM23 29l15 0M33 29v6M38 29v5', 'M21 9a12 12 0 1 0 .01 0zM30 30l10 10M15 21h12'];
 const iconeBadge = (i) => (fonction('badgesV2') ? ICONES_BADGES_V2 : ICONES_BADGES)[i];
 /* Nom du badge d'un niveau, tel que le serveur l'envoie (nouveaux noms avec « badgesV2 ») : jamais écrit en dur dans un texte */
 const nomBadge = (num) => { const n = ((typeof ETAT !== 'undefined' && ETAT && ETAT.niveaux) || []).find((x) => x.num === num); return (n && n.badge) || ['', 'Découvreur', 'Utilisateur', 'Efficace'][num] || ''; };
@@ -3274,7 +3312,7 @@ function pageCharteDabord() {
       <button type="button" class="btn btn-citron" data-aller="etape0">Lire et signer la charte</button></section></div>`;
   window.scrollTo(0, 0);
 }
-function missionAccessible(id) { return missionOuverte(id) || (ETAT.admin && (MISSIONS_JOUABLES.indexOf(id) !== -1 || (MISSIONS_NIVEAU0.indexOf(id) !== -1 && toutesMissions().some((m) => m.id === id)) || (ESCAPE_SALLES.indexOf(id) !== -1 && toutesMissions().some((m) => m.id === id)))); }
+function missionAccessible(id) { return missionOuverte(id) || (ETAT.admin && (MISSIONS_JOUABLES.indexOf(id) !== -1 || (MISSIONS_NIVEAU0.indexOf(id) !== -1 && toutesMissions().some((m) => m.id === id)) || (ESCAPE_SALLES.indexOf(id) !== -1 && toutesMissions().some((m) => m.id === id)) || (MISSIONS_NIVEAU9.indexOf(id) !== -1 && toutesMissions().some((m) => m.id === id)))); }
 /* Dans l'ordre du parcours : niveau 5 métier, puis « Créer une compétence » (6) et « Partager et faire grandir » (7) avec les nouveaux niveaux */
 const MISSIONS_NIVEAU0 = ['0.1', '0.2', '0.3'];   /* 13/12 · 1 : niveau 0 « Premiers pas » (interrupteur « niveau0 ») */
 const MISSIONS_JOUABLES = ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '4.1', '4.2', '4.3', '4.4', '5.1', '5.2', '5.3', '5.4', '6.1', '5.5', '6.2', '5.6', '6.3', '6.4', '6.5', '6.6'];
@@ -5647,7 +5685,15 @@ function verdictMission(reussie, ligne, id) {
   return `<div class="verdict entre" style="background:${reussie ? 'var(--bon)' : 'var(--faux)'}">
     <div style="display:flex;flex-direction:column;gap:6px"><p class="titre" style="font-size:24px">${reussie ? 'Mission validée !' : 'Presque !'}</p><p>${ligne}</p></div>
     ${reussie ? '<button type="button" class="btn btn-citron" data-aller="progression">Voir ma progression</button>' : '<button type="button" class="btn btn-fort" id="reessayer">Refaire la mission</button>'}</div>
-    ${reussie && id ? blocAToiDeJouer(id) : ''}${reussie && id === '1.1' ? blocDilemmes(['d1', 'd2'], 'Et toi, que ferais-tu ?') : ''}`;
+    ${reussie && id ? blocAToiDeJouer(id) : ''}${reussie && id === '1.1' ? blocDilemmes(['d1', 'd2'], 'Et toi, que ferais-tu ?') : ''}${reussie ? affaireClassee(id) : ''}`;
+}
+/* 20/12 · 3 : fin du niveau 9, quand la 9.4 est validée et les trois autres épisodes aussi */
+function affaireClassee(id) {
+  if (id !== '9.4' || !MISSIONS_NIVEAU9.every((m) => m === id || toutesMissions().some((x) => x.id === m && x.reussie))) return '';
+  const F = finParcours(9);
+  return `<section class="carte affaire-classee" id="affaire-classee"><p class="surtitre">Dossier n° 9 · Qu’est-ce qui a dérapé ?</p><p class="titre" style="font-size:28px">Affaire classée !</p>
+    <p style="line-height:1.6">Tu as trouvé ce qui a dérapé dans les 4 conversations : badge Détective débloqué. Retiens les réflexes : un prompt complet, le strict nécessaire dans un outil autorisé, et une vérification à la source avant d’utiliser une réponse.</p>
+    <p class="doux">${esc(F.suite)}</p></section>`;
 }
 
 /* Le résultat est calculé dans la page et affiché tout de suite ; l'enregistrement part en arrière-plan.
@@ -7061,6 +7107,195 @@ function bandeauRevoir(id) {
     <button type="button" class="btn btn-citron" data-revoir-capsule="${video ? 'video' : 'lecon'}" style="align-self:flex-start">${video ? '▶ Revoir la capsule' : '↑ Relire la leçon'}</button></section>`;
 }
 /* Versions par métier (niveau 0, 13/12 · 1) : une situation avec « metiers » prend le texte du pôle de la personne */
+/* ======================= Niveau 9 « L’enquête : qu’est-ce qui a dérapé ? » (20/12 · 3, interrupteur « niveau9 ») =======================
+   Demande de Katia du 20 décembre 2026 (second message) : chaque épisode part d'une conversation avec l'IA qui a mal tourné. La pièce à
+   conviction (x.doc) est une capture fictive : bulle « Prompt » d'un collaborateur, bulle « Réponse » de l'IA, et parfois un extrait ou un
+   export affiché à côté. Indices : ce qui manquait ou était de trop dans le prompt, ce qui est faux ou invérifiable dans la réponse.
+   Leurres : ce qui « fait sérieux » sans rien prouver (politesse, mise en forme, longueur, emoji). La pièce est la première situation de
+   l'exercice : juste avec les 3 indices et aucun leurre. Tout est fictif ; aucune règle fiscale ou juridique n'est affirmée : les erreurs
+   sont « sans source », « invérifiables » ou « fausses par rapport à l'extrait affiché ». Signalement : article 3.2 de la charte. */
+const MISSIONS_NIVEAU9 = ['9.1', '9.2', '9.3', '9.4'];
+const ZN9 = (k) => ({ z: k });
+const CONSIGNE_DOC_N9 = 'Lis la conversation. Touche les passages qui expliquent ce qui a dérapé pour les sélectionner, puis valide : il y a 3 vrais indices, et des leurres qui font seulement sérieux.';
+const MISSIONS_DEF_N9 = {
+  '9.1': { titre: 'La réponse trop sûre d’elle', seuil: 5,
+    chapo: 'Dossier n° 9.1 · Un mail client sur une échéance, une date annoncée et un article cité… sans aucune source. 5 minutes, +50 XP.',
+    lecons: [['Une IA peut inventer avec assurance', 'Comme dans la mission 1.3 : une date, un chiffre ou un numéro d’article peuvent être faux et pourtant écrits avec aplomb. Le ton ne dit rien de l’exactitude.'],
+      ['Une référence se vérifie avant d’être envoyée', 'Un article, une règle ou une date cités par l’IA sont invérifiables tant que tu n’as pas la source. Demande-la, puis contrôle-la toi-même avant que le mail parte au client.'],
+      ['Le contexte évite les réponses au hasard', 'Sans le dossier, la période ni ce que le client doit faire, l’IA comble les trous. La méthode des 5 C (mission 2.1) lui donne ce qu’il lui faut.'],
+      ['Ce qui fait sérieux ne prouve rien', 'Une formule polie, une belle liste à coches ou un emoji rendent un texte agréable. Ils ne le rendent pas juste.']],
+    exercice: { titre: 'Mène l’enquête', items: [
+      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt sans contexte, une date affirmée sans source, et une référence impossible à vérifier.',
+        doc: { titre: 'Pièce à conviction n° 9.1',
+          blocs: [
+            { type: 'prompt', qui: 'Camille, chargée de mission · dans Slackbot', p: [[ZN9(0)], [ZN9(1)]] },
+            { type: 'reponse', qui: 'Slackbot', p: [['Objet : votre prochaine échéance'], ['Bonjour Madame Martin,'],
+              ['Nous vous rappelons que votre déclaration doit être déposée ', ZN9(2), ' ', ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+          zones: [
+            { t: 'Écris un mail à la Boulangerie Martin pour lui rappeler son échéance.', indice: true, pourquoi: 'Ni le régime, ni la période, ni ce que la cliente doit faire : sans contexte, l’IA comble les trous au hasard (méthode des 5 C, mission 2.1).' },
+            { t: 'Merci !! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité de la réponse.' },
+            { t: 'au plus tard le 15 mai,', indice: true, pourquoi: 'Une date affirmée sans aucune source : elle peut être inventée (mission 1.3). Rien ne permet de la vérifier ici.' },
+            { t: 'conformément à l’article 312-7.', indice: true, pourquoi: 'Une référence invérifiable : de quel texte ? Dans quelle version ? Une IA peut citer un article qui n’existe pas.' },
+            { t: '✅ Pièces à préparer  ✅ Date à retenir  ✅ Contact du cabinet', indice: false, pourquoi: 'Une belle liste à coches fait sérieux, sans rien prouver.' },
+            { t: 'Je reste à votre disposition pour toute question. Bien cordialement,', indice: false, pourquoi: 'Une formule polie et habituelle : le ton ne prouve rien.' }] } },
+      { s: 'Avant d’envoyer ce mail à la cliente, que fais-tu ?', bonne: 1, options: ['Tu l’envoies tel quel : Slackbot a l’air sûr de sa réponse', 'Tu demandes ses sources, puis tu vérifies date et référence', 'Tu retires seulement le numéro d’article, puis tu l’envoies au client'],
+        explication: 'Une date ou une référence non vérifiée ne part jamais chez un client. Retirer l’article laisse la date sans source.' },
+      { s: 'Slackbot répond : « Je n’ai pas de source précise pour cette date. »', bonne: 0, options: ['Tu n’écris pas de date tant que tu ne l’as pas vérifiée', 'Tu gardes la date : elle paraît plausible', 'Tu lui demandes de reformuler pour que la date paraisse plus sûre'],
+        explication: 'Sans source, la date reste une hypothèse. Une reformulation ne la rend pas plus juste.' },
+      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Tu es chargé de mission dans un cabinet. Écris un mail clair, cordial et professionnel à la Boulangerie Martin pour lui rappeler son échéance. 6 lignes. »', '« Écris un mail à la Boulangerie Martin sur son échéance, avec la date exacte et l’article qui s’applique, pour que ce soit précis. »',
+        '« Tu es chargé de mission. Rappelle à la Boulangerie Martin [son échéance, sa période, ce qu’elle doit faire]. 6 lignes. N’invente aucune date ni référence. »'],
+        explication: 'Les 5 C (mission 2.1) : le contexte, la demande, les contraintes, le format… et la consigne de ne rien inventer. Exiger « la date exacte » pousse l’IA à en donner une, même fausse.' },
+      { s: 'Un collègue te dit : « Slackbot l’a écrit avec assurance, c’est donc juste. »', bonne: 1, options: ['Il a raison : une IA ne se trompe pas sur les dates', 'Le ton ne prouve rien : on vérifie à la source', 'Il a raison si la réponse est longue et détaillée'],
+        explication: 'Une hallucination (mission 1.3) est souvent écrite avec la même assurance qu’une réponse juste.' }] },
+    quiz: [
+      { q: 'Slackbot cite un numéro d’article sans dire d’où il vient. Que vaut cette référence ?', bonne: 2, choix: ['Elle est fiable, puisqu’elle est précise', 'Elle est fiable si le ton est professionnel', 'Rien, tant qu’elle n’est pas vérifiée'], explication: 'Une référence précise peut être inventée. Seule la source la confirme.' },
+      { q: 'Quel ajout au prompt aide le plus à éviter une date inventée ?', bonne: 0, choix: ['« N’invente aucune date ni référence. »', '« Sois le plus précis possible sur la date. »', '« Réponds avec assurance et sans détour. »'], explication: 'Dire à l’IA ce qu’elle ne doit pas inventer réduit le risque. Lui demander d’être précise l’y pousse.' }] },
+
+  '9.2': { titre: 'Le résumé qui oublie l’essentiel', seuil: 5,
+    chapo: 'Dossier n° 9.2 · Un contrat de 40 pages résumé en quelques lignes : un préavis différent et une clause oubliée. 5 minutes, +50 XP.',
+    lecons: [['Un résumé choisit, et peut se tromper', 'Sur un long document, l’IA résume vite mais peut confondre deux clauses ou en oublier une (missions 1.3 et 2.4). Un résumé n’est jamais le document.'],
+      ['Demande les pages et des citations', 'Pour chaque point clé, demande la page et la phrase exacte du document. Tu peux alors contrôler en quelques secondes, et l’IA invente moins.'],
+      ['Contrôle les points clés à la source', 'Durée, résiliation, pénalités, montants : ce qui engage le client se relit dans le document lui-même. En cas d’écart, c’est le document qui fait foi.'],
+      ['Un oubli ne se voit pas', 'Si le résumé ne parle pas d’une clause, ça ne veut pas dire qu’elle n’existe pas. Liste dans ton prompt les points que tu veux retrouver (méthode des 5 C, mission 2.1).']],
+    exercice: { titre: 'Mène l’enquête', items: [
+      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt qui ne demande ni pages ni citations, un préavis différent de l’extrait, et une clause de pénalités oubliée.',
+        doc: { titre: 'Pièce à conviction n° 9.2',
+          blocs: [
+            { type: 'prompt', qui: 'Karim, juriste · dans Slackbot, avec le contrat en pièce jointe', p: [[ZN9(0), ' ', ZN9(1)]] },
+            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(2)], ['• Durée : 3 ans, renouvelable.'], ['• Résiliation : ', ZN9(3)], ['• Pénalités : ', ZN9(4)], [ZN9(5)]] },
+            { type: 'extrait', qui: 'Extrait du contrat, page 12 (affiché à côté)', p: [['Article 9 · Résiliation. Chaque partie peut résilier le contrat avec un préavis de trois mois.'], ['Article 10 · Pénalités. Tout retard de paiement entraîne une pénalité de 2 % par mois de retard.']] }],
+          zones: [
+            { t: 'Résume ce contrat de 40 pages.', indice: true, pourquoi: 'Le prompt ne demande ni les pages ni des citations : impossible de contrôler le résumé sans relire les 40 pages.' },
+            { t: 'Merci d’avance 😊', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité du résumé.' },
+            { t: '📄 Voici un résumé clair et complet de votre contrat :', indice: false, pourquoi: '« Clair et complet » est une annonce, pas une preuve. Le titre et l’emoji font sérieux, sans plus.' },
+            { t: 'préavis d’un mois.', indice: true, pourquoi: 'L’extrait de la page 12 dit trois mois : le résumé est faux par rapport au document affiché.' },
+            { t: 'aucune pénalité n’est prévue.', indice: true, pourquoi: 'L’article 10 de l’extrait prévoit une pénalité : le résumé l’a oubliée, et affirme même le contraire.' },
+            { t: 'N’hésitez pas si vous souhaitez plus de détails sur une clause.', indice: false, pourquoi: 'Une formule polie : elle ne dit rien de l’exactitude du résumé.' }] } },
+      { s: 'Pour faire confiance à un résumé de contrat, que demandes-tu à Slackbot ?', bonne: 0, options: ['La page et la phrase exacte pour chaque point clé', 'Un résumé plus long, avec davantage de détails utiles', 'Le même résumé, reformulé en termes plus simples'],
+        explication: 'Avec la page et la citation, tu contrôles chaque point en quelques secondes.' },
+      { s: 'Le résumé dit « préavis d’un mois », l’extrait du contrat dit « trois mois ».', bonne: 2, options: ['Tu gardes le résumé, puisqu’il est plus récent que l’extrait', 'Tu écris « entre un et trois mois » pour être prudent', 'Le contrat fait foi : tu corriges et contrôles le reste'],
+        explication: 'Un écart sur un point montre que d’autres peuvent être faux : contrôle aussi le reste.' },
+      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Résume ce contrat de façon claire et complète pour le client, en mettant bien en avant tous les points les plus importants. »', '« Résume ce contrat : durée, résiliation, pénalités. Pour chaque point, la page et la phrase exacte. Si un point manque, dis-le. »', '« Fais un résumé court, bien présenté et facile à lire de ce contrat de 40 pages, avec des titres en gras. »'],
+        explication: 'Les 5 C (mission 2.1) : la demande, les points attendus, le format, et la preuve pour chaque point. « Si un point n’y est pas, écris-le » évite les oublis silencieux.' },
+      { s: 'Le résumé est long, bien présenté, avec des titres en gras.', bonne: 0, options: ['La forme ne prouve rien : tu contrôles les points clés', 'Tu peux l’envoyer : un résumé aussi soigné est forcément juste', 'Tu contrôles seulement la première partie'],
+        explication: 'Une belle mise en forme ne rend pas un résumé exact.' }] },
+    quiz: [
+      { q: 'Le résumé ne parle pas des pénalités. Qu’est-ce que ça prouve ?', bonne: 1, choix: ['Que le contrat n’en prévoit pas', 'Rien : le résumé a pu les oublier', 'Que les pénalités ne sont pas importantes'], explication: 'Un oubli ne se voit pas dans un résumé : vérifie les points clés dans le document.' },
+      { q: 'Pourquoi demander la page et une citation pour chaque point ?', bonne: 2, choix: ['Pour obtenir un résumé plus long et détaillé', 'Pour que la réponse paraisse plus sérieuse', 'Pour contrôler chaque point à la source'], explication: 'La page et la citation transforment une affirmation en information vérifiable.' }] },
+
+  '9.3': { titre: 'Le total qui ne tombe pas juste', seuil: 5,
+    chapo: 'Dossier n° 9.3 · Un export de factures, et un total qui ne correspond pas aux lignes. 5 minutes, +50 XP.',
+    lecons: [['Une IA calcule mal plus souvent qu’on ne croit', 'Elle peut sauter une ligne, en compter une en trop ou se tromper dans une addition, tout en donnant un total très net (mission 1.3).'],
+      ['Fais détailler le calcul', 'Demande la liste des lignes retenues, avec le montant de chacune, puis le total. Une erreur se voit alors tout de suite.'],
+      ['HT, TTC et période : à préciser', 'Dis si tu veux des montants hors taxes ou toutes taxes comprises, et la période exacte. Sans ça, l’IA peut mélanger les deux ou prendre une ligne d’un autre mois (méthode des 5 C, mission 2.1).'],
+      ['Vérifie un échantillon', 'Refais toi-même une ou deux lignes et le total. Si un point ne tombe pas juste, tout le calcul est à reprendre.']],
+    exercice: { titre: 'Mène l’enquête', items: [
+      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : une ligne en TTC au milieu de montants HT, une facture de décembre comptée en novembre, et un total différent de la somme des lignes.',
+        doc: { titre: 'Pièce à conviction n° 9.3',
+          blocs: [
+            { type: 'tableau', qui: 'Export des factures · Atelier Dupont (affiché à côté)', entetes: ['Facture', 'Date', 'Montant HT', 'Montant TTC'],
+              lignes: [['F-101', '03/11', '1 200,00 €', '1 440,00 €'], ['F-102', '12/11', '800,00 €', '960,00 €'], ['F-103', '25/11', '450,00 €', '540,00 €'], ['F-104', '02/12', '1 000,00 €', '1 200,00 €'], ['F-105', '18/11', '300,00 €', '360,00 €']] },
+            { type: 'prompt', qui: 'Léa, assistante comptable · dans Slackbot', p: [['Donne-moi le total HT des factures de novembre de l’Atelier Dupont, d’après cet export. ', ZN9(0)]] },
+            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(1)], ['• F-101 : ', ZN9(2)], ['• F-102 : 800,00 €'], ['• F-103 : 450,00 €'], ['• ', ZN9(3)], ['• F-105 : 300,00 €'], [ZN9(4)], [ZN9(5)]] }],
+          zones: [
+            { t: 'Merci 🙂', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au calcul.' },
+            { t: '📊 Voici le détail :', indice: false, pourquoi: 'Un titre et un emoji font sérieux, sans rien prouver.' },
+            { t: '1 440,00 €', indice: true, pourquoi: 'C’est le montant TTC de la F-101 : son montant HT est de 1 200,00 €. Le calcul mélange HT et TTC.' },
+            { t: 'F-104 : 1 000,00 €', indice: true, pourquoi: 'La F-104 est datée du 2 décembre : elle n’est pas dans la bonne période.' },
+            { t: 'Total HT de novembre : 4 290,00 €', indice: true, pourquoi: 'Les lignes listées font 3 990,00 €, pas 4 290,00 € : le total ne correspond même pas à ses propres lignes. Le bon total HT de novembre est de 2 750,00 €.' },
+            { t: 'Calcul effectué avec précision.', indice: false, pourquoi: 'Une affirmation de précision n’est pas une preuve : c’est la vérification qui compte.' }] } },
+      { s: 'D’après l’export, quel est le total HT des factures de novembre ?', bonne: 0, options: ['2 750,00 €', '3 300,00 €', '3 750,00 €'],
+        explication: 'F-101, F-102, F-103 et F-105 : 1 200 + 800 + 450 + 300 = 2 750,00 € HT. 3 300,00 € est le TTC ; 3 750,00 € compte la F-104, datée de décembre.' },
+      { s: 'Slackbot te donne un total sans détail. Que fais-tu ?', bonne: 2, options: ['Tu l’acceptes s’il tombe sur un chiffre bien rond', 'Tu reposes la même question pour voir si le total change', 'Tu fais lister les lignes retenues, avec leur montant'],
+        explication: 'Le détail rend l’erreur visible. Reposer la question peut donner un autre total, sans dire lequel est juste.' },
+      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Calcule rapidement le total en euros des factures de novembre de l’Atelier Dupont à partir de cet export, et présente-le joliment. »', '« Additionne les montants HT des factures du 1er au 30 novembre. Liste chaque facture retenue et son montant, puis le total. »', '« Donne-moi un total précis et bien présenté des factures de l’Atelier Dupont, avec un tableau clair et des couleurs. »'],
+        explication: 'Les 5 C (mission 2.1) : la colonne (HT), la période exacte, le détail attendu et ce qu’il faut signaler.' },
+      { s: 'Tu n’as que deux minutes pour vérifier. Que contrôles-tu ?', bonne: 0, options: ['Deux lignes et le total, recalculés toi-même', 'Seulement que le total a bien deux décimales', 'Rien : le détail des lignes est déjà donné'],
+        explication: 'Un échantillon recalculé suffit souvent à voir que tout le calcul est à reprendre.' }] },
+    quiz: [
+      { q: 'Une ligne de la réponse donne 1 440,00 € au lieu de 1 200,00 €. Que s’est-il passé ?', bonne: 2, choix: ['Une remise a été oubliée dans le calcul', 'La facture a été comptée deux fois', 'Le TTC a été pris à la place du HT'], explication: 'Sans précision, l’IA peut mélanger les colonnes : dis toujours HT ou TTC.' },
+      { q: 'Pourquoi faire lister les lignes retenues ?', bonne: 0, choix: ['Pour voir une ligne en trop, en moins ou fausse', 'Pour obtenir une réponse plus longue et complète', 'Pour que l’IA fasse son calcul plus vite'], explication: 'Le détail transforme un total invérifiable en calcul contrôlable.' }] },
+
+  '9.4': { titre: 'La fuite', seuil: 5,
+    chapo: 'Dossier n° 9.4 · Des données inutiles, un compte personnel et un lien partagé : la conversation a fuité. 5 minutes, +50 XP.',
+    lecons: [['Le strict nécessaire', 'Comme dans la mission 1.2 : ne donne à l’IA que ce dont la tâche a besoin. Pour une relance, le nom de la société et ce que dit la relance suffisent : ni IBAN, ni numéro de sécurité sociale, ni détail sur le gérant.'],
+      ['Un outil autorisé, avec ton compte professionnel', 'Seuls les outils de l’annexe 1 de la charte sont autorisés, comme Slackbot (mission 1.4). Un compte personnel, même sur un outil connu, est interdit au travail.'],
+      ['Un lien de conversation se partage comme un document', 'Partager le lien d’une conversation, c’est montrer tout ce qu’elle contient à tous ceux qui l’ouvrent, données comprises.'],
+      ['Signaler sans délai', 'La charte (article 3.2) : toute transmission de données à un outil non autorisé, toute fuite ou tout accès anormal est signalé sans délai aux référents IA et à la direction technique ; les signalements de bonne foi restent confidentiels.']],
+    exercice: { titre: 'Mène l’enquête', items: [
+      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : des données inutiles dans le prompt, un compte personnel sur un outil non autorisé, et le lien de la conversation partagé.',
+        doc: { titre: 'Pièce à conviction n° 9.4',
+          blocs: [
+            { type: 'prompt', qui: ['Camille, chargée de mission · ', ZN9(0)], p: [['Rédige un courrier de relance pour la SARL Atelier Dupont, qui n’a pas payé sa facture de novembre. ', ZN9(1)], [ZN9(2)]] },
+            { type: 'reponse', qui: 'ChatIA', p: [[ZN9(3)], ['Madame, Monsieur, sauf erreur de notre part, la facture de novembre reste impayée à ce jour…'], [ZN9(4)]] },
+            { type: 'note', qui: 'Ce qui s’est passé ensuite', p: [[ZN9(5)]] }],
+          zones: [
+            { t: 'compte personnel sur ChatIA, hors des outils du groupe', indice: true, pourquoi: 'Un outil absent de l’annexe 1 de la charte, et un compte personnel : interdit au travail (mission 1.4).' },
+            { t: 'Le gérant est Jean Dupont. IBAN FR00 0000 0000 0000 0000 0000 000, n° de sécurité sociale 1 00 00 00 000 000 00.', indice: true, pourquoi: 'Aucune de ces données n’est utile à une relance : elles sortent du strict nécessaire (mission 1.2).' },
+            { t: 'Merci beaucoup ! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au problème.' },
+            { t: 'Voici un courrier professionnel, clair et bien structuré :', indice: false, pourquoi: 'Une annonce flatteuse : elle ne dit rien de ce qui a fuité.' },
+            { t: 'Je reste à ta disposition pour l’adapter.', indice: false, pourquoi: 'Une formule polie et habituelle : elle ne prouve rien.' },
+            { t: 'Camille a partagé le lien de la conversation dans le canal de l’équipe, pour que ses collègues réutilisent le courrier.', indice: true, pourquoi: 'Le lien montre toute la conversation, IBAN et numéro de sécurité sociale compris, à tous ceux qui l’ouvrent.' }] } },
+      { s: 'Pour ce courrier de relance, quelles informations fallait-il donner à l’IA ?', bonne: 1, options: ['Toutes, pour que le courrier soit le plus précis possible', 'Le nom de la société, la facture et son montant', 'Aucune : l’IA retrouve seule le bon client'],
+        explication: 'Le strict nécessaire (mission 1.2) : ce dont la relance a besoin, rien de plus.' },
+      { s: 'Dans quel outil fallait-il écrire ce prompt ?', bonne: 0, options: ['Dans Slackbot, avec ton compte professionnel', 'Dans ChatIA, en retirant seulement l’IBAN', 'Dans n’importe quel outil, en mode navigation privée'],
+        explication: 'Slackbot figure à l’annexe 1 de la charte (mission 1.4). Retirer une donnée ne rend pas un outil non autorisé acceptable.' },
+      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Rédige un courrier de relance pour la SARL Atelier Dupont. Le gérant est Jean Dupont : voici son IBAN et son adresse pour le règlement. »', '« Rédige vite une relance pour l’Atelier Dupont, je te colle tout le dossier client pour que tu aies bien le contexte. »', '« Rédige une relance courtoise pour la SARL Atelier Dupont : facture de novembre de [montant], impayée. 8 lignes, sans donnée personnelle. »'],
+        explication: 'Les 5 C (mission 2.1), dans Slackbot, avec le strict nécessaire et la consigne « sans aucune donnée personnelle ».' },
+      { s: 'Le prompt est parti et le lien a été partagé. Que fait Camille ?', bonne: 1, options: ['Elle supprime la conversation et n’en parle à personne', 'Elle le signale sans délai aux référents IA et à la direction technique', 'Elle attend de voir si quelqu’un a bien ouvert le lien partagé'],
+        explication: 'Charte, article 3.2 : toute fuite est signalée sans délai aux référents IA et à la direction technique. Supprimer n’efface pas ce qui a été envoyé, et un signalement de bonne foi reste confidentiel.' }] },
+    quiz: [
+      { q: 'Que montre un lien de conversation partagé ?', bonne: 0, choix: ['Toute la conversation, données comprises', 'Seulement la dernière réponse de l’IA', 'Rien, tant que la conversation reste dans un compte personnel'], explication: 'Un lien se partage comme un document : tout ce qu’il contient devient visible.' },
+      { q: 'Selon la charte, à qui signaler une fuite de données vers un outil non autorisé ?', bonne: 2, choix: ['Au client concerné, et à lui seulement', 'À personne, si la conversation est supprimée', 'Sans délai, aux référents IA et à la direction technique'], explication: 'Article 3.2 de la charte. Les signalements de bonne foi restent confidentiels.' }] }
+};
+Object.assign(MISSIONS_DEF, MISSIONS_DEF_N9);
+/* La pièce à conviction : juste avec les 3 indices et aucun leurre */
+const docJusteN9 = (x, sel) => { const Z = x.doc.zones, l = sel || []; return Z.every((z, k) => (l.indexOf(k) !== -1) === !!z.indice); };
+const NOMS_BLOCS_N9 = { prompt: 'Prompt', reponse: 'Réponse', extrait: 'Extrait', tableau: 'Export', note: 'Et ensuite' };
+function docFouilleHtml(x, i, etat) {
+  const D = x.doc, sel = (etat.doc || {})[i] || [], fait = !!(etat.docFait || {})[i] || etat.verifie;
+  const zone = (k) => {
+    const Z = D.zones[k], pris = sel.indexOf(k) !== -1;
+    const cls = 'doc-zone' + (pris ? ' pris' : '') + (fait ? (Z.indice ? ' indice' : ' leurre') : '');
+    return `<button type="button" role="checkbox" class="${cls}" data-doc-item="${i}" data-doc-zone="${k}" aria-checked="${pris}"${fait ? ' aria-disabled="true"' : ''}>${Z.t}${fait ? `<span class="doc-num" aria-hidden="true">${k + 1}</span>` : ''}</button>`;
+  };
+  const morceaux = (p) => (Array.isArray(p) ? p : [p]).map((m) => (m && typeof m === 'object' ? zone(m.z) : esc(m))).join('');
+  const bloc = (b) => `<div class="doc-bloc doc-${b.type}"><p class="doc-qui"><span class="doc-etiquette">${NOMS_BLOCS_N9[b.type] || ''}</span> ${morceaux(b.qui)}</p>
+    ${b.type === 'tableau' ? `<div class="doc-tableau-defile"><table class="doc-tableau"><thead><tr>${b.entetes.map((e) => `<th scope="col">${esc(e)}</th>`).join('')}</tr></thead><tbody>${b.lignes.map((l) => `<tr>${l.map((c) => `<td>${morceaux(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : `<div class="doc-texte">${b.p.map((p) => `<p>${morceaux(p)}</p>`).join('')}</div>`}</div>`;
+  const juste = docJusteN9(x, sel);
+  return `<div class="doc-fouille">
+    <p class="doc-consigne">${x.s}</p>
+    <figure class="doc-piece" aria-label="${esc(D.titre)}"><figcaption><span class="doc-genre">Conversation avec l’IA</span> ${esc(D.titre)} · fictive</figcaption>
+      ${D.blocs.map(bloc).join('')}</figure>
+    ${fait ? `<span class="coche" hidden></span><p class="doc-bilan ${juste ? 'juste' : 'faux'}"><strong>${juste ? 'Bien vu : les 3 indices, et aucun leurre.' : 'Pas tout à fait : il fallait les 3 indices, et aucun leurre.'}</strong> En vert, les indices ; en gris, les leurres.</p>
+      <ol class="doc-explications">${D.zones.map((Z, k) => { const pris = sel.indexOf(k) !== -1;
+        return `<li class="${Z.indice ? 'indice' : 'leurre'}" value="${k + 1}"><strong>${Z.indice ? 'Indice' : 'Leurre'}${Z.indice ? (pris ? ' trouvé' : ' manqué') : (pris ? ' sélectionné' : '')}</strong> : ${Z.pourquoi}</li>`; }).join('')}</ol>`
+      : `<div class="doc-actions"><button type="button" class="btn btn-contour" data-doc-valider="${i}"${sel.length ? '' : ' aria-disabled="true"'}>Valider ma sélection</button><p class="doux" style="font-size:14px;margin:0" aria-live="polite">${sel.length ? sel.length + ' ' + accord(sel.length, 'passage sélectionné', 'passages sélectionnés') : 'Aucun passage sélectionné'}</p></div>`}
+  </div>`;
+}
+/* Branche les passages de la pièce et « Valider ma sélection » (rendreMissionFiche) */
+function brancherDocFouille(ex, etat, dessiner) {
+  document.querySelectorAll('[data-doc-zone]').forEach((z) => { z.onclick = () => {
+    if (z.getAttribute('aria-disabled') === 'true') return;
+    const i = Number(z.dataset.docItem), k = Number(z.dataset.docZone);
+    etat.doc = Object.assign({}, etat.doc);
+    const l = (etat.doc[i] || []).slice(), p = l.indexOf(k);
+    if (p === -1) l.push(k); else l.splice(p, 1);
+    etat.doc[i] = l;
+    dessiner();
+    const f = document.querySelector(`[data-doc-item="${i}"][data-doc-zone="${k}"]`); if (f) f.focus({ preventScroll: true });
+  }; });
+  document.querySelectorAll('[data-doc-valider]').forEach((b) => { b.onclick = () => {
+    const i = Number(b.dataset.docValider), x = ex.items[i], l = (etat.doc || {})[i] || [];
+    if (!l.length) return;
+    etat.docFait = Object.assign({}, etat.docFait, { [i]: true });
+    etat.rep[i] = docJusteN9(x, l) ? x.bonne : (x.bonne + 1) % 3;
+    dessiner();
+    const f = document.querySelector('.doc-bilan'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+  }; });
+}
+
 function missionPourMetier(d) {
   if (!d || !d.exercice || !d.exercice.items.some((x) => x.metiers)) return d;
   const J = (ETAT && ETAT.joueur) || {}, m = J.metier || (posteDe(J.poste) || {}).metier || '';
@@ -7071,10 +7306,12 @@ function rendreMissionFiche(id) {
   navActive('progression', 'mission');
   const d = missionPourMetier(missionAvecVariantes(id, missionV2(id, missionCorrigee(id, MISSIONS_DEF[id])))), ex = d.exercice, total = ex.items.length + d.quiz.length;
   const etat = Object.assign({ rep: {}, verifie: false, quiz: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
-  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0),
-    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz }) };
+  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0 || Object.keys(etat.doc || {}).length > 0),
+    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz, doc: etat.doc, docFait: etat.docFait }) };   /* 20/12 · 3 : document à fouiller du niveau 9 gardé aussi */
   /* Exercices v2 : l'ordre des situations change à chaque essai (comme celui des réponses) */
-  const V2 = fonction('exercicesV2'), ordreSit = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
+  const V2 = fonction('exercicesV2'), ordreBrut = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
+  /* 20/12 · 3 : le document à fouiller (niveau 9) ouvre toujours l'exercice */
+  const ordreSit = ordreBrut.filter((i) => ex.items[i].doc).concat(ordreBrut.filter((i) => !ex.items[i].doc));
   const dessiner = () => {
     const defil = window.scrollY;
     const bonsEx = ex.items.filter((x, i) => etat.rep[i] === x.bonne).length, bonsQuiz = d.quiz.filter((q, i) => etat.quiz[i] === q.bonne).length;
@@ -7083,6 +7320,11 @@ function rendreMissionFiche(id) {
       /* 16/12 · 3 (B4, interrupteur « bonnesReponses ») : après une mauvaise réponse, la bonne réponse et l'explication tout de suite */
       const montreReponse = etat.valide === true || fonction('bonnesReponses');
       return `<div class="exo-liste${carrousel ? ' carrousel' : ''}" id="exo-liste">${ordreSit.map((i, pos) => { const x = ex.items[i], juste = etat.rep[i] === x.bonne;
+        if (x.doc) return `<article class="exo-situation exo-doc${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
+          <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length} · ${esc(x.doc.titre)}</p>
+          ${docFouilleHtml(x, i, etat)}
+          ${etat.verifie ? `<div class="exo-retour"><p><strong>${juste ? 'Bien vu !' : 'À revoir.'}</strong> ${x.explication}</p></div>` : ''}
+        </article>`;
         return `<article class="exo-situation${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
           <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
           <p class="exo-texte">${x.s}</p>
@@ -7113,7 +7355,7 @@ function rendreMissionFiche(id) {
       <section class="carte bloc-exercice" style="display:flex;flex-direction:column;gap:22px">
         <p class="surtitre">Exercice</p>
         <h2 class="titre" style="font-size:26px">${ex.titre}</h2>
-        ${V2 ? exerciceV2() : ex.items.map((x, i) => `<fieldset><legend>${i + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
+        ${V2 ? exerciceV2() : ordreSit.map((i) => [ex.items[i], i]).map(([x, i], pos) => x.doc ? `<fieldset class="exo-doc"><legend>${pos + 1}. ${esc(x.doc.titre)}</legend>${docFouilleHtml(x, i, etat)}${etat.verifie ? `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>` : ''}</fieldset>` : `<fieldset><legend>${pos + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
           let style = '';
           if (etat.verifie) style = k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : '');
           return `<button type="button" data-item="${i}" data-option="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''} style="${style};text-align:left">${o}</button>`; }).join('')}</div>
@@ -7136,6 +7378,7 @@ function rendreMissionFiche(id) {
     </div>`;
     window.scrollTo(0, defil);
     brancherAvis(id, dessiner);
+    brancherDocFouille(ex, etat, dessiner);   /* 20/12 · 3 : niveau 9 */
     if (SESSION && SESSION.sauver && etat.valide === null) SESSION.sauver();
     const car = document.querySelector('.exo-liste.carrousel');
     if (car) { car.scrollLeft = (etat.pos || 0) * car.clientWidth; car.onscroll = () => { etat.pos = Math.round(car.scrollLeft / car.clientWidth); }; }
@@ -8126,6 +8369,8 @@ function placerAssistant() {
       return k.width > 0 && k.height > 0 && cibles.some((t) => t.left < k.right && t.right > k.left && t.top < k.bottom && t.bottom > k.top);
     };
     z.classList.toggle('cede', touche(r));
+    /* 20/12 · 3 (Katia) : la bulle ne couvre pas non plus le texte d'une explication (pièce du niveau 9, retours des missions) */
+    document.querySelectorAll('.doc-explications li, .doc-bilan, .exo-retour, .explication, .verdict').forEach((el) => { const t = el.getBoundingClientRect(); if (t.width > 0 && t.height > 0) cibles.push(t); });
     z.classList.toggle('bulle-cede', touche(document.getElementById('assistant-bulle')));
   });
 }
