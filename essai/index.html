@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 22/12 · 1';
+var KTA_VERSION = 'hébergée 23/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -966,6 +966,32 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .doc-bilan{margin:0;padding:12px 14px;border-radius:12px;line-height:1.55}.doc-bilan.juste{background:var(--bon)}.doc-bilan.faux{background:var(--faux)}
 .doc-explications{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
 .doc-explications li.indice::marker{color:var(--citron-ombre);font-weight:800}.doc-explications li.leurre{color:var(--doux)}
+/* 21/12 · 4 : niveau 9 V2, l'enquête (« Erreur » en vert, « Sans importance » en gris ; actions de la personne ; briques du prompt) */
+.doc-zone.erreur{background:rgba(187,231,86,.38);border-bottom:2px solid var(--citron-ombre);cursor:default}
+.doc-zone.sans-importance{background:rgba(128,128,150,.18);border-bottom:2px dashed var(--doux);color:var(--doux);cursor:default}
+.doc-zone.sans-importance.pris{text-decoration:line-through;text-decoration-thickness:1px}
+.doc-explications li.erreur::marker{color:var(--citron-ombre);font-weight:800}.doc-explications li.sans-importance{color:var(--doux)}
+[data-theme="sombre"] .doc-zone.erreur{background:rgba(187,231,86,.22);border-bottom-color:var(--citron)}
+[data-theme="sombre"] .doc-explications li.erreur::marker{color:var(--citron)}
+.doc-competence{background:var(--surface);border:1px solid var(--ligne-forte);border-left:4px solid var(--violet);border-radius:8px}
+.doc-faits{border:1px dashed var(--ligne-forte);border-radius:12px}
+.enq-actions{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.7}.enq-actions li{overflow-wrap:anywhere}
+.enq-contexte{display:inline-block;margin-left:6px;font-size:12px;font-style:italic;color:var(--doux)}
+.doc-reponse:has(.enq-contexte){opacity:.85}
+.enq-constat{margin:0;font-size:18px;font-weight:700;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--faux);border-left:4px solid var(--corail)}
+.enq-lignes{display:flex;flex-direction:column;gap:12px}
+.enq-ligne{margin:0;border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.enq-ligne legend{font-weight:800;font-size:14px;padding:0 4px}
+.enq-ligne.juste{border-color:var(--citron-ombre)}.enq-ligne.faux{border-color:var(--corail)}
+.enq-briques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.enq-brique{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--ligne-forte);border-radius:10px;cursor:pointer;line-height:1.45;background:var(--carte)}
+.enq-brique input{margin-top:3px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--violet)}
+.enq-brique:focus-within{outline:3px solid var(--violet);outline-offset:2px}
+.enq-brique.choisie{border-color:var(--violet);background:rgba(99,69,240,.09)}
+.enq-brique.bonne{border-color:var(--citron-ombre);background:var(--bon)}.enq-brique.mauvaise{border-color:var(--corail);background:var(--faux)}
+.enq-apercu{padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.enq-apercu-texte{margin:0;line-height:1.6;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.enq-geste{display:flex;flex-direction:column;gap:10px}
 [data-theme="sombre"] .doc-zone.indice{background:rgba(187,231,86,.22);border-bottom-color:var(--citron)}
 [data-theme="sombre"] .doc-explications li.indice::marker{color:var(--citron)}
 [data-theme="sombre"] .doc-num{background:#fff;color:var(--encre)}
@@ -1863,6 +1889,10 @@ const QUIZ_CHARTE = [
   { q: 'L’IA conseille de refuser une mission à un prospect. Qui prend la décision ?', bonne: 2, choix: ['L’IA, si la compétence porte le label Kerogo Tools', 'L’IA, si sa réponse cite ses sources', 'Un collaborateur, qui examine le dossier'],
     explication: 'Une décision qui concerne une personne ou un client est toujours prise par un humain. L’IA aide à préparer, elle ne tranche pas.' }
 ];
+/* 21/12 · 3 (Katia, retour bêta : chaque réponse du quiz doit être dans la vidéo ou dans la fiche) : la vidéo 1.1 ne parle pas du partage
+   d'une compétence. Règle reprise de l'article 4.3 de la charte (revue Kerogo Tools avant toute mise en service, label pour les usages retenus) */
+const A_RETENIR_1_1 = `<section class="carte" id="a-retenir-1-1" style="display:flex;flex-direction:column;gap:8px"><p class="surtitre">À retenir de la charte</p>
+  <p style="line-height:1.6">Une compétence que tu crées pour toi reste personnelle. Pour la partager avec ton équipe, elle passe d’abord par la revue Kerogo Tools et doit recevoir le label Kerogo Tools (article 4.3 de la charte).</p></section>`;
 const MANCHES = [
   { piege: 'Piège : le chiffre inventé', question: 'Quel est le taux normal de TVA en France ?', bonne: 2,
     phrases: ['Le taux normal de TVA en France est de 20 %.', 'Il s’applique à la majorité des ventes de biens et de services.', 'Il a été abaissé à 18 % en janvier 2026 pour les TPE.'],
@@ -2387,7 +2417,7 @@ const KTA_FS = (() => {
       niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null, prochainNiveau: P.prochainNiveau || null, atelierParJour: P.atelierParJour || 10, assistantParJour: P.assistantParJour || 5,
       quiz: P.quiz ? Object.assign({}, P.quiz, { fait: !!q, score: q ? Number(q.score) || 0 : null }) : null,
       videos: P.videos, sites: P.sites, cabinets: P.cabinets, implantations: P.implantations || [], documents: docs, liens: P.liens, fonctions: P.fonctions || {}, pratique: FICHE.pratique || {}, charteEnVigueur: P.charteEnVigueur,
-      ligue: K.ligue || [], themePiste: P.themePiste || '', variantesValidees: P.variantesValidees || [], variantesEcartees: P.variantesEcartees || [], correctionsValidees: P.correctionsValidees || [], badgesSpeciaux: f.badgesSpeciaux || [], boost: boostDe(K, f), defiEquipe: K.defiEquipe || null, petitsSites: K.petitsSites || {}, semaine: K.semaine,
+      ligue: K.ligue || [], themePiste: P.themePiste || '', variantesValidees: P.variantesValidees || [], variantesEcartees: P.variantesEcartees || [], correctionsValidees: P.correctionsValidees || [], badgesSpeciaux: f.badgesSpeciaux || [], betaAnim: f.betaRecompense && !f.betaRecompense.vu ? { xp: Number(f.betaRecompense.xp) || 0 } : null, boost: boostDe(K, f), defiEquipe: K.defiEquipe || null, petitsSites: K.petitsSites || {}, semaine: K.semaine,
       /* Classement : Kerogoat du mois, tableau d'honneur, fin de semaine, publications et saison (absents du mode Firestore jusqu'au 29 novembre 2026) */
       kerogoat: K.kerogoat || null, honneur: K.honneur || [], finSemaine: K.finSemaine || '', aLaUne: K.aLaUne || [], saison: K.saison || null || { missions: 0, chartes: 0, actifs: 0 }, aLaUne: K.aLaUne || [], kerogoat: K.kerogoat || null, finSemaine: K.finSemaine || '', saison: K.saison || null, recert: recertLocale(P, f)
     };
@@ -2956,14 +2986,14 @@ function confirmerPage(o) {
     z.id = 'confirmation-page'; z.className = 'confirmation-fond';
     z.innerHTML = `<div class="confirmation-boite${o.large ? ' large' : ''}" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte">
       <p class="titre" id="confirmation-titre" style="font-size:20px">${esc(o.titre || 'Confirmer ?')}</p><p id="confirmation-texte" style="line-height:1.55">${esc(o.texte || '')}</p>${o.html ? `<div class="confirmation-detail">${o.html}</div>` : ''}
-      <div class="boutons"><button type="button" class="btn btn-citron" id="confirmation-ok">${esc(o.ok || 'Confirmer')}</button><button type="button" class="btn btn-contour" id="confirmation-annuler">${esc(o.annuler || 'Annuler')}</button></div></div>`;
+      <div class="boutons"><button type="button" class="btn btn-citron" id="confirmation-ok">${esc(o.ok || 'Confirmer')}</button>${o.seul ? '' : `<button type="button" class="btn btn-contour" id="confirmation-annuler">${esc(o.annuler || 'Annuler')}</button>`}</div></div>`;
     document.body.appendChild(z);
     const fin = (v) => { z.remove(); document.removeEventListener('keydown', clavier, true); if (avant && avant.focus) avant.focus(); ok(v); };
     const clavier = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fin(false); } else if (e.key === 'Tab') { const b = [...z.querySelectorAll('button')], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } };
     document.addEventListener('keydown', clavier, true);
     z.addEventListener('click', (e) => { if (e.target === z) fin(false); });
     document.getElementById('confirmation-ok').onclick = () => fin(true);
-    document.getElementById('confirmation-annuler').onclick = () => fin(false);
+    const an = document.getElementById('confirmation-annuler'); if (an) an.onclick = () => fin(false);   /* 23/12 · 1 : o.seul = un seul bouton */
     document.getElementById('confirmation-ok').focus();
   });
 }
@@ -3200,7 +3230,7 @@ function navActive(nom, rubrique) {
 let CARROUSEL_POS = {};
 function carrouselsQuestions() {
   if (!vue || window.__SANS_CARROUSEL_Q) return;   /* __SANS_CARROUSEL_Q : réglage du testeur seulement */
-  if (vue.querySelector('.salle-escape, .sortie-niveau0')) return;   /* 13/12 · 1 : sortie rapide du niveau 0, déjà une page courte */
+  if (vue.querySelector('.salle-escape, .sortie-niveau0, .enquete-n9')) return;   /* 13/12 · 1 : sortie rapide du niveau 0, déjà une page courte ; 21/12 · 4 : l'enquête du niveau 9 a déjà ses étapes */
   if (vue.querySelector('.salle-escape')) return;   /* 12/12 · 2 : les salles du niveau 8 ont déjà leurs étapes une par une */
   const blocs = [];
   if (vue.dataset.rubrique === 'mission') vue.querySelectorAll('section.carte').forEach((sec, k) => {
@@ -4371,8 +4401,7 @@ function rendreProfil() {
       </section>
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <h2 class="titre" style="font-size:24px">Mes badges</h2>
-        <div class="medailles-mini">${niveauxAffiches().map((x) => `<div class="medaille-mini">${medaille(idxBadge(x), 64, badgeObtenu(x))}<span>${esc(x.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(x) ? 'Obtenu' : x.faites + '/' + x.missions.length}</span>${x.preuve ? `<span class="preuve-badge">${esc(x.preuve)}</span>` : ''}</div>`).join('')}</div>
-        ${(ETAT.badgesSpeciaux || []).indexOf('Bêta-testeur') !== -1 ? `<div class="medailles-mini" id="badge-beta"><div class="medaille-mini">${medailleBeta(64)}<span>Bêta-testeur</span><span class="doux" style="font-weight:600">Obtenu</span><span class="preuve-badge">Merci d’avoir testé l’AcademIA pendant la bêta</span></div></div>` : ''}
+        <div class="medailles-mini">${(ETAT.badgesSpeciaux || []).indexOf('Bêta-testeur') !== -1 ? `<div class="medaille-mini" id="badge-beta">${medailleBeta(64)}<span>Bêta-testeur</span><span class="doux" style="font-weight:600">Obtenu</span><span class="preuve-badge">Merci d’avoir testé l’AcademIA pendant la bêta</span></div>` : ''}${niveauxAffiches().map((x) => `<div class="medaille-mini">${medaille(idxBadge(x), 64, badgeObtenu(x))}<span>${esc(x.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(x) ? 'Obtenu' : x.faites + '/' + x.missions.length}</span>${x.preuve ? `<span class="preuve-badge">${esc(x.preuve)}</span>` : ''}</div>`).join('')}</div>
         ${(ETAT.badgesSpeciaux || []).filter((b) => b !== 'Bêta-testeur').length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.filter((b) => b !== 'Bêta-testeur').map((b) => `<span class="badge-special">${b === 'Ambassadeur' ? '🎤' : '🏅'} ${esc(b)}</span>`).join('')}</div>` : ''}
       </section>
     </div>
@@ -5350,6 +5379,7 @@ function rendreCharte() {
       ${charteSignee() ? '' : `<section class="carte etape0"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 360px"><p class="surtitre">Avant ou après cette mission</p>
         <p class="titre" style="font-size:22px">La charte se lit à part, à l’étape 0</p><p class="doux" style="line-height:1.55">Environ ${minutesCharte()} minutes, en plusieurs fois si besoin. Elle est nécessaire pour le badge ${nomBadge(1)} et la certification du niveau 1.</p></div>
         <button type="button" class="btn btn-citron" data-aller="etape0">Lire la charte</button></section>`}
+      ${A_RETENIR_1_1}
       <section class="carte" style="display:flex;flex-direction:column;gap:22px">
         <h2 class="titre" style="font-size:30px">Le quiz : trois questions, deux bonnes réponses suffisent</h2>
         ${QUIZ_CHARTE.map((q, i) => `<fieldset><legend>${q.q}</legend>
@@ -5622,6 +5652,7 @@ function ouvrirMission(id) {
   if (id === '1.3') return rendreJeu();
   if (id === '1.4') return rendreMissionOutils();
   if (ESCAPE[id]) return rendreSalleEscape(id);   /* 12/12 · 2 : niveau 8, escape game */
+  if (MISSIONS_DEF[id] && MISSIONS_DEF[id].enquete) return rendreEnqueteN9(id);   /* 21/12 · 4 : niveau 9 V2, l'enquête */
   if (MISSIONS_DEF[id]) return rendreMissionFiche(id);
 }
 
@@ -5720,7 +5751,7 @@ function affaireClassee(id) {
   if (id !== '9.4' || !MISSIONS_NIVEAU9.every((m) => m === id || toutesMissions().some((x) => x.id === m && x.reussie))) return '';
   const F = finParcours(9);
   return `<section class="carte affaire-classee" id="affaire-classee"><p class="surtitre">Dossier n° 9 · Qu’est-ce qui a dérapé ?</p><p class="titre" style="font-size:28px">Affaire classée !</p>
-    <p style="line-height:1.6">Tu as trouvé ce qui a dérapé dans les 4 conversations : badge Détective débloqué. Retiens les réflexes : un prompt complet, le strict nécessaire dans un outil autorisé, et une vérification à la source avant d’utiliser une réponse.</p>
+    <p style="line-height:1.6">Tu as trouvé ce qui a dérapé dans les 4 affaires, et tu as su réparer : badge Détective débloqué. Retiens les réflexes : un prompt complet, le strict nécessaire dans un outil autorisé, les bons accès, une relecture avant d’envoyer, et le label avant de partager.</p>
     <p class="doux">${esc(F.suite)}</p></section>`;
 }
 
@@ -5790,7 +5821,7 @@ function celebrerBadge(nom, r) {
   setTimeout(() => afficherCelebration(nom, n, xp), 0);
   return true;
 }
-function afficherCelebration(nom, n, xp) {
+function afficherCelebration(nom, n, xp, o) {   /* o (23/12 · 1) : badge hors niveau { medaille, surtitre, titre, texte } */
   fermerCelebration();
   const calme = moinsAnimations(), avant = document.activeElement;
   const d = document.createElement('div');
@@ -5798,10 +5829,10 @@ function afficherCelebration(nom, n, xp) {
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cel-titre');
   const confettis = calme ? '' : Array.from({ length: 30 }, (_, k) => `<span class="cel-conf" aria-hidden="true" style="left:${(k * 37) % 100}%;animation-delay:${((k % 8) * 0.07).toFixed(2)}s;background:${COULEURS[k % COULEURS.length]}"></span>`).join('');
   d.innerHTML = `<div class="cel-fond"></div><div class="cel-boite">${confettis}
-      <div class="cel-badge">${medaille(idxBadge(n), 132, true)}</div>
-      <p class="surtitre">${n ? 'Niveau ' + n.num + ' validé' : 'Nouveau badge'}</p>
-      <h2 class="titre" id="cel-titre">Bravo, tu as débloqué le badge ${esc(nom)}&nbsp;!</h2>
-      <p class="doux">${xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '') + (xp && xp.bonus ? ' · bonus 12 min +' + nbr(xp.bonus) + ' XP' : '')}</p>
+      <div class="cel-badge">${o && o.medaille ? o.medaille : medaille(idxBadge(n), 132, true)}</div>
+      <p class="surtitre">${o && o.surtitre ? esc(o.surtitre) : n ? 'Niveau ' + n.num + ' validé' : 'Nouveau badge'}</p>
+      <h2 class="titre" id="cel-titre">${o && o.titre ? esc(o.titre) : `Bravo, tu as débloqué le badge ${esc(nom)}&nbsp;!`}</h2>
+      <p class="doux">${o && o.texte ? esc(o.texte) : xp && xp.missions ? xp.missions + ' missions +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') + ' · badge +100 XP' : 'Badge +100 XP' + (xp && xp.mission ? ' · mission +' + nbr(xp.mission) + ' XP' + (xp.boost ? ' (boost ×' + String(xp.boost).replace('.', ',') + ')' : '') : '') + (xp && xp.bonus ? ' · bonus 12 min +' + nbr(xp.bonus) + ' XP' : '')}</p>
       <button type="button" class="btn btn-citron" id="cel-continuer">Continuer</button></div>`;
   document.body.appendChild(d);
   const b = d.querySelector('#cel-continuer');
@@ -5811,6 +5842,23 @@ function afficherCelebration(nom, n, xp) {
   b.focus({ preventScroll: true });
 }
 function fermerCelebration() { const d = document.getElementById('celebration'); if (d) d.remove(); }
+/* 23/12 · 1 (point 8, Katia) : badge Bêta-testeur, une seule fois par personne, à la première ouverture de la page après l'attribution
+   (lancement de janvier pour la plupart). Le serveur retient qu'elle l'a vue (noterAnimationBeta) : plus rien sur un autre appareil ;
+   ce navigateur le retient aussi, et renvoie la note si le premier envoi n'est pas arrivé. Jamais pendant « Voir comme ». */
+function celebrerBeta() {
+  const b = ETAT && ETAT.betaAnim;
+  if (!b || APERCU || (ETAT.badgesSpeciaux || []).indexOf('Bêta-testeur') === -1) return false;
+  const cle = 'kta-beta-vu-' + ETAT.joueur.email;
+  let deja = false;
+  try { deja = !!localStorage.getItem(cle); localStorage.setItem(cle, '1'); } catch (e) { }
+  ETAT.betaAnim = null;
+  appel('noterAnimationBeta').catch(() => { });
+  if (deja) return false;
+  /* Textes validés par Katia le 23 décembre ; XP vraiment reçus par la personne (150, 170 ou 200) */
+  setTimeout(() => afficherCelebration('Bêta-testeur', null, null, { medaille: medailleBeta(132), surtitre: 'Merci pour la bêta', titre: 'Ton badge Bêta-testeur est là\u00a0!',
+    texte: `+${nbr(b.xp)} XP. Merci d’avoir testé l’AcademIA avant tout le monde : tu l’as aidée à être prête pour le lancement.` }), 0);
+  return true;
+}
 
 /* ------------------------- Niveau 0 : sortie rapide « Je connais déjà » (13/12 · 1) ------------------------- */
 /* Mêmes textes que SORTIE_NIVEAU0_ du serveur, sans les bonnes réponses (corrigées par le serveur : un indicateur pendant la correction).
@@ -6344,7 +6392,7 @@ const MISSIONS_DEF = {
     chapo: 'Une demande précise donne une réponse utile du premier coup. Cinq éléments suffisent : contexte, consigne, cible, contraintes et canevas. Et pour le canevas, rien ne vaut un exemple. 5 minutes, +50 XP.',
     lecons: [['Contexte', 'La situation : qui tu es, sur quel dossier, ce qui s’est passé.'], ['Consigne', 'Ce que tu attends, avec un verbe clair : rédige, résume, compare, liste.'],
       ['Cible', 'Pour qui est la réponse : un dirigeant, un collègue, un client sans connaissances comptables.'], ['Contraintes', 'Longueur, ton, ce qu’il faut éviter : « 120 mots maximum », « sans jargon ».'],
-      ['Canevas', 'La forme de la réponse : un mail avec objet, une liste, un tableau. Le plus simple : montrer un exemple.']],
+      ['Canevas', 'La forme de la réponse : un mail avec objet, une liste, un tableau. Le plus simple : montrer un exemple. La demande « Résume ce document » ne donne ni la cible ni la forme : l’IA doit deviner pour qui et comment.']],
     exemple: [['Demande floue', 'Fais-moi un mail pour un client.'], ['Avec les 5 C', 'Je suis chargé de mission dans un cabinet comptable. Rédige un mail pour relancer un client qui n’a pas envoyé ses relevés bancaires. Il dirige une TPE et n’a pas de connaissances comptables. Ton cordial, 120 mots maximum. Donne un objet, puis le mail en trois paragraphes.']],
     exercice: { titre: 'Chaque phrase de cette demande correspond à un des 5 C : lequel ?', options: ['Contexte', 'Consigne', 'Cible', 'Contraintes', 'Canevas'], items: [
       { s: '« Je prépare le bilan d’une boulangerie qui a ouvert un deuxième magasin cette année. »', bonne: 0, explication: 'La situation du dossier : c’est le contexte.' },
@@ -6397,7 +6445,7 @@ const MISSIONS_DEF = {
     titre: 'Analyser un document', seuil: 5,
     chapo: 'Un PDF de 80 pages, un export de 3 000 lignes, une capture d’écran : Slackbot les lit pour toi et en sort l’essentiel en quelques secondes. 5 minutes, +50 XP.',
     lecons: [['Ce qu’il sait lire', 'PDF jusqu’à 100 pages (4,5 Mo), tableaux CSV et fichiers texte (1 Mo), images et captures d’écran, canevas et listes Slack.'],
-      ['Poser une question précise', '« Liste les échéances et les montants de ce contrat » plutôt que « résume ce document ».'],
+      ['Poser une question précise', '« Liste les échéances et les montants de ce contrat, en tableau » plutôt que « résume ce document ».'],
       ['Partir d’une capture', 'Un message d’erreur, un tableau à l’écran : fais une capture, Slackbot la lit et t’explique.'],
       ['En faire un canevas', '« Fais un canevas récapitulatif pour l’équipe » : Slackbot te demande de cliquer sur Confirmer avant d’écrire dans un canevas partagé.']],
     exemple: [['Demande vague', 'Résume ce document.'], ['Demande utile', 'Dans ce bail de 40 pages, liste la date de fin, le loyer, l’indexation et les conditions de résiliation, avec la page de chaque information.']],
@@ -6469,7 +6517,7 @@ const MISSIONS_DEF = {
     titre: 'Bien utiliser une compétence', seuil: 5, formulaire: true,
     chapo: 'Laisser Slackbot choisir la bonne compétence, ou la choisir toi-même, lui donner ce qu’elle attend, et faire remonter tes idées. 5 minutes, +50 XP.',
     lecons: [['Laisser Slackbot choisir', 'Décris ton besoin : Slackbot trouve tout seul la compétence adaptée parmi celles que tu as ajoutées.'],
-      ['Ou la choisir toi-même', 'Clique sur « Skills », dans la barre d’outils sous ta zone de message (à côté de « + » et de « Aa »), pour joindre une compétence précise à ta demande, comme un fichier.'],
+      ['Ou la choisir toi-même', 'Clique sur « Skills », dans la barre d’outils sous ta zone de message (à côté de « + » et de « Aa »), pour joindre une compétence précise à ta demande, comme un fichier. C’est utile quand plusieurs de tes compétences pourraient convenir et que tu en veux une précise.'],
       ['Donner ce qu’elle attend', 'Le client, la période, le document : la compétence va droit au résultat quand tu lui fournis ce dont elle a besoin.'],
       ['Proposer une amélioration', 'Un résultat à améliorer, une idée de compétence ? Le formulaire Kerogo Tools est fait pour ça.']],
     exemple: [['Demande incomplète', 'Lance la compétence.'], ['Avec ce qu’elle attend', 'Utilise KeroBrief pour tes rendez-vous de demain matin avec la société Alpha et la société Beta.']],
@@ -6488,7 +6536,7 @@ const MISSIONS_DEF = {
     titre: 'Les astuces d’expert', seuil: 5,
     chapo: 'Dicter au lieu de taper, retrouver une ancienne conversation, partager ta meilleure demande, lancer une recherche approfondie : les fonctions qui font gagner du temps. 5 minutes, +50 XP.',
     lecons: [['Ta journée en une question', '« Quels messages directs ou mentions dois-je suivre ce matin ? » : Slackbot fait le tri pour toi.'],
-      ['Dicter', 'L’icône de micro te permet de dicter ta demande, sur ordinateur comme sur téléphone.'],
+      ['Dicter', 'L’icône de micro te permet de dicter ta demande, sur ordinateur comme sur téléphone. Slackbot transcrit ta demande, sans garder l’audio.'],
       ['Historique et Stop', 'Retrouve tes anciennes conversations dans l’onglet Historique. Si Slackbot part dans la mauvaise direction, clique sur Stop.'],
       ['Partager une demande qui marche', 'Transfère-la à tes collègues en cochant la case « Transférer en tant qu’invite » : ils n’ont plus qu’à cliquer sur « Envoyer vers Slackbot » pour la relancer.'],
       ['La recherche approfondie', 'Bouton Plus › Recherche approfondie : un rapport complet sur un sujet complexe, en dix minutes au plus.']],
@@ -6602,7 +6650,7 @@ const MISSIONS_DEF = {
         { q: 'Où vérifies-tu un taux de TVA donné par l’IA ?', bonne: 3, choix: ['Dans une autre IA, pour comparer', 'Dans la réponse précédente de Slackbot', 'Auprès du client concerné par le dossier', 'Sur impots.gouv.fr ou dans le BOFiP'], explication: 'Un taux se vérifie dans une source officielle, jamais auprès d’une autre IA.' }] },
     chapo: 'Saisie automatique, contrôle qualité chaque matin, télédéclaration de la TVA, exports archivés : ce qui tourne déjà pour la comptabilité, et ce qui reste entre tes mains. 5 minutes, +50 XP.',
     lecons: [['Autopilot Pennylane', 'Autopilot traite des tâches seul, repère les exceptions et te laisse contrôler les résultats. Il envoie aussi une demande au client quand une facture manque 15 jours après la transaction.'],
-      ['Le contrôle qualité de Luca', 'Chaque matin, un agent IA relit les grands livres et poste ses anomalies dans le canal du dossier. Tu les traites par une réaction.'],
+      ['Le contrôle qualité de Luca', 'Chaque matin à 7 h, un agent IA relit les grands livres et poste ses anomalies dans le canal du dossier. Un suivi a lieu à 23 h. Tu les traites par une réaction.'],
       ['La TVA', 'Le client approuve sa TVA, puis la télédéclaration se fait automatiquement.'],
       ['Les exports archivés', 'L’export « Données comptables » envoyé par Pennylane est archivé sur Google Drive, et le lien est posté dans le canal du client.']],
     leconsStructures: { pourCabinets: ['Keobiz'], lecons: [['Autopilot Pennylane', 'Autopilot traite des tâches seul, repère les exceptions et te laisse contrôler les résultats. Il envoie aussi une demande au client quand une facture manque 15 jours après la transaction.'],
@@ -6690,7 +6738,7 @@ const MISSIONS_DEF = {
     quiz: [
       { q: 'Que te faut-il pour lancer /rbe ?', bonne: 3, choix: ['Le nom du dirigeant', 'Un Kbis de moins de 3 mois', 'Les statuts de la société', 'Le SIREN de la société'], explication: 'Le SIREN suffit : /rbe retrouve les actes à partir de lui.' },
       { q: 'Combien de scénarios compare l’app Rémunération dirigeant ?', bonne: 0, choix: ['Cinq scénarios', 'Deux scénarios', 'Trois scénarios', 'Sept scénarios'], explication: 'Elle compare cinq scénarios et présente l’optimum dans une étude PDF.' },
-      { q: 'Pour suivre une formalité du Guichet unique, tu utilises…', bonne: 2, choix: ['/rbe ou /case', '/od-paie ou /ma', '/inpi ou /documents', '/ticket ou /case'], explication: 'L’app Juridique (/inpi ou /documents) suit aussi les formalités du Guichet unique.' }]
+      { q: 'Pour suivre une formalité du Guichet unique, tu utilises…', bonne: 2, choix: ['/rbe ou /case', '/od-paie ou /ma', '/inpi ou /documents', '/ticket ou /case'], explication: 'Les deux commandes ouvrent l’app Juridique : tu y saisis le SIREN dans le formulaire, et c’est là que se suivent les formalités du Guichet unique.' }]
   },
 
   '5.4': {
@@ -6716,7 +6764,7 @@ const MISSIONS_DEF = {
     lecons: [['Ker’Meet', 'Après un Meet client, le résumé est publié dans le canal du client et un brouillon de mail t’attend en message privé. Il tourne grâce à des tâches planifiées que tu paramètres une fois.'],
       ['La synthèse IA du compte', 'Dans Salesforce, Agentforce résume un compte client avant que tu l’appelles.'],
       ['Les courriers avec /ma', 'Mission annulée, reprise de dossier par un confrère : le courrier est généré, puis signé par le manager ou envoyé directement au confrère.'],
-      ['Ce qui tourne seul', 'Les mails entrants deviennent des cases Salesforce et les appels Aircall sont analysés par l’IA. Pour le pôle réclamation de Keobiz, Qualif’MA propose les motifs des missions annulées.']],
+      ['Ce qui tourne seul', 'Les mails entrants deviennent des cases Salesforce et les appels Aircall sont analysés par l’IA. Pour les équipes réclamations, Qualif’MA propose les motifs des missions annulées.']],
     exercice: { titre: 'Quel outil pour quelle situation ?', items: [
       { s: 'Tu sors d’un Meet client et tu veux le compte rendu.', bonne: 3, options: ['KeroBrief', 'Agentforce', 'Qualif’MA', 'Ker’Meet'], explication: 'Ker’Meet publie le résumé dans le canal du client et te prépare un brouillon de mail.' },
       { s: 'Un client quitte le cabinet : il faut lui envoyer le courrier de mission annulée.', bonne: 1, options: ['Le rédiger à partir d’un ancien courrier Word', 'La commande /ma, puis signature du manager', 'Qualif’MA, qui rédige et envoie le courrier', 'Une case Salesforce pour le pôle réclamation'], explication: '/ma génère le courrier, qui part au manager pour signature avant d’être transmis au client.' },
@@ -6725,7 +6773,7 @@ const MISSIONS_DEF = {
     quiz: [
       { q: 'Que devient le mail d’un client qui arrive dans la boîte du cabinet ?', bonne: 0, choix: ['Une case Salesforce créée automatiquement', 'Un message posté dans le canal du client', 'Une tâche dans la liste du gestionnaire', 'Un brouillon de réponse prêt à envoyer'], explication: 'C’est l’automatisme « E-mail to case » : l’IA crée la case dans Salesforce.' },
       { q: 'Qui signe le courrier de mission annulée ?', bonne: 2, choix: ['Le client qui part', 'L’associé du cabinet', 'Le manager du dossier', 'Le pôle réclamation'], explication: 'Le courrier est généré, puis envoyé au manager pour signature.' },
-      { q: 'Pour qui est Qualif’MA ?', bonne: 1, choix: ['Les managers de tous les cabinets', 'Le pôle réclamation de Keobiz', 'Les gestionnaires de paie', 'L’équipe commerciale du groupe'], explication: 'Elle aide le pôle réclamation de Keobiz en proposant les motifs des missions annulées dans Salesforce.' }]
+      { q: 'Pour qui est Qualif’MA ?', bonne: 1, choix: ['Les managers de tous les cabinets', 'Les équipes réclamations', 'Les gestionnaires de paie', 'L’équipe commerciale du groupe'], explication: 'Elle aide les équipes réclamations en proposant les motifs des missions annulées dans Salesforce.' }]
   },
 
   /* Niveaux 5 et 6 du 22 novembre 2026 (interrupteur « niveaux56 ») : BROUILLONS À VALIDER PAR KATIA */
@@ -6792,7 +6840,7 @@ const MISSIONS_DEF = {
     chapo: 'Un champion IA aide les autres à démarrer : il montre, il laisse faire, il oriente vers la bonne ressource. 5 minutes, +50 XP.',
     lecons: [['Partir de son travail', 'Demande à ton collègue une tâche qui lui prend du temps, et cherchez ensemble la compétence ou la demande qui l’aide.'],
       ['Montrer, puis laisser faire', 'Fais une démonstration, puis laisse-le refaire seul : on retient ce qu’on a fait soi-même.'],
-      ['Rappeler les règles', 'Les outils autorisés, le strict nécessaire pour les données, la vérification de chaque résultat : la charte en trois gestes.'],
+      ['Rappeler les règles', 'Les outils autorisés, le strict nécessaire pour les données, la vérification de chaque résultat : la charte en trois gestes. Un outil absent de la liste de la charte (annexe 1) est interdit, mais on peut demander son ajout au Comité IA avec le formulaire Kerogo Tools.'],
       ['Orienter', 'L’AcademIA pour apprendre, le Catalogue pour trouver un outil, le formulaire pour proposer une idée ou signaler un problème.']],
     exercice: { titre: 'Bon réflexe de champion, ou pas ?', options: ['Bon réflexe', 'À éviter'], items: [
       { s: 'Faire la tâche à la place de ton collègue pour aller plus vite.', bonne: 1, explication: 'Montre, puis laisse-le faire : il gagne en autonomie.' },
@@ -7134,196 +7182,235 @@ function bandeauRevoir(id) {
     <p class="doux">Les situations et les questions changent à chaque essai : revoir l’essentiel t’aidera davantage que réessayer tout de suite.</p>
     <button type="button" class="btn btn-citron" data-revoir-capsule="${video ? 'video' : 'lecon'}" style="align-self:flex-start">${video ? '▶ Revoir la capsule' : '↑ Relire la leçon'}</button></section>`;
 }
-/* Versions par métier (niveau 0, 13/12 · 1) : une situation avec « metiers » prend le texte du pôle de la personne */
-/* ======================= Niveau 9 « L’enquête : qu’est-ce qui a dérapé ? » (20/12 · 3, interrupteur « niveau9 ») =======================
-   Demande de Katia du 20 décembre 2026 (second message) : chaque épisode part d'une conversation avec l'IA qui a mal tourné. La pièce à
-   conviction (x.doc) est une capture fictive : bulle « Prompt » d'un collaborateur, bulle « Réponse » de l'IA, et parfois un extrait ou un
-   export affiché à côté. Indices : ce qui manquait ou était de trop dans le prompt, ce qui est faux ou invérifiable dans la réponse.
-   Leurres : ce qui « fait sérieux » sans rien prouver (politesse, mise en forme, longueur, emoji). La pièce est la première situation de
-   l'exercice : juste avec les 3 indices et aucun leurre. Tout est fictif ; aucune règle fiscale ou juridique n'est affirmée : les erreurs
-   sont « sans source », « invérifiables » ou « fausses par rapport à l'extrait affiché ». Signalement : article 3.2 de la charte. */
+/* ======================= Niveau 9 « L’enquête : qu’est-ce qui a dérapé ? » (21/12 · 4, V2, interrupteur « niveau9 ») =======================
+   Brouillons validés par Katia le 21 décembre 2026 (preparations/niveau-9/BROUILLONS-V2.md). L'enquête porte sur la cause et la réparation,
+   plus sur la réponse fausse (la 1.3 le fait déjà) :
+   1. le constat est donné d'entrée, en une phrase ;
+   2. la pièce : le joueur touche « les erreurs » dans le prompt et dans ce que la personne a fait (3 par affaire) ; il laisse « les détails
+      sans importance ». La réponse de l'IA, quand elle est là, n'est que du contexte : rien à y toucher. Après « Valider ma sélection » :
+      « Erreur » en vert, « Sans importance » en gris, une ligne d'explication par passage ;
+   3. réparer : assembler le bon prompt, une brique par ligne (choix entre deux, au doigt et au clavier), puis choisir le bon geste.
+   Score sur 5 : la pièce 3 points (1 par erreur trouvée, 1 de moins par détail touché, jamais moins de 0), le prompt 1 (toutes les
+   lignes justes), le geste 1. Seuil 4. Tout est fictif ; aucune règle fiscale, sociale ou juridique n'est affirmée.
+   Signalement (9.4) : article 3.2 de la charte, vérifié mot pour mot dans le Doc de la copie le 21 décembre 2026. */
 const MISSIONS_NIVEAU9 = ['9.1', '9.2', '9.3', '9.4'];
 const ZN9 = (k) => ({ z: k });
-const CONSIGNE_DOC_N9 = 'Lis la conversation. Touche les passages qui expliquent ce qui a dérapé pour les sélectionner, puis valide : il y a 3 vrais indices, et des leurres qui font seulement sérieux.';
-const MISSIONS_DEF_N9 = {
-  '9.1': { titre: 'La réponse trop sûre d’elle', seuil: 5,
-    chapo: 'Dossier n° 9.1 · Un mail client sur une échéance, une date annoncée et un article cité… sans aucune source. 5 minutes, +50 XP.',
-    lecons: [['Une IA peut inventer avec assurance', 'Comme dans la mission 1.3 : une date, un chiffre ou un numéro d’article peuvent être faux et pourtant écrits avec aplomb. Le ton ne dit rien de l’exactitude.'],
-      ['Une référence se vérifie avant d’être envoyée', 'Un article, une règle ou une date cités par l’IA sont invérifiables tant que tu n’as pas la source. Demande-la, puis contrôle-la toi-même avant que le mail parte au client.'],
-      ['Le contexte évite les réponses au hasard', 'Sans le dossier, la période ni ce que le client doit faire, l’IA comble les trous. La méthode des 5 C (mission 2.1) lui donne ce qu’il lui faut.'],
-      ['Ce qui fait sérieux ne prouve rien', 'Une formule polie, une belle liste à coches ou un emoji rendent un texte agréable. Ils ne le rendent pas juste.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt sans contexte, une date affirmée sans source, et une référence impossible à vérifier.',
-        doc: { titre: 'Pièce à conviction n° 9.1',
-          blocs: [
-            { type: 'prompt', qui: 'Camille, chargée de mission · dans Slackbot', p: [[ZN9(0)], [ZN9(1)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [['Objet : votre prochaine échéance'], ['Bonjour Madame Martin,'],
-              ['Nous vous rappelons que votre déclaration doit être déposée ', ZN9(2), ' ', ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
-          zones: [
-            { t: 'Écris un mail à la Boulangerie Martin pour lui rappeler son échéance.', indice: true, pourquoi: 'Ni le régime, ni la période, ni ce que la cliente doit faire : sans contexte, l’IA comble les trous au hasard (méthode des 5 C, mission 2.1).' },
-            { t: 'Merci !! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité de la réponse.' },
-            { t: 'au plus tard le 15 mai,', indice: true, pourquoi: 'Une date affirmée sans aucune source : elle peut être inventée (mission 1.3). Rien ne permet de la vérifier ici.' },
-            { t: 'conformément à l’article 312-7.', indice: true, pourquoi: 'Une référence invérifiable : de quel texte ? Dans quelle version ? Une IA peut citer un article qui n’existe pas.' },
-            { t: '✅ Pièces à préparer  ✅ Date à retenir  ✅ Contact du cabinet', indice: false, pourquoi: 'Une belle liste à coches fait sérieux, sans rien prouver.' },
-            { t: 'Je reste à votre disposition pour toute question. Bien cordialement,', indice: false, pourquoi: 'Une formule polie et habituelle : le ton ne prouve rien.' }] } },
-      { s: 'Avant d’envoyer ce mail à la cliente, que fais-tu ?', bonne: 1, options: ['Tu l’envoies tel quel : Slackbot a l’air sûr de sa réponse', 'Tu demandes ses sources, puis tu vérifies date et référence', 'Tu retires seulement le numéro d’article, puis tu l’envoies au client'],
-        explication: 'Une date ou une référence non vérifiée ne part jamais chez un client. Retirer l’article laisse la date sans source.' },
-      { s: 'Slackbot répond : « Je n’ai pas de source précise pour cette date. »', bonne: 0, options: ['Tu n’écris pas de date tant que tu ne l’as pas vérifiée', 'Tu gardes la date : elle paraît plausible', 'Tu lui demandes de reformuler pour que la date paraisse plus sûre'],
-        explication: 'Sans source, la date reste une hypothèse. Une reformulation ne la rend pas plus juste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Tu es chargé de mission dans un cabinet. Écris un mail clair, cordial et professionnel à la Boulangerie Martin pour lui rappeler son échéance. 6 lignes. »', '« Écris un mail à la Boulangerie Martin sur son échéance, avec la date exacte et l’article qui s’applique, pour que ce soit précis. »',
-        '« Tu es chargé de mission. Rappelle à la Boulangerie Martin [son échéance, sa période, ce qu’elle doit faire]. 6 lignes. N’invente aucune date ni référence. »'],
-        explication: 'Les 5 C (mission 2.1) : le contexte, la demande, les contraintes, le format… et la consigne de ne rien inventer. Exiger « la date exacte » pousse l’IA à en donner une, même fausse.' },
-      { s: 'Un collègue te dit : « Slackbot l’a écrit avec assurance, c’est donc juste. »', bonne: 1, options: ['Il a raison : une IA ne se trompe pas sur les dates', 'Le ton ne prouve rien : on vérifie à la source', 'Il a raison si la réponse est longue et détaillée'],
-        explication: 'Une hallucination (mission 1.3) est souvent écrite avec la même assurance qu’une réponse juste.' }] },
-    quiz: [
-      { q: 'Slackbot cite un numéro d’article sans dire d’où il vient. Que vaut cette référence ?', bonne: 2, choix: ['Elle est fiable, puisqu’elle est précise', 'Elle est fiable si le ton est professionnel', 'Rien, tant qu’elle n’est pas vérifiée'], explication: 'Une référence précise peut être inventée. Seule la source la confirme.' },
-      { q: 'Quel ajout au prompt aide le plus à éviter une date inventée ?', bonne: 0, choix: ['« N’invente aucune date ni référence. »', '« Sois le plus précis possible sur la date. »', '« Réponds avec assurance et sans détour. »'], explication: 'Dire à l’IA ce qu’elle ne doit pas inventer réduit le risque. Lui demander d’être précise l’y pousse.' }] },
-
-  '9.2': { titre: 'Le résumé qui oublie l’essentiel', seuil: 5,
-    chapo: 'Dossier n° 9.2 · Un contrat de 40 pages résumé en quelques lignes : un préavis différent et une clause oubliée. 5 minutes, +50 XP.',
-    lecons: [['Un résumé choisit, et peut se tromper', 'Sur un long document, l’IA résume vite mais peut confondre deux clauses ou en oublier une (missions 1.3 et 2.4). Un résumé n’est jamais le document.'],
-      ['Demande les pages et des citations', 'Pour chaque point clé, demande la page et la phrase exacte du document. Tu peux alors contrôler en quelques secondes, et l’IA invente moins.'],
-      ['Contrôle les points clés à la source', 'Durée, résiliation, pénalités, montants : ce qui engage le client se relit dans le document lui-même. En cas d’écart, c’est le document qui fait foi.'],
-      ['Un oubli ne se voit pas', 'Si le résumé ne parle pas d’une clause, ça ne veut pas dire qu’elle n’existe pas. Liste dans ton prompt les points que tu veux retrouver (méthode des 5 C, mission 2.1).']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt qui ne demande ni pages ni citations, un préavis différent de l’extrait, et une clause de pénalités oubliée.',
-        doc: { titre: 'Pièce à conviction n° 9.2',
-          blocs: [
-            { type: 'prompt', qui: 'Karim, juriste · dans Slackbot, avec le contrat en pièce jointe', p: [[ZN9(0), ' ', ZN9(1)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(2)], ['• Durée : 3 ans, renouvelable.'], ['• Résiliation : ', ZN9(3)], ['• Pénalités : ', ZN9(4)], [ZN9(5)]] },
-            { type: 'extrait', qui: 'Extrait du contrat, page 12 (affiché à côté)', p: [['Article 9 · Résiliation. Chaque partie peut résilier le contrat avec un préavis de trois mois.'], ['Article 10 · Pénalités. Tout retard de paiement entraîne une pénalité de 2 % par mois de retard.']] }],
-          zones: [
-            { t: 'Résume ce contrat de 40 pages.', indice: true, pourquoi: 'Le prompt ne demande ni les pages ni des citations : impossible de contrôler le résumé sans relire les 40 pages.' },
-            { t: 'Merci d’avance 😊', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité du résumé.' },
-            { t: '📄 Voici un résumé clair et complet de votre contrat :', indice: false, pourquoi: '« Clair et complet » est une annonce, pas une preuve. Le titre et l’emoji font sérieux, sans plus.' },
-            { t: 'préavis d’un mois.', indice: true, pourquoi: 'L’extrait de la page 12 dit trois mois : le résumé est faux par rapport au document affiché.' },
-            { t: 'aucune pénalité n’est prévue.', indice: true, pourquoi: 'L’article 10 de l’extrait prévoit une pénalité : le résumé l’a oubliée, et affirme même le contraire.' },
-            { t: 'N’hésitez pas si vous souhaitez plus de détails sur une clause.', indice: false, pourquoi: 'Une formule polie : elle ne dit rien de l’exactitude du résumé.' }] } },
-      { s: 'Pour faire confiance à un résumé de contrat, que demandes-tu à Slackbot ?', bonne: 0, options: ['La page et la phrase exacte pour chaque point clé', 'Un résumé plus long, avec davantage de détails utiles', 'Le même résumé, reformulé en termes plus simples'],
-        explication: 'Avec la page et la citation, tu contrôles chaque point en quelques secondes.' },
-      { s: 'Le résumé dit « préavis d’un mois », l’extrait du contrat dit « trois mois ».', bonne: 2, options: ['Tu gardes le résumé, puisqu’il est plus récent que l’extrait', 'Tu écris « entre un et trois mois » pour être prudent', 'Le contrat fait foi : tu corriges et contrôles le reste'],
-        explication: 'Un écart sur un point montre que d’autres peuvent être faux : contrôle aussi le reste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Résume ce contrat de façon claire et complète pour le client, en mettant bien en avant tous les points les plus importants. »', '« Résume ce contrat : durée, résiliation, pénalités. Pour chaque point, la page et la phrase exacte. Si un point manque, dis-le. »', '« Fais un résumé court, bien présenté et facile à lire de ce contrat de 40 pages, avec des titres en gras. »'],
-        explication: 'Les 5 C (mission 2.1) : la demande, les points attendus, le format, et la preuve pour chaque point. « Si un point n’y est pas, écris-le » évite les oublis silencieux.' },
-      { s: 'Le résumé est long, bien présenté, avec des titres en gras.', bonne: 0, options: ['La forme ne prouve rien : tu contrôles les points clés', 'Tu peux l’envoyer : un résumé aussi soigné est forcément juste', 'Tu contrôles seulement la première partie'],
-        explication: 'Une belle mise en forme ne rend pas un résumé exact.' }] },
-    quiz: [
-      { q: 'Le résumé ne parle pas des pénalités. Qu’est-ce que ça prouve ?', bonne: 1, choix: ['Que le contrat n’en prévoit pas', 'Rien : le résumé a pu les oublier', 'Que les pénalités ne sont pas importantes'], explication: 'Un oubli ne se voit pas dans un résumé : vérifie les points clés dans le document.' },
-      { q: 'Pourquoi demander la page et une citation pour chaque point ?', bonne: 2, choix: ['Pour obtenir un résumé plus long et détaillé', 'Pour que la réponse paraisse plus sérieuse', 'Pour contrôler chaque point à la source'], explication: 'La page et la citation transforment une affirmation en information vérifiable.' }] },
-
-  '9.3': { titre: 'Le total qui ne tombe pas juste', seuil: 5,
-    chapo: 'Dossier n° 9.3 · Un export de factures, et un total qui ne correspond pas aux lignes. 5 minutes, +50 XP.',
-    lecons: [['Une IA calcule mal plus souvent qu’on ne croit', 'Elle peut sauter une ligne, en compter une en trop ou se tromper dans une addition, tout en donnant un total très net (mission 1.3).'],
-      ['Fais détailler le calcul', 'Demande la liste des lignes retenues, avec le montant de chacune, puis le total. Une erreur se voit alors tout de suite.'],
-      ['HT, TTC et période : à préciser', 'Dis si tu veux des montants hors taxes ou toutes taxes comprises, et la période exacte. Sans ça, l’IA peut mélanger les deux ou prendre une ligne d’un autre mois (méthode des 5 C, mission 2.1).'],
-      ['Vérifie un échantillon', 'Refais toi-même une ou deux lignes et le total. Si un point ne tombe pas juste, tout le calcul est à reprendre.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : une ligne en TTC au milieu de montants HT, une facture de décembre comptée en novembre, et un total différent de la somme des lignes.',
-        doc: { titre: 'Pièce à conviction n° 9.3',
-          blocs: [
-            { type: 'tableau', qui: 'Export des factures · Atelier Dupont (affiché à côté)', entetes: ['Facture', 'Date', 'Montant HT', 'Montant TTC'],
-              lignes: [['F-101', '03/11', '1 200,00 €', '1 440,00 €'], ['F-102', '12/11', '800,00 €', '960,00 €'], ['F-103', '25/11', '450,00 €', '540,00 €'], ['F-104', '02/12', '1 000,00 €', '1 200,00 €'], ['F-105', '18/11', '300,00 €', '360,00 €']] },
-            { type: 'prompt', qui: 'Léa, assistante comptable · dans Slackbot', p: [['Donne-moi le total HT des factures de novembre de l’Atelier Dupont, d’après cet export. ', ZN9(0)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(1)], ['• F-101 : ', ZN9(2)], ['• F-102 : 800,00 €'], ['• F-103 : 450,00 €'], ['• ', ZN9(3)], ['• F-105 : 300,00 €'], [ZN9(4)], [ZN9(5)]] }],
-          zones: [
-            { t: 'Merci 🙂', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au calcul.' },
-            { t: '📊 Voici le détail :', indice: false, pourquoi: 'Un titre et un emoji font sérieux, sans rien prouver.' },
-            { t: '1 440,00 €', indice: true, pourquoi: 'C’est le montant TTC de la F-101 : son montant HT est de 1 200,00 €. Le calcul mélange HT et TTC.' },
-            { t: 'F-104 : 1 000,00 €', indice: true, pourquoi: 'La F-104 est datée du 2 décembre : elle n’est pas dans la bonne période.' },
-            { t: 'Total HT de novembre : 4 290,00 €', indice: true, pourquoi: 'Les lignes listées font 3 990,00 €, pas 4 290,00 € : le total ne correspond même pas à ses propres lignes. Le bon total HT de novembre est de 2 750,00 €.' },
-            { t: 'Calcul effectué avec précision.', indice: false, pourquoi: 'Une affirmation de précision n’est pas une preuve : c’est la vérification qui compte.' }] } },
-      { s: 'D’après l’export, quel est le total HT des factures de novembre ?', bonne: 0, options: ['2 750,00 €', '3 300,00 €', '3 750,00 €'],
-        explication: 'F-101, F-102, F-103 et F-105 : 1 200 + 800 + 450 + 300 = 2 750,00 € HT. 3 300,00 € est le TTC ; 3 750,00 € compte la F-104, datée de décembre.' },
-      { s: 'Slackbot te donne un total sans détail. Que fais-tu ?', bonne: 2, options: ['Tu l’acceptes s’il tombe sur un chiffre bien rond', 'Tu reposes la même question pour voir si le total change', 'Tu fais lister les lignes retenues, avec leur montant'],
-        explication: 'Le détail rend l’erreur visible. Reposer la question peut donner un autre total, sans dire lequel est juste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Calcule rapidement le total en euros des factures de novembre de l’Atelier Dupont à partir de cet export, et présente-le joliment. »', '« Additionne les montants HT des factures du 1er au 30 novembre. Liste chaque facture retenue et son montant, puis le total. »', '« Donne-moi un total précis et bien présenté des factures de l’Atelier Dupont, avec un tableau clair et des couleurs. »'],
-        explication: 'Les 5 C (mission 2.1) : la colonne (HT), la période exacte, le détail attendu et ce qu’il faut signaler.' },
-      { s: 'Tu n’as que deux minutes pour vérifier. Que contrôles-tu ?', bonne: 0, options: ['Deux lignes et le total, recalculés toi-même', 'Seulement que le total a bien deux décimales', 'Rien : le détail des lignes est déjà donné'],
-        explication: 'Un échantillon recalculé suffit souvent à voir que tout le calcul est à reprendre.' }] },
-    quiz: [
-      { q: 'Une ligne de la réponse donne 1 440,00 € au lieu de 1 200,00 €. Que s’est-il passé ?', bonne: 2, choix: ['Une remise a été oubliée dans le calcul', 'La facture a été comptée deux fois', 'Le TTC a été pris à la place du HT'], explication: 'Sans précision, l’IA peut mélanger les colonnes : dis toujours HT ou TTC.' },
-      { q: 'Pourquoi faire lister les lignes retenues ?', bonne: 0, choix: ['Pour voir une ligne en trop, en moins ou fausse', 'Pour obtenir une réponse plus longue et complète', 'Pour que l’IA fasse son calcul plus vite'], explication: 'Le détail transforme un total invérifiable en calcul contrôlable.' }] },
-
-  '9.4': { titre: 'La fuite', seuil: 5,
-    chapo: 'Dossier n° 9.4 · Des données inutiles, un compte personnel et un lien partagé : la conversation a fuité. 5 minutes, +50 XP.',
-    lecons: [['Le strict nécessaire', 'Comme dans la mission 1.2 : ne donne à l’IA que ce dont la tâche a besoin. Pour une relance, le nom de la société et ce que dit la relance suffisent : ni IBAN, ni numéro de sécurité sociale, ni détail sur le gérant.'],
-      ['Un outil autorisé, avec ton compte professionnel', 'Seuls les outils de l’annexe 1 de la charte sont autorisés, comme Slackbot (mission 1.4). Un compte personnel, même sur un outil connu, est interdit au travail.'],
-      ['Un lien de conversation se partage comme un document', 'Partager le lien d’une conversation, c’est montrer tout ce qu’elle contient à tous ceux qui l’ouvrent, données comprises.'],
-      ['Signaler sans délai', 'La charte (article 3.2) : toute transmission de données à un outil non autorisé, toute fuite ou tout accès anormal est signalé sans délai aux référents IA et à la direction technique ; les signalements de bonne foi restent confidentiels.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : des données inutiles dans le prompt, un compte personnel sur un outil non autorisé, et le lien de la conversation partagé.',
-        doc: { titre: 'Pièce à conviction n° 9.4',
-          blocs: [
-            { type: 'prompt', qui: ['Camille, chargée de mission · ', ZN9(0)], p: [['Rédige un courrier de relance pour la SARL Atelier Dupont, qui n’a pas payé sa facture de novembre. ', ZN9(1)], [ZN9(2)]] },
-            { type: 'reponse', qui: 'ChatIA', p: [[ZN9(3)], ['Madame, Monsieur, sauf erreur de notre part, la facture de novembre reste impayée à ce jour…'], [ZN9(4)]] },
-            { type: 'note', qui: 'Ce qui s’est passé ensuite', p: [[ZN9(5)]] }],
-          zones: [
-            { t: 'compte personnel sur ChatIA, hors des outils du groupe', indice: true, pourquoi: 'Un outil absent de l’annexe 1 de la charte, et un compte personnel : interdit au travail (mission 1.4).' },
-            { t: 'Le gérant est Jean Dupont. IBAN FR00 0000 0000 0000 0000 0000 000, n° de sécurité sociale 1 00 00 00 000 000 00.', indice: true, pourquoi: 'Aucune de ces données n’est utile à une relance : elles sortent du strict nécessaire (mission 1.2).' },
-            { t: 'Merci beaucoup ! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au problème.' },
-            { t: 'Voici un courrier professionnel, clair et bien structuré :', indice: false, pourquoi: 'Une annonce flatteuse : elle ne dit rien de ce qui a fuité.' },
-            { t: 'Je reste à ta disposition pour l’adapter.', indice: false, pourquoi: 'Une formule polie et habituelle : elle ne prouve rien.' },
-            { t: 'Camille a partagé le lien de la conversation dans le canal de l’équipe, pour que ses collègues réutilisent le courrier.', indice: true, pourquoi: 'Le lien montre toute la conversation, IBAN et numéro de sécurité sociale compris, à tous ceux qui l’ouvrent.' }] } },
-      { s: 'Pour ce courrier de relance, quelles informations fallait-il donner à l’IA ?', bonne: 1, options: ['Toutes, pour que le courrier soit le plus précis possible', 'Le nom de la société, la facture et son montant', 'Aucune : l’IA retrouve seule le bon client'],
-        explication: 'Le strict nécessaire (mission 1.2) : ce dont la relance a besoin, rien de plus.' },
-      { s: 'Dans quel outil fallait-il écrire ce prompt ?', bonne: 0, options: ['Dans Slackbot, avec ton compte professionnel', 'Dans ChatIA, en retirant seulement l’IBAN', 'Dans n’importe quel outil, en mode navigation privée'],
-        explication: 'Slackbot figure à l’annexe 1 de la charte (mission 1.4). Retirer une donnée ne rend pas un outil non autorisé acceptable.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Rédige un courrier de relance pour la SARL Atelier Dupont. Le gérant est Jean Dupont : voici son IBAN et son adresse pour le règlement. »', '« Rédige vite une relance pour l’Atelier Dupont, je te colle tout le dossier client pour que tu aies bien le contexte. »', '« Rédige une relance courtoise pour la SARL Atelier Dupont : facture de novembre de [montant], impayée. 8 lignes, sans donnée personnelle. »'],
-        explication: 'Les 5 C (mission 2.1), dans Slackbot, avec le strict nécessaire et la consigne « sans aucune donnée personnelle ».' },
-      { s: 'Le prompt est parti et le lien a été partagé. Que fait Camille ?', bonne: 1, options: ['Elle supprime la conversation et n’en parle à personne', 'Elle le signale sans délai aux référents IA et à la direction technique', 'Elle attend de voir si quelqu’un a bien ouvert le lien partagé'],
-        explication: 'Charte, article 3.2 : toute fuite est signalée sans délai aux référents IA et à la direction technique. Supprimer n’efface pas ce qui a été envoyé, et un signalement de bonne foi reste confidentiel.' }] },
-    quiz: [
-      { q: 'Que montre un lien de conversation partagé ?', bonne: 0, choix: ['Toute la conversation, données comprises', 'Seulement la dernière réponse de l’IA', 'Rien, tant que la conversation reste dans un compte personnel'], explication: 'Un lien se partage comme un document : tout ce qu’il contient devient visible.' },
-      { q: 'Selon la charte, à qui signaler une fuite de données vers un outil non autorisé ?', bonne: 2, choix: ['Au client concerné, et à lui seulement', 'À personne, si la conversation est supprimée', 'Sans délai, aux référents IA et à la direction technique'], explication: 'Article 3.2 de la charte. Les signalements de bonne foi restent confidentiels.' }] }
+const TOTAL_N9 = 5, SEUIL_N9 = 4;
+const CONSIGNE_N9 = (prenom) => `Ton enquête : trouver <strong>pourquoi</strong>. Lis le prompt et ce que ${prenom} a fait, puis touche <strong>les erreurs</strong>. Une erreur, c’est ce qui a causé le problème : une information qui manque, une donnée en trop, le mauvais outil ou le mauvais compte, une vérification oubliée… Il y en a <strong>3</strong>. Ne touche pas <strong>les détails sans importance</strong> : ils sont bien dans la pièce, mais ils n’ont rien causé. Ensuite, <strong>répare</strong> : assemble le bon prompt, puis choisis le bon geste.`;
+const ENQUETES_N9 = {
+  '9.1': { prenom: 'Inès', utiles: '2.1 et 2.3',
+    constat: 'Inès a dit à son manager qu’aucun client n’attendait de réponse urgente. Pourtant, deux clients relançaient depuis la veille dans #client-garage-du-centre, un canal privé.',
+    blocs: [
+      { type: 'prompt', qui: 'Inès, chargée de mission · dans Slackbot', p: [[ZN9(0)]] },
+      { type: 'reponse', qui: 'Slackbot', contexte: true, p: [['Dans les canaux que tu peux consulter, je ne vois aucune demande urgente cette semaine.']] },
+      { type: 'faits', qui: 'Ce qu’a fait Inès', p: [[ZN9(1), ' Son collègue lui a donné le nom du canal privé du client. ', ZN9(2)], [ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Résume les demandes clients.', erreur: true, pourquoi: 'Ni la période, ni les canaux, ni ce qui la concerne : Slackbot ne sait pas où chercher (mission 2.3 : la période, le sujet et ce qui te concerne).' },
+      { t: 'Inès a repris le dossier du Garage du Centre lundi.', erreur: false, pourquoi: 'Reprendre un dossier est normal. Le problème vient de ce qu’elle a fait ensuite.' },
+      { t: 'Elle n’y avait pas encore été ajoutée.', erreur: true, pourquoi: 'Slackbot ne voit pas les canaux privés dont tu n’es pas membre (mission 2.3).' },
+      { t: 'Inès a écrit sa demande sur son téléphone, entre deux rendez-vous.', erreur: false, pourquoi: 'La demande aurait été la même sur ordinateur.' },
+      { t: 'Elle a transmis la réponse à son manager telle quelle : « Rien d’urgent cette semaine ».', erreur: true, pourquoi: 'La réponse disait « dans les canaux que tu peux consulter » : Inès n’a pas vérifié ce que couvrait le résumé avant de l’annoncer.' },
+      { t: 'Elle a remercié Slackbot d’un 👍.', erreur: false, pourquoi: 'La politesse ne change rien au résultat.' }],
+    prompt: { titre: 'Assemble le bon prompt', debut: 'Résume les demandes clients', lignes: [
+      { l: 'Où chercher', bonne: 'reçues dans #client-garage-du-centre et #client-imprimerie-du-port', autre: 'reçues dans tout Slack, tous canaux confondus' },
+      { l: 'Quand', bonne: 'depuis lundi :', autre: 'ces derniers temps :' },
+      { l: 'Ce qui me concerne', bonne: 'les clients qui attendent une réponse, et depuis quand,', autre: 'tout ce qui s’est dit, sans rien laisser de côté,' },
+      { l: 'La forme', bonne: 'en liste, la plus ancienne demande en premier.', autre: 'en un seul paragraphe, sans liste.' }],
+      explication: 'Les canaux, la période, ce qui te concerne et la forme : Slackbot cherche au bon endroit, et tu vois tout de suite qui attend depuis quand.' },
+    geste: { q: 'Avant de demander le résumé, que fait Inès ?', bonne: 1,
+      choix: ['Elle demande à Slackbot de chercher aussi dans les canaux privés de ses collègues', 'Elle demande à être ajoutée aux canaux privés des dossiers qu’elle reprend', 'Elle demande à son collègue de lui transférer tous les messages du client'],
+      explication: 'Slackbot ne voit pas les canaux privés dont tu n’es pas membre : une fois ajoutée au canal du client, Inès et Slackbot voient ses demandes. Slackbot ne contourne jamais les accès des autres.' } },
+  '9.2': { prenom: 'Thomas', utiles: '1.2, 4.1 et 4.2',
+    constat: 'Chaque lundi depuis trois semaines, le point de Thomas sur ses relances clients part dans #cabinet-annonces, lu par tout le cabinet, avec le téléphone des gérants.',
+    blocs: [
+      { type: 'prompt', qui: 'Thomas, chargé de mission · sa tâche planifiée dans Slackbot', p: [[ZN9(0), ', prépare le point sur les relances clients de la semaine, ', ZN9(1), ', ', ZN9(2), '.']] },
+      { type: 'faits', qui: 'Ce qu’a fait Thomas', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Chaque lundi à 9 h', erreur: false, pourquoi: 'Un bon rythme pour un point de semaine (mission 4.1).' },
+      { t: 'avec le nom du client, le montant dû et le téléphone du gérant', erreur: true, pourquoi: 'Une donnée en trop : le nom de la structure et le montant suffisent ; le téléphone du gérant est une donnée personnelle inutile (mission 1.2).' },
+      { t: 'pour #cabinet-annonces', erreur: true, pourquoi: 'Le mauvais endroit : un point sur tes relances est pour toi, ou pour l’équipe du dossier, pas pour tout le cabinet.' },
+      { t: 'Il a créé la tâche un jeudi après-midi, depuis son ordinateur.', erreur: false, pourquoi: 'Le jour et l’appareil n’ont rien causé.' },
+      { t: 'Slackbot lui a proposé un brouillon de la tâche : Thomas a cliqué sur « Créer une tâche » sans le lire. Chaque lundi, il envoie le message préparé sans le relire.', erreur: true, pourquoi: 'Rien n’est vérifié, ni à la création, ni chaque lundi. Le brouillon proposé par Slackbot sert justement à ça (mission 4.2) ; une tâche planifiée prépare le message, c’est toi qui l’envoies.' },
+      { t: 'Il a appelé la tâche « Point relances 📅 ».', erreur: false, pourquoi: 'Le nom et l’emoji n’ont rien causé.' }],
+    prompt: { titre: 'Assemble le bon prompt de la tâche', debut: '', lignes: [
+      { l: 'Quand', bonne: 'Chaque lundi à 9 h,', autre: 'Plusieurs fois par jour,' },
+      { l: 'Quoi', bonne: 'liste mes relances clients de la semaine,', autre: 'résume tout ce qui concerne mes clients,' },
+      { l: 'Quelles données', bonne: 'avec le nom de la structure, le montant et la date de relance, sans coordonnées personnelles,', autre: 'avec toutes les coordonnées des gérants, pour pouvoir les rappeler,' },
+      { l: 'Pour qui', bonne: 'pour moi, dans ma conversation avec Slackbot.', autre: 'pour #cabinet-annonces, que tout le monde soit au courant.' }],
+      explication: 'Le bon rythme, une consigne claire, le strict nécessaire et le bon destinataire : le point reste entre tes mains, et tu décides de ce que tu transmets.' },
+    geste: { q: 'Le message est déjà parti trois fois. Que fait Thomas ?', bonne: 0,
+      choix: ['Il retire les messages, corrige la tâche et le signale à son manager ou à un référent IA', 'Il met la tâche en pause sans rien dire, en attendant de voir ce qui se passe', 'Il laisse les messages en place : ils ont déjà été lus par tout le cabinet'],
+      explication: 'Les messages déjà publiés montrent encore les coordonnées : on les retire, on corrige la cause, et on prévient son manager ou un référent IA, comme dans la mission 1.2. Une pause ne répare rien.' } },
+  '9.3': { prenom: 'Nadia', utiles: '5.5 et 6.2',
+    constat: 'Trois relances de factures sont parties avec un mauvais délai de paiement. Toutes venaient de la compétence « Relance express », que Nadia avait partagée à son pôle.',
+    blocs: [
+      { type: 'competence', qui: 'Les étapes de la compétence de Nadia, gestionnaire comptable', p: [[ZN9(0)], ['Étape 2 : rédige la relance. ', ZN9(1)], ['Étape 3 : ', ZN9(2)]] },
+      { type: 'faits', qui: 'Ce qu’ont fait Nadia, puis ses collègues', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Étape 1 : lis la facture jointe.', erreur: false, pourquoi: 'Une étape bien écrite, qui commence par un verbe d’action (mission 5.5).' },
+      { t: 'Écris toujours : « délai de paiement : 15 jours ».', erreur: true, pourquoi: 'Chaque facture a son propre délai. La compétence aurait dû le lire sur la facture, ou le demander quand il manque, plutôt que deviner (mission 5.5, « Les limites »).' },
+      { t: 'propose la relance avec un ton courtois.', erreur: false, pourquoi: 'C’est même une bonne consigne. Le problème est ailleurs.' },
+      { t: 'Nadia a créé la compétence un vendredi après-midi.', erreur: false, pourquoi: 'Le jour n’a rien causé.' },
+      { t: 'Elle l’a partagée dans le canal du pôle le jour même, sans passer par la revue Kerogo Tools.', erreur: true, pourquoi: 'Pour toi, une compétence est libre ; pour la partager, elle passe d’abord par la revue et reçoit le label Kerogo Tools (mission 6.2, charte article 4.3).' },
+      { t: 'Ses collègues l’ont lancée sur leurs dossiers et ont envoyé les relances sans les relire.', erreur: true, pourquoi: 'Ce qui part chez le client reste sous ta responsabilité, même quand une compétence l’a préparé.' }],
+    prompt: { titre: 'Assemble la bonne étape 2', debut: 'Étape 2 : rédige la relance.', lignes: [
+      { l: 'Le délai', bonne: 'Reprends le délai de paiement écrit sur la facture.', autre: 'Écris 30 jours, c’est plus souple pour le client.' },
+      { l: 'S’il manque', bonne: 'S’il n’y est pas, demande-le à l’utilisateur.', autre: 'S’il n’y est pas, choisis le délai le plus courant.' },
+      { l: 'Le résultat', bonne: 'Propose la relance, à relire avant l’envoi.', autre: 'Envoie la relance dès qu’elle est prête.' }],
+      explication: 'La compétence lit l’information là où elle est, demande ce qui manque au lieu de deviner, et laisse la relecture à la personne qui envoie.' },
+    geste: { q: 'Nadia veut que son pôle utilise sa compétence corrigée. Que fait-elle ?', bonne: 2,
+      choix: ['Elle la repartage dans le canal du pôle avec la mention « à relire avant usage »', 'Elle demande à son manager de la tester, puis elle la repartage à son pôle', 'Elle la dépose au catalogue en demande de validation, et la partage une fois labellisée'],
+      explication: 'La revue Kerogo Tools vérifie la sécurité, la fiabilité et la capacité à servir tout le groupe avant le partage. Un avertissement ou un test par le manager ne remplace pas le label.' } },
+  '9.4': { prenom: 'Camille', utiles: '1.2, 1.4 et 2.1',
+    constat: 'L’IBAN et le numéro de sécurité sociale du gérant de l’Atelier Dupont sont visibles par toute l’équipe, dans un lien de conversation partagé.',
+    blocs: [
+      { type: 'prompt', qui: ['Camille, chargée de mission · ', ZN9(0)], p: [['Rédige un courrier de relance ', ZN9(1), ' pour la SARL Atelier Dupont, qui n’a pas payé sa facture de novembre. ', ZN9(2)], [ZN9(3)]] },
+      { type: 'reponse', qui: 'ChatIA', contexte: true, p: [['Madame, Monsieur, sauf erreur de notre part, la facture de novembre reste impayée à ce jour…']] },
+      { type: 'faits', qui: 'Ce qu’a fait Camille', p: [[ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'sur son compte personnel ChatIA, hors des outils du groupe', erreur: true, pourquoi: 'Un outil absent de l’annexe 1 de la charte, et un compte personnel : interdit au travail (mission 1.4).' },
+      { t: 'courtois', erreur: false, pourquoi: 'Une consigne de ton, sans donnée personnelle.' },
+      { t: 'Le gérant est Jean Dupont. IBAN FR00 0000 0000 0000 0000 0000 000, n° de sécurité sociale 1 00 00 00 000 000 00.', erreur: true, pourquoi: 'Aucune de ces données n’est utile à une relance : elles sortent du strict nécessaire (mission 1.2).' },
+      { t: 'Merci beaucoup ! 🙏', erreur: false, pourquoi: 'La politesse ne change rien.' },
+      { t: 'Elle a fait la demande depuis son poste, au bureau.', erreur: false, pourquoi: 'Le lieu n’a rien causé : ce sont l’outil et le compte qui posent problème.' },
+      { t: 'Elle a partagé le lien de la conversation dans le canal de l’équipe, pour que ses collègues réutilisent le courrier.', erreur: true, pourquoi: 'Un lien montre toute la conversation, données comprises, à tous ceux qui l’ouvrent.' }],
+    prompt: { titre: 'Assemble le bon prompt', debut: '', lignes: [
+      { l: 'L’outil', bonne: 'Dans Slackbot, avec mon compte professionnel :', autre: 'Dans ChatIA, en mode navigation privée :' },
+      { l: 'Le client', bonne: 'rédige une relance pour la SARL Atelier Dupont,', autre: 'rédige une relance pour Jean Dupont, gérant, avec ses coordonnées,' },
+      { l: 'Les faits', bonne: 'facture de novembre de [montant], impayée,', autre: 'je te colle tout le dossier client pour le contexte,' },
+      { l: 'La forme', bonne: 'en 8 lignes, ton courtois, sans donnée personnelle.', autre: 'le plus complet possible, sans limite de longueur.' }],
+      explication: 'Les 5 C (mission 2.1), dans un outil autorisé, avec le strict nécessaire : le nom de la structure et la facture suffisent.' },
+    geste: { q: 'Le prompt est parti et le lien est partagé. Que fait Camille ?', bonne: 1,
+      choix: ['Elle supprime la conversation et n’en parle à personne', 'Elle le signale sans délai aux référents IA et à la direction technique', 'Elle attend de voir si quelqu’un a bien ouvert le lien partagé'],
+      explication: 'Charte, article 3.2 : toute fuite est signalée sans délai aux référents IA et à la direction technique. Supprimer n’efface pas ce qui a été envoyé, et un signalement de bonne foi reste confidentiel.' } }
 };
+/* Fiche commune (titre, chapo, seuil) : l'Admin, la progression et les tests lisent MISSIONS_DEF ; l'enquête elle-même est dans ENQUETES_N9 */
+const MISSIONS_DEF_N9 = {
+  '9.1': { titre: 'Le résumé qui n’a pas tout vu', chapo: 'Dossier n° 9.1 · « Rien d’urgent cette semaine »… alors que deux clients attendaient une réponse. 5 minutes, +50 XP.' },
+  '9.2': { titre: 'Le point du lundi parti au mauvais endroit', chapo: 'Dossier n° 9.2 · Une tâche planifiée, un message envoyé chaque lundi sans relecture, et des coordonnées lues par tout le cabinet. 5 minutes, +50 XP.' },
+  '9.3': { titre: 'La compétence partagée trop tôt', chapo: 'Dossier n° 9.3 · Une compétence partagée le jour même, et trois relances parties avec un mauvais délai. 5 minutes, +50 XP.' },
+  '9.4': { titre: 'La fuite', chapo: 'Dossier n° 9.4 · Des données inutiles, un compte personnel et un lien partagé : la conversation a fuité. 5 minutes, +50 XP.' }
+};
+Object.keys(MISSIONS_DEF_N9).forEach((id) => Object.assign(MISSIONS_DEF_N9[id], { seuil: SEUIL_N9, enquete: true, lecons: [], exercice: { titre: 'Mène l’enquête', items: [] }, quiz: [] }));
 Object.assign(MISSIONS_DEF, MISSIONS_DEF_N9);
-/* La pièce à conviction : juste avec les 3 indices et aucun leurre */
-const docJusteN9 = (x, sel) => { const Z = x.doc.zones, l = sel || []; return Z.every((z, k) => (l.indexOf(k) !== -1) === !!z.indice); };
-const NOMS_BLOCS_N9 = { prompt: 'Prompt', reponse: 'Réponse', extrait: 'Extrait', tableau: 'Export', note: 'Et ensuite' };
-function docFouilleHtml(x, i, etat) {
-  const D = x.doc, sel = (etat.doc || {})[i] || [], fait = !!(etat.docFait || {})[i] || etat.verifie;
+const NOMS_BLOCS_N9 = { prompt: 'Prompt', reponse: 'Réponse', competence: 'Compétence', faits: 'Ce qui s’est passé' };
+/* Points de la pièce : 1 par erreur trouvée, 1 de moins par détail touché, jamais moins de 0 */
+function pointsPieceN9(E, sel) {
+  const l = sel || [], trouvees = E.zones.filter((z, k) => z.erreur && l.indexOf(k) !== -1).length, touches = E.zones.filter((z, k) => !z.erreur && l.indexOf(k) !== -1).length;
+  return { trouvees, touches, points: Math.max(0, trouvees - touches), erreurs: E.zones.filter((z) => z.erreur).length };
+}
+const promptJusteN9 = (E, briques) => E.prompt.lignes.every((x, k) => (briques || {})[k] === 'bonne');
+function scoreN9(E, etat) { return pointsPieceN9(E, etat.sel).points + (etat.promptFait && promptJusteN9(E, etat.briques) ? 1 : 0) + (etat.gesteFait && etat.geste === E.geste.bonne ? 1 : 0); }
+function pieceN9Html(id, E, etat) {
+  const sel = etat.sel || [], fait = !!etat.pieceFaite;
   const zone = (k) => {
-    const Z = D.zones[k], pris = sel.indexOf(k) !== -1;
-    const cls = 'doc-zone' + (pris ? ' pris' : '') + (fait ? (Z.indice ? ' indice' : ' leurre') : '');
-    return `<button type="button" role="checkbox" class="${cls}" data-doc-item="${i}" data-doc-zone="${k}" aria-checked="${pris}"${fait ? ' aria-disabled="true"' : ''}>${Z.t}${fait ? `<span class="doc-num" aria-hidden="true">${k + 1}</span>` : ''}</button>`;
+    const Z = E.zones[k], pris = sel.indexOf(k) !== -1;
+    const cls = 'doc-zone' + (pris ? ' pris' : '') + (fait ? (Z.erreur ? ' erreur' : ' sans-importance') : '');
+    return `<button type="button" role="checkbox" class="${cls}" data-enq-zone="${k}" aria-checked="${pris}"${fait ? ' aria-disabled="true"' : ''}>${Z.t}${fait ? `<span class="doc-num" aria-hidden="true">${k + 1}</span>` : ''}</button>`;
   };
   const morceaux = (p) => (Array.isArray(p) ? p : [p]).map((m) => (m && typeof m === 'object' ? zone(m.z) : esc(m))).join('');
-  const bloc = (b) => `<div class="doc-bloc doc-${b.type}"><p class="doc-qui"><span class="doc-etiquette">${NOMS_BLOCS_N9[b.type] || ''}</span> ${morceaux(b.qui)}</p>
-    ${b.type === 'tableau' ? `<div class="doc-tableau-defile"><table class="doc-tableau"><thead><tr>${b.entetes.map((e) => `<th scope="col">${esc(e)}</th>`).join('')}</tr></thead><tbody>${b.lignes.map((l) => `<tr>${l.map((c) => `<td>${morceaux(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-      : `<div class="doc-texte">${b.p.map((p) => `<p>${morceaux(p)}</p>`).join('')}</div>`}</div>`;
-  const juste = docJusteN9(x, sel);
-  return `<div class="doc-fouille">
-    <p class="doc-consigne">${x.s}</p>
-    <figure class="doc-piece" aria-label="${esc(D.titre)}"><figcaption><span class="doc-genre">Conversation avec l’IA</span> ${esc(D.titre)} · fictive</figcaption>
-      ${D.blocs.map(bloc).join('')}</figure>
-    ${fait ? `<span class="coche" hidden></span><p class="doc-bilan ${juste ? 'juste' : 'faux'}"><strong>${juste ? 'Bien vu : les 3 indices, et aucun leurre.' : 'Pas tout à fait : il fallait les 3 indices, et aucun leurre.'}</strong> En vert, les indices ; en gris, les leurres.</p>
-      <ol class="doc-explications">${D.zones.map((Z, k) => { const pris = sel.indexOf(k) !== -1;
-        return `<li class="${Z.indice ? 'indice' : 'leurre'}" value="${k + 1}"><strong>${Z.indice ? 'Indice' : 'Leurre'}${Z.indice ? (pris ? ' trouvé' : ' manqué') : (pris ? ' sélectionné' : '')}</strong> : ${Z.pourquoi}</li>`; }).join('')}</ol>`
-      : `<div class="doc-actions"><button type="button" class="btn btn-contour" data-doc-valider="${i}"${sel.length ? '' : ' aria-disabled="true"'}>Valider ma sélection</button><p class="doux" style="font-size:14px;margin:0" aria-live="polite">${sel.length ? sel.length + ' ' + accord(sel.length, 'passage sélectionné', 'passages sélectionnés') : 'Aucun passage sélectionné'}</p></div>`}
-  </div>`;
+  const bloc = (b) => `<div class="doc-bloc doc-${b.type}"><p class="doc-qui"><span class="doc-etiquette">${NOMS_BLOCS_N9[b.type] || ''}</span> ${morceaux(b.qui)}${b.contexte ? ' <span class="enq-contexte">pour le contexte : rien à toucher ici</span>' : ''}</p>
+    ${b.type === 'faits' ? `<ul class="enq-actions">${b.p.map((p) => `<li>${morceaux(p)}</li>`).join('')}</ul>` : `<div class="doc-texte">${b.p.map((p) => `<p>${morceaux(p)}</p>`).join('')}</div>`}</div>`;
+  const P = pointsPieceN9(E, sel);
+  return `<figure class="doc-piece" aria-label="Pièce de l’affaire ${id}"><figcaption><span class="doc-genre">La pièce</span> Affaire ${id} · fictive</figcaption>${E.blocs.map(bloc).join('')}</figure>
+    ${fait ? `<p class="doc-bilan ${P.points === 3 ? 'juste' : 'faux'}" tabindex="-1"><strong>${P.trouvees} ${accord(P.trouvees, 'erreur trouvée', 'erreurs trouvées')} sur 3${P.touches ? ', ' + P.touches + ' ' + accord(P.touches, 'détail sans importance touché', 'détails sans importance touchés') : ''} : ${P.points} ${accord(P.points, 'point', 'points')} sur 3.</strong> En vert, les erreurs ; en gris, les détails sans importance.</p>
+      <p class="surtitre" style="margin:0">Ce qu’il fallait voir</p>
+      <ol class="doc-explications">${E.zones.map((Z, k) => { const pris = sel.indexOf(k) !== -1;
+        return `<li class="${Z.erreur ? 'erreur' : 'sans-importance'}" value="${k + 1}"><strong>${Z.erreur ? 'Erreur' + (pris ? ' trouvée' : ' manquée') : 'Sans importance' + (pris ? ' (touché)' : '')}</strong> : ${Z.pourquoi}</li>`; }).join('')}</ol>`
+      : `<div class="doc-actions"><button type="button" class="btn btn-fort" id="enq-valider-piece"${sel.length ? '' : ' aria-disabled="true"'}>Valider ma sélection</button><p class="doux" style="font-size:14px;margin:0" aria-live="polite">${sel.length ? sel.length + ' ' + accord(sel.length, 'passage touché', 'passages touchés') : 'Aucun passage touché'}</p></div>`}`;
 }
-/* Branche les passages de la pièce et « Valider ma sélection » (rendreMissionFiche) */
-function brancherDocFouille(ex, etat, dessiner) {
-  document.querySelectorAll('[data-doc-zone]').forEach((z) => { z.onclick = () => {
-    if (z.getAttribute('aria-disabled') === 'true') return;
-    const i = Number(z.dataset.docItem), k = Number(z.dataset.docZone);
-    etat.doc = Object.assign({}, etat.doc);
-    const l = (etat.doc[i] || []).slice(), p = l.indexOf(k);
-    if (p === -1) l.push(k); else l.splice(p, 1);
-    etat.doc[i] = l;
-    dessiner();
-    const f = document.querySelector(`[data-doc-item="${i}"][data-doc-zone="${k}"]`); if (f) f.focus({ preventScroll: true });
-  }; });
-  document.querySelectorAll('[data-doc-valider]').forEach((b) => { b.onclick = () => {
-    const i = Number(b.dataset.docValider), x = ex.items[i], l = (etat.doc || {})[i] || [];
-    if (!l.length) return;
-    etat.docFait = Object.assign({}, etat.docFait, { [i]: true });
-    etat.rep[i] = docJusteN9(x, l) ? x.bonne : (x.bonne + 1) % 3;
-    dessiner();
-    const f = document.querySelector('.doc-bilan'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
-  }; });
+function promptN9Html(id, E, etat) {
+  const P = E.prompt, B = etat.briques || {}, fait = !!etat.promptFait, complet = P.lignes.every((_, k) => B[k]);
+  const lignes = P.lignes.map((x, k) => {
+    const opts = melanger(id + 'brique' + k, ['bonne', 'autre']);
+    return `<fieldset class="enq-ligne${fait ? (B[k] === 'bonne' ? ' juste' : ' faux') : ''}"><legend>${esc(x.l)}</legend><div class="enq-briques">${opts.map(([v]) =>
+      `<label class="enq-brique${B[k] === v ? ' choisie' : ''}${fait ? (v === 'bonne' ? ' bonne' : (B[k] === v ? ' mauvaise' : '')) : ''}"><input type="radio" name="enq-b${k}" value="${v}" data-enq-brique="${k}" ${B[k] === v ? 'checked' : ''} ${fait ? 'disabled' : ''}><span>${esc(x[v])}</span></label>`).join('')}</div></fieldset>`;
+  }).join('');
+  const texte = [P.debut].concat(P.lignes.map((x, k) => (B[k] ? x[B[k]] : '…'))).filter(Boolean).join(' ');
+  const juste = promptJusteN9(E, B);
+  return `<div class="enq-lignes">${lignes}</div>
+    <div class="enq-apercu"><p class="surtitre" style="margin:0">Ton prompt</p><p class="enq-apercu-texte">« ${esc(texte)} »</p></div>
+    ${fait ? `<p class="doc-bilan ${juste ? 'juste' : 'faux'}"><strong>${juste ? 'Bien assemblé : 1 point.' : 'Pas tout à fait : 0 point.'}</strong> ${P.explication}</p>`
+      : `<div class="doc-actions"><button type="button" class="btn btn-fort" id="enq-valider-prompt" ${complet ? '' : 'disabled'}>Vérifier mon prompt</button><p class="doux" style="font-size:14px;margin:0">${complet ? 'Toutes les lignes sont choisies.' : 'Choisis une brique pour chaque ligne.'}</p></div>`}`;
 }
-
+function gesteN9Html(id, E, etat) {
+  const G = E.geste, fait = !!etat.gesteFait;
+  return `<fieldset class="enq-geste"><legend>${esc(G.q)}</legend>${melanger(id + 'geste', G.choix).map(([c, k]) => {
+    let cls = etat.geste === k ? 'coche' : '';
+    if (fait) cls = k === G.bonne ? 'bonne' : (etat.geste === k ? 'mauvaise' : '');
+    return `<label class="choix ${cls}"><input type="radio" name="enq-geste" value="${k}" ${etat.geste === k ? 'checked' : ''} ${fait ? 'disabled' : ''}>${esc(c)}</label>`; }).join('')}
+    ${fait ? `<p class="explication"><strong>${etat.geste === G.bonne ? 'Bien vu : 1 point.' : 'Pas tout à fait : 0 point.'}</strong> ${G.explication}</p>` : ''}</fieldset>`;
+}
+function rendreEnqueteN9(id) {
+  arreterMinuteur();
+  navActive('progression', 'mission');
+  const d = MISSIONS_DEF[id], E = ENQUETES_N9[id];
+  const etat = Object.assign({ sel: [], briques: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
+  const garder = () => ({ sel: etat.sel, pieceFaite: etat.pieceFaite, briques: etat.briques, promptFait: etat.promptFait, geste: etat.geste, gesteFait: etat.gesteFait });
+  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (etat.sel.length > 0 || Object.keys(etat.briques).length > 0), sauver: () => sauverReprise(id, garder()) };
+  const dessiner = (focus) => {
+    const defil = window.scrollY, score = scoreN9(E, etat);
+    vue.innerHTML = `<div class="pile enquete-n9" style="max-width:980px;margin:0 auto">
+      ${bandeauMission(id)}
+      ${entreteMission(id, d.titre, d.chapo)}
+      <section class="carte enq-consigne" style="display:flex;flex-direction:column;gap:12px">
+        <p class="surtitre">Le constat</p>
+        <p class="enq-constat">${esc(E.constat)}</p>
+        <p style="line-height:1.6;margin:0">${CONSIGNE_N9(esc(E.prenom))}</p>
+        <p class="doux" style="font-size:14px;margin:0">Missions utiles pour cette enquête : ${esc(E.utiles)}.</p>
+      </section>
+      <section class="carte enq-etape" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">1 · La pièce : trouve les 3 erreurs</p>
+        ${pieceN9Html(id, E, etat)}
+      </section>
+      ${etat.pieceFaite ? `<section class="carte enq-etape" id="enq-prompt" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">2 · Répare : ${esc(E.prompt.titre.charAt(0).toLowerCase() + E.prompt.titre.slice(1))}</p>
+        <p class="doux" style="margin:0;line-height:1.55">Pour chaque ligne, choisis la bonne brique.</p>
+        ${promptN9Html(id, E, etat)}
+      </section>` : ''}
+      ${etat.promptFait ? `<section class="carte enq-etape" id="enq-geste" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">3 · Répare : le bon geste</p>
+        ${gesteN9Html(id, E, etat)}
+        ${etat.gesteFait ? (etat.valide !== null ? verdictMission(etat.valide, score + '/' + TOTAL_N9 + ' ' + accord(score, 'point', 'points') + (etat.valide ? '.' : ' : il en faut ' + SEUIL_N9 + '. Relis « Ce qu’il fallait voir », puis refais l’enquête.'), id)
+          : `${blocAvis(id)}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button><p class="doux" style="font-size:14px">${score}/${TOTAL_N9} ${accord(score, 'point', 'points')} : il en faut ${SEUIL_N9}.</p></div>`)
+          : `<div class="boutons"><button type="button" class="btn btn-fort" id="enq-valider-geste" ${etat.geste !== undefined && etat.geste !== null ? '' : 'disabled'}>Valider mon choix</button></div>`}
+      </section>` : ''}
+    </div>`;
+    window.scrollTo(0, defil);
+    if (SESSION && SESSION.sauver && etat.valide === null) SESSION.sauver();
+    brancherAvis(id, dessiner);
+    document.querySelectorAll('[data-enq-zone]').forEach((z) => { z.onclick = () => {
+      if (z.getAttribute('aria-disabled') === 'true') return;
+      const k = Number(z.dataset.enqZone), l = etat.sel.slice(), p = l.indexOf(k);
+      if (p === -1) l.push(k); else l.splice(p, 1);
+      etat.sel = l; dessiner('[data-enq-zone="' + k + '"]');
+    }; });
+    const vp = document.getElementById('enq-valider-piece');
+    if (vp) vp.onclick = () => { if (!etat.sel.length) return; etat.pieceFaite = true; dessiner('.doc-bilan'); };
+    document.querySelectorAll('[data-enq-brique]').forEach((r) => { r.onchange = () => { etat.briques = Object.assign({}, etat.briques, { [r.dataset.enqBrique]: r.value }); dessiner('[data-enq-brique="' + r.dataset.enqBrique + '"][value="' + r.value + '"]'); }; });
+    const vpr = document.getElementById('enq-valider-prompt');
+    if (vpr) vpr.onclick = () => { etat.promptFait = true; dessiner('#enq-geste input'); };
+    document.querySelectorAll('input[name="enq-geste"]').forEach((r) => { r.onchange = () => { etat.geste = Number(r.value); dessiner('input[name="enq-geste"][value="' + r.value + '"]'); }; });
+    const vg = document.getElementById('enq-valider-geste');
+    if (vg) vg.onclick = () => { etat.gesteFait = true; dessiner('#enq-geste .explication'); };
+    const v = document.getElementById('valider');
+    if (v) v.onclick = async () => {
+      etat.envoi = true; dessiner();
+      try { const res = await envoyerMission(id, scoreN9(E, etat), TOTAL_N9); etat.valide = !!res.reussie; effacerReprise(id); SESSION = null; }
+      catch (e) { toast('Enregistrement impossible', messageErreur(e)); }
+      etat.envoi = false; dessiner('.verdict');
+    };
+    const r = document.getElementById('reessayer');
+    if (r) r.onclick = () => { effacerReprise(id); rendreEnqueteN9(id); window.scrollTo(0, 0); };
+    brancherRecommencer(id, () => rendreEnqueteN9(id));
+    brancherRetour(id);
+    if (focus) { const f = document.querySelector(focus); if (f) { if (!f.hasAttribute('tabindex') && !/^(BUTTON|INPUT)$/.test(f.tagName)) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+  };
+  if (lireReprise(id)) signalerReprise();
+  dessiner();
+  window.scrollTo(0, 0);
+}
+/* Versions par métier (niveau 0, 13/12 · 1) : une situation avec « metiers » prend le texte du pôle de la personne */
 function missionPourMetier(d) {
   if (!d || !d.exercice || !d.exercice.items.some((x) => x.metiers)) return d;
   const J = (ETAT && ETAT.joueur) || {}, m = J.metier || (posteDe(J.poste) || {}).metier || '';
@@ -7334,12 +7421,10 @@ function rendreMissionFiche(id) {
   navActive('progression', 'mission');
   const d = missionPourMetier(missionAvecVariantes(id, missionV2(id, missionCorrigee(id, MISSIONS_DEF[id])))), ex = d.exercice, total = ex.items.length + d.quiz.length;
   const etat = Object.assign({ rep: {}, verifie: false, quiz: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
-  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0 || Object.keys(etat.doc || {}).length > 0),
-    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz, doc: etat.doc, docFait: etat.docFait }) };   /* 20/12 · 3 : document à fouiller du niveau 9 gardé aussi */
+  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0),
+    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz }) };
   /* Exercices v2 : l'ordre des situations change à chaque essai (comme celui des réponses) */
-  const V2 = fonction('exercicesV2'), ordreBrut = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
-  /* 20/12 · 3 : le document à fouiller (niveau 9) ouvre toujours l'exercice */
-  const ordreSit = ordreBrut.filter((i) => ex.items[i].doc).concat(ordreBrut.filter((i) => !ex.items[i].doc));
+  const V2 = fonction('exercicesV2'), ordreSit = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
   const dessiner = () => {
     const defil = window.scrollY;
     const bonsEx = ex.items.filter((x, i) => etat.rep[i] === x.bonne).length, bonsQuiz = d.quiz.filter((q, i) => etat.quiz[i] === q.bonne).length;
@@ -7348,11 +7433,6 @@ function rendreMissionFiche(id) {
       /* 16/12 · 3 (B4, interrupteur « bonnesReponses ») : après une mauvaise réponse, la bonne réponse et l'explication tout de suite */
       const montreReponse = etat.valide === true || fonction('bonnesReponses');
       return `<div class="exo-liste${carrousel ? ' carrousel' : ''}" id="exo-liste">${ordreSit.map((i, pos) => { const x = ex.items[i], juste = etat.rep[i] === x.bonne;
-        if (x.doc) return `<article class="exo-situation exo-doc${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
-          <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length} · ${esc(x.doc.titre)}</p>
-          ${docFouilleHtml(x, i, etat)}
-          ${etat.verifie ? `<div class="exo-retour"><p><strong>${juste ? 'Bien vu !' : 'À revoir.'}</strong> ${x.explication}</p></div>` : ''}
-        </article>`;
         return `<article class="exo-situation${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
           <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
           <p class="exo-texte">${x.s}</p>
@@ -7383,7 +7463,7 @@ function rendreMissionFiche(id) {
       <section class="carte bloc-exercice" style="display:flex;flex-direction:column;gap:22px">
         <p class="surtitre">Exercice</p>
         <h2 class="titre" style="font-size:26px">${ex.titre}</h2>
-        ${V2 ? exerciceV2() : ordreSit.map((i) => [ex.items[i], i]).map(([x, i], pos) => x.doc ? `<fieldset class="exo-doc"><legend>${pos + 1}. ${esc(x.doc.titre)}</legend>${docFouilleHtml(x, i, etat)}${etat.verifie ? `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>` : ''}</fieldset>` : `<fieldset><legend>${pos + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
+        ${V2 ? exerciceV2() : ordreSit.map((i) => [ex.items[i], i]).map(([x, i], pos) => `<fieldset><legend>${pos + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
           let style = '';
           if (etat.verifie) style = k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : '');
           return `<button type="button" data-item="${i}" data-option="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''} style="${style};text-align:left">${o}</button>`; }).join('')}</div>
@@ -7406,7 +7486,6 @@ function rendreMissionFiche(id) {
     </div>`;
     window.scrollTo(0, defil);
     brancherAvis(id, dessiner);
-    brancherDocFouille(ex, etat, dessiner);   /* 20/12 · 3 : niveau 9 */
     if (SESSION && SESSION.sauver && etat.valide === null) SESSION.sauver();
     const car = document.querySelector('.exo-liste.carrousel');
     if (car) { car.scrollLeft = (etat.pos || 0) * car.clientWidth; car.onscroll = () => { etat.pos = Math.round(car.scrollLeft / car.clientWidth); }; }
@@ -9848,56 +9927,107 @@ function carteRetourBeta(r, A) {
    la page. Le bouton montre d'abord un aperçu (inscrit ou non, XP à donner, déjà reçus), puis « Confirmer » dans une fenêtre de la page.
    Après confirmation : XP et badge une seule fois, personnes non inscrites en attente, accès réservé aux administrateurs. */
 const dateHeureFr = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '); };
+/* « Bêta : clore la bêta » (22/12 · 1 ; 23/12 · 1, retours de Katia) :
+   - point 2 : « Clore la bêta… » envoie la liste affichée dans la zone ; le serveur l'enregistre d'abord si elle a changé (l'aperçu le dit),
+     refuse une liste vide, et ne prend jamais la liste des testeurs ; la confirmation exige l'empreinte de cet aperçu ;
+   - point 3 : après « Rouvrir aux testeurs », « accès rouvert le … » ;
+   - point 4 : « Déjà récompensés » montre les XP vraiment reçus, et « Liste modifiée depuis : rien de plus n’est donné. » s'ils diffèrent ;
+   - point 6 : chaque bouton montre tout de suite qu'il travaille ; le serveur ne renvoie que le résumé du bloc (redessiné aussitôt). */
+function resumeClotureBeta(c) {
+  const etat = !c.closeLe ? 'bêta pas encore close'
+    : c.testeursClos ? `bêta close le ${dateHeureFr(c.closeLe)} · accès fermé à ${nbr(c.testeursClos)} ${accord(c.testeursClos, 'ancien testeur', 'anciens testeurs')}`
+    : c.rouverteLe ? `XP donnés le ${dateHeureFr(c.closeLe)} · accès rouvert le ${dateHeureFr(c.rouverteLe)}`
+    : `bêta close le ${dateHeureFr(c.closeLe)}`;
+  return `${nbr(c.nb)} ${accord(c.nb, 'adresse', 'adresses')} · ${nbr(c.xp)} XP en tout · ${nbr(c.donnes)} déjà ${accord(c.donnes, 'récompensée', 'récompensées')} · ${etat}. Chacun reçoit ses XP et son badge une seule fois, sans message Slack.`;
+}
 function blocClotureBeta(A) {
   const c = A.clotureBeta;
   if (!c) return '';
   return `<h2 class="sous-titre-admin">Bêta : clore la bêta</h2>
     <div class="item-admin" id="bloc-clore-beta" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
-      <label class="champ" style="flex:1 1 420px">Bêta-testeurs à récompenser : une adresse par ligne, suivie de ses XP si ce n’est pas 150 (par exemple « adresse 200 »)<textarea id="beta-liste-xp" rows="6" spellcheck="false">${esc(c.texte || '')}</textarea></label>
+      <label class="champ" style="flex:1 1 420px">Bêta-testeurs à récompenser : une adresse par ligne, suivie de ses XP si ce n’est pas 150 (par exemple « adresse 200 »)<textarea id="beta-liste-xp" rows="6" spellcheck="false" data-enregistre="${esc(c.texte || '')}">${esc(c.texte || '')}</textarea></label>
       <button type="button" class="btn btn-contour" id="definir-liste-beta" style="min-height:46px">Enregistrer la liste</button>
-      <span class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5" id="resume-clore-beta">${nbr(c.nb)} ${accord(c.nb, 'adresse', 'adresses')} · ${nbr(c.xp)} XP en tout · ${nbr(c.donnes)} déjà ${accord(c.donnes, 'récompensée', 'récompensées')} · ${c.closeLe ? 'bêta close le ' + esc(dateHeureFr(c.closeLe)) : 'bêta pas encore close'}${c.testeursClos ? ' · accès fermé à ' + nbr(c.testeursClos) + ' ' + accord(c.testeursClos, 'ancien testeur', 'anciens testeurs') : ''}. Chacun reçoit ses XP et son badge une seule fois, sans message Slack.</span>
-      <button type="button" class="btn btn-citron" id="clore-beta" style="min-height:46px" ${c.nb ? '' : 'disabled'}>Clore la bêta…</button>
+      <span class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5" id="resume-clore-beta" aria-live="polite">${esc(resumeClotureBeta(c))}</span>
+      <span class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5;color:var(--citron)" id="beta-liste-modifiee" hidden>Liste modifiée et pas encore enregistrée : « Clore la bêta… » l’enregistrera d’abord, puis te montrera l’aperçu.</span>
+      <button type="button" class="btn btn-citron" id="clore-beta" style="min-height:46px">Clore la bêta…</button>
       ${c.testeursClos ? `<button type="button" class="btn btn-contour" id="rouvrir-beta" style="min-height:46px">Rouvrir aux testeurs (${nbr(c.testeursClos)})</button>` : ''}
+      <button type="button" class="btn btn-contour" id="voir-message-beta" style="min-height:46px">Voir le message des anciens testeurs</button>
     </div>`;
 }
 function apercuClotureHtml(a) {
-  const ligne = (l) => `<tr><td>${esc(l.email)}${l.prenom ? `<br><span class="doux">${esc(l.prenom)}</span>` : ''}${(l.piste || []).length ? `<br><span class="doux">Inscrit peut-être sous : ${l.piste.map(esc).join(', ')}</span>` : ''}</td>
-    <td class="nb">${nbr(l.xp)} XP</td><td>${l.fait ? 'Déjà reçus' : (l.deja ? `${nbr(l.deja)} XP déjà reçus · ` : '') + (l.aDonner ? `+${nbr(l.aDonner)} XP` : '') + (l.badge ? '' : (l.aDonner ? ' et le badge' : 'le badge'))}</td></tr>`;
-  const groupe = (titre, liste) => liste.length ? `<p class="cb-groupe">${titre} (${nbr(liste.length)})</p><table class="cb-table"><thead><tr><th>Adresse</th><th>Prévu</th><th>À donner</th></tr></thead><tbody>${liste.map(ligne).join('')}</tbody></table>` : '';
-  const L = a.lignes || [];
+  const nom = (l) => `${esc(l.email)}${l.prenom ? `<br><span class="doux">${esc(l.prenom)}</span>` : ''}${(l.piste || []).length ? `<br><span class="doux">Inscrit peut-être sous : ${l.piste.map(esc).join(', ')}</span>` : ''}`;
+  const ligne = (l) => `<tr><td>${nom(l)}</td>
+    <td class="nb">${nbr(l.xp)} XP</td><td>${(l.deja ? `${nbr(l.deja)} XP déjà reçus · ` : '') + (l.aDonner ? `+${nbr(l.aDonner)} XP` : '') + (l.badge ? '' : (l.aDonner ? ' et le badge' : 'le badge'))}</td></tr>`;
+  const ligneFaite = (l) => `<tr><td>${nom(l)}</td><td class="nb">${nbr(l.deja)} XP reçus</td>
+    <td>${l.xp !== l.deja ? `Liste modifiée depuis (${nbr(l.xp)} XP) : rien de plus n’est donné.` : 'Rien de plus'}</td></tr>`;
+  const table = (entetes, liste, f) => `<table class="cb-table"><thead><tr>${entetes.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${liste.map(f).join('')}</tbody></table>`;
+  const groupe = (titre, liste) => liste.length ? `<p class="cb-groupe">${titre} (${nbr(liste.length)})</p>${table(['Adresse', 'Prévu', 'À donner'], liste, ligne)}` : '';
+  const L = a.lignes || [], faits = L.filter((l) => l.fait);
   return groupe('Inscrits : XP et badge tout de suite', L.filter((l) => l.inscrit && !l.fait))
     + groupe('Pas encore inscrits (ou inscrits sous une autre adresse) : en attente, donnés à leur première connexion', L.filter((l) => !l.inscrit && !l.fait))
-    + groupe('Déjà récompensés : rien de plus', L.filter((l) => l.fait))
+    + (faits.length ? `<p class="cb-groupe">Déjà récompensés : rien de plus (${nbr(faits.length)})</p>${table(['Adresse', 'Reçus', 'Note'], faits, ligneFaite)}` : '')
     + ((a.sansRecompense || []).length ? `<p class="cb-groupe">Testeurs qui perdent l’accès sans XP ni badge (${nbr(a.sansRecompense.length)})</p><p class="doux" style="font-size:14px;line-height:1.5">${a.sansRecompense.map(esc).join(', ')}</p>` : '');
 }
 function texteApercuCloture(a) {
-  const t = `${nbr(a.inscrits)} ${accord(a.inscrits, 'personne inscrite reçoit', 'personnes inscrites reçoivent')} ${nbr(a.xpADonner)} XP en tout et le badge Bêta-testeur. ${nbr(a.attente)} en attente. Aucun message Slack ne part.`;
+  const n = (a.lignes || []).length;
+  const t = (a.enregistree ? `La liste affichée vient d’être enregistrée (${nbr(n)} ${accord(n, 'adresse', 'adresses')}). ` : `Liste enregistrée : ${nbr(n)} ${accord(n, 'adresse', 'adresses')}. `)
+    + `${nbr(a.inscrits)} ${accord(a.inscrits, 'personne inscrite reçoit', 'personnes inscrites reçoivent')} ${nbr(a.xpADonner)} XP en tout et le badge Bêta-testeur. ${nbr(a.attente)} en attente. Aucun message Slack ne part.`;
   if (!a.betaAllume) return t + ' Attention : le mode bêta est éteint, l’AcademIA reste ouverte à tous.';
   return t + ' Après confirmation, seuls les administrateurs auront accès.';
 }
+/* Résumé reçu du serveur : gardé dans l'Admin et bloc redessiné tout de suite */
+function majClotureBeta(c) {
+  if (!c || !ADMIN) return;
+  ADMIN.clotureBeta = c;
+  try { garderDonnees('admin', ADMIN); } catch (e) { }
+  if (document.getElementById('bloc-clore-beta')) dessinerAdmin(ADMIN, true);   /* le bloc est à l'écran : redessiné tout de suite */
+}
+function boutonOccupe(b, texte) {
+  if (!b) return () => { };
+  const avant = b.textContent;
+  b.disabled = true; b.textContent = texte; b.setAttribute('aria-busy', 'true');
+  return () => { if (document.contains(b)) { b.disabled = false; b.textContent = avant; b.removeAttribute('aria-busy'); } };
+}
 function brancherClotureBeta() {
   const $ = (id) => document.getElementById(id);
-  const d = $('definir-liste-beta'); if (d) d.onclick = (ev) => agirAdmin(ev.currentTarget, 'definirListeBeta', [$('beta-liste-xp').value], ['Liste enregistrée', 'Les bêta-testeurs à récompenser sont à jour.']);
+  const zone = $('beta-liste-xp');
+  if (zone) zone.oninput = () => { const m = $('beta-liste-modifiee'); if (m) m.hidden = zone.value.trim() === String(zone.dataset.enregistre || '').trim(); };
+  const d = $('definir-liste-beta');
+  if (d) d.onclick = async () => {
+    const libre = boutonOccupe(d, 'Enregistrement…');
+    try { const r = await appel('definirListeBeta', zone.value); libre(); toast('Liste enregistrée', `${nbr(r.clotureBeta.nb)} ${accord(r.clotureBeta.nb, 'adresse', 'adresses')} · ${nbr(r.clotureBeta.xp)} XP en tout.`); majClotureBeta(r.clotureBeta); }
+    catch (e) { libre(); toast('Liste non enregistrée', messageErreur(e)); }
+  };
   const c = $('clore-beta');
-  if (c) c.onclick = async (ev) => {
-    const b = ev.currentTarget, avant = b.textContent;
-    b.disabled = true; b.textContent = 'Aperçu…';
+  if (c) c.onclick = async () => {
+    if (!zone.value.trim()) { toast('Rien n’est fait', 'La liste à récompenser est vide : colle les adresses dans la zone, puis recommence.'); return; }
+    let libre = boutonOccupe(c, 'Préparation de l’aperçu…');
     try {
-      const a = await appel('apercuClotureBeta');
-      b.disabled = false; b.textContent = avant;
+      const a = await appel('apercuClotureBeta', zone.value);
+      libre();
+      if (a.clotureBeta) { zone.dataset.enregistre = a.clotureBeta.texte || ''; const m = $('beta-liste-modifiee'); if (m) m.hidden = true; const rs = $('resume-clore-beta'); if (rs) rs.textContent = resumeClotureBeta(a.clotureBeta); if (ADMIN) ADMIN.clotureBeta = a.clotureBeta; }
       if (!(await confirmerPage({ titre: 'Clore la bêta', texte: texteApercuCloture(a), html: apercuClotureHtml(a), large: true, ok: 'Confirmer', annuler: 'Annuler' }))) return;
-      b.disabled = true; b.textContent = 'Enregistrement…';
+      libre = boutonOccupe($('clore-beta'), 'Enregistrement…');
       const r = await appel('cloreBeta', a.empreinte);
+      libre();
       toast('Bêta close', `${nbr(r.donnes)} ${accord(r.donnes, 'personne récompensée', 'personnes récompensées')} (+${nbr(r.xp)} XP), ${nbr(r.attente)} en attente, ${nbr(r.fermes)} ${accord(r.fermes, 'testeur', 'testeurs')} sans accès jusqu’au lancement.`);
-      if (adminValide(r.admin)) { garderDonnees('admin', r.admin); dessinerAdmin(r.admin, true); } else rafraichirAdminFond();
-    } catch (e) { toast('Rien n’est fait', messageErreur(e)); b.disabled = false; b.textContent = avant; }
+      majClotureBeta(r.clotureBeta);
+      rafraichirAdminFond();
+    } catch (e) { libre(); toast('Rien n’est fait', messageErreur(e)); }
   };
   const ro = $('rouvrir-beta');
-  if (ro) ro.onclick = async (ev) => {
-    const b = ev.currentTarget;
+  if (ro) ro.onclick = async () => {
     if (!(await confirmerPage({ titre: 'Rouvrir aux testeurs ?', texte: 'L’ancienne liste des testeurs est remise : ils retrouvent l’accès tout de suite. Le mode bêta reste allumé.', ok: 'Rouvrir', annuler: 'Annuler' }))) return;
-    agirAdmin(b, 'rouvrirBetaTesteurs', [], ['Accès rouvert', 'Les anciens testeurs retrouvent l’accès.']);
+    const libre = boutonOccupe($('rouvrir-beta'), 'Réouverture…');
+    try { const r = await appel('rouvrirBetaTesteurs'); libre(); toast('Accès rouvert', 'Les anciens testeurs retrouvent l’accès.'); majClotureBeta(r.clotureBeta); rafraichirAdminFond(); }
+    catch (e) { libre(); toast('Rien n’est fait', messageErreur(e)); }
   };
+  const vm = $('voir-message-beta');
+  if (vm) vm.onclick = () => confirmerPage({ titre: 'Ce que voient les anciens testeurs récompensés', large: true, seul: true, ok: 'Fermer',
+    texte: 'Jusqu’au lancement, à la place de l’AcademIA. Les testeurs sans récompense gardent le message habituel de la bêta.',
+    html: `<section class="carte" style="display:flex;flex-direction:column;gap:12px"><p class="surtitre" style="text-transform:none">Kerogo Tools AcademIA · bêta</p><p class="titre" style="font-size:28px">Bientôt pour toi</p>
+      <p style="line-height:1.6">${esc((ADMIN && ADMIN.clotureBeta && ADMIN.clotureBeta.message) || '')}</p>
+      <p class="doux" style="line-height:1.6">En attendant, le Catalogue Kerogo Tools reste dans Slack. Une question ? Pose-la en fil sous un message de #kerogo-tools.</p></section>` });
 }
 function blocRetoursBeta(A) {
   if (!Array.isArray(A.retoursListe)) return '';
@@ -12787,10 +12917,11 @@ function bandeauApercu() {
   document.body.classList.add('en-apercu');
 }
 async function lancerApercu(role, adresse, bouton) {
-  if (bouton) bouton.disabled = true;
+  const avant = bouton ? bouton.textContent : '';
+  if (bouton) { bouton.disabled = true; bouton.textContent = 'Préparation de l’aperçu…'; bouton.setAttribute('aria-busy', 'true'); }   /* 23/12 · 1 (point 5) */
   let r;
   try { r = await appelDirect('commencerApercu', role, adresse); }
-  catch (e) { if (bouton) bouton.disabled = false; toast('Aperçu impossible', messageErreur(e)); return; }
+  catch (e) { if (bouton) { bouton.disabled = false; bouton.textContent = avant; bouton.removeAttribute('aria-busy'); } toast('Aperçu impossible', messageErreur(e)); return; }
   figerStockage();
   APERCU = { jeton: r.jeton, libelle: r.libelle, role: role };
   Object.keys(DONNEES).forEach((k) => { delete DONNEES[k]; });
@@ -12814,6 +12945,7 @@ function blocVoirComme(A) {
         <option value="collaborateur">Un nouveau collaborateur</option>
         <option value="testeur">Un bêta-testeur</option>
         <option value="horsListe">Une personne hors de la liste bêta</option>
+        <option value="ancienTesteur">Un ancien bêta-testeur récompensé (bêta close)</option>
         <option value="manager">Un manager (adresse à saisir)</option>
         <option value="personne">Une personne précise (adresse à saisir)</option></select></label>
       <label class="champ" id="apercu-champ-adresse" hidden>Adresse professionnelle<input type="email" id="apercu-adresse" placeholder="prenom.nom@keobiz.fr"></label>
@@ -12939,7 +13071,7 @@ function noterPageComplete() { if (MESURE_COMPLETE_FAITE) return; MESURE_COMPLET
     renvoyerAttentes();
     try { window.dispatchEvent(new Event('kta-etat-frais')); } catch (e) { }   /* 14/12 · 1 : une salle de l'escape game ouverte avec les données gardées se redessine */
     fermerSitePrecoce();
-    if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { CHOIX_SITE = null; ouvrirPageDemandee(); proposerVisite(); }
+    if (!ETAT.joueur.site || !ETAT.joueur.cabinet || ETAT.joueur.siteAPreciser) ouvrirModaleSite(); else if (metierManquant()) ouvrirModaleMetier(); else { CHOIX_SITE = null; ouvrirPageDemandee(); proposerVisite(); if (!VISITE) celebrerBeta(); }
     nettoyerAnciennesDonnees();
     precharger();
   } catch (e) {
