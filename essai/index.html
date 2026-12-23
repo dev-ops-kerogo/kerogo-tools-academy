@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 20/12 · 3';
+var KTA_VERSION = 'hébergée 22/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -1594,6 +1594,11 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 .pastille-score.score-a-refaire{background:#FFB4AB;color:#690005}
 [data-theme="jour"] .pastille-score.score-complet{background:#1E7444;color:#fff}[data-theme="jour"] .pastille-score.score-moyen{background:#9A4F00;color:#fff}[data-theme="jour"] .pastille-score.score-a-refaire{background:#FDDAD6;color:#8C1D18}
 .confirmation-fond{position:fixed;inset:0;z-index:2000;background:rgba(10,9,30,.55);display:grid;place-items:center;padding:20px}
+.confirmation-boite.large{max-width:760px;max-height:calc(100vh - 40px)}
+.confirmation-detail{overflow:auto;max-height:52vh;border:1px solid var(--ligne);border-radius:12px;padding:6px 10px}
+.cb-table{width:100%;border-collapse:collapse;font-size:14px}.cb-table th,.cb-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+.cb-table td.nb{text-align:right;white-space:nowrap}.cb-groupe{font-weight:800;margin:12px 0 4px}
+.medaille-beta{background:#F49AC2}
 .confirmation-boite{background:var(--carte);color:var(--texte);border:1px solid var(--ligne-forte);border-radius:20px;padding:24px;max-width:460px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .mh-l1>:first-child{margin-left:auto}.mh-l1>:last-child{margin-right:auto}
 .mh-panneau.mh-ajuste{right:auto;width:max-content;max-width:100%;grid-template-columns:repeat(var(--mh-cols,3),max-content)}
@@ -2212,6 +2217,22 @@ const KTA_FS = (() => {
     return e instanceof Error ? e : new Error(String(e));
   }
 
+  /* 22/12 · 1 (Katia) : bêta close jusqu'au lancement. Un ancien testeur remercié voit son message ; le parcours public ne contient que
+     des clés calculées (même calcul que clePhoto_ du serveur), jamais d'adresse */
+  function cleAdresse(email) {
+    const s = 'kta|' + String(email || '').trim().toLowerCase();
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function messageBetaRefus(P) {
+    const c = P && P.betaClos;
+    if (c && c.message && (c.cles || []).indexOf(cleAdresse(EMAIL)) !== -1) return c.message;
+    return 'L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.';
+  }
+
   /* ---------- Documents communs : relus seulement s'ils ont changé ---------- */
   const lireLocal = (nom) => { try { return JSON.parse(localStorage.getItem('kta-fs-' + nom) || 'null'); } catch (e) { return null; } };
   const garderLocal = (nom, v) => { try { localStorage.setItem('kta-fs-' + nom, JSON.stringify(v)); } catch (e) { } };
@@ -2276,7 +2297,7 @@ const KTA_FS = (() => {
       if (P.fonctions && P.fonctions.beta && BETA_VU !== EMAIL) {
         const b = pBeta ? await pBeta : await lireBeta();
         if (b && b.erreur) throw b.erreur;
-        if (!b.exists) throw new Error('L’AcademIA est en bêta : elle est réservée pour l’instant à quelques testeurs. Elle ouvre bientôt pour toi, et tu recevras un message dans Slack ce jour-là.');
+        if (!b.exists) throw new Error(messageBetaRefus(P));
         BETA_VU = EMAIL;
       }
       const erreurFiche = await pFiche;
@@ -2933,8 +2954,8 @@ function confirmerPage(o) {
     const ancien = document.getElementById('confirmation-page'); if (ancien) ancien.remove();
     const avant = document.activeElement, z = document.createElement('div');
     z.id = 'confirmation-page'; z.className = 'confirmation-fond';
-    z.innerHTML = `<div class="confirmation-boite" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte">
-      <p class="titre" id="confirmation-titre" style="font-size:20px">${esc(o.titre || 'Confirmer ?')}</p><p id="confirmation-texte" style="line-height:1.55">${esc(o.texte || '')}</p>
+    z.innerHTML = `<div class="confirmation-boite${o.large ? ' large' : ''}" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte">
+      <p class="titre" id="confirmation-titre" style="font-size:20px">${esc(o.titre || 'Confirmer ?')}</p><p id="confirmation-texte" style="line-height:1.55">${esc(o.texte || '')}</p>${o.html ? `<div class="confirmation-detail">${o.html}</div>` : ''}
       <div class="boutons"><button type="button" class="btn btn-citron" id="confirmation-ok">${esc(o.ok || 'Confirmer')}</button><button type="button" class="btn btn-contour" id="confirmation-annuler">${esc(o.annuler || 'Annuler')}</button></div></div>`;
     document.body.appendChild(z);
     const fin = (v) => { z.remove(); document.removeEventListener('keydown', clavier, true); if (avant && avant.focus) avant.focus(); ok(v); };
@@ -3382,6 +3403,12 @@ function statutMission(m) {
 const ICONE_PREMIERS_PAS = 'M17 31c-3 0-5-3-5-7s2-9 5-9 5 4 5 8-2 8-5 8zM31 21c-3 0-5-3-5-7s2-8 5-8 5 3 5 7-2 8-5 8zM13 37a4 3 0 1 0 8 0zM27 27a4 3 0 1 0 8 0z';
 const idxBadge = (n) => (n && n.num === 0 ? -1 : (n ? n.num - 1 : 0));
 const niveauxAffiches = () => { const N = (ETAT && ETAT.niveaux) || []; return N.filter((n) => n.num === 0).concat(N.filter((n) => n.num !== 0)); };
+/* 22/12 · 1 : badge Bêta-testeur, sa propre icône (une fiole) et sa couleur, dans le style des médailles des niveaux */
+const ICONE_BETA = 'M19 7h10M21 7v13L11 37a3.5 3.5 0 0 0 3 5h20a3.5 3.5 0 0 0 3-5L27 20V7M15.5 30h17';
+function medailleBeta(taille) {
+  return `<div class="medaille medaille-beta" style="width:${taille}px;height:${taille}px" title="Bêta-testeur">
+    <span class="reflet" aria-hidden="true"></span><svg width="${Math.round(taille * .46)}" height="${Math.round(taille * .46)}" viewBox="0 0 48 48" aria-hidden="true"><path d="${ICONE_BETA}" fill="none" stroke="#15142F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+}
 function medaille(i, taille, actif, enCours) {
   if (enCours && !actif) return `<span class="medaille-cours" title="Badge en cours">${medaille(i, taille, false)}</span>`;
   return `<div class="medaille" style="width:${taille}px;height:${taille}px;background:${i < 0 ? '#BBE756' : FONDS_BADGES[i]};opacity:${actif ? 1 : .35}">
@@ -4315,7 +4342,7 @@ function tableauHonneur() {
       <span class="xp">${x.prenom ? nbr(x.xp) + ' XP' : ''}</span></li>`).join('')}</ol>`
       : `<ol class="honneur"><li class="attente">${COURONNE_GOAT}
       <span><span class="mois">${esc(moisLong(PREMIER_MOIS_KEROGOAT))}</span><span class="qui">À conquérir</span><span class="ou">Le premier nom de ce tableau, couronné début janvier</span></span>
-      <span class="xp">? XP</span></li></ol>
+      <span class="xp" aria-hidden="true"></span></li></ol>
       <p class="doux" style="font-size:15px;line-height:1.55">Le tableau d’honneur s’ouvre avec le Kerogoat ${esc(deMois(moisSeul(PREMIER_MOIS_KEROGOAT)))}. Chaque mission validée ce mois-là peut y inscrire ton nom.</p>`}
     <p class="doux" style="font-size:14px;line-height:1.55">Chaque mois, la personne qui gagne le plus d’XP. Le titre est annoncé dans Slack le premier jour ouvré du mois suivant.</p>
   </section>`;
@@ -4345,7 +4372,8 @@ function rendreProfil() {
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <h2 class="titre" style="font-size:24px">Mes badges</h2>
         <div class="medailles-mini">${niveauxAffiches().map((x) => `<div class="medaille-mini">${medaille(idxBadge(x), 64, badgeObtenu(x))}<span>${esc(x.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(x) ? 'Obtenu' : x.faites + '/' + x.missions.length}</span>${x.preuve ? `<span class="preuve-badge">${esc(x.preuve)}</span>` : ''}</div>`).join('')}</div>
-        ${(ETAT.badgesSpeciaux || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.map((b) => `<span class="badge-special">${b === 'Ambassadeur' ? '🎤' : '🧪'} ${esc(b)}<span class="doux" style="font-weight:600">Merci pour tes retours pendant la bêta</span></span>`).join('')}</div>` : ''}
+        ${(ETAT.badgesSpeciaux || []).indexOf('Bêta-testeur') !== -1 ? `<div class="medailles-mini" id="badge-beta"><div class="medaille-mini">${medailleBeta(64)}<span>Bêta-testeur</span><span class="doux" style="font-weight:600">Obtenu</span><span class="preuve-badge">Merci d’avoir testé l’AcademIA pendant la bêta</span></div></div>` : ''}
+        ${(ETAT.badgesSpeciaux || []).filter((b) => b !== 'Bêta-testeur').length ? `<div style="display:flex;flex-wrap:wrap;gap:10px" id="badges-speciaux">${ETAT.badgesSpeciaux.filter((b) => b !== 'Bêta-testeur').map((b) => `<span class="badge-special">${b === 'Ambassadeur' ? '🎤' : '🏅'} ${esc(b)}</span>`).join('')}</div>` : ''}
       </section>
     </div>
     ${blocMetier()}
@@ -9816,6 +9844,61 @@ function carteRetourBeta(r, A) {
         ${A.retoursOuverts && !r.recompense ? `<button type="button" class="btn btn-contour" data-retour-recompenser="${r.ligne}" style="min-height:44px">Pertinent · +10 XP</button>` : ''}
       </div></article>`;
 }
+/* 22/12 · 1 (Katia, 22 décembre 2026) : « Clore la bêta ». La liste (adresse → XP) est saisie ici et gardée par le serveur, jamais dans
+   la page. Le bouton montre d'abord un aperçu (inscrit ou non, XP à donner, déjà reçus), puis « Confirmer » dans une fenêtre de la page.
+   Après confirmation : XP et badge une seule fois, personnes non inscrites en attente, accès réservé aux administrateurs. */
+const dateHeureFr = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '); };
+function blocClotureBeta(A) {
+  const c = A.clotureBeta;
+  if (!c) return '';
+  return `<h2 class="sous-titre-admin">Bêta : clore la bêta</h2>
+    <div class="item-admin" id="bloc-clore-beta" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
+      <label class="champ" style="flex:1 1 420px">Bêta-testeurs à récompenser : une adresse par ligne, suivie de ses XP si ce n’est pas 150 (par exemple « adresse 200 »)<textarea id="beta-liste-xp" rows="6" spellcheck="false">${esc(c.texte || '')}</textarea></label>
+      <button type="button" class="btn btn-contour" id="definir-liste-beta" style="min-height:46px">Enregistrer la liste</button>
+      <span class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5" id="resume-clore-beta">${nbr(c.nb)} ${accord(c.nb, 'adresse', 'adresses')} · ${nbr(c.xp)} XP en tout · ${nbr(c.donnes)} déjà ${accord(c.donnes, 'récompensée', 'récompensées')} · ${c.closeLe ? 'bêta close le ' + esc(dateHeureFr(c.closeLe)) : 'bêta pas encore close'}${c.testeursClos ? ' · accès fermé à ' + nbr(c.testeursClos) + ' ' + accord(c.testeursClos, 'ancien testeur', 'anciens testeurs') : ''}. Chacun reçoit ses XP et son badge une seule fois, sans message Slack.</span>
+      <button type="button" class="btn btn-citron" id="clore-beta" style="min-height:46px" ${c.nb ? '' : 'disabled'}>Clore la bêta…</button>
+      ${c.testeursClos ? `<button type="button" class="btn btn-contour" id="rouvrir-beta" style="min-height:46px">Rouvrir aux testeurs (${nbr(c.testeursClos)})</button>` : ''}
+    </div>`;
+}
+function apercuClotureHtml(a) {
+  const ligne = (l) => `<tr><td>${esc(l.email)}${l.prenom ? `<br><span class="doux">${esc(l.prenom)}</span>` : ''}${(l.piste || []).length ? `<br><span class="doux">Inscrit peut-être sous : ${l.piste.map(esc).join(', ')}</span>` : ''}</td>
+    <td class="nb">${nbr(l.xp)} XP</td><td>${l.fait ? 'Déjà reçus' : (l.deja ? `${nbr(l.deja)} XP déjà reçus · ` : '') + (l.aDonner ? `+${nbr(l.aDonner)} XP` : '') + (l.badge ? '' : (l.aDonner ? ' et le badge' : 'le badge'))}</td></tr>`;
+  const groupe = (titre, liste) => liste.length ? `<p class="cb-groupe">${titre} (${nbr(liste.length)})</p><table class="cb-table"><thead><tr><th>Adresse</th><th>Prévu</th><th>À donner</th></tr></thead><tbody>${liste.map(ligne).join('')}</tbody></table>` : '';
+  const L = a.lignes || [];
+  return groupe('Inscrits : XP et badge tout de suite', L.filter((l) => l.inscrit && !l.fait))
+    + groupe('Pas encore inscrits (ou inscrits sous une autre adresse) : en attente, donnés à leur première connexion', L.filter((l) => !l.inscrit && !l.fait))
+    + groupe('Déjà récompensés : rien de plus', L.filter((l) => l.fait))
+    + ((a.sansRecompense || []).length ? `<p class="cb-groupe">Testeurs qui perdent l’accès sans XP ni badge (${nbr(a.sansRecompense.length)})</p><p class="doux" style="font-size:14px;line-height:1.5">${a.sansRecompense.map(esc).join(', ')}</p>` : '');
+}
+function texteApercuCloture(a) {
+  const t = `${nbr(a.inscrits)} ${accord(a.inscrits, 'personne inscrite reçoit', 'personnes inscrites reçoivent')} ${nbr(a.xpADonner)} XP en tout et le badge Bêta-testeur. ${nbr(a.attente)} en attente. Aucun message Slack ne part.`;
+  if (!a.betaAllume) return t + ' Attention : le mode bêta est éteint, l’AcademIA reste ouverte à tous.';
+  return t + ' Après confirmation, seuls les administrateurs auront accès.';
+}
+function brancherClotureBeta() {
+  const $ = (id) => document.getElementById(id);
+  const d = $('definir-liste-beta'); if (d) d.onclick = (ev) => agirAdmin(ev.currentTarget, 'definirListeBeta', [$('beta-liste-xp').value], ['Liste enregistrée', 'Les bêta-testeurs à récompenser sont à jour.']);
+  const c = $('clore-beta');
+  if (c) c.onclick = async (ev) => {
+    const b = ev.currentTarget, avant = b.textContent;
+    b.disabled = true; b.textContent = 'Aperçu…';
+    try {
+      const a = await appel('apercuClotureBeta');
+      b.disabled = false; b.textContent = avant;
+      if (!(await confirmerPage({ titre: 'Clore la bêta', texte: texteApercuCloture(a), html: apercuClotureHtml(a), large: true, ok: 'Confirmer', annuler: 'Annuler' }))) return;
+      b.disabled = true; b.textContent = 'Enregistrement…';
+      const r = await appel('cloreBeta', a.empreinte);
+      toast('Bêta close', `${nbr(r.donnes)} ${accord(r.donnes, 'personne récompensée', 'personnes récompensées')} (+${nbr(r.xp)} XP), ${nbr(r.attente)} en attente, ${nbr(r.fermes)} ${accord(r.fermes, 'testeur', 'testeurs')} sans accès jusqu’au lancement.`);
+      if (adminValide(r.admin)) { garderDonnees('admin', r.admin); dessinerAdmin(r.admin, true); } else rafraichirAdminFond();
+    } catch (e) { toast('Rien n’est fait', messageErreur(e)); b.disabled = false; b.textContent = avant; }
+  };
+  const ro = $('rouvrir-beta');
+  if (ro) ro.onclick = async (ev) => {
+    const b = ev.currentTarget;
+    if (!(await confirmerPage({ titre: 'Rouvrir aux testeurs ?', texte: 'L’ancienne liste des testeurs est remise : ils retrouvent l’accès tout de suite. Le mode bêta reste allumé.', ok: 'Rouvrir', annuler: 'Annuler' }))) return;
+    agirAdmin(b, 'rouvrirBetaTesteurs', [], ['Accès rouvert', 'Les anciens testeurs retrouvent l’accès.']);
+  };
+}
 function blocRetoursBeta(A) {
   if (!Array.isArray(A.retoursListe)) return '';
   const L = A.retoursListe.map((r) => {
@@ -11306,8 +11389,8 @@ function blocFonctions(A) {
       <button type="button" class="btn btn-contour" id="definir-beta" style="min-height:46px">Enregistrer</button>
       <span class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5">Pendant la bêta, les messages privés ne partent qu’aux testeurs. Les publications vont dans ce canal, ou sont retenues s’il est vide.</span></div>
     ${A.retoursBeta ? `<div class="item-admin" style="flex-wrap:wrap;align-items:center;gap:12px" id="bloc-retours-beta">
-      <span style="flex:1 1 320px"><strong>${nbr(A.retoursBeta.retours)} ${accord(A.retoursBeta.retours, 'retour', 'retours')}</strong> de ${nbr(A.retoursBeta.personnes)} ${accord(A.retoursBeta.personnes, 'personne', 'personnes')} (onglet « Retours bêta »)${A.retoursBeta.recompenses ? ' · ' + nbr(A.retoursBeta.recompenses) + ' badge(s) Bêta-testeur donné(s)' : ''}</span>
-      <button type="button" class="btn btn-contour" id="clore-beta" style="min-height:46px">Clore la bêta : 150 XP et badge Bêta-testeur</button></div>` : ''}
+      <span style="flex:1 1 320px"><strong>${nbr(A.retoursBeta.retours)} ${accord(A.retoursBeta.retours, 'retour', 'retours')}</strong> de ${nbr(A.retoursBeta.personnes)} ${accord(A.retoursBeta.personnes, 'personne', 'personnes')} (onglet « Retours bêta »)${A.retoursBeta.recompenses ? ' · ' + nbr(A.retoursBeta.recompenses) + ' badge(s) Bêta-testeur donné(s)' : ''}</span></div>` : ''}
+    ${blocClotureBeta(A)}
     ${blocRetoursBeta(A)}
     ${F.some((f) => f.id === 'themeClairV2') ? `<h2 class="sous-titre-admin">Thème clair</h2>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px"><label class="champ" style="flex:0 1 280px">Piste du thème clair<select id="piste-theme">${[['', 'Sans piste (base contrastée)'], ['bandeau', 'Bandeau'], ['lavande', 'Lavande vive'], ['verre', 'Verre'], ['vif', 'Vivante (29 novembre)']].map(([k, t]) => `<option value="${k}" ${(A.themePiste || '') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -11742,7 +11825,7 @@ function brancherAdmin(A) {
   const suiteAlertes = $('alertes-suite'); if (suiteAlertes) suiteAlertes.onclick = () => { ALERTES_VUES += 50; document.body.classList.add('sans-anim'); dessinerAdmin(ADMIN, true); };
   const lf = document.querySelector('.liste-fonctions'); if (lf) lf.onclick = (ev) => { const b = ev.target.closest('[data-fonction]'); if (b) basculerFonction(b.dataset.fonction); };
   brancherRetoursBeta();
-  const clo = $('clore-beta'); if (clo) clo.onclick = (ev) => { if (!confirm('Donner 150 XP et le badge Bêta-testeur à chaque personne qui a fait au moins un retour ? Chacun le reçoit une seule fois, avec un message de remerciement.')) return; agirAdmin(ev.currentTarget, 'cloreBeta', [], ['Bêta close', 'Badges donnés.']); };
+  brancherClotureBeta();
   document.querySelectorAll('[data-valider-astuce]').forEach((b) => { b.onclick = (ev) => agirAdmin(ev.currentTarget, 'validerAstuce', [Number(b.dataset.validerAstuce), b.dataset.publier === 'oui'], [b.dataset.publier === 'oui' ? 'Astuce publiée' : 'Astuce écartée', '']); });
   const aqm = $('ajouter-quiz-message'); if (aqm) aqm.onclick = (ev) => agirAdmin(ev.currentTarget, 'ajouterQuizMessage', [$('lien-quiz-message').value.trim()], ['Question en cours de rédaction', 'Elle apparaît ici, à relire.']);
   const lireQA = (z) => ({ q: z.querySelector('[data-qa="q"]').value, choix: [0, 1, 2].map((k) => z.querySelector('[data-qa="c' + k + '"]').value), bonne: Number((z.querySelector('[data-qa-bonne]:checked') || {}).dataset ? z.querySelector('[data-qa-bonne]:checked').dataset.qaBonne : 0), explication: z.querySelector('[data-qa="e"]').value });
@@ -12430,7 +12513,8 @@ function rubriquesMh() {
   if (!ETAT) return [];
   const e = (a, t, g, si, puis) => (si === false ? null : { a, t, g, puis: puis || '' });
   const R = [
-    { id: 'parcours', t: 'Parcours', a: 'parcours', s: [e('charte', 'Charte', 'La charte'), e('guide-slack-maquette', 'Guide Slack (maquette)', 'Slack', maquetteGuideSlack()), e('parcours', 'Mon parcours', 'Mon parcours'), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
+    /* 21/12 · 2 (Katia) : « Mon parcours » est le premier onglet de la rubrique, et un clic sur « Parcours » l’ouvre directement (direct) */
+    { id: 'parcours', t: 'Parcours', a: 'parcours', direct: true, s: [e('parcours', 'Mon parcours', 'Mon parcours'), e('charte', 'Charte', 'La charte'), e('guide-slack-maquette', 'Guide Slack (maquette)', 'Slack', maquetteGuideSlack()), e('quiz', 'Quiz du mois', 'Chaque mois et chaque semaine', !!quizDuMois()),
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: fonction('atelier') ? 'atelier' : 'atelier/temoignages', si: fonction('atelier') || fonction('temoignages'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner', fonction('atelier')), e('atelier/temoignages', 'Ils l’utilisent', 'Partager', fonction('temoignages'))] },
     { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [...entreesSectionsMh(e),
@@ -12570,7 +12654,7 @@ function brancherMh() {
     const id = b.dataset.rubrique, r = rubriquesMh().find((x) => x.id === id);
     /* 18/12 · 1 (A9, Katia) : pour tout le monde, le clic ouvre ou ferme le panneau de la rubrique (plus rien au survol) ;
        une rubrique sans sous-page (Atelier) ouvre sa page */
-    if (r && r.s.length <= 1) { fermerPanneauMh(); quitterEcranMh(); allerAdresseMh(r.a); return; }
+    if (r && (r.s.length <= 1 || r.direct)) { fermerPanneauMh(); quitterEcranMh(); allerAdresseMh(r.a); return; }
     if (PANNEAU_MH === id) fermerPanneauMh(); else ouvrirPanneauMh(id, ev.detail === 0);
     POINTEUR_MH = 'mouse';
   });
