@@ -43,7 +43,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 23/12 · 1';
+var KTA_VERSION = 'hébergée 23/12 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -12884,7 +12884,9 @@ function brancherVoirComme() {
 }
 
 /* Mode bêta : la personne n'est pas dans la liste des testeurs (message du serveur ou de la page GitHub) */
-const estRefusBeta = (e) => /en bêta/.test(String((e && e.message) || e || ''));
+/* 23/12 · 3 : le message des anciens testeurs récompensés (« Merci pour ta participation à la bêta ! … ») est aussi un refus ;
+   sans « en bêta », la page le prenait pour une panne du serveur et réessayait sans fin sur l'écran d'attente */
+const estRefusBeta = (e) => /en bêta|participation à la bêta/.test(String((e && e.message) || e || ''));
 function afficherBeta(texte) {
   vue.innerHTML = `<section class="carte entre" id="ecran-beta" style="max-width:760px;margin:40px auto;display:flex;flex-direction:column;gap:16px">
     <p class="surtitre" style="text-transform:none">Kerogo Tools AcademIA · bêta</p><h1 class="grand" style="font-size:clamp(34px,5vw,52px)">Bientôt pour toi</h1>
