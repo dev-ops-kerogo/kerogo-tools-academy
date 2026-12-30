@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 28/12 · 1';
+var KTA_VERSION = 'hébergée 28/12 · 2';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -573,7 +573,11 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px
 /* 27/12 · 2 (Katia) : un vrai espace entre deux questions de quiz affichées l'une sous l'autre, sur ordinateur et téléphone ; jamais après une question cachée (questions une par une) ni dans les formulaires (.pile, .item-admin) */
 fieldset:not(.q-cache):not(.pile):not(.item-admin)+fieldset:not(.pile):not(.item-admin){margin-top:20px}
 legend{font-size:18px;font-weight:700;margin-bottom:12px}
-.q-num{display:block;margin-bottom:8px}   /* 28/12 · 1 : « Question 1 sur 5 » au-dessus d'une question (etiquettesQuestions) */
+.q-num{display:block;margin-bottom:10px}   /* 28/12 · 1 : « Question 1 sur 5 » au-dessus d'une question (etiquettesQuestions) */
+/* 28/12 · 2 (Katia) : questions des quiz plus visibles, nettement plus grandes que les réponses (16 px), avec plus d'espace avant les réponses.
+   Seulement les questions des quiz : pas les légendes de l'Admin ni des formulaires (style écrit dans la balise, .pile, .item-admin, .etiquette-choix) */
+fieldset:not(.pile):not(.item-admin)>legend:not([style]):not(.etiquette-choix){font-size:22px;line-height:1.35;margin-bottom:20px}
+@media (max-width:699px){fieldset:not(.pile):not(.item-admin)>legend:not([style]):not(.etiquette-choix){font-size:20px}}
 .choix{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 18px;border-radius:16px;border:1.5px solid var(--ligne-forte);font-size:16px;font-weight:600;cursor:pointer;width:100%;text-align:left;background:transparent}
 .choix.coche{border-color:var(--violet);background:var(--surface)}
 .choix.bonne{border-color:var(--citron);background:var(--bon)}
@@ -977,9 +981,9 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 @media (max-width:600px){.doc-piece{padding:12px 10px}.doc-bloc{max-width:100%;padding:10px 10px}.doc-texte{line-height:1.8}.doc-zone{padding:3px 3px}}
 .exo-situation.juste{border-color:var(--citron);box-shadow:inset 4px 0 0 var(--citron)}
 .exo-situation.faux{border-color:var(--corail);box-shadow:inset 4px 0 0 var(--corail)}
-.exo-num{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
-.exo-texte{font-size:19px;line-height:1.5;font-weight:600}
-.exo-question{font-size:16px;font-weight:800;color:var(--surtitre)}
+.exo-num{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}   /* 28/12 · 2 : couleur des étiquettes (classe surtitre), plus le gris */
+.exo-texte{font-size:22px;line-height:1.45;font-weight:600}   /* 28/12 · 2 : 19 px avant */
+.exo-question{font-size:16px;font-weight:800;color:var(--surtitre);margin-bottom:8px}   /* 28/12 · 2 : plus d'espace avant les réponses */
 .exo-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .exo-options button{min-height:56px;padding:14px 18px;border-radius:16px;border:2px solid var(--ligne-forte);background:var(--carte);font:inherit;font-weight:700;font-size:16px;line-height:1.35;text-align:left;color:inherit}
 .exo-options button:hover:not(:disabled){border-color:var(--violet)}
@@ -993,7 +997,7 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
   .exo-liste.carrousel::-webkit-scrollbar{display:none}
   .exo-liste.carrousel .exo-situation{flex:0 0 100%;scroll-snap-align:start}
   .exo-pas{display:flex;justify-content:center;gap:6px}.exo-pas span{width:8px;height:8px;border-radius:50%;background:var(--ligne-forte)}.exo-pas span.fait{background:var(--violet)}
-  .exo-situation{padding:18px}.exo-texte{font-size:17px}.exo-options{grid-template-columns:1fr}
+  .exo-situation{padding:18px}.exo-texte{font-size:20px}.exo-options{grid-template-columns:1fr}
 }
 .jeton{display:inline;padding:2px 6px;margin:0 1px;border-radius:8px;border:1.5px dashed var(--ligne-forte);background:transparent;font:inherit;font-weight:700;cursor:pointer;line-height:1.9}
 .jeton[aria-pressed="true"]{background:var(--faux);border-color:var(--corail);text-decoration:line-through}
@@ -1195,7 +1199,7 @@ h2 .pastille-compte{margin-left:8px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.ca-piste{transition:none}}
 @media (max-width:720px){.ca-diapo{padding:22px 22px 6px}.ca-commandes{padding:8px 14px 14px}}
 .q-cache{display:none !important}
-.q-repere{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.q-repere{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}   /* 28/12 · 2 : couleur des étiquettes (classe surtitre), plus le gris */
 .q-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 /* 12/12 · 2 : menu sans burger (interrupteur « menuHaut ») */
 body.menu-haut .burger,body.menu-haut #nav-haut,body.menu-haut #bouton-admin,body.menu-haut #volet,body.menu-haut .volet-fond{display:none!important}
@@ -1866,9 +1870,10 @@ const QUIZ_CHARTE = [
   { q: 'L’IA conseille de refuser une mission à un prospect. Qui prend la décision ?', bonne: 2, choix: ['L’IA, si la compétence porte le label Kerogo Tools', 'L’IA, si sa réponse cite ses sources', 'Un collaborateur, qui examine le dossier'],
     explication: 'Une décision qui concerne une personne ou un client est toujours prise par un humain. L’IA aide à préparer, elle ne tranche pas.' },
   /* 27/12 · 1 (charte du 27 décembre, article 2.2 « Outils interdits », validé par Katia) : usage privé, puis outil interdit ou logiciel métier */
-  { q: 'Le soir, chez toi, tu demandes à ChatGPT, avec ton compte personnel, des idées de menus pour la semaine. Aucune donnée du travail n’y entre. Que dit la charte ?', bonne: 0,
-    choix: ['Cet usage privé n’est pas concerné par la charte', 'C’est interdit : ChatGPT est interdit dans tous les cas', 'C’est permis seulement avec l’accord de ton manager', 'C’est permis seulement avec la version payante'],
-    explication: 'La charte ne concerne pas l’usage privé d’un outil d’IA, tant qu’aucune donnée professionnelle n’y entre (article 2.2). Au travail, en revanche, ChatGPT reste interdit, gratuit ou payant : aucune donnée du groupe ou de ses clients n’y est saisie.' },
+  /* 28/12 · 2 (Katia, vérification dans la copie : la question des menus du soir n'était pas claire) : remplacée par le voyage du week-end */
+  { q: 'Le week-end, sur ton téléphone, tu utilises ChatGPT avec ton compte personnel pour organiser un voyage en famille. Aucune information du travail n’y entre. As-tu le droit ?', bonne: 0,
+    choix: ['Oui : c’est un usage privé, la charte ne s’applique pas', 'Non : ChatGPT est interdit, même chez toi', 'Oui, mais seulement avec l’accord de ton manager', 'Oui, mais seulement avec la version payante'],
+    explication: 'La charte ne s’applique pas à l’usage privé d’un outil d’IA, tant qu’aucune donnée professionnelle n’y entre (article 2.2). Au travail, en revanche, ChatGPT reste interdit, gratuit ou payant.' },
   { q: 'Tu veux repérer des anomalies dans les écritures d’un client. Quelle IA peux-tu utiliser ?', bonne: 0,
     choix: ['L’IA intégrée à Pennylane, dans l’environnement Pennylane du groupe', 'ChatGPT, en y collant seulement les écritures utiles', 'Une extension d’IA qui lit l’écran de Pennylane', 'Aucune : une IA ne doit jamais voir les données d’un client'],
     explication: 'Pennylane est un logiciel métier de l’annexe 2 : sa fonction d’IA travaille sur place, sans sortir les données. ChatGPT et une extension non validée sont des outils interdits (article 2.2) : aucune donnée du groupe ou de ses clients n’y entre, même en partie.' }
@@ -1878,7 +1883,7 @@ const QUIZ_CHARTE = [
 const A_RETENIR_1_1 = `<section class="carte" id="a-retenir-1-1" style="display:flex;flex-direction:column;gap:8px"><p class="surtitre">À retenir de la charte</p>
   <ul style="margin:0;padding-left:20px;line-height:1.6;display:flex;flex-direction:column;gap:6px">
     <li>Au travail, seuls les outils de l’annexe 1 et l’IA des logiciels métiers de l’annexe 2, comme Pennylane, sont permis. Tout autre outil d’IA est interdit, notamment ChatGPT, Perplexity, Claude en version personnelle et les extensions d’IA non validées (article 2.2).</li>
-    <li>Chez toi, l’usage privé d’un outil d’IA, sans aucune donnée professionnelle, n’est pas concerné par la charte.</li>
+    <li>En dehors du travail, la charte ne s’applique pas à l’usage privé d’un outil d’IA, même ChatGPT avec ton compte personnel (par exemple pour organiser un voyage), tant qu’aucune donnée professionnelle n’y entre (article 2.2).</li>
     <li>Une compétence que tu crées pour toi reste personnelle. Pour la partager avec ton équipe, elle passe d’abord par la revue Kerogo Tools et doit recevoir le label Kerogo Tools (article 4.3).</li>
     <li>Une décision qui concerne un client ou une personne est toujours prise par un humain : l’IA aide à préparer, elle ne tranche pas (article 3.1).</li>
     <li>En cas de doute, abstiens-toi et demande à ton manager ou à un référent IA (article 2.5).</li>
@@ -3252,7 +3257,7 @@ function carrouselQuestions(B) {
   nav.innerHTML = '<button type="button" class="btn btn-contour q-prec">Précédent</button><button type="button" class="btn btn-citron q-suivant">Suivant</button>';
   dernier.after(nav);
   let repere = null;
-  if (B.repere) { repere = document.createElement('p'); repere.className = 'q-repere'; repere.setAttribute('aria-live', 'polite'); haut(items[0]).before(repere); }
+  if (B.repere) { repere = document.createElement('p'); repere.className = 'surtitre q-repere'; repere.setAttribute('aria-live', 'polite'); haut(items[0]).before(repere); }
   const montrer = (focus) => {
     memo.i = i;
     items.forEach((it, k) => it.classList.toggle('q-cache', k !== i));
@@ -4813,7 +4818,7 @@ async function rendreQuizAnnonce(id) {
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <p class="surtitre">Quiz de l’annonce · +5 XP · une seule tentative</p>
         ${Q.extrait ? `<p class="doux" style="font-size:14px;line-height:1.5;border-left:3px solid var(--violet);padding-left:12px">${esc(Q.extrait)}${Q.extrait.length >= 200 ? '…' : ''}</p>` : ''}
-        <fieldset><legend style="font-size:20px">${esc(Q.question)}</legend>
+        <fieldset><legend>${esc(Q.question)}</legend>
           ${melanger('qa' + id, Q.choix).map(([c, k]) => { let cls = etat.rep === k ? 'coche' : ''; if (R) cls = k === R.bonne ? 'bonne' : (etat.rep === k ? 'mauvaise' : ''); else if (ferme && k === Q.bonne) cls = 'bonne';
             return `<label class="choix ${cls}"><input type="radio" name="qa" value="${k}" ${etat.rep === k ? 'checked' : ''} ${R || ferme ? 'disabled' : ''}>${esc(c)}</label>`; }).join('')}</fieldset>
         ${R ? `<div class="verdict entre" style="background:${R.juste ? 'var(--bon)' : 'var(--faux)'}"><div style="display:flex;flex-direction:column;gap:6px"><p class="titre" style="font-size:22px">${R.juste ? 'Bien vu ! +5 XP' : 'Pas tout à fait.'}</p>${R.explication ? `<p>${esc(R.explication)}</p>` : ''}</div></div>`
@@ -5899,7 +5904,7 @@ function rendreSortieNiveau0() {
         <p class="doux" style="line-height:1.55">3 questions, une par mission. 3 bonnes réponses sur 3 : les 3 missions sont validées. Sinon, pas de pénalité : tu fais les missions, ou tu retentes plus tard.</p></section>
       ${SORTIE_NIVEAU0.map((q, k) => { const c = R ? R.corrections.find((x) => x.id === q.id) : null;
         return `<section class="carte sortie-question${c ? (c.juste ? ' juste' : ' faux') : ''}" style="display:flex;flex-direction:column;gap:12px">
-          <p class="exo-num">Question ${k + 1} sur ${SORTIE_NIVEAU0.length}</p><p style="font-size:18px;line-height:1.5">${esc(q.q)}</p>
+          <p class="surtitre exo-num">Question ${k + 1} sur ${SORTIE_NIVEAU0.length}</p><p class="exo-texte">${esc(q.q)}</p>
           <div class="exo-options">${melanger('sortie-n0' + q.id, q.choix).map(([o, i]) => `<button type="button" data-sortie-q="${q.id}" data-sortie-k="${i}" aria-pressed="${S.rep[q.id] === i}" ${R || S.envoi ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
           ${c ? `<p class="doux"><strong>${c.juste ? 'Bonne réponse.' : 'Ce n’est pas la bonne réponse.'}</strong></p>` : ''}</section>`; }).join('')}
       <section class="carte" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start" role="status" aria-live="polite">
@@ -5956,7 +5961,8 @@ const ANONYMISER = [
   '. Tu peux le joindre au ', { t: '06 12 34 56 78', retirer: true, pourquoi: 'les coordonnées d’une personne, inutiles pour rédiger le texte' }, '.'
 ];
 const QUIZ_ANONYMISER = [
-  { q: 'Tu demandes à Slackbot une relance pour un client. Comment peux-tu le désigner ?', bonne: 2, choix: ['Par « la société X » uniquement', 'Par ses initiales et sa ville', 'Par le nom de la structure ou son SIREN', 'Par le nom et le téléphone du gérant'], explication: 'Dans un outil autorisé, la charte (article 2.4) permet l’identifiant client, le nom de la structure ou le SIREN. Le reste : seulement ce dont la tâche a besoin.' },
+  /* 28/12 · 2 (Katia) : la question dit ce qui départage (« la société X » était aussi permis) */
+  { q: 'Tu demandes à Slackbot une relance pour un client. Comment le désigner pour que Slackbot retrouve le bon dossier ?', bonne: 2, choix: ['Par « la société X » uniquement', 'Par ses initiales et sa ville', 'Par le nom de la structure ou son SIREN', 'Par le nom et le téléphone du gérant'], explication: 'Dans un outil autorisé, la charte permet l’identifiant client, le nom de la structure ou le SIREN quand le dossier le nécessite (article 2.4) : Slackbot retrouve ainsi le bon dossier. « La société X » ne lui permet pas de le retrouver, et le nom ou le téléphone du gérant sont des données personnelles à retirer.' },
   { q: 'Ton client est un entrepreneur individuel, « Jean Dupont EI ». Comment le désigner dans ta demande ?', bonne: 1, choix: ['Par son nom complet', 'Par son numéro SIREN', 'Par son nom et sa ville', 'Par son adresse'], explication: 'Le nom d’une entreprise individuelle est souvent celui de la personne : la charte demande de privilégier le SIREN.' },
   { q: 'Dans quel cas peux-tu donner les informations d’un client à un outil d’IA ?', bonne: 1, choix: ['Dans un outil autorisé, avec tout le dossier', 'Dans un outil autorisé, seulement le nécessaire', 'Dans tout outil, si tu retires le nom du client', 'Jamais, quel que soit l’outil utilisé'], explication: 'C’est la règle de minimisation de la charte (article 2.4) : un outil autorisé et le strict nécessaire à ta tâche. Dans un outil non autorisé, jamais.' }
 ];
@@ -6360,7 +6366,7 @@ const MISSIONS_DEF = {
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
       { s: 'Un collègue pose une question sur un dossier dans le canal de l’équipe.', bonne: 1, options: ['Tu lui réponds en message privé', 'Tu réponds dans le fil de son message', 'Tu réponds par un nouveau message du canal'], explication: 'Dans le fil, la réponse reste avec la question, et toute l’équipe peut la retrouver.',
         metiers: { compta: 'Un collègue pose une question sur une écriture du dossier de l’Atelier Dupont, dans le canal de l’équipe.', social: 'Un collègue pose une question sur les heures supplémentaires du mois chez la Boulangerie Martin, dans le canal de l’équipe.', juridique: 'Un collègue pose une question sur une pièce manquante pour une formalité du Garage du Centre, dans le canal de l’équipe.', client: 'Un collègue pose une question sur la date du prochain rendez-vous des Transports de l’Ouest, dans le canal de l’équipe.', autre: 'Un collègue pose une question sur l’ordre du jour de la réunion d’équipe, dans le canal de l’équipe.' } },
-      { s: 'Tu as lu la demande de ta responsable et tu t’en occupes.', bonne: 2, options: ['Tu réponds « OK, je m’en occupe » dans le canal', 'Tu ne fais rien : elle verra quand ce sera fait', 'Tu ajoutes 👀, puis ✅ une fois que c’est fait'], explication: 'Une réaction informe sans ajouter de message à lire.' },
+      { s: 'Tu as lu la demande de ta responsable dans un canal de 40 personnes et tu t’en occupes. Comment la prévenir sans notifier tout le canal ?', bonne: 2, options: ['Tu réponds « OK, je m’en occupe » dans le canal', 'Tu ne fais rien : elle verra quand ce sera fait', 'Tu ajoutes 👀, puis ✅ une fois que c’est fait'], explication: 'Une réaction sur son message lui dit « vu », puis « fait », sans ajouter un message que les 40 personnes du canal auront à lire. « OK, je m’en occupe » dans le canal la prévient aussi, mais s’affiche pour tout le monde.' },   /* 28/12 · 2 (Katia) : « OK, je m’en occupe » était aussi une bonne réponse telle quelle */
       { s: 'Une information du canal concerne seulement deux collègues.', bonne: 0, options: ['Tu mentionnes ces deux collègues avec @', 'Tu écris @channel pour être sûr qu’ils la voient', 'Tu l’écris sans mention et tu attends'], explication: '@channel prévient tout le canal. Mentionne seulement les personnes concernées.' },
       { s: 'Tu utilises Slack dans un onglet du navigateur, et tu rates des messages quand tu le fermes.', bonne: 2, options: ['Tu laisses l’onglet ouvert toute la journée', 'Tu regardes Slack sur ton téléphone chaque heure', 'Tu installes l’application Slack sur ton ordinateur'], explication: 'L’application reste ouverte à part, et ses notifications arrivent même navigateur fermé.' }] },
     quiz: [
@@ -6702,7 +6708,7 @@ const MISSIONS_DEF = {
       quiz: [
         { q: 'Tu prépares la paie du mois. Quelle aide utilises-tu, et pourquoi ?', bonne: 0, choix: ['La compétence Prépaie : elle prépare les éléments du mois, et tu vérifies chacun avant la saisie', 'Une IA trouvée en ligne : elle calcule plus vite', 'Une tâche planifiée : elle saisit la paie à ta place chaque mois', 'La recherche approfondie : elle trouve les règles de paie sur le web'], explication: 'Prépaie est faite pour préparer la paie du mois. Tu gardes la main : chaque élément est vérifié avant d’être saisi.' },
         { q: 'Slackbot t’a aidé à rédiger un message pour un salarié. Que fais-tu ?', bonne: 0, choix: ['Tu le relis, puis tu l’envoies toi-même', 'Tu le laisses partir sans le relire', 'Tu l’envoies au salarié et à ton manager', 'Tu le gardes de côté pour le mois prochain'], explication: 'Tu restes responsable de ce qui part : tu relis avant d’envoyer.' },
-        { q: 'Quelle information ne mets-tu jamais dans une IA non autorisée ?', bonne: 3, choix: ['Une question générale sur la paie', 'Le nom d’un barème officiel', 'Une formule de politesse pour un mail', 'Le bulletin d’un salarié nommé'], explication: 'Les données personnelles restent dans les outils autorisés par la charte.' }] },
+        { q: 'Dans un outil autorisé, quelle information ne transmets-tu jamais sans validation du Comité IA ?', bonne: 3, choix: ['Le nom de la structure du client', 'Le SIREN de la structure', 'Le montant d’une facture', 'Le bulletin de paie d’un salarié nommé'], explication: 'Sauf validation du Comité IA, un bulletin de paie nominatif n’est jamais transmis à un outil d’IA, même autorisé (article 2.5). Le nom de la structure, son SIREN ou le montant d’une facture peuvent l’être quand le dossier le nécessite (article 2.4).' }   /* 28/12 · 2 (Katia) : sur l'article 2.5 ; « dans une IA non autorisée », les quatre réponses étaient « jamais » (article 2.2) */] },
     chapo: 'Écritures de paie importées chaque mois, récapitulatifs TESE passés en comptabilité, alerte à l’arrivée d’un client social : la paie a aussi ses automatismes. 5 minutes, +50 XP.',
     lecons: [['L’import mensuel', 'Les écritures de paie Silae du mois précédent arrivent automatiquement dans Pennylane, dossier par dossier, avec un récapitulatif des erreurs.'],
       ['/od-paie pour les cas particuliers', 'Pour pousser à la main les écritures d’une entreprise, sur une période donnée, dans le journal de paie Pennylane.'],
@@ -7410,12 +7416,12 @@ function rendreMissionFiche(id) {
       const montreReponse = etat.valide === true || fonction('bonnesReponses');
       return `<div class="exo-liste${carrousel ? ' carrousel' : ''}" id="exo-liste">${ordreSit.map((i, pos) => { const x = ex.items[i], juste = etat.rep[i] === x.bonne;
         if (x.doc) return `<article class="exo-situation exo-doc${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
-          <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length} · ${esc(x.doc.titre)}</p>
+          <p class="surtitre exo-num">Situation ${pos + 1} sur ${ex.items.length} · ${esc(x.doc.titre)}</p>
           ${docFouilleHtml(x, i, etat)}
           ${etat.verifie ? `<div class="exo-retour"><p><strong>${juste ? 'Bien vu !' : 'À revoir.'}</strong> ${x.explication}</p></div>` : ''}
         </article>`;
         return `<article class="exo-situation${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
-          <p class="exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
+          <p class="surtitre exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
           <p class="exo-texte">${x.s}</p>
           <p class="exo-question">${esc(questionSituation(ex.titre))}</p>
           <div class="exo-options">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
