@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 30/12 · 1';
+var KTA_VERSION = 'hébergée 01/01 · 3';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -270,6 +270,39 @@ p{margin:0}
 .assistant-flottant{--assistant-bas:0px;position:fixed;right:20px;bottom:calc(20px + var(--assistant-bas));z-index:18;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
 .assistant-flottant>*{pointer-events:auto}
 .assistant-robot{width:56px;height:56px;padding:12px;border-radius:50%;border:0;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,opacity .2s}
+.ticket-fond{position:fixed;inset:0;background:rgba(6,5,24,.62);z-index:40}
+.cat-panneau.ticket-fenetre{position:fixed;z-index:41;top:50%;left:50%;transform:translate(-50%,-50%);width:min(960px,calc(100vw - 48px));max-height:calc(100vh - 64px);overflow:auto;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.55);padding:28px 32px}
+.ticket-fenetre:focus,.ticket-fenetre:focus-visible{outline:none}
+@media (max-width:900px){.cat-panneau.ticket-fenetre{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-height:90vh;border-radius:24px 24px 0 0;padding:20px}}
+.probleme-replie summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px}.probleme-replie summary::-webkit-details-marker{display:none}
+.probleme-replie .probleme-suite{color:var(--citron);font-weight:700;text-decoration:underline;text-underline-offset:3px}[data-theme="jour"] .probleme-replie .probleme-suite{color:var(--violet)}
+.probleme-replie[open] .probleme-debut,.probleme-replie[open] .probleme-suite{display:none}
+.fil-conversation{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fil-message{display:flex;gap:10px;align-items:flex-end;max-width:min(560px,88%)}
+.fil-message.fil-equipe{align-self:flex-end;flex-direction:row-reverse}
+.fil-avatar{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--titre);background:var(--surface);border:1.5px solid var(--ligne-forte);color:var(--texte)}
+.fil-equipe .fil-avatar{background:#0B8F89;border-color:#0B8F89;color:#fff}
+.fil-bulle{padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--surface);border:1px solid var(--ligne);display:flex;flex-direction:column;gap:4px;min-width:0}
+.fil-equipe .fil-bulle{border-radius:16px 16px 4px 16px;background:rgba(11,143,137,.16);border-color:rgba(11,143,137,.55)}
+[data-theme="jour"] .fil-equipe .fil-bulle{background:rgba(11,143,137,.1)}
+.fil-qui{margin:0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.fil-role{font-size:12px;font-weight:700;color:var(--doux)}.fil-equipe .fil-role{color:#5FD8D0}[data-theme="jour"] .fil-equipe .fil-role{color:#086E69}
+.fil-date{font-size:12px;color:var(--doux)}
+.fil-texte{margin:0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.assistant-robot-zone{position:relative;display:inline-flex}
+.assistant-etiquette{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:7px 12px;border-radius:12px;background:var(--carte);color:var(--texte);border:1px solid var(--ligne-forte);box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px;font-weight:700;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.assistant-robot-zone:hover .assistant-etiquette,.assistant-robot-zone:focus-within .assistant-etiquette,.assistant-robot-zone.montre .assistant-etiquette{opacity:1;visibility:visible}
+.assistant-flottant.cede .assistant-etiquette{display:none}
+@media (prefers-reduced-motion:reduce){.assistant-etiquette{transition:none}}
+.chapeau-titre{height:1em;width:auto;vertical-align:-.14em;margin-right:.32em;display:inline-block}
+.mode-points{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--ligne)}
+.mode-points-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mode-points-titre{margin:0;font:800 17px/1.3 var(--titre)}
+.mode-points p.doux{margin:0;font-size:14px;line-height:1.55}
+.interrupteur-points{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;border:1.5px solid var(--ligne-forte);background:var(--carte);color:var(--texte);font:700 15px/1 var(--texte-police,inherit);cursor:pointer}
+.interrupteur-points:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.ip-piste{position:relative;width:46px;height:26px;border-radius:999px;background:var(--ligne-forte);transition:background .15s;flex:0 0 46px}
+.ip-bouton{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .15s}
+.interrupteur-points.actif .ip-piste{background:#0B8F89}.interrupteur-points.actif .ip-bouton{left:23px}
+@media (prefers-reduced-motion:reduce){.ip-piste,.ip-bouton{transition:none}}
 .assistant-robot:hover{transform:scale(1.06)}.assistant-robot:focus-visible,.assistant-pastille:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
 .assistant-pastille{width:40px;height:40px;padding:8px;border-radius:50%;border:2px solid #fff;background:#0B8F89;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s}   /* 14/12 · 3 : pastille lisible (40 px, 44 px sur téléphone) */
 .assistant-pastille-robot{display:block;width:100%;height:100%}
@@ -705,11 +738,17 @@ fieldset:not(.pile):not(.item-admin)>legend:not([style]):not(.etiquette-choix){f
 @keyframes os{from{background-position:200% 0}to{background-position:-200% 0}}
 .sans-anim .entre,.sans-anim .segments i,.sans-anim .barre i,.sans-anim .k-remplit{animation:none!important}
 .aide{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);color:var(--texte);font-family:var(--titre);font-weight:800;font-size:18px}
+.detail-xp{border-top:1px solid var(--ligne);padding-top:10px}
+.detail-xp>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.detail-xp>div{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.table-xp{width:100%;border-collapse:collapse}.table-xp th{text-align:left;font-weight:600;padding:8px 0;border-bottom:1px solid var(--ligne)}
+.table-xp td{text-align:right;font-weight:700;white-space:nowrap;padding:8px 0 8px 12px;border-bottom:1px solid var(--ligne)}
 .visite{position:fixed;inset:0;z-index:40}
 .visite[hidden]{display:none}
 .visite-trou{position:fixed;border-radius:24px;box-shadow:0 0 0 9999px rgba(8,7,25,.72);outline:3px solid var(--citron);pointer-events:none;transition:all .35s cubic-bezier(.2,.7,.2,1)}
 .visite-bulle{position:fixed;background:var(--carte);color:var(--texte);border:1px solid var(--ligne);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);transition:top .35s ease,left .35s ease}
 .visite-bulle .boutons{justify-content:flex-end;margin-top:6px}
+.visite-bulle .btn[hidden]{display:none}   /* 31/12 · 3 (J3) : « Précédent » caché à la première étape (le display de .btn passait avant hidden) */
 .visite-bulle .btn{min-height:44px;padding:0 18px;font-size:15px}
 .banniere{position:relative;overflow:hidden;display:flex;align-items:center;gap:40px;padding:34px 44px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background-color:#15142F;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px);background-size:26px 26px;color:#fff}
 .banniere-halo{position:absolute;width:420px;height:420px;border-radius:50%;background:#2A286B;right:-120px;top:-200px}
@@ -1705,6 +1744,18 @@ select option,select optgroup{background-color:var(--carte);color:var(--texte)}
 [data-theme="jour"] .kpi-tendance{color:#1E7444}[data-theme="jour"] .kpi-tendance.bas{color:#B3261E}
 .kpi-texte{margin:0;font-size:13px;line-height:1.45;color:var(--doux)}.kpi-detail summary{cursor:pointer;font-weight:700;font-size:13px}
 .kpi-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.kpi-table th,.kpi-table td{text-align:left;padding:4px 6px;border-top:1px solid var(--ligne)}
+.vote-points{display:inline-flex;gap:5px;vertical-align:middle}.vote-points i{width:13px;height:13px;border-radius:50%;border:2px solid var(--violet,#433FC1);display:inline-block}.vote-points i.plein{background:var(--violet,#433FC1)}
+.cv-tete{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.cv-tete .surtitre{margin:0}
+.carte-vote{display:flex;flex-direction:column;gap:12px;border:2px solid var(--violet,#433FC1)}.cv-titre-carte{font-size:24px;margin:0}
+.cv-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.cv-top li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.cv-rang,.idee-rang{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-weight:800}
+.cv-nom{font-weight:700;min-width:0;overflow-wrap:anywhere}.cv-votants{grid-column:2/4;font-size:13px}
+.idees-liste{display:flex;flex-direction:column;gap:14px}.idee{display:flex;flex-direction:column;gap:10px}.idee.votee{border-color:var(--violet,#433FC1)}
+.idee-tete{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start}.idee-nom{font-size:19px;margin:0;overflow-wrap:anywhere}.idee-meta{margin:4px 0 0;font-size:13px}
+.idee-score{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;font-size:13px}.idee-score b{font-size:22px}
+.idee-sert{margin:0;line-height:1.55}.idee-actions{align-items:center;gap:12px}.idee-construite{margin-right:4px}
+.idees-ligne{margin:4px 0;padding:8px 12px;border-top:2px dashed var(--violet,#433FC1);color:var(--violet,#433FC1);font-weight:700;font-size:14px;text-align:center}
+@media (max-width:640px){.idee-tete{grid-template-columns:28px minmax(0,1fr)}.idee-score{grid-column:1/3;flex-direction:row;align-items:baseline;gap:10px;text-align:left}.cv-bouton{width:100%;min-height:52px}}
 .kpi-liste{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.5}
 .pv3-filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.pv3-filtre{flex:1 1 150px;min-width:0;margin:0}
 .pv3-grille{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.pv3-grille.avec-fiche{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
@@ -2143,7 +2194,7 @@ const KTA_FS = (() => {
   if (!C.FIRESTORE || !C.FIREBASE) return null;
   const VERSION_SDK = '12.19.0';
   /* 06/12 · 1 : choisirPoste ajouté (il partait à l'API Apps Script : le pôle choisi n'arrivait jamais dans la fiche Firestore) */
-  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage', 'lireReserve', 'getQuizMois', 'getPhotos'];
+  const PRISES = ['getEtat', 'terminerMission', 'choisirSite', 'choisirTheme', 'choisirMetier', 'choisirPoste', 'terminerActivite', 'signerCharte', 'noterVisite', 'inscrireWebinaire', 'getWebinaires', 'getCatalogue', 'getCharte', 'terminerQuizMois', 'terminerPratique', 'terminerPositionnement', 'terminerRecertification', 'getCasUsage', 'lireReserve', 'getQuizMois', 'getPhotos', 'getIdees'];
   const SIX_HEURES = 6 * 3600 * 1000;
   let NOM_CONNEXION = '', NOM_PRET = null;
   let pret = null, db = null, auth = null, EMAIL = '', FICHE = null, VERSIONS = null, chargement = null, BETA_VU = '', REPRENDRE = false;
@@ -2329,6 +2380,13 @@ const KTA_FS = (() => {
     const p = String(prenom || '').trim();
     return p && n.toLowerCase().indexOf(p.toLowerCase() + ' ') === 0 ? n.slice(p.length + 1) : n.split(' ').slice(1).join(' ');
   }
+  /* 02/01 · 1 (Katia, 1er janvier) : nom posé à la main dans Admin › Personnes, écrit dans la fiche par le serveur (nomAffiche,
+     prenomAffiche) ; il passe avant le nom de la connexion, tout de suite (Mon profil, accueil), comme au serveur (identite_) */
+  function nomAfficheFiche(f) { return typeof f.nomAffiche === 'string' ? f.nomAffiche.trim() : ''; }
+  function nomDeFamilleAffiche(f) {
+    const n = nomAfficheFiche(f), p = String(f.prenomAffiche || n.split(' ')[0]).trim();
+    return p && n.indexOf(p) === 0 ? n.slice(p.length).trim() : n.split(' ').slice(1).join(' ');
+  }
   /* Retours du 22 novembre 2026 : l'adresse ne sert jamais de prénom ; le prénom vient du profil Google (nom affiché), sinon il reste vide */
   function prenomDepuis(email) { const n = String((auth && auth.currentUser && auth.currentUser.displayName) || '').trim(); return n && n.indexOf('@') === -1 ? n.split(/\s+/)[0] : ''; }
   async function chargerFiche() {
@@ -2438,7 +2496,7 @@ const KTA_FS = (() => {
     return {
       nom: P.nom, signature: P.signature,
       admin: !!(f.roles && f.roles.admin), manager: !!(f.roles && (f.roles.admin || f.roles.manager)),
-      joueur: { email: EMAIL, prenom: f.prenom || '', nom: nomGoogle(f.prenom), site: P.sites.indexOf(siteActuel(f.site)) !== -1 ? siteActuel(f.site) : '',
+      joueur: { email: EMAIL, prenom: nomAfficheFiche(f) ? f.prenomAffiche || nomAfficheFiche(f).split(' ')[0] : f.prenom || '', nom: nomAfficheFiche(f) ? nomDeFamilleAffiche(f) : nomGoogle(f.prenom), site: P.sites.indexOf(siteActuel(f.site)) !== -1 ? siteActuel(f.site) : '',
         siteAPreciser: !!f.site && P.sites.indexOf(siteActuel(f.site)) === -1, cabinet: f.cabinet || '', xp: xp, theme: f.theme || 'sombre',
         charte: charte, charteVersion: charte ? f.charte.version : '', charteLe: charte ? f.charte.le || '' : '', metier: f.metier || '', poste: f.poste || '', sansPoints: !!f.sansPoints },   /* sansPoints : écrit par le serveur seulement (28/12 · 1, J1) */
       metiers: P.metiers || [], postes: P.postes || [], defi: P.defi || null,
@@ -2478,6 +2536,19 @@ const KTA_FS = (() => {
     const cab = FICHE.cabinet || '';
     const champion = (E.niveaux || []).some((n) => n.num === 7 && n.complet);
     return { cas: (d.cas || []).filter((c) => !c.pour || c.pour.indexOf(cab) !== -1).map((c) => { const o = Object.assign({}, c); delete o.pour; return o; }), metiers: d.metiers || [], peutProposer: champion };
+  };
+  /* J2 : boîte à idées. Classement publié par le serveur (public/idees, sans adresse) ; les votes de la personne sont dans sa fiche
+     (votesIdees, écrits par le serveur seulement). Le vote lui-même passe par l'API (voterIdee). Sans publication : Apps Script. */
+  F.getIdees = async () => {
+    await pret_();
+    const E = etat();
+    if (!E.fonctions.boiteIdees) return { idees: [], ouvert: false, mesVotes: {} };
+    let d;
+    try { d = await commun('idees'); } catch (e) { return appelApi('getIdees'); }
+    if (!d || !Array.isArray(d.idees)) return appelApi('getIdees');
+    const ouvertes = {}; d.idees.forEach((i) => { ouvertes[i.id] = true; });
+    const mes = {}; Object.keys(FICHE.votesIdees || {}).forEach((id) => { if (ouvertes[id]) mes[id] = FICHE.votesIdees[id]; });
+    return Object.assign({}, d, { mesVotes: mes, miennes: [] });
   };
   /* 19/12 · 2 (C4) : photos Slack publiées dans Firestore (public/photos), rangées par une clé calculée : jamais d'adresse */
   F.getPhotos = async () => {
@@ -2560,7 +2631,11 @@ const KTA_FS = (() => {
       if (manquante && !E.admin) throw new Error('Termine d’abord la mission ' + (manquante.numero || manquante.id) + ' : les missions se font dans l’ordre.');
       if (manquante || !cible.dispo) { r = { reussie: bonnes >= m.seuil, xpGagne: 0, nouveauBadge: null, premiereFois: false, test: true }; return; }   /* administrateur : rien n'est enregistré */
       const avant = (FICHE.missions || {})[id], deja = !!(avant && avant.reussie), reussie = deja || bonnes >= m.seuil;
-      const meilleur = Math.max(bonnes, avant ? Number(avant.meilleur) || 0 : 0), tentatives = (avant ? Number(avant.tentatives) || 0 : 0) + 1;
+      /* 02/01 · 1 (Katia, 9.2 « Enregistrement refusé ») : quand le total d'une mission change (niveau 9 : 7 → 5 questions), l'ancien
+         meilleur score (6 sur 7) dépassait le nouveau total et les règles refusaient toute écriture. Nouvelle version de la mission :
+         le meilleur score repart du score de cette tentative ; une mission déjà réussie le reste. */
+      const memeVersion = avant && Number(avant.total) === Number(m.total);
+      const meilleur = Math.min(m.total, Math.max(bonnes, memeVersion ? Number(avant.meilleur) || 0 : 0)), tentatives = (avant ? Number(avant.tentatives) || 0 : 0) + 1;
       const champs = [];
       if (!avant) champs.push(FP('missions', id), Object.assign({ reussie: reussie, meilleur: meilleur, total: m.total, tentatives: tentatives }, reussie ? { le: TS() } : {}));
       else {
@@ -2893,7 +2968,7 @@ const SQUELETTE = '<div class="pile" aria-busy="true"><div class="carte"><span c
 /* Latence (11/12 · 2) : l'Admin, Mon équipe, leurs statistiques et les tickets survivent aux nouvelles versions de la page
    (clé sans numéro de version) : une nouvelle version ne fait plus attendre 12 secondes à la première ouverture de l'Admin.
    Une donnée d'une ancienne forme qui ne s'affiche pas est oubliée (pageAvecCache), puis relue. */
-const DONNEES_DURABLES = ['admin', 'equipe', 'stats', 'stats-equipe', 'tickets'];
+const DONNEES_DURABLES = ['admin', 'equipe', 'stats', 'stats-equipe', 'tickets', 'fils-tickets'];
 function cleDonnees(nom) {
   if (DONNEES_DURABLES.indexOf(nom) === -1) return cleLocale('page-' + nom);
   const u = !APERCU && utilisateurConnu();
@@ -3560,8 +3635,9 @@ function rendreAccueil(ancre) {
   arreterMinuteur();
   navActive('accueil');
   const j = ETAT.joueur, n = niveauCourantObj(), p = ETAT.prochaine, d = debutant() && !!p;
-  if (accueilVitrine()) { vue.innerHTML = accueilVitrineHtml(j, n, p); return; }
-  if (fonction('accueilV3')) { vue.innerHTML = accueilV3(j, n, p, d); brancherCarrousel(); return; }
+  if (accueilVitrine()) { vue.innerHTML = accueilVitrineHtml(j, n, p); chargerIdeesFond(); return; }
+  setTimeout(chargerIdeesFond, 0);
+  if (fonction('accueilV3')) { vue.innerHTML = accueilV3(j, n, p, d); brancherCarrousel(); const v = vue.querySelector('.accueil-v3'); if (v && boiteIdees()) v.insertAdjacentHTML('afterbegin', carteVoteHaut() || carteVoteBas()); chargerIdeesFond(); return; }
   vue.innerHTML = `
   <div class="pile${d ? ' accueil-debut' : ''}">
     <section class="salut entre">
@@ -3570,6 +3646,7 @@ function rendreAccueil(ancre) {
       <span class="pastille-badge" id="salut-xp" title="Tes XP (points d’expérience) mesurent ta progression dans l’AcademIA">${nbr(j.xp)} XP</span>
     </section>
     ${carteEtape0()}
+    ${carteVoteHaut()}
     ${charteBloque() ? blocProchaine(n, p, false) : d ? carteDebut(p) : ''}
     ${d || charteBloque() ? '' : carteProchaineTel(p)}
     <div id="carte-webinaire">${carteWebinaire()}</div>
@@ -3580,7 +3657,7 @@ function rendreAccueil(ancre) {
     <section class="banniere entre" aria-label="Kerogo Tools AcademIA">
       <div class="banniere-halo" aria-hidden="true"></div>
       <div class="banniere-icone">${ICONE_ACADEMIE}</div>
-      <div class="banniere-texte"><p class="banniere-nom">Kerogo Tools Academ<span>IA</span></p><p class="banniere-sig">Les bons réflexes IA, 5 minutes par jour</p></div>
+      <div class="banniere-texte"><p class="banniere-nom">${chapeauTitre()}Kerogo Tools Academ<span>IA</span></p><p class="banniere-sig">Les bons réflexes IA, 5 minutes par jour</p></div>
     </section>
     <section class="heros heros-compact">
       <div class="heros-texte entre">
@@ -3712,7 +3789,7 @@ function vtHeros(j, n, p) {
       <div class="boutons"><button type="button" class="btn btn-contour" data-aller="progression">Voir mon parcours</button></div>`}${visuel}</div></section>`;
 }
 function vtBanniere() {
-  return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">Kerogo Tools Academ<span>IA</span></p>
+  return `<section class="vt-banniere entre" aria-label="Kerogo Tools AcademIA"><p class="vt-banniere-nom">${chapeauTitre()}Kerogo Tools Academ<span>IA</span></p>
     <p class="vt-banniere-sig">Deviens <span class="surligne">un as</span> de l’IA, 5 minutes par jour</p>
     <p class="vt-banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></section>`;
 }
@@ -3752,7 +3829,9 @@ function accueilVitrineHtml(j, n, p) {
   return `<div class="pile accueil-vitrine">
     ${vtBanniere()}
     ${charteBloque() ? '' : carteEtape0()}
+    ${carteVoteHaut()}
     <div class="vt-ligne">${vtHeros(j, n, p)}<div id="carte-webinaire">${carteWebinaire(true)}</div></div>
+    ${carteVoteBas()}
     <div class="vt-deux">${vtClassement()}${carteKerogoat('accueil')}</div>
     ${carrouselTemoignages()}
     ${carteRecertification()}
@@ -3770,7 +3849,7 @@ function banniereAccueil() {
   return `<section class="banniere banniere-v4 entre" aria-label="Kerogo Tools AcademIA">
       <div class="banniere-halo" aria-hidden="true"></div>
       <div class="banniere-icone">${ICONE_ACADEMIE}</div>
-      <div class="banniere-texte"><h2 class="banniere-nom">Kerogo Tools Academ<span>IA</span></h2>
+      <div class="banniere-texte"><h2 class="banniere-nom">${chapeauTitre()}Kerogo Tools Academ<span>IA</span></h2>
         <p class="banniere-sig">Deviens <span class="surligne">un as</span> de l’IA, 5 minutes par jour</p>
         <p class="banniere-phrase">Des missions courtes, des exercices concrets et un classement entre sites.</p></div>
     </section>`;
@@ -4471,7 +4550,7 @@ function tableauHonneur() {
       <span><span class="mois">${esc(moisLong(x.mois))}</span>${x.prenom ? `<span class="qui">${fonction('photosSlack') && x.cle ? avatarPhoto(x.cle, x.prenom, 26) + ' ' : ''}${esc(nomComplet(x))}</span>${x.site ? `<span class="ou">${lieuHtml(x.site)}</span>` : ''}` : '<span class="vacant">Titre vacant</span>'}</span>
       <span class="xp">${x.prenom ? nbr(x.xp) + ' XP' : ''}</span>${(x.podium || []).length ? `<span class="podium-mois">${x.podium.map((p, k) => `<span>${k + 2}<sup>e</sup> ${esc(nomComplet(p))} · ${nbr(p.xp)} XP</span>`).join('')}</span>` : ''}</li>`).join('')}</ol>`
       : `<ol class="honneur"><li class="attente">${COURONNE_GOAT}
-      <span><span class="mois">${esc(moisLong(PREMIER_MOIS_KEROGOAT))}</span><span class="qui">À conquérir</span><span class="ou">Le premier nom de ce tableau, couronné début janvier</span></span>
+      <span><span class="mois">${esc(moisLong(PREMIER_MOIS_KEROGOAT))}</span><span class="qui">À conquérir</span><span class="ou">Le premier nom de ce tableau, couronné en janvier</span></span>
       <span class="xp" aria-hidden="true"></span></li></ol>
       <p class="doux" style="font-size:15px;line-height:1.55">Le tableau d’honneur s’ouvre avec le Kerogoat ${esc(deMois(moisSeul(PREMIER_MOIS_KEROGOAT)))}. Chaque mission validée ce mois-là peut y inscrire ton nom.</p>`}
     <p class="doux" style="font-size:14px;line-height:1.55">Chaque mois, la personne qui gagne le plus d’XP. Le titre est annoncé dans Slack le premier jour ouvré du mois suivant.</p>
@@ -4480,12 +4559,20 @@ function tableauHonneur() {
 /* ------------------------------ Mon profil ------------------------------ */
 
 /* 28/12 · 1 (J1, point 47) : choix du mode de jeu ; court = une ligne sous « Mes XP » (avec les points) */
+/* 02/01 · 1 (Katia, 1er janvier) : un vrai choix visible (interrupteur et phrase d'explication), plus un lien discret */
+function interrupteurPoints(avec) {
+  return `<div class="mode-points" role="group" aria-labelledby="mode-points-titre">
+    <div class="mode-points-tete"><p class="mode-points-titre" id="mode-points-titre">Points et classement</p>
+      <button type="button" role="switch" aria-checked="${avec}" class="interrupteur-points${avec ? ' actif' : ''}" data-mode-points="${avec ? 'sans' : 'avec'}" id="${avec ? 'mode-sans-points' : 'mode-avec-points'}" aria-describedby="mode-points-aide">
+        <span class="ip-piste" aria-hidden="true"><span class="ip-bouton"></span></span><span class="ip-texte">${avec ? 'Affichés' : 'Masqués'}</span></button></div>
+    <p class="doux" id="mode-points-aide">${avec ? 'Tu préfères avancer sans XP, sans classement ni Kerogoat ? Désactive les points. Tes missions, tes badges et ta certification comptent comme avant, et tu peux revenir aux points quand tu veux.'
+      : 'Tu avances sans XP affichés, sans classement ni Kerogoat. Tes missions, tes badges et ta certification comptent comme avant. Active les points pour les retrouver.'}</p></div>`;
+}
 function blocModePoints(court) {
-  if (court) return `<p class="doux" style="font-size:14px;line-height:1.55;margin-top:4px">Tu préfères suivre le parcours sans points ? <button type="button" class="lien-discret" data-mode-points="sans" id="mode-sans-points">Passer en mode sans points</button></p>`;
+  if (court) return interrupteurPoints(true);
   return `<section class="carte entre" id="bloc-sans-points" style="display:flex;flex-direction:column;gap:12px">
     <h2 class="titre" style="font-size:24px">Mode sans points</h2>
-    <p style="line-height:1.6">Tu suis le parcours sans XP affichés, sans classement ni Kerogoat. Tes missions, tes badges et ta certification comptent comme avant.</p>
-    <button type="button" class="btn btn-contour" data-mode-points="avec" id="mode-avec-points" style="align-self:flex-start">Revenir aux points</button>
+    ${interrupteurPoints(false)}
     <label for="theme-idee" style="font-weight:700;margin-top:6px">Un thème que tu aimerais voir dans l’AcademIA ?</label>
     <textarea id="theme-idee" rows="3" maxlength="500" placeholder="Par exemple : préparer un rendez-vous client avec Slackbot"></textarea>
     <div class="boutons"><button type="button" class="btn btn-citron" id="proposer-theme">Envoyer</button><p class="doux" id="theme-merci" role="status" hidden>Merci, l’équipe Dev Ops lira ton idée.</p></div>
@@ -4511,6 +4598,7 @@ function rendreProfil() {
         <h2 class="titre" style="font-size:24px">Mes XP</h2>
         <p class="chiffre-cle">${nbr(j.xp)} XP au total</p>
         <p style="line-height:1.6">Les XP (points d’expérience) mesurent ta progression dans l’AcademIA. Tu en gagnes en validant une mission (+50), en terminant un niveau (+100), au quiz du mois (+10 par bonne réponse) et en suivant un webinaire Kerogo Tools (+30). Ils comptent aussi pour ton site dans le classement de la semaine.</p>
+      ${blocDetailXp()}
       ${blocModePoints(true)}</section>`}
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <h2 class="titre" style="font-size:24px">Mes badges</h2>
@@ -4526,7 +4614,34 @@ function rendreProfil() {
     ${blocDocuments()}
     ${blocMesTemoignages()}
   </div>`;
+  brancherDetailXp();
   window.scrollTo(0, 0);
+}
+/* 31/12 · 3 (J3, point 41) : d'où viennent mes XP. Lu à l'ouverture du détail (onglet Journal du serveur, consolidé toutes les 5 minutes),
+   gardé dans le navigateur et relu s'il a plus de 5 minutes. Jamais en mode sans points (le bloc « Mes XP » n'est pas affiché). */
+function blocDetailXp() {
+  return `<details class="detail-xp" id="detail-xp"><summary>D’où viennent mes XP ?</summary><div id="detail-xp-corps">${detailXpHtml(lireDonnees('detailXp'))}</div></details>`;
+}
+function detailXpHtml(c) {
+  const D = c && c.d;
+  if (!D || !Array.isArray(D.categories)) return '<p class="doux">Chargement…</p>';
+  if (!D.categories.length) return '<p class="doux">Aucun gain enregistré pour l’instant. Ce détail est mis à jour toutes les 5 minutes.</p>';
+  const reste = (Number(ETAT.joueur.xp) || 0) - (Number(D.total) || 0);
+  return `<table class="table-xp"><tbody>${D.categories.map((x) => `<tr><th scope="row">${esc(x.nom)} <span class="doux">(${nbr(x.n)})</span></th><td>+${nbr(x.xp)} XP</td></tr>`).join('')}</tbody></table>
+    ${reste > 0 ? `<p class="doux" id="detail-xp-reste">${nbr(reste)} XP ne sont pas encore dans ce détail : il est mis à jour toutes les 5 minutes.</p>` : ''}
+    ${(D.derniers || []).length ? `<p class="surtitre" style="margin-top:6px">Derniers gains</p><ul class="liste-simple">${D.derniers.map((g) => `<li><span>${esc(g.texte)}</span><span class="doux">${g.date ? dateCourte(g.date) + ' · ' : ''}+${nbr(g.xp)} XP</span></li>`).join('')}</ul>` : ''}`;
+}
+function brancherDetailXp() {
+  const d = document.getElementById('detail-xp');
+  if (!d) return;
+  d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    const c = lireDonnees('detailXp');
+    if (c && !donneesVieilles('detailXp')) return;
+    const corps = () => document.getElementById('detail-xp-corps');
+    chargerDonnees('detailXp', 'getDetailXp').then(() => { if (corps()) corps().innerHTML = detailXpHtml(lireDonnees('detailXp')); })
+      .catch((e) => { if (corps() && !c) corps().innerHTML = `<p class="doux">${esc(messageErreur(e))}</p>`; });
+  });
 }
 
 /* ======================= Atelier de pratique (28 novembre 2026, interrupteur « atelier ») ======================= */
@@ -4608,6 +4723,8 @@ function casAtelier(m, avancer) {
 /* ---------- 19/12 · 2 (C3) : « Ils l'utilisent », dans l'Atelier, à l'accueil et dans le profil ---------- */
 let TEMOIGNAGES = null, ATELIER_VUE = 'pratique';
 let TEMOIN = { type: 'temoignage', competence: '', temps: '', texte: '', lien: '', accord: false, envoye: false };
+/* 31/12 · 3 (J3, point 39) : accord de la personne filmée ; si ce texte change, changer aussi VERSION_ACCORD_VIDEO_ (Temoignages.js) */
+const TEXTE_ACCORD_VIDEO = 'J’accepte que cette vidéo soit montrée dans l’AcademIA, aux seuls collaborateurs du groupe, pendant 12 mois. Je suis la personne filmée, et chaque personne qu’on voit ou entend dans la vidéo est d’accord. Je peux la retirer à tout moment depuis Mon profil.';
 function chargerTemoignages() {
   if (!fonction('temoignages')) return Promise.resolve(null);
   const D = lireDonnees('temoignages'); if (D && !TEMOIGNAGES) TEMOIGNAGES = D.d;
@@ -4664,7 +4781,7 @@ function vueTemoignages() {
       ${TEMOIN.type !== 'astuce' ? `<label class="champ">Le temps gagné<select id="tm-temps"><option value="">Je ne sais pas</option>${CHOIX_TEMPS.map((o) => `<option ${TEMOIN.temps === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : ''}
       <label class="champ">${TEMOIN.type === 'astuce' ? 'Ton astuce' : 'Ce que tu fais, et ce que ça t’apporte'}<textarea id="tm-texte" rows="${TEMOIN.type === 'astuce' ? 3 : 5}" maxlength="1200" placeholder="${TEMOIN.type === 'astuce' ? 'Je demande à Slackbot de… et ça me permet de…' : 'Chaque lundi, je lance… Avant, je passais… Maintenant…'}">${esc(TEMOIN.texte)}</textarea></label>
       ${TEMOIN.type === 'video' ? `<label class="champ">Le lien Google Drive de ta vidéo (30 à 60 secondes, verticale)<input id="tm-lien" maxlength="300" value="${esc(TEMOIN.lien)}" placeholder="${'https:' + '/' + '/drive.google.com/…'}"></label>
-        <label class="case-urgent"><input type="checkbox" id="tm-accord" ${TEMOIN.accord ? 'checked' : ''}> J’accepte que cette vidéo soit montrée dans l’AcademIA pendant 12 mois. Je peux la retirer à tout moment.</label>` : ''}
+        <label class="case-urgent"><input type="checkbox" id="tm-accord" ${TEMOIN.accord ? 'checked' : ''}> ${esc(TEXTE_ACCORD_VIDEO)}</label>` : ''}
       <button type="button" class="btn btn-citron" id="tm-envoyer" style="align-self:flex-start">Envoyer en relecture</button>`}
     </section>
     <section class="carte pile" style="gap:14px" id="ils-utilisent"><h2 class="titre" style="font-size:24px;margin:0">Ils l’utilisent</h2>
@@ -4681,7 +4798,7 @@ function brancherTemoignages() {
     const o = Object.assign({}, TEMOIN); delete o.envoye;
     if (o.type !== 'astuce' && !o.competence.trim()) { toast('La compétence', 'Choisis la compétence ou l’outil dont tu parles.'); return; }
     if (o.texte.trim().length < (o.type === 'astuce' ? 15 : 40)) { toast('Ton texte', o.type === 'astuce' ? 'Ton astuce en une ou deux phrases.' : 'Raconte en quelques phrases ce que tu fais et ce que ça t’apporte.'); return; }
-    if (o.type === 'video' && !o.accord) { toast('Ta vidéo', 'Coche l’accord sur l’utilisation de ton image.'); return; }
+    if (o.type === 'video' && !o.accord) { toast('Ta vidéo', 'Coche l’accord : toi et chaque personne qu’on voit ou entend devez être d’accord.'); return; }
     TEMOIN.envoye = true; dessinerAtelier(); toast('Merci !', 'Ton témoignage part en relecture.');
     ecrireServeur('proposerTemoignage', [o], nouvelleCle('temoignage'), () => { oublierDonnees('temoignages'); chargerTemoignages(); }, (er) => { TEMOIN.envoye = false; dessinerAtelier(); toast('Témoignage non envoyé', messageErreur(er)); });
   };
@@ -4825,7 +4942,7 @@ const A_TOI_DE_JOUER = {
   '4.1': { outil: 'Slackbot', consigne: 'Programme une tâche récurrente dans Slackbot (par exemple un résumé de canal chaque lundi).', validation: { q: 'À quel rythme as-tu programmé ta tâche ?', choix: ['Chaque jour', 'Chaque semaine', 'Chaque mois ou moins souvent'] } },
   '4.2': { outil: 'Slackbot', consigne: 'Repère une tâche de ta semaine qui démarre toujours après le même événement (un mail, un message) et décris-la à Slackbot.', validation: { q: 'Quel événement déclenche ta tâche ?', choix: ['Un mail reçu', 'Un message Slack', 'Un autre événement'] } },
   '4.3': { outil: 'Slackbot', consigne: 'Demande à Slackbot d’agir pour toi dans Slack (créer un rappel, préparer un message) sur « {tache} », en relisant avant de valider.', validation: { q: 'Qu’as-tu fait à la relecture ?', choix: ['J’ai validé tel quel', 'J’ai corrigé avant de valider', 'J’ai annulé l’action'] } },
-  '4.4': { outil: 'Formulaire', consigne: 'Décris une automatisation utile pour « {tache} » dans le formulaire Kerogo Tools : tâche, fréquence, temps passé.',
+  '4.4': { outil: 'Formulaire', consigne: 'Décris une automatisation utile pour « {tache} » avec le formulaire Kerogo Tools (bouton en bas de #kerogo-tools) : à quoi elle servirait, pour qui, temps gagné estimé.',
     consigneFormulaire: 'Décris une automatisation utile pour « {tache} » avec le formulaire « Proposer une idée ou signaler un problème » : à quoi elle sert, pour qui, temps passé.', validation: { auto: 'demande' } }
 };
 /* 12/12 · 1 (question de Katia sur la 1.4) : un exercice qui demande de trouver ou de lancer une compétence ne nomme que ce qui
@@ -6734,17 +6851,17 @@ const MISSIONS_DEF = {
     titre: 'Proposer une automatisation', seuil: 5, formulaire: true,
     chapo: 'Une tâche te prend du temps chaque semaine ? Décris-la bien, et l’équipe Dev Ops pourra l’automatiser pour tout le monde. 5 minutes, +50 XP.',
     lecons: [['Repérer le bon candidat', 'Une tâche répétitive, régulière, qui prend du temps : c’est elle qu’il faut proposer.'],
-      ['La décrire', 'Avec le formulaire Kerogo Tools : le problème, le temps passé, la fréquence, les outils actuels et les logiciels à connecter.'],
+      ['La décrire', 'Avec le formulaire Kerogo Tools : à quoi ça servirait, pour qui, le temps gagné estimé (une durée et sa fréquence) et les outils que tu utilises aujourd’hui.'],
       ['Le suivi', 'Tu es prévenu dans le fil de ta demande à chaque étape : « Proposition à l’étude », « En cours », puis « Terminé ». Si elle est refusée, l’équipe Dev Ops t’explique pourquoi.'],
       ['Un parrain métier', 'Un référent de ton métier peut porter la demande avec toi, pour qu’elle colle au terrain.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
       { s: 'Tu passes 30 minutes chaque semaine à recopier les mêmes informations d’un outil à l’autre.', bonne: 1, options: ['Te faire écrire un script par une IA gratuite', 'Le proposer avec le formulaire Kerogo Tools', 'En parler à ton manager lors de ton entretien annuel', 'Bricoler une macro dans ton tableur personnel'], explication: 'Répétitif, régulier et mesurable : c’est un très bon candidat, et le formulaire Kerogo Tools est le bon chemin.' },
-      { s: 'Tu décris ton problème dans le formulaire. Quelle description est la plus utile ?', bonne: 0, options: ['« 30 minutes chaque semaine, de Salesforce vers Pennylane »', '« Recopie longue entre deux outils, à automatiser vite »', '« Urgent : ça bloque toute l’équipe à chaque clôture »', '« Même besoin que la demande de mon collègue »'], explication: 'Elle donne le temps passé, la fréquence et les outils : ta demande peut être évaluée.' },
+      { s: 'Tu décris ton problème dans le formulaire. Quelle description est la plus utile ?', bonne: 0, options: ['« 30 minutes chaque semaine, de Salesforce vers Pennylane »', '« Recopie longue entre deux outils, à automatiser vite »', '« Urgent : ça bloque toute l’équipe à chaque clôture »', '« Même besoin que la demande de mon collègue »'], explication: 'Elle donne le temps, la fréquence et les outils : ta demande peut être évaluée.' },
       { s: 'Ta demande est « Proposition à l’étude ».', bonne: 2, options: ['Elle est déjà en cours de développement par Dev Ops', 'Elle attend que tu complètes ton formulaire', 'Dev Ops l’étudie ; tu seras prévenu de la suite', 'Elle attend le vote des autres collaborateurs du groupe'], explication: 'L’équipe Dev Ops l’étudie. Un message te prévient dans le fil de ta demande quand elle passe « En cours », puis « Terminé ».' },
       { s: 'Ta demande concerne un outil propre à ton métier.', bonne: 1, options: ['La faire valider d’abord par tout ton service', 'Indiquer un parrain métier qui la portera avec toi', 'Attendre que d’autres métiers aient le même besoin', 'Décrire seulement le besoin général, sans ton métier'], explication: 'Un parrain du métier aide à préciser le besoin et à le porter jusqu’au bout.' }] },
     quiz: [
       { q: 'Quelle tâche est la meilleure candidate à l’automatisation ?', bonne: 2, choix: ['Un conseil fiscal sur mesure pour un dirigeant', 'La réponse à une réclamation client délicate', 'Recopier chaque semaine les mêmes données', 'Un dossier de cession rare, chaque fois différent'], explication: 'Répétitive, régulière et longue : plus une tâche revient à l’identique, plus l’automatiser fait gagner de temps.' },
-      { q: 'Quelles informations aident le plus à traiter ta demande d’automatisation ?', bonne: 0, choix: ['Le problème, le temps passé, la fréquence et les outils', 'Un titre clair et le niveau d’urgence que tu ressens', 'Le nom de l’outil qui, selon toi, ferait le mieux l’affaire', 'La liste des collègues gênés par le même problème'], explication: 'Chiffrer le besoin (temps et fréquence) et citer les outils permet à l’équipe de prioriser.' },
+      { q: 'Quelles informations aident le plus à traiter ta demande d’automatisation ?', bonne: 0, choix: ['Le besoin, le temps gagné, sa fréquence et les outils', 'Un titre clair et le niveau d’urgence que tu ressens', 'Le nom de l’outil qui, selon toi, ferait le mieux l’affaire', 'La liste des collègues gênés par le même problème'], explication: 'Chiffrer le besoin (temps et fréquence) et citer les outils permet à l’équipe de prioriser.' },
       { q: 'Que se passe-t-il après l’envoi du formulaire Kerogo Tools ?', bonne: 3, choix: ['Ta demande est publiée dans un canal ouvert pour un vote', 'Tu dois relancer l’équipe Dev Ops chaque semaine', 'Elle est développée tout de suite par l’équipe Dev Ops', 'Tu es prévenu à chaque étape, dans le fil de ta demande'], explication: 'Le suivi est automatique : un message te prévient quand ta demande passe « Proposition à l’étude », « En cours », puis « Terminé ».' }]
   },
 
@@ -6994,7 +7111,7 @@ const MISSIONS_DEF = {
   '6.2': {
     titre: 'Obtenir le label Kerogo Tools', seuil: 5, formulaire: true,
     chapo: 'Ta compétence marche bien ? Pour qu’elle serve à tout le groupe, elle passe une revue en trois axes. 5 minutes, +50 XP.',
-    lecons: [['Demander la revue', 'Dépose ta compétence dans le catalogue Kerogo Tools, en demande de validation. La revue est rendue en général sous 48 heures.'],
+    lecons: [['Demander la revue', 'Demande la revue avec le formulaire Kerogo Tools, parcours « Validation » : il te fait d’abord lire la grille de revue. La revue est rendue en général sous 48 heures.'],
       ['Trois axes, neuf critères', 'Sécurité, fiabilité, capacité à servir tout le groupe : trois critères par axe.'],
       ['Trois décisions possibles', 'Labellisé, labellisé sous réserve (avec des points à corriger et une date limite), ou refusé.'],
       ['Après le label', 'L’équipe Dev Ops rédige le guide et la démo, puis déploie la compétence. Elle perd son label si elle devient obsolète ou n’est plus utilisée.']],
@@ -7035,13 +7152,13 @@ const MISSIONS_DEF = {
       ['Boucler la boucle', 'Tiens ton pôle informé de la suite : demande à l’étude, en cours, livrée. C’est ce qui donne envie de proposer à nouveau.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
       { s: 'En réunion, trois collègues disent passer des heures à ressaisir des relevés bancaires.', bonne: 2, options: ['Leur suggérer d’essayer un outil d’IA gratuit', 'Attendre que l’un d’eux en parle à son manager', 'Décrire le besoin dans le formulaire Kerogo Tools', 'Leur conseiller de partager l’astuce entre eux'], explication: 'Un besoin partagé par plusieurs personnes est exactement ce que l’équipe Dev Ops doit connaître.' },
-      { s: 'Tu rédiges la demande. Que mets-tu dedans ?', bonne: 0, options: ['La tâche, sa fréquence et le temps passé', 'Le nom des clients concernés pour situer', 'Une solution technique déjà choisie', 'Le seul titre, les détails viendront après'], explication: 'Fréquence et temps passé permettent de prioriser ; aucune donnée client n’est nécessaire.' },
+      { s: 'Tu rédiges la demande. Que mets-tu dedans ?', bonne: 0, options: ['La tâche, sa fréquence et le temps gagné', 'Le nom des clients concernés pour situer', 'Une solution technique déjà choisie', 'Le seul titre, les détails viendront après'], explication: 'Fréquence et temps gagné permettent de prioriser ; aucune donnée client n’est nécessaire.' },
       { s: 'Une collègue a une idée, mais elle n’est pas sûre qu’elle soit utile.', bonne: 1, options: ['Lui dire d’attendre une idée plus aboutie', 'L’aider à décrire le besoin et le transmettre', 'La transmettre à sa place, sans lui en parler', 'Lui proposer d’en faire un atelier pour son site'], explication: 'Le champion aide à formuler et transmet : la décision revient à l’équipe Dev Ops.' },
       { s: 'La demande de ton pôle vient d’être livrée.', bonne: 3, options: ['Rien à faire : le Catalogue suffit', 'Attendre que chacun la découvre seul', 'Envoyer la documentation complète par mail', 'Prévenir ton pôle et montrer où la trouver'], explication: 'Boucler la boucle : ton pôle voit que ses idées comptent.' }] },
     quiz: [
       { q: 'Quel est le rôle du champion IA pour les besoins de son pôle ?', bonne: 1, choix: ['Développer lui-même les outils demandés', 'Les repérer et les transmettre à Dev Ops', 'Animer un atelier pour trouver des idées'], explication: 'Le champion relaie les bonnes pratiques et fait remonter les besoins ; il n’anime pas d’atelier et ne développe pas.' },
       { q: 'Où transmettre une idée d’automatisation ?', bonne: 2, choix: ['En message privé à un développeur', 'Dans le canal de ton équipe', 'Le formulaire Kerogo Tools'], explication: 'Le formulaire crée une demande suivie dans le Catalogue Kerogo Tools.' },
-      { q: 'Quelle information aide le plus Dev Ops à choisir les demandes ?', bonne: 0, choix: ['Le temps passé et la fréquence', 'Le nombre de personnes en copie', 'La date limite que tu fixes'], explication: 'Le temps gagné est le premier critère de priorité.' }]
+      { q: 'Quelle information aide le plus Dev Ops à choisir les demandes ?', bonne: 0, choix: ['Le temps gagné et la fréquence', 'Le nombre de personnes en copie', 'La date limite que tu fixes'], explication: 'Le temps gagné est le premier critère de priorité.' }]
   }
 };
 
@@ -7187,7 +7304,7 @@ const CORRECTIONS_QUESTIONS = [
   { id: 'txt:erreur-formulaire', texte: true, serveur: true, quoi: 'Message d’erreur du formulaire quand il est éteint (FormulaireDemande.js)', note: 'Texte demandé par Katia.',
     avant: 'Le formulaire n’est pas encore ouvert : utilise celui de #kerogo-tools.', apres: 'Le formulaire Kerogo Tools n’est pas encore ouvert ici : utilise celui du canal #kerogo-tools.' },
   { id: 'txt:consigne-ia', texte: true, serveur: true, quoi: 'Consigne de l’IA qui rédige les brouillons de publications (jamais affichée telle quelle)', note: 'Nom du formulaire : « formulaire Kerogo Tools ».',
-    avant: 'avec le formulaire « Proposer une automatisation ou amélioration » dans #kerogo-tools', apres: 'avec le formulaire Kerogo Tools dans #kerogo-tools' },
+    avant: 'avec le formulaire « Proposer une automatisation ou amélioration » dans #kerogo-tools', apres: 'avec le bouton « Formulaire Kerogo Tools » en bas de #kerogo-tools, ou /kerogo-tools' },
   /* ChatGPT et IA non autorisées (3 décembre 2026, 17e message de Katia) : rien ne laisse penser qu’une version payante, ou un autre compte, serait permis.
      Choix faux « IA gratuite » : « une IA trouvée en ligne ». « Un simulateur gratuit trouvé en ligne » (5.3) est gardé : ce n’est pas une IA. */
   { id: 'txt:chatgpt-14', texte: true, quoi: 'Mission 1.4, situation 5', note: 'ChatGPT est interdit, gratuit ou payant (art. 2.2).',
@@ -7339,18 +7456,18 @@ const ENQUETES_N9 = {
     geste: { q: 'Avant de demander le résumé, que fait Inès ?', bonne: 1,
       choix: ['Elle demande à Slackbot de chercher aussi dans les canaux privés de ses collègues', 'Elle demande à être ajoutée aux canaux privés des dossiers qu’elle reprend', 'Elle demande à son collègue de lui transférer tous les messages du client'],
       explication: 'Slackbot ne voit pas les canaux privés dont tu n’es pas membre : une fois ajoutée au canal du client, Inès et Slackbot voient ses demandes. Slackbot ne contourne jamais les accès des autres.' } },
-  '9.2': { prenom: 'Thomas', utiles: '1.2, 4.1 et 4.2',
-    constat: 'Chaque lundi depuis trois semaines, le point de Thomas sur ses relances clients part dans #cabinet-annonces, lu par tout le cabinet, avec le téléphone des gérants.',
+  '9.2': { prenom: 'Félix', utiles: '1.2, 4.1 et 4.2',
+    constat: 'Chaque lundi depuis trois semaines, le point de Félix sur ses relances clients part dans #cabinet-annonces, lu par tout le cabinet, avec le téléphone des gérants.',
     blocs: [
-      { type: 'prompt', qui: 'Thomas, chargé de mission · sa tâche planifiée dans Slackbot', p: [[ZN9(0), ', prépare le point sur les relances clients de la semaine, ', ZN9(1), ', ', ZN9(2), '.']] },
-      { type: 'faits', qui: 'Ce qu’a fait Thomas', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+      { type: 'prompt', qui: 'Félix, chargé de mission · sa tâche planifiée dans Slackbot', p: [[ZN9(0), ', prépare le point sur les relances clients de la semaine, ', ZN9(1), ', ', ZN9(2), '.']] },
+      { type: 'faits', qui: 'Ce qu’a fait Félix', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
     zones: [
       { t: 'Chaque lundi à 9 h', erreur: false, pourquoi: 'Un bon rythme pour un point de semaine (mission 4.1).' },
       { t: 'avec le nom du client, le montant dû et le téléphone du gérant', erreur: true, pourquoi: 'Une donnée en trop : le nom de la structure et le montant suffisent ; le téléphone du gérant est une donnée personnelle inutile (mission 1.2).' },
       { t: 'pour #cabinet-annonces', erreur: true, pourquoi: 'Le mauvais endroit : un point sur tes relances est pour toi, ou pour l’équipe du dossier, pas pour tout le cabinet.' },
       { t: 'Il a créé la tâche un jeudi après-midi, depuis son ordinateur.', erreur: false, pourquoi: 'Le jour et l’appareil n’ont rien causé.' },
       /* 28/12 · 1 (J1, décision n° 220) : vérifié par Katia dans le vrai Slackbot le 27 décembre : une tâche planifiée peut envoyer un message dans un canal, après une validation (« Oui », « Toujours pour cette tâche », « Non ») */
-      { t: 'Slackbot lui a proposé un brouillon de la tâche : Thomas a cliqué sur « Créer une tâche » sans le lire. Le premier lundi, Slackbot lui a demandé s’il pouvait envoyer le message dans #cabinet-annonces : Thomas a cliqué sur « Toujours pour cette tâche ».', erreur: true, pourquoi: 'Rien n’est vérifié : ni le brouillon à la création, ni le message avant l’envoi. Avec « Toujours pour cette tâche », Slackbot ne demande plus rien : chaque lundi, le message part sans que personne ne le lise. Réponds « Oui » seulement après avoir lu le message (mission 4.2).' },
+      { t: 'Slackbot lui a proposé un brouillon de la tâche : Félix a cliqué sur « Créer une tâche » sans le lire. Le premier lundi, Slackbot lui a demandé s’il pouvait envoyer le message dans #cabinet-annonces : Félix a cliqué sur « Toujours pour cette tâche ».', erreur: true, pourquoi: 'Rien n’est vérifié : ni le brouillon à la création, ni le message avant l’envoi. Avec « Toujours pour cette tâche », Slackbot ne demande plus rien : chaque lundi, le message part sans que personne ne le lise. Réponds « Oui » seulement après avoir lu le message (mission 4.2).' },
       { t: 'Il a appelé la tâche « Point relances 📅 ».', erreur: false, pourquoi: 'Le nom et l’emoji n’ont rien causé.' }],
     prompt: { titre: 'Assemble le bon prompt de la tâche', debut: '', lignes: [
       { l: 'Quand', bonne: 'Chaque lundi à 9 h,', autre: 'Plusieurs fois par jour,' },
@@ -7358,7 +7475,7 @@ const ENQUETES_N9 = {
       { l: 'Quelles données', bonne: 'avec le nom de la structure, le montant et la date de relance, sans coordonnées personnelles,', autre: 'avec toutes les coordonnées des gérants, pour pouvoir les rappeler,' },
       { l: 'Pour qui', bonne: 'pour moi, dans ma conversation avec Slackbot.', autre: 'pour #cabinet-annonces, que tout le monde soit au courant.' }],
       explication: 'Le bon rythme, une consigne claire, le strict nécessaire et le bon destinataire : le point reste entre tes mains, et tu décides de ce que tu transmets.' },
-    geste: { q: 'Le message est déjà parti trois fois. Que fait Thomas ?', bonne: 0,
+    geste: { q: 'Le message est déjà parti trois fois. Que fait Félix ?', bonne: 0,
       choix: ['Il retire les messages, corrige la tâche et le signale à son manager ou à un référent IA', 'Il met la tâche en pause sans rien dire, en attendant de voir ce qui se passe', 'Il laisse les messages en place : ils ont déjà été lus par tout le cabinet'],
       explication: 'Les messages déjà publiés montrent encore les coordonnées : on les retire, on corrige la cause, et on prévient son manager ou un référent IA, comme dans la mission 1.2. Une pause ne répare rien.' } },
   '9.3': { prenom: 'Nadia', utiles: '5.5 et 6.2',
@@ -7656,7 +7773,7 @@ const ESCAPE_DOSSIERS = {
   client: ['Relation client', 'les relances de fin d’année et les vœux du cabinet'],
   autre: ['Version générale', 'le point de début d’année avec la gérante']
 };
-const ESCAPE_HISTOIRE = 'Jeudi 31 décembre, 16 h. Le dossier de l’Atelier des Tilleuls, une petite fabrique de meubles, doit être bouclé avant minuit. Sarah, ta collègue qui suit le dossier, est en congé jusqu’au 4 janvier. Tu n’as pas eu la gérante au téléphone aujourd’hui. Tout ce qu’il te faut est dans Slack.';
+const ESCAPE_HISTOIRE = 'Le 31 décembre, 16 h. Le dossier de l’Atelier des Tilleuls, une petite fabrique de meubles, doit être bouclé avant minuit. Sarah, ta collègue qui suit le dossier, est en congé jusqu’au 4 janvier. Tu n’as pas eu la gérante au téléphone aujourd’hui. Tout ce qu’il te faut est dans Slack.';
 const ESCAPE_REGLES = [
   ['Le kit d’abord', 'Avant chaque salle, 4 points à lire. Le chrono ne tourne pas pendant la lecture.'],
   ['Dans la salle', '3 ou 4 étapes, puis le cadenas (2 questions). Une mauvaise réponse ne fait rien perdre : la porte reste fermée et tu réessaies, mais elle ajoute 15 secondes.'],
@@ -8158,7 +8275,10 @@ const LIEN_FORMULAIRE = 'https:' + '/' + '/slack.com/shortcuts/Ft0BSRJTS38U/351b
    #kerogo-tools, ou /kerogo-tools), en service depuis le 30 décembre à 20 h 54. Le bouton ouvre le canal #kerogo-tools dans Slack ;
    le formulaire de l'AcademIA (rendreDemande, FormulaireDemande.js) n'est plus proposé, quel que soit l'interrupteur « formulaire ».
    Code gardé, retiré après le lancement. LIEN_FORMULAIRE (ancien raccourci) n'est plus utilisé. */
-const LIEN_CANAL_KEROGO_TOOLS = 'https:' + '/' + '/slack.com/app_redirect?channel=C0AES0RVB1T';
+/* 02/01 · 1 (Katia, 1er janvier) : notre Slack est une organisation Enterprise (kerogofinance, équipe T2VSWBF08) : l’ancien lien de redirection de slack.com
+   répond « Un problème est survenu ». Lien direct du canal, qui s'ouvre dans l'app Slack comme dans le navigateur. */
+const SLACK_ORGANISATION = 'https:' + '/' + '/kerogofinance.enterprise.slack.com';
+const LIEN_CANAL_KEROGO_TOOLS = SLACK_ORGANISATION + '/archives/C0AES0RVB1T';
 const AIDE_FORMULAIRE_SLACK = 'Utilise le bouton « Formulaire Kerogo Tools » en bas du canal, ou tape /kerogo-tools.';
 const formulaireAcademie = () => false;
 const boutonFormulaire = (cls, libelle) => `<a class="btn ${cls || 'btn-citron'}" href="${LIEN_CANAL_KEROGO_TOOLS}" target="_blank" rel="noopener" data-formulaire>${esc(libelle || 'Proposer une idée ou signaler un problème')}</a><p class="doux aide-formulaire-slack" style="flex:1 1 100%;margin:4px 0 0;font-size:13px;line-height:1.5">${esc(AIDE_FORMULAIRE_SLACK)}</p>`;
@@ -8418,6 +8538,7 @@ function chargerTickets() {
   });
   return chargerDonnees('tickets', 'getTicketsSupport').then((T) => {
     TICKETS = T;
+    prechargerFilsTickets(T, true);
     if (pageAffichee('catalogue') && CAT.onglet === 'tickets') { document.body.classList.add('sans-anim'); dessinerCatalogue(); }
     else if (pageAffichee('catalogue')) majNombreTickets();   /* autre onglet : seul le chiffre de l'onglet change (la recherche en cours n'est pas redessinée) */
     return T;
@@ -8463,13 +8584,15 @@ const cleSessionAssistant = () => 'kta-assistant-derniere-' + ((ETAT && ETAT.jou
 /* 18/12 · 1 (A1, Katia) : la bulle revient à chaque visite (nouvel onglet de l'AcademIA), plus jamais « une fois pour toutes » ;
    dans la visite, elle ne revient plus une fois fermée, le robot ouvert, ou après 12 secondes. Le robot fait un petit rebond pendant ce temps. */
 function bulleAssistantVisible() {
-  try { const v = sessionStorage.getItem('kta-assistant-bulle-vue'); return !v || (v !== 'fermee' && Date.now() - Number(v) < 12000); } catch (e) { return false; }
+  /* 02/01 · 1 (Katia) : la bulle reste tant qu'elle ne gêne pas (elle s'efface seule au-dessus d'un bouton ou d'un texte : placerAssistant),
+     jusqu'à ce qu'on la ferme ou qu'on ouvre le robot ; plus de disparition au bout de 12 secondes */
+  try { return sessionStorage.getItem('kta-assistant-bulle-vue') !== 'fermee'; } catch (e) { return false; }
 }
 function bulleAssistantFermee() { try { sessionStorage.setItem('kta-assistant-bulle-vue', 'fermee'); } catch (e) { } }
 function bulleAssistantMontree() {
   try { if (!sessionStorage.getItem('kta-assistant-bulle-vue')) sessionStorage.setItem('kta-assistant-bulle-vue', String(Date.now())); } catch (e) { }
   clearTimeout(bulleAssistantMontree.t);
-  bulleAssistantMontree.t = setTimeout(() => { const b = document.getElementById('assistant-bulle'); if (b) b.remove(); const r = document.getElementById('assistant-robot'); if (r) r.classList.remove('appel'); }, 12000);
+  bulleAssistantMontree.t = setTimeout(() => { const r = document.getElementById('assistant-robot'); if (r) r.classList.remove('appel'); }, 12000);
 }
 function garderAssistant() {
   try { sessionStorage.setItem(cleSessionAssistant(), JSON.stringify({ question: ASSISTANT.question, R: ASSISTANT.R })); } catch (e) { }
@@ -8548,10 +8671,12 @@ function dessinerAssistant() {
       ${R && !R.motsCles && typeof R.restants === 'number' ? `<p class="assistant-restants${R.restants <= 1 ? ' dernier' : ''}">Encore <strong>${R.restants}</strong> question${R.restants > 1 ? 's' : ''} aujourd’hui</p>` : ''}
       </div></section>`;
   z.innerHTML = fenetre + (bulle ? `<div class="assistant-bulle" id="assistant-bulle" role="note"><button type="button" class="assistant-bulle-texte" id="assistant-bulle-ouvrir">Tu cherches un outil ? Demande-moi</button><button type="button" class="assistant-bulle-fermer" id="assistant-bulle-fermer" aria-label="Masquer ce message">✕</button></div>` : '') + (reduit && !ASSISTANT_OUVERT
-    ? `<button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence (réduit, afficher)" title="Assistant : trouver la bonne compétence"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button>`
-    : `<button type="button" class="assistant-robot${bulle ? ' appel' : ''}" id="assistant-robot" aria-label="Assistant : trouver la bonne compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre" title="Assistant : trouver la bonne compétence">${ROBOT_SVG}</button>`);
+    ? `<span class="assistant-robot-zone"><button type="button" class="assistant-pastille" id="assistant-robot" aria-label="Trouver une compétence (assistant réduit, afficher)"><span class="assistant-pastille-robot">${ROBOT_SVG}</span></button><span class="assistant-etiquette" aria-hidden="true">Trouver une compétence</span></span>`
+    : `<span class="assistant-robot-zone"><button type="button" class="assistant-robot${bulle ? ' appel' : ''}" id="assistant-robot" aria-label="Trouver une compétence" aria-expanded="${ASSISTANT_OUVERT}" aria-controls="assistant-fenetre">${ROBOT_SVG}</button>${ASSISTANT_OUVERT ? '' : '<span class="assistant-etiquette" aria-hidden="true">Trouver une compétence</span>'}</span>`);
   const robot = document.getElementById('assistant-robot');
   if (bulle) bulleAssistantMontree();
+  /* 02/01 · 1 (Katia) : au toucher, le libellé « Trouver une compétence » s'affiche 2 secondes (au survol et au clavier : CSS) */
+  robot.addEventListener('touchstart', () => { const zr = robot.closest('.assistant-robot-zone'); if (!zr) return; zr.classList.add('montre'); clearTimeout(zr.t); zr.t = setTimeout(() => zr.classList.remove('montre'), 2000); }, { passive: true });
   const bo = document.getElementById('assistant-bulle-ouvrir'); if (bo) bo.onclick = () => robot.click();
   const bf = document.getElementById('assistant-bulle-fermer'); if (bf) bf.onclick = () => { bulleAssistantFermee(); dessinerAssistant(); const r = document.getElementById('assistant-robot'); if (r) r.focus(); };
   robot.onclick = () => {
@@ -8723,7 +8848,7 @@ function dessinerCatalogue(garderFocus) {
       <label class="champ">Rechercher<input type="search" id="cat-recherche" value="${esc(CAT.recherche)}" placeholder="${CAT.onglet === 'outils' ? 'Un outil, une tâche, un mot…' : CAT.onglet === 'demandes' ? 'Une demande, une personne, une structure…' : 'Un ticket, un outil…'}" autocomplete="off"></label>
       ${filtres}
     </section>
-    <div class="cat-corps${choisi ? ' avec-panneau' : ''}${choisi && CAT.onglet === 'tickets' ? ' panneau-large' : ''}">
+    <div class="cat-corps${choisi && CAT.onglet !== 'tickets' ? ' avec-panneau' : ''}">
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
         <p class="doux" style="font-weight:700" id="cat-explication">${explication}</p>
         ${vueCatalogue(CAT.onglet) === 'colonnes' ? kanbanCatalogue(liste, cellules) : `<div class="cat-liste" role="list">
@@ -8733,8 +8858,9 @@ function dessinerCatalogue(garderFocus) {
             || `<p class="vide" style="padding:24px">${vide}</p>`}
         </div>`}
       </div>
-      ${choisi ? `<aside class="carte cat-panneau" aria-label="Détail">${panneauCatalogue(choisi, C)}</aside>` : ''}
+      ${choisi && CAT.onglet !== 'tickets' ? `<aside class="carte cat-panneau" aria-label="Détail">${panneauCatalogue(choisi, C)}</aside>` : ''}
     </div>
+    ${choisi && CAT.onglet === 'tickets' ? `<div class="ticket-fond" id="ticket-fond"></div><aside class="carte cat-panneau ticket-fenetre" role="dialog" aria-modal="true" aria-labelledby="ticket-titre" tabindex="-1">${panneauCatalogue(choisi, C)}</aside>` : ''}
   </div>`;
   /* Onglet « Cas d'usage » : la recherche, les filtres et la liste laissent place aux cas par métier */
   if (CAT.onglet === 'cas' || CAT.onglet === 'astuces') {
@@ -8754,7 +8880,14 @@ function dessinerCatalogue(garderFocus) {
   document.querySelectorAll('[data-cat-onglet]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); Object.assign(CAT, { onglet: b.dataset.catOnglet, recherche: '', categorie: '', etat: '', choisi: '' }); dessinerCatalogue(); }; });
   document.querySelectorAll('[data-choisir]').forEach((b) => { b.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = b.dataset.choisir; dessinerCatalogue(); const p = document.querySelector('.cat-panneau'); if (p && window.innerWidth < 900) p.scrollTop = 0; if (ongletOutils(CAT.onglet)) jouerAutoFiche(b.dataset.choisir); }; });
   const f = document.getElementById('cat-fermer');
-  if (f) f.onclick = () => { document.body.classList.add('sans-anim'); CAT.choisi = ''; dessinerCatalogue(); };
+  if (f) f.onclick = () => { document.body.classList.add('sans-anim'); const avant = CAT.choisi; CAT.choisi = ''; dessinerCatalogue(); const l = document.querySelector(`[data-choisir="${CSS.escape(avant)}"]`); if (l) l.focus(); };
+  /* 02/01 · 1 (Katia) : ticket ouvert dans une fenêtre plus large, au-dessus du tableau (fond cliquable, Échap pour fermer) */
+  const fenetre = document.querySelector('.ticket-fenetre');
+  if (fenetre) {
+    const fond = document.getElementById('ticket-fond'); if (fond) fond.onclick = () => { const x = document.getElementById('cat-fermer'); if (x) x.click(); };
+    fenetre.onkeydown = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); const x = document.getElementById('cat-fermer'); if (x) x.click(); } };
+    if (!fenetre.contains(document.activeElement)) fenetre.focus({ preventScroll: true });
+  }
 }
 /* ---------- Catalogue v3 : onglet Outils (point 5 du 25 novembre 2026, interrupteur « catalogueV3 ») ---------- */
 Object.assign(CAT, { plus: 20, replies: {}, vueTableau: false, tri: 'titre', sens: 1, page: 1 });
@@ -8920,29 +9053,68 @@ function panneauCatalogue(x, C) {
     ${lignes([['Proposée par', esc(x.proposePar)], ['Structure', lieuHtml(x.lieu)], ['Le', dateFr(x.date)], ['Temps passé', esc(x.temps)], ['Fréquence', esc(x.frequence)], ['Pôles', esc(titresPoles(x))], ['Compétence', esc(x.competence)]])}
     <div class="cat-boutons"><a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Voir dans Slack</a></div>`;
   return `${fermer}
-    <p class="surtitre">Ticket support</p><h2 class="titre" style="font-size:26px">🆘 ${esc(x.titre)}</h2>
+    <p class="surtitre">Ticket support</p><h2 class="titre" style="font-size:26px" id="ticket-titre">🆘 ${esc(x.titre)}</h2>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${pastilleEtat(x.statut)}${pastilleEtat(x.urgence)}</div>
-    ${x.probleme ? `<div class="cat-lancer"><strong>Le problème</strong>${esc(x.probleme)}</div>` : ''}
+    ${problemeTicketHtml(x.probleme)}
     ${lignes([['Outil', esc(x.outil)], ['Signalé par', esc([x.nomComplet || x.proposePar, x.lieu].filter(Boolean).join(' · '))], ['Le', dateFr(x.date)]])}
     ${fonction('filTicket') ? `<div class="ticket-fil" id="ticket-fil" data-ticket="${esc(x.id)}">${filTicketHtml(x.id)}</div>` : ''}
     <div class="cat-boutons"><a class="btn btn-contour" href="${esc(x.slack)}" target="_blank" rel="noopener">Suivre dans Slack</a></div>`;
 }
-/* Fil de commentaires Slack d'un ticket, en lecture seule (interrupteur « filTicket ») : chargé à l'ouverture, gardé 2 minutes */
+/* Fil de commentaires Slack d'un ticket, en lecture seule (interrupteur « filTicket »).
+   02/01 · 1 (Katia, 1er janvier) : les commentaires arrivent avec les tickets (getFilsTickets, 30 fils en une fois), sont gardés
+   dans le navigateur (« fils-tickets ») et s'affichent tout de suite ; un fil de plus de 10 minutes est relu en arrière-plan.
+   Présentés comme une conversation : l'équipe Dev Ops à droite, dans sa couleur ; le demandeur (et les autres) à gauche, avec initiales. */
 const FILS_TICKETS = {};
-function filTicketHtml(id) {
+/* Fils gardés dans le navigateur, relus une fois la personne connue (la clé dépend de son adresse) */
+function restaurerFilsTickets() {
+  if (restaurerFilsTickets.fait || !ETAT || !ETAT.joueur) return;
+  restaurerFilsTickets.fait = true;
+  const D = lireDonnees('fils-tickets');
+  if (D && D.d && typeof D.d === 'object') Object.keys(D.d).forEach((k) => { if (!FILS_TICKETS[k] || !FILS_TICKETS[k].r) FILS_TICKETS[k] = D.d[k]; });
+}
+const FRAIS_FIL_MS = 10 * 60000;
+function garderFilsTickets() { const o = {}; Object.keys(FILS_TICKETS).forEach((k) => { const f = FILS_TICKETS[k]; if (f && f.r) o[k] = { r: f.r, le: f.le }; }); garderDonnees('fils-tickets', o); }
+function redessinerFil(id) { const z = document.getElementById('ticket-fil'); if (z && z.dataset.ticket === id) z.innerHTML = filTicketHtml(id, true); }
+let FILS_EN_COURS = null;
+function prechargerFilsTickets(T, force) {
+  restaurerFilsTickets();
+  if (!fonction('filTicket') || FILS_EN_COURS) return;
+  const L = ((T || TICKETS || {}).tickets || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 30);
+  const ids = L.map((x) => x.id).filter((id) => force || !FILS_TICKETS[id] || !FILS_TICKETS[id].r || Date.now() - FILS_TICKETS[id].le > FRAIS_FIL_MS);
+  if (!ids.length) return;
+  FILS_EN_COURS = appel('getFilsTickets', ids).then((r) => {
+    const le = Date.now();
+    Object.keys((r && r.fils) || {}).forEach((id) => { FILS_TICKETS[id] = { r: r.fils[id], le: le }; redessinerFil(id); });
+    garderFilsTickets();
+  }).catch(() => { }).finally(() => { FILS_EN_COURS = null; });
+}
+function filTicketHtml(id, sansRelire) {
+  restaurerFilsTickets();
   const f = FILS_TICKETS[id];
-  if (!f || Date.now() - f.le > 120000) {
-    if (!f || !f.enCours) {
-      FILS_TICKETS[id] = Object.assign({}, f || {}, { enCours: true, le: (f && f.le) || 0 });
-      appel('getFilTicket', id).then((r) => { FILS_TICKETS[id] = { r: r, le: Date.now() }; const z = document.getElementById('ticket-fil'); if (z && z.dataset.ticket === id) z.innerHTML = filTicketHtml(id); })
-        .catch(() => { FILS_TICKETS[id] = { r: { indisponible: true }, le: Date.now() }; const z = document.getElementById('ticket-fil'); if (z && z.dataset.ticket === id) z.innerHTML = filTicketHtml(id); });
-    }
-    if (!f || !f.r) return '<h3>Commentaires</h3><p class="doux">Chargement des commentaires…</p>';
+  if (!sansRelire && (!f || !f.r || Date.now() - f.le > FRAIS_FIL_MS) && !(f && f.enCours)) {
+    FILS_TICKETS[id] = Object.assign({}, f || {}, { enCours: true, le: (f && f.le) || 0 });
+    appel('getFilTicket', id).then((r) => { FILS_TICKETS[id] = { r: r, le: Date.now() }; garderFilsTickets(); redessinerFil(id); })
+      .catch(() => { FILS_TICKETS[id] = Object.assign({}, FILS_TICKETS[id] || {}, { enCours: false }); if (!(FILS_TICKETS[id] || {}).r) { FILS_TICKETS[id] = { r: { indisponible: true }, le: Date.now() }; } redessinerFil(id); });
   }
-  const r = FILS_TICKETS[id].r || f.r;
+  const r = (FILS_TICKETS[id] || {}).r;
+  if (!r) return '<h3>Commentaires</h3><p class="doux"><span class="roue-mini" aria-hidden="true"></span> Chargement des commentaires…</p>';
   if (r.indisponible) return '<h3>Commentaires</h3><p class="doux">Les commentaires de ce ticket se lisent dans Slack.</p>';
-  if (!r.messages.length) return '<h3>Commentaires</h3><p class="doux">Pas encore de commentaire. L’équipe Dev Ops répond dans Slack.</p>';
-  return `<h3>Commentaires · ${nbr(r.messages.length)}</h3>${r.messages.map((m) => `<div class="ticket-message"><span class="qui">${esc(m.auteur)}<span>${esc(dateFr(m.date))} à ${esc(new Date(m.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '))}</span></span><p>${esc(m.texte)}</p></div>`).join('')}`;
+  if (!(r.messages || []).length) return '<h3>Commentaires</h3><p class="doux">Pas encore de commentaire. L’équipe Dev Ops répond dans Slack.</p>';
+  const initiales = (n) => String(n || '?').split(/[\s-]+/).filter((m) => /^[A-Za-zÀ-ÿ]/.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('') || '?';
+  const heure = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ');
+  return `<h3>Commentaires · ${nbr(r.messages.length)}</h3>
+    <ol class="fil-conversation" aria-label="Conversation du ticket">${r.messages.map((m) => {
+      const equipe = m.role === 'equipe';
+      return `<li class="fil-message ${equipe ? 'fil-equipe' : m.role === 'demandeur' ? 'fil-demandeur' : 'fil-autre'}">
+        <span class="fil-avatar" aria-hidden="true">${esc(initiales(m.auteur))}</span>
+        <div class="fil-bulle"><p class="fil-qui"><strong>${esc(m.auteur)}</strong>${equipe ? ' <span class="fil-role">équipe Dev Ops</span>' : m.role === 'demandeur' ? ' <span class="fil-role">demandeur</span>' : ''}<span class="fil-date">${esc(dateFr(m.date))} à ${esc(heure(m.date))}</span></p>
+          <p class="fil-texte">${esc(m.texte)}</p></div></li>`; }).join('')}</ol>`;
+}
+/* « Le problème » replié au-delà de 320 caractères (Lire la suite) */
+function problemeTicketHtml(texte) {
+  const t = String(texte || ''); if (!t) return '';
+  if (t.length <= 320) return `<div class="cat-lancer"><strong>Le problème</strong>${esc(t)}</div>`;
+  return `<details class="cat-lancer probleme-replie"><summary><strong>Le problème</strong><span class="probleme-debut">${esc(t.slice(0, 260).replace(/\s+\S*$/, ''))}…</span><span class="probleme-suite">Lire la suite</span></summary><p style="margin:0">${esc(t)}</p></details>`;
 }
 
 /* ------------------------------- Webinaires ------------------------------- */
@@ -9073,24 +9245,40 @@ function rejoindreWebinaire(id) {
 
 const ICONE_ACADEMIE = '<svg viewBox="0 0 1024 1024" width="100%" height="100%" aria-hidden="true">  <rect width="100%" height="100%" aria-hidden="true" fill="#6345F0"/>  <circle cx="512" cy="560" r="372" fill="#7358F3"/>  <circle cx="512" cy="560" r="300" fill="#7F66F5"/>    <path d="M296 500 L296 646 C296 728 728 728 728 646 L728 500 Z" fill="#24224F"/>  <path d="M296 600 C296 668 728 668 728 600 L728 646 C728 728 296 728 296 646 Z" fill="#1B1A3D"/>    <polygon points="512,236 880,414 512,592 144,414" fill="#15142F"/>  <polygon points="512,236 880,414 860,424 512,256 164,424 144,414" fill="#2A286B"/>    <path d="M512 414 C 640 432, 740 440, 798 452 L 798 618" fill="none" stroke="#BBE756" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="512" cy="414" r="30" fill="#BBE756"/>  <path d="M772 604 L824 604 L838 716 C838 732 758 732 758 716 Z" fill="#BBE756"/>  <rect x="770" y="596" width="56" height="24" rx="10" fill="#9FCB3E"/>    <path d="M236 168 C246 214 262 230 308 240 C262 250 246 266 236 312 C226 266 210 250 164 240 C210 230 226 214 236 168 Z" fill="#BBE756"/>  <path d="M842 150 C848 176 856 184 882 190 C856 196 848 204 842 230 C836 204 828 196 802 190 C828 184 836 176 842 150 Z" fill="#FFFFFF"/>  <path d="M330 116 C334 132 338 136 354 140 C338 144 334 148 330 164 C326 148 322 144 306 140 C322 136 326 132 330 116 Z" fill="#FFFFFF" opacity=".85"/></svg>';
 
+/* 31/12 · 3 (J3, point 50) : visite refaite pour l'interface du lancement (accueil vitrine, menu du haut ou menu latéral, robot) ;
+   7 des 9 anciennes cibles n'existaient plus. Une étape dont la cible n'est pas affichée est sautée (carte vide, interrupteur éteint, mode sans points). */
+const RUBRIQUES_VISITE = { parcours: 'Parcours', atelier: 'Atelier', catalogue: 'Catalogue', webinaires: 'Webinaires', classement: () => sansPoints() ? 'Mon équipe' : 'Classement' };   /* 31/12 · 4 : noms seuls (texte de Katia) */
+function rubriquesVisite() {
+  const l = rubriquesMh().filter((r) => RUBRIQUES_VISITE[r.id]).map((r) => typeof RUBRIQUES_VISITE[r.id] === 'function' ? RUBRIQUES_VISITE[r.id]() : RUBRIQUES_VISITE[r.id]);
+  return l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l.join('');
+}
 const ETAPES_VISITE = [
-  { cible: '#salut-xp', titre: 'Tes XP', texte: 'Les XP (points d’expérience) mesurent ta progression : +50 par mission validée, +100 par niveau terminé, +10 par bonne réponse au quiz du mois, +30 par webinaire suivi. Ils comptent aussi pour ton site.' },
-  { cible: '#progression-ligne', titre: 'Ton niveau', texte: 'Où tu en es dans le niveau en cours, et le badge que tu obtiendras en le terminant.' },
-  { cible: '#prochaine-debut, #prochaine-bloc, #prochaine', titre: 'Ta prochaine mission', texte: 'Son objectif et sa durée. Les missions se font dans l’ordre : chacune s’ouvre quand la précédente est validée.' },
-  { cible: '.quiz-bandeau', titre: 'Le quiz du mois', texte: () => sansPoints() ? 'Quelques questions sur nos compétences, renouvelées chaque mois.' : 'Quelques questions sur nos compétences, renouvelées chaque mois : 10 XP par bonne réponse, à ta première tentative.' },
-  { cible: '#badges', titre: 'Tes badges', texte: () => 'Un badge par niveau terminé. Le premier, ' + nomBadge(1) + ', s’obtient avec les 4 missions du niveau 1 et la charte signée.' },
-  { cible: '#classement-mini', points: true, titre: 'Le classement des sites', texte: 'Tes XP de la semaine font avancer ton site. Le classement repart à zéro chaque lundi.' },
-  { cible: '#bouton-menu', titre: 'Le menu', texte: () => sansPoints() ? 'Ma progression pour tout ton parcours, le lexique des mots de l’IA et la charte.' : 'Ma progression pour tout ton parcours, le classement des sites, le lexique des mots de l’IA et la charte.' },
-  { cible: '#avatar', titre: 'Ton profil', texte: () => sansPoints() ? 'Tes badges, tes missions validées, ton attestation de formation et le mode sans points.' : 'Tes XP, tes badges, tes missions validées et ton attestation de formation.' },
+  { cible: '#vt-heros, #prochaine-debut, #prochaine-bloc, #prochaine, #prochaine-tel', titre: () => charteBloque() ? 'Commence par la charte' : 'Ta prochaine mission',
+    texte: () => charteBloque() ? 'La charte d’utilisation de l’IA fixe les règles du groupe. Signe-la pour débloquer tes missions : environ ' + minutesCharte() + ' minutes, une seule fois.'
+      : 'Ton point de départ : ta prochaine mission, sa durée et ton niveau. Les missions se font dans l’ordre : chacune s’ouvre quand la précédente est validée.' },
+  { cible: '#carte-vote', titre: 'La boîte à idées', texte: () => 'Les idées d’outils proposées par tes collègues. Tu as ' + VOTES_MAX + ' votes : tu peux en retirer un pour le placer ailleurs. Chaque lundi à 9 h, les idées les mieux classées passent à l’étude.' },
+  { cible: '#carte-webinaire .affiche-webinaire:not(.affiche-chargement)', titre: 'Le prochain webinaire', texte: 'Inscris-toi en un clic : le lien pour le rejoindre t’arrive dans Slack. Les replays restent dans la rubrique Webinaires.' },
+  { cible: '#vt-classement, #classement-mini', points: true, titre: 'Le classement des sites', texte: 'Tes XP de la semaine font avancer ton site. Le classement repart à zéro chaque lundi.' },
+  { cible: '#kerogoat-accueil', points: true, titre: 'Le Kerogoat du mois', texte: 'La personne qui a gagné le plus d’XP dans le mois. Le tableau d’honneur garde les trois premiers de chaque mois.' },
+  { cible: '#tm-accueil', titre: 'Ils l’utilisent', texte: 'Des collègues racontent comment ils se servent de l’IA dans leur métier. Tu peux raconter le tien.' },
+  { cible: '.vt-semaine, .quiz-bandeau', titre: 'À faire cette semaine', texte: () => 'La compétence de la semaine, choisie pour ton pôle, la dernière nouveauté du Catalogue et le quiz du mois' + (sansPoints() ? '.' : ' : 10 XP par bonne réponse, à ta première tentative.') },
+  { cible: '#mh', titre: 'Le menu', texte: () => 'Toutes les rubriques sont en haut : ' + rubriquesVisite() + '. Passe la souris sur une rubrique, ou touche-la, pour voir ce qu’elle contient.' },
+  { cible: '#bouton-menu', titre: 'Le menu', texte: () => sansPoints() ? 'Ton parcours, le Catalogue, les webinaires, le lexique des mots de l’IA et la charte.' : 'Ton parcours, le Catalogue, les webinaires, le classement des sites, le lexique des mots de l’IA et la charte.' },
+  { cible: '#assistant-flottant .assistant-robot, #assistant-flottant', titre: 'Le robot', texte: 'Tu cherches un outil ? Décris ta tâche au robot : il te propose les compétences du Catalogue qui peuvent t’aider.' },
+  { cible: '#avatar', titre: 'Ton profil', texte: () => sansPoints() ? 'Mon profil : tes badges, tes missions validées, tes documents (attestation et certification) et le mode sans points.'
+    : 'Mon profil : tes badges, tes XP et d’où ils viennent, tes documents (attestation et certification) et le mode sans points.' },
   { cible: '#bouton-aide', titre: 'Besoin d’aide ?', texte: 'Ce bouton rouvre la page « Comment ça marche » et cette visite quand tu veux.' }
 ];
+/* Affichée à l'écran : position fixe comprise (le robot n'a pas d'offsetParent) */
+const visibleVisite = (el) => !!(el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden]'));
+const cibleVisite = (e) => [...document.querySelectorAll(e.cible)].find(visibleVisite) || null;
 const CLE_VISITE = 'kta-visite-v1', CLE_GUIDE = 'kta-guide-v1';
 let VISITE = null;
 
 function lancerVisite() {
   SESSION = null;
-  if (!document.querySelector('#prochaine, #prochaine-debut')) { rendreAccueil(); window.scrollTo(0, 0); }
-  const etapes = ETAPES_VISITE.filter((e) => { if (e.points && sansPoints()) return false; const el = document.querySelector(e.cible); return el && el.offsetParent !== null; });   /* 30/12 · 1 (J1) : en mode sans points, ni XP ni classement */
+  if (!document.querySelector('#vt-heros, #prochaine, #prochaine-debut, #prochaine-tel, #prochaine-bloc')) { rendreAccueil(); window.scrollTo(0, 0); }
+  const etapes = ETAPES_VISITE.filter((e) => !(e.points && sansPoints()) && cibleVisite(e));   /* 30/12 · 1 (J1) : en mode sans points, ni XP ni classement */
   if (!etapes.length) return;
   VISITE = { etapes: etapes, i: 0 };
   document.body.classList.add('en-visite');   /* place en bas de page : le dernier bloc peut remonter au-dessus de la bulle */
@@ -9108,11 +9296,11 @@ function finirVisite() {
 function montrerEtape() {
   if (!VISITE) return;
   const e = VISITE.etapes[VISITE.i];
-  const el = document.querySelector(e.cible);
+  const el = cibleVisite(e);
   if (!el) { if (VISITE.i < VISITE.etapes.length - 1) { VISITE.i++; montrerEtape(); } else finirVisite(); return; }
   document.getElementById('visite-etape').textContent = 'Visite guidée · ' + (VISITE.i + 1) + ' sur ' + VISITE.etapes.length;
-  document.getElementById('visite-titre').textContent = e.titre;
-  document.getElementById('visite-texte').textContent = typeof e.texte === 'function' ? e.texte() : e.texte;
+  document.getElementById('visite-titre').textContent = typeof e.titre === 'function' ? e.titre() : e.titre;
+  document.getElementById('visite-texte').textContent = String(typeof e.texte === 'function' ? e.texte() : e.texte).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');   /* 31/12 · 3 : jamais un « : » seul en début de ligne */
   document.getElementById('visite-prec').hidden = VISITE.i === 0;
   document.getElementById('visite-suiv').textContent = VISITE.i === VISITE.etapes.length - 1 ? 'Terminer' : 'Suivant';
   const bulle = document.getElementById('visite-bulle');
@@ -9178,7 +9366,7 @@ function rendreGuide() {
         <p class="surtitre">Le principe</p><h2 class="titre ch-h2">Des missions, des niveaux, des badges</h2>
         <div class="ch-trio">
           <div class="ch-carte"><span class="ch-marque" style="background:var(--citron)">1</span><p class="titre" style="font-size:20px">Des missions courtes</p><p class="doux" style="line-height:1.55">On lit, on s’entraîne, on valide : chaque mission prend environ 5 minutes et se termine par un exercice ou un quiz.</p></div>
-          <div class="ch-carte"><span class="ch-marque" style="background:var(--soleil)">2</span><p class="titre" style="font-size:20px">${ETAT && ETAT.niveaux ? ETAT.niveaux.length : 6} niveaux, ${ETAT && ETAT.niveaux ? toutesMissions().length : 24} missions</p><p class="doux" style="line-height:1.55">Tu avances à ton rythme : ${ETAT && ETAT.niveaux ? ETAT.niveaux.slice(0, -1).map((n) => n.titre).join(', ') + ', puis ' + ETAT.niveaux[ETAT.niveaux.length - 1].titre : 'Les bons réflexes, Bien utiliser Slackbot, Les compétences Kerogo Tools, Automatiser, L’IA dans ton métier, puis Créateurs'}. Les missions se font dans l’ordre, et chaque niveau terminé te donne un badge.</p></div>
+          <div class="ch-carte"><span class="ch-marque" style="background:var(--soleil)">2</span><p class="titre" style="font-size:20px">${ETAT && ETAT.niveaux ? ETAT.niveaux.length : 6} niveaux, ${ETAT && ETAT.niveaux ? toutesMissions().length : 24} missions</p><p class="doux" style="line-height:1.55">Tu avances à ton rythme : ${ETAT && ETAT.niveaux && ETAT.niveaux.length > 1 ? niveauxAffiches().slice(0, -1).map((n) => n.titre).join(', ') + ', puis ' + niveauxAffiches()[niveauxAffiches().length - 1].titre : 'Les bons réflexes, Bien utiliser Slackbot, Les compétences Kerogo Tools, Automatiser, L’IA dans ton métier, puis Créateurs'}. Les missions se font dans l’ordre, et chaque niveau terminé te donne un badge.</p></div>
           <div class="ch-carte"><span class="ch-marque" style="background:var(--ciel)">3</span><p class="titre" style="font-size:20px">Tout s’enregistre seul</p><p class="doux" style="line-height:1.55">Pas d’inscription : l’AcademIA te reconnaît avec ton compte Google et garde ta progression.</p></div>
         </div>
       </div>
@@ -9215,6 +9403,104 @@ function rendreGuide() {
   </div>`;
   document.getElementById('lancer-visite').onclick = () => lancerVisite();
   window.scrollTo(0, 0);
+}
+
+/* ------------------------- J2 : boîte à idées (interrupteur « boiteIdees », Idees.js) -------------------------
+   Les créations et les validations du Catalogue sont ouvertes au vote : 5 votes par personne, un par idée, retirables, cumulés d'une
+   semaine à l'autre. Classement par taux de l'équipe concernée (calculé par le serveur, sans aucune adresse). Chaque lundi à 9 h, les idées
+   au-dessus de la ligne passent à l'étude (lot B2). Carte de l'accueil : en premier tant qu'il reste des votes à placer, puis plus bas. */
+const VOTES_MAX = 5;
+function boiteIdees() { return !!(ETAT && fonction('boiteIdees')); }
+function donneesIdees() { const c = lireDonnees('idees'); return c ? c.d : null; }
+const mesVotesIdees = (I) => (I && I.mesVotes) || {};
+const votesParPersonne = (I) => (I && I.parPersonne) || VOTES_MAX;
+const votesRestants = (I) => Math.max(0, votesParPersonne(I) - Object.keys(mesVotesIdees(I)).length);
+const tauxIdee = (x) => String(x).replace('.', ',') + ' %';
+function pointsVotes(I) {
+  const n = votesParPersonne(I), r = votesRestants(I);
+  return `<span class="vote-points" role="img" aria-label="${r} ${r > 1 ? 'votes restants' : 'vote restant'} sur ${n}">${Array.from({ length: n }, (x, i) => `<i class="${i < n - r ? 'plein' : ''}"></i>`).join('')}</span>`;
+}
+function quandClassement(I) {
+  const d = I && I.classement ? new Date(I.classement) : null;
+  if (!d || isNaN(d)) return 'lundi à 9 h';
+  return 'lundi ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ') + ' à 9 h';
+}
+const ligneVotants = (x) => `${nbr(x.equipe)} ${x.equipe > 1 ? 'votants' : 'votant'} de l’équipe · ${x.autres === 1 ? '1 d’un autre pôle' : nbr(x.autres) + ' d’autres pôles'}`;
+const polesIdee = (x) => (x.tous ? 'Tous les pôles' : (x.poles || []).map((p) => titrePoleId(p)).filter(Boolean).join(', ') || 'Tous les pôles');
+/* Charge les idées en arrière-plan (accueil) ; redessine l'accueil si la carte doit changer de place */
+function chargerIdeesFond() {
+  if (!boiteIdees()) return;
+  const avant = donneesIdees(), placeAvant = avant ? votesRestants(avant) > 0 : true;
+  if (avant && !donneesVieilles('idees')) return;
+  chargerDonnees('idees', 'getIdees').then((I) => {
+    if (!pageAffichee('accueil')) return;
+    const el = document.getElementById('carte-vote');
+    if ((votesRestants(I) > 0) !== placeAvant || !el) dessinerSansGener('accueil', () => rendreAccueil());
+    else el.outerHTML = carteVote(I);
+  }).catch(() => { });
+}
+function carteVote(I) {
+  if (!I || !I.ouvert || !(I.idees || []).length) return '<div id="carte-vote" hidden></div>';
+  const r = votesRestants(I), fini = r === 0, quand = quandClassement(I);
+  return `<section class="carte carte-vote entre" id="carte-vote" aria-label="Boîte à idées">
+    <div class="cv-tete"><p class="surtitre">🗳️ Boîte à idées</p>${pointsVotes(I)}</div>
+    <h2 class="titre cv-titre-carte">${fini ? 'Tu as voté : résultat ' + esc(quand) : 'Quelles idées doivent devenir des outils ?'}</h2>
+    <p class="doux" style="line-height:1.5">${fini ? 'Tu peux changer tes votes jusqu’à la fermeture.' : 'Il te reste ' + r + ' ' + (r > 1 ? 'votes' : 'vote') + '. Les idées les mieux classées passent à l’étude ' + esc(quand) + '.'}</p>
+    <ol class="cv-top">${I.idees.slice(0, 3).map((x) => `<li><span class="cv-rang">${x.rang}</span><span class="cv-nom">${esc(x.titre)}</span><b class="cv-taux">${tauxIdee(x.taux)}</b><span class="doux cv-votants">${ligneVotants(x)}</span></li>`).join('')}</ol>
+    <div class="boutons"><button type="button" class="btn ${fini ? 'btn-contour' : 'btn-citron'} cv-bouton" data-aller="idees">${fini ? 'Changer mes votes' : 'Voter maintenant'}</button></div>
+  </section>`;
+}
+/* Place de la carte : en haut tant qu'il reste des votes (ou tant que les idées ne sont pas connues), sinon plus bas */
+function carteVoteHaut() { if (!boiteIdees()) return ''; const I = donneesIdees(); return !I || votesRestants(I) > 0 ? carteVote(I) : ''; }
+function carteVoteBas() { if (!boiteIdees()) return ''; const I = donneesIdees(); return I && votesRestants(I) === 0 ? carteVote(I) : ''; }
+function rendreIdees() {
+  arreterMinuteur();
+  navActive('idees', 'catalogue');
+  if (!boiteIdees()) { vue.innerHTML = '<section class="carte entre"><p class="surtitre">Boîte à idées</p><h1 class="titre" style="font-size:28px">La boîte à idées ouvre bientôt.</h1></section>'; return; }
+  return pageAvecCache('idees', 'getIdees', dessinerIdees, null, 'idees');
+}
+function carteIdee(x, I) {
+  const vote = !!mesVotesIdees(I)[x.id], mien = (I.miennes || []).indexOf(x.id) !== -1, r = votesRestants(I);
+  const action = mien ? '<span class="doux">C’est ton idée : tu la soutiens d’office.</span>'
+    : vote ? `<button type="button" class="btn btn-contour" data-vote-idee="${esc(x.id)}" data-oui="0">Retirer mon vote</button><span class="fait-ok">✓ Tu as voté</span>`
+    : `<button type="button" class="btn btn-citron" data-vote-idee="${esc(x.id)}" data-oui="1" ${r ? '' : 'disabled'}>Voter</button>${r ? '' : '<span class="doux">Retire un vote pour voter ici.</span>'}`;
+  return `<article class="carte idee${vote ? ' votee' : ''}" id="idee-${esc(x.id)}">
+    <div class="idee-tete"><span class="idee-rang" aria-label="Rang ${x.rang}">${x.rang}</span>
+      <div class="idee-titres"><h2 class="titre idee-nom">${esc(x.titre)}</h2>
+        <p class="doux idee-meta">${x.construite ? '<span class="pastille-statut idee-construite">Déjà construite</span> ' : ''}${esc(polesIdee(x))}${x.proposePar ? ' · proposée par ' + esc(x.proposePar) : ''}</p></div>
+      <div class="idee-score"><b>${tauxIdee(x.taux)}</b><span class="doux">${ligneVotants(x)}</span></div></div>
+    ${x.sert ? `<p class="idee-sert">${esc(x.sert)}</p>` : ''}
+    <div class="boutons idee-actions">${action}</div>
+  </article>`;
+}
+function dessinerIdees(I) {
+  const r = votesRestants(I), ligne = I.ligne || 3, l = I.idees || [];
+  vue.innerHTML = `<div class="pile">
+    <section class="carte entre pile idees-intro" style="gap:12px"><p class="surtitre">Boîte à idées</p>
+      <h1 class="titre" style="font-size:30px">Vote pour les idées qui doivent devenir des outils</h1>
+      <p class="doux" style="line-height:1.55">Tout le monde propose, seul ce qui est plébiscité passe à l’étude. Tu as ${votesParPersonne(I)} votes, un par idée, que tu peux retirer à tout moment. Ils restent acquis d’une semaine à l’autre. Chaque lundi à 9 h, les ${ligne} idées les mieux classées passent à l’étude.</p>
+      <div class="cv-tete">${pointsVotes(I)}<b>${r ? 'Il te reste ' + r + ' ' + (r > 1 ? 'votes' : 'vote') : 'Tes ' + votesParPersonne(I) + ' votes sont placés'}</b><span class="doux">Prochain classement : ${esc(quandClassement(I))}</span></div>
+      <p class="doux" style="font-size:13px;line-height:1.5">Le classement compte la part de l’équipe concernée qui a voté (au moins 10 personnes), plus les votes des autres pôles : une petite équipe très mobilisée peut passer devant une grande. Les nombres sont mis à jour toutes les 5 minutes.</p>
+      <div class="boutons">${boutonFormulaire('btn-contour', 'Proposer une idée')}</div>
+    </section>
+    ${l.length ? `<div class="idees-liste">${l.map((x, k) => (k === ligne ? `<p class="idees-ligne" role="separator">Au-dessus de cette ligne : à l’étude ${esc(quandClassement(I))}</p>` : '') + carteIdee(x, I)).join('')}</div>`
+      : '<section class="carte"><p class="vide">Aucune idée n’est ouverte au vote pour l’instant.</p></section>'}
+  </div>`;
+  vue.querySelectorAll('[data-vote-idee]').forEach((b) => { b.onclick = () => voterPourIdee(b.dataset.voteIdee, b.dataset.oui === '1'); });
+}
+function voterPourIdee(id, oui) {
+  const I = donneesIdees(); if (!I) return;
+  const mes = Object.assign({}, mesVotesIdees(I));
+  if (oui && !mes[id] && Object.keys(mes).length >= votesParPersonne(I)) { toast('Tes votes sont tous placés', 'Retire un vote pour en placer un autre.'); return; }
+  if (oui) mes[id] = new Date().toISOString(); else delete mes[id];
+  const x = (I.idees || []).find((i) => i.id === id);
+  if (x) { const equipe = x.tous || (x.poles || []).indexOf(ETAT.joueur.poste) !== -1, d = oui ? 1 : -1; if (equipe) x.equipe = Math.max(0, x.equipe + d); else x.autres = Math.max(0, x.autres + d); x.votants = Math.max(0, x.votants + d); }
+  I.mesVotes = mes; garderDonnees('idees', I);
+  if (pageAffichee('idees')) dessinerIdees(I);
+  toast(oui ? 'Vote enregistré' : 'Vote retiré', oui ? 'Le classement se met à jour dans quelques minutes.' : 'Ton vote est disponible pour une autre idée.');
+  ecrireServeur('voterIdee', [id, oui], 'vote-' + id + '-' + Date.now(), (rep) => {
+    const J = donneesIdees(); if (J && rep && rep.mesVotes) { J.mesVotes = rep.mesVotes; garderDonnees('idees', J); }
+  }, (e) => { toast('Vote non enregistré', messageErreur(e)); oublierDonnees('idees'); if (pageAffichee('idees')) rendreIdees(); });
 }
 
 /* ------------------------- Espace Pratique (22 novembre 2026, interrupteur « pratique ») ------------------------- */
@@ -10278,6 +10564,8 @@ function adminTableau(A) {
     </div>`;
 }
 
+/* J3 : heures du temps gagné lisibles (« 12 », « 3,5 », « 1 240 ») */
+const heuresLisibles = (h) => (h >= 10 ? nbr(Math.round(h)) : String(Math.round(h * 10) / 10).replace('.', ','));
 /* ---------- 19/12 · 2 (C5, C6) : tableau de bord avec les 5 indicateurs clés ---------- */
 function adminTableauV3(A) {
   const I = A.indicateurs, todo = aFaireAdmin(A), fonctions = (A.fonctions || []).filter((f) => f.actif);
@@ -10289,10 +10577,10 @@ function adminTableauV3(A) {
       `<table class="kpi-table"><thead><tr><th>Structure</th><th>Actifs</th><th>Inscrits</th><th>Taux</th></tr></thead><tbody>${I.adoption.parStructure.map((x) => `<tr><td><b class="structure">${esc(x.structure)}</b></td><td>${nbr(x.actifs)}</td><td>${nbr(x.inscrits)}</td><td>${pc(x.taux)}</td></tr>`).join('')}</tbody></table>`, 'kpi-adoption')}
     ${tuile(2, 'Usage des compétences', nbr(I.usage.personnes), '', 'personne' + (I.usage.personnes > 1 ? 's ont' : ' a') + ' déclaré utiliser une compétence ce mois (« À toi de jouer » et Pratique)',
       I.usage.outils.length ? `<ol class="kpi-liste">${I.usage.outils.map((o) => `<li>${esc(o.outil)} <span class="doux">· ${nbr(o.n)}</span></li>`).join('')}</ol>` : '<p class="doux">Aucun outil cité ce mois.</p>', 'kpi-usage')}
-    ${tuile(3, 'Temps gagné estimé', I.temps.complet ? '≈ ' + String(I.temps.heuresSemaine).replace('.', ',') + ' h' : 'À compléter', I.temps.total && !I.temps.complet ? nbr(I.temps.fiches) + ' sur ' + nbr(I.temps.total) + ' renseignés' : '',
-      I.temps.complet ? 'par semaine et par utilisateur, pour ' + nbr(I.temps.total) + ' outil' + (I.temps.total > 1 ? 's' : '') + ' terminé' + (I.temps.total > 1 ? 's' : '') + ' (estimation des parrains)'
-      : I.temps.total ? 'en attente du « Temps gagné estimé » des parrains, dans la colonne du même nom' : 'aucun outil terminé avec un temps passé',
-      (I.temps.aCompleter || []).length ? `<ul class="kpi-liste">${I.temps.aCompleter.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '', 'kpi-temps')}
+    ${tuile(3, 'Temps gagné estimé', I.temps.renseignes ? '≈ ' + heuresLisibles(I.temps.heuresMois) + ' h par mois' : '—', I.temps.enService ? nbr(I.temps.renseignes) + ' sur ' + nbr(I.temps.enService) + ' renseignés' : '',
+      I.temps.renseignes ? 'sur ' + nbr(I.temps.renseignes) + ' outil' + (I.temps.renseignes > 1 ? 's' : '') + ' en service (estimation des parrains, colonne « Temps gagné estimé (h par mois) »)'
+      : I.temps.enService ? 'aucun outil en service n’a encore son temps gagné estimé' : 'aucun outil en service',
+      (I.temps.aCompleter || []).length ? `<details class="kpi-details"><summary>Sans temps gagné estimé : ${nbr(I.temps.aCompleter.length)}</summary><ul class="kpi-liste">${I.temps.aCompleter.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>` : '', 'kpi-temps')}
     ${tuile(4, 'Formation', pc(I.formation.charteTaux), '', 'ont signé la charte · ' + pc(I.formation.niveau1Taux) + ' ont fini le niveau 1 · ' + pc(I.formation.toutTaux) + ' tout le parcours', '', 'kpi-formation')}
     ${tuile(5, 'Demandes et outils', nbr(I.demandes.mois) + ' · ' + nbr(I.demandes.enService), I.demandes.moisAvant ? nbr(I.demandes.moisAvant) + ' demandes le mois dernier' : '', 'demandes ce mois · outils passés en service' + (I.demandes.delaiJours !== null ? ' · délai moyen ' + nbr(I.demandes.delaiJours) + ' jours' : ''), '', 'kpi-demandes')}
   </div><p class="doux" style="font-size:13px;margin:0">Calculés le ${esc(dateCourte(I.calculeLe))}, sans aucun nom de personne. Base : ${I.base === 'attendus' ? 'les personnes attendues (membres de #kerogo-tools)' : 'les inscrits (allume « Population » pour rapporter à l’effectif attendu)'}.</p>`;
@@ -10355,9 +10643,66 @@ function adminPersonnesV3() {
    classement, Mon équipe, Admin, messages). Pour une personne inscrite (fiche) ou non (managers : bloc « Noms affichés »).
    Les attestations PDF déjà émises ne changent pas. */
 function nomAfficheDe(email) { const l = (ADMIN && ADMIN.nomsAffiches) || []; const x = l.find((n) => n.email === String(email || '').toLowerCase()); return x ? x.nom : ''; }
+/* 02/01 · 1 (Katia, 1er janvier) : « Enregistrer » n'apparaît que si le champ a changé ; chaque bouton lit le champ de sa propre ligne
+   (le même nom apparaît dans la liste et dans la fiche : le premier champ trouvé était souvent l'autre, d'où « retirer ne marche pas »). */
 function champNomAffiche(email) {
-  return `<span class="nom-affiche-ligne"><input type="text" maxlength="80" data-nom-affiche-champ="${esc(email)}" value="${esc(nomAfficheDe(email))}" placeholder="Règle automatique" aria-label="Nom affiché de ${esc(email)}">
-    <button type="button" class="btn btn-contour" data-nom-affiche="${esc(email)}" style="min-height:40px">Enregistrer</button></span>`;
+  return `<span class="nom-affiche-ligne"><input type="text" maxlength="80" data-nom-affiche-champ="${esc(email)}" data-enregistre="${esc(nomAfficheDe(email))}" value="${esc(nomAfficheDe(email))}" placeholder="Règle automatique (nom Slack)" aria-label="Nom affiché de ${esc(email)}">
+    <button type="button" class="btn btn-contour" data-nom-affiche="${esc(email)}" style="min-height:40px" hidden>${nomAfficheDe(email) ? 'Enregistrer' : 'Poser ce nom'}</button></span>`;
+}
+document.addEventListener('input', (ev) => {
+  const c = ev.target && ev.target.closest && ev.target.closest('[data-nom-affiche-champ]'); if (!c) return;
+  const b = (c.closest('.nom-affiche-ligne') || document).querySelector('[data-nom-affiche]');
+  if (b) { const vide = !c.value.trim() && c.dataset.enregistre; b.hidden = c.value.replace(/\s+/g, ' ').trim() === (c.dataset.enregistre || ''); b.textContent = vide ? 'Retirer ce nom' : c.dataset.enregistre ? 'Enregistrer' : 'Poser ce nom'; }
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter') return;
+  const c = ev.target && ev.target.closest && ev.target.closest('[data-nom-affiche-champ], #nom-affiche-nouveau'); if (!c) return;
+  const b = c.id === 'nom-affiche-nouveau' ? document.getElementById('nom-affiche-ajouter') : (c.closest('.nom-affiche-ligne') || document).querySelector('[data-nom-affiche]');
+  if (b && !b.hidden) { ev.preventDefault(); b.click(); }
+});
+/* 02/01 · 1 (Katia, 1er janvier) : le chapeau à côté du titre « Kerogo Tools AcademIA » de l'accueil, comme dans le menu des autres pages
+   (même image que le logo du menu, lue dans la page : pas de seconde copie) */
+function chapeauTitre() {
+  const i = document.querySelector('#mh-logo .mh-logo-icone'); const src = i && i.getAttribute('src');
+  return src ? `<img class="chapeau-titre" src="${src}" alt="" width="40" height="40" aria-hidden="true">` : '';
+}
+/* 02/01 · 1 (Katia, 1er janvier) : le Google Doc de la charte que l'AcademIA lit, avec son lien (le champ restait vide) */
+const ID_DOC_CHARTE_ATTENDU = '1Wc1-nW5HpblJdw_u7CweKt-yfUf9jdVIjD7pt0lu4RY';
+function docCharteLu(A) {
+  const d = A && A.charteDoc; if (!d || !d.id) return '';
+  const lien = 'https:' + '/' + '/docs.google.com/document/d/' + encodeURIComponent(d.id) + '/edit';
+  const bon = d.id === ID_DOC_CHARTE_ATTENDU;
+  return `<div class="item-admin charte-doc-lu" style="flex-direction:column;align-items:flex-start;gap:6px">
+    <span><strong>Document lu :</strong> <a href="${lien}" target="_blank" rel="noopener">${esc(d.titre || 'Google Doc de la charte')}</a></span>
+    <span class="doux" style="font-size:13px">Identifiant ${esc(d.id)} · ${d.source === 'reglage' ? 'choisi dans ce réglage' : 'document par défaut du code'}</span>
+    ${bon ? '<span class="doux" style="font-size:13px">✓ C’est le Doc « Charte d’utilisation de l’IA » validé (1Wc1-nW5…).</span>' : '<span class="alerte-corail" role="note" style="font-size:14px;margin:0">⚠️ Ce n’est pas le Doc 1Wc1-nW5… : colle son lien ci-dessous puis « Utiliser ce document ».</span>'}</div>`;
+}
+/* 02/01 · 1 (Katia) : Kerogoat retenus pendant le mode bêta. Couronnement par un administrateur, avec le texte exact de l'annonce avant l'envoi */
+function blocKerogoatsRetenus(A) {
+  const L = (A && A.kerogoatsRetenus) || []; if (!L.length) return '';
+  const beta = fonctionAdmin(A, 'beta');
+  return `<h2 class="sous-titre-admin">Kerogoat à couronner</h2>${L.map((k) => `<div class="item-admin kerogoat-retenu" style="flex-direction:column;align-items:stretch;gap:10px">
+    <p style="margin:0;line-height:1.55"><strong>Kerogoat ${/^[aeiouéèâ]/i.test(k.libelle) ? 'd’' : 'de '}${esc(k.libelle)}</strong> : retenu pendant le mode bêta (ni couronné, ni annoncé).</p>
+    ${k.podium.length ? `<ol style="margin:0;padding-left:22px;line-height:1.6">${k.podium.map((x) => `<li>${esc([x.prenom, x.nom].filter(Boolean).join(' '))}${x.site ? ' (' + esc(x.site) + ')' : ''} · ${nbr(x.xp)} XP</li>`).join('')}</ol>` : '<p class="doux" style="margin:0">Personne n’a gagné d’XP ce mois-là : le titre reste vacant.</p>'}
+    ${k.annonce ? `<p class="doux" style="margin:0;font-size:13px">Annonce qui partirait dans #kerogo-tools :</p><blockquote class="kerogoat-annonce" style="margin:0;padding:10px 14px;border-left:3px solid var(--citron);background:var(--surface);border-radius:8px;white-space:pre-wrap;font-size:14px">${esc(k.annonce.replace(/\*/g, ''))}</blockquote>` : ''}
+    ${beta ? '<p class="doux" style="margin:0;font-size:13px">Le mode bêta est actif : le couronnement se fera après le lancement.</p>'
+      : `<div class="boutons"><button type="button" class="btn btn-contour" data-couronner="${esc(k.mois)}" data-annoncer="non" style="min-height:44px">Couronner sans annonce</button>
+        ${k.annonce ? `<button type="button" class="btn btn-citron" data-couronner="${esc(k.mois)}" data-annoncer="oui" style="min-height:44px">Couronner et annoncer dans #kerogo-tools</button>` : ''}</div>`}
+  </div>`).join('')}`;
+}
+/* Nom affiché enregistré : la page l'applique tout de suite partout où elle l'a déjà (Admin, Mon équipe, Mon profil si c'est le sien) */
+function appliquerNomAfficheLocal(email, personne) {
+  const p = personne || {};
+  const D = lireDonnees('equipe'), C = D && D.d && D.d.collaborateurs;
+  if (C && C.colonnes && C.lignes) {
+    const ie = C.colonnes.indexOf('email'), ip = C.colonnes.indexOf('prenom'), inom = C.colonnes.indexOf('nom');
+    C.lignes.forEach((l) => { if (String(l[ie] || '').toLowerCase() === email) { if (ip !== -1) l[ip] = p.prenom || l[ip]; if (inom !== -1) l[inom] = p.nom || ''; } });
+    garderDonnees('equipe', D.d);
+  } else if (D && D.d && Array.isArray(D.d.collaborateurs)) {
+    D.d.collaborateurs.forEach((x) => { if (String(x.email || '').toLowerCase() === email) { x.prenom = p.prenom || x.prenom; x.nom = p.nom || ''; } });
+    garderDonnees('equipe', D.d);
+  }
+  if (ETAT && ETAT.joueur && String(ETAT.joueur.email || '').toLowerCase() === email && p.complet) { ETAT.joueur.prenom = p.prenom || ETAT.joueur.prenom; ETAT.joueur.nom = p.nom || ''; try { majEntete(); } catch (e) { } }
 }
 function blocNomsAffiches() {
   const l = (ADMIN && ADMIN.nomsAffiches) || [];
@@ -10416,6 +10761,8 @@ function blocTemoignagesAdmin(A) {
   const carte = (t, relire) => `<article class="tm-admin" data-tm="${t.id}"><p style="margin:0"><strong>${esc(t.prenom)}</strong> <span class="doux">· ${esc(t.lieu || '')} · ${t.type === 'astuce' ? 'astuce' : t.type === 'video' ? 'vidéo' : 'témoignage'} · ${esc(dateCourte(t.date))}</span></p>
       ${t.competence ? `<p style="margin:0">🧩 ${esc(t.competence)}${t.temps ? ' · ⏱ ' + esc(t.temps) : ''}</p>` : ''}
       ${t.video ? `<p style="margin:0"><a href="${esc(t.video)}" target="_blank" rel="noopener">Voir la vidéo ↗</a></p>` : ''}
+      ${t.type === 'video' ? `<p class="doux tm-accord-admin" style="margin:0">${t.accord ? 'Accord de la personne filmée : ' + esc(t.accord) : 'Accord de la personne filmée : non noté'}${t.finVideo ? ' · plus montrée (12 mois passés)' : ''}</p>` : ''}
+      ${t.partage === 'lien' ? '<p class="alerte-corail tm-partage-video" role="note" style="margin:0;font-size:14px">⚠️ Fichier partagé « Tous les utilisateurs disposant du lien » dans le Drive : une personne hors du groupe qui a le lien peut voir la vidéo. Avant de la publier, demande à la personne de limiter le partage au groupe.</p>' : t.partage === 'inconnu' ? '<p class="doux tm-partage-video" style="margin:0;font-size:14px">Partage du fichier illisible par l’AcademIA : vérifie-le dans le Drive avant de publier.</p>' : ''}
       ${relire ? `<label class="champ" style="margin:0">Texte (tu peux corriger avant de publier)<textarea rows="4" maxlength="1200" data-tm-texte="${t.id}">${esc(t.texte)}</textarea></label>
         <div class="boutons"><button type="button" class="btn btn-citron" data-tm-publier="${t.id}" style="min-height:44px">Publier · +${t.type === 'astuce' ? 10 : t.type === 'video' ? 50 : 30} XP</button><button type="button" class="btn btn-contour" data-tm-ecarter="${t.id}" style="min-height:44px">Écarter</button></div>`
       : `<p style="margin:0;line-height:1.55">« ${esc(t.texte)} »</p><div class="boutons">${slack && !t.slack ? `<button type="button" class="btn btn-contour" data-tm-slack="${t.id}" style="min-height:40px">Proposer dans #kerogo-tools</button>` : t.slack ? `<span class="doux" style="font-size:13px">Dans le calendrier des publications depuis le ${esc(dateCourte(t.slack))}</span>` : ''}
@@ -11946,14 +12293,16 @@ function ancienReglages(A) {
         <span class="doux" style="font-size:13px">${nbr(o.membres || 0)} ${accord(o.membres || 0, 'personne, relue', 'personnes, relues')} toutes les 6 heures. Collaborateurs de l’AcademIA reliés à leur fiche : ${nbr(m.email || 0)} par l’adresse, ${nbr(m.slack || 0)} par l’identifiant Slack, ${nbr(m.adresse || 0)} par un autre domaine, ${nbr(m.nom || 0)} par le nom. ${o.nbSans ? nbr(o.nbSans) + ' non ' + (o.nbSans > 1 ? 'reliés' : 'relié') + ' : ' + esc((o.sans || []).join(', ')) + (o.nbSans > (o.sans || []).length ? '…' : '') + '.' : 'Tout le monde est relié.'}</span></span>
         <button type="button" class="btn btn-contour" id="rafraichir-organigramme" style="min-height:40px;padding:0 14px;font-size:14px">Relire maintenant</button></div>`; })()}
     ${blocConso(A)}
+    ${blocKerogoatsRetenus(A)}
     <h2 class="sous-titre-admin">Lancement de l’AcademIA</h2>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
       <label class="champ" style="flex:0 1 240px">Date de lancement<input type="date" id="date-lancement" value="${esc((A.chiffres || {}).lancement || '')}"></label>
       <button type="button" class="btn btn-contour" id="definir-lancement" style="min-height:46px">Enregistrer</button>
       <span class="doux" style="flex:1 1 280px;font-size:13px;line-height:1.5">Sert de point de départ à l’alerte « charte non signée après ${joursAlerteCharte(A)} jours ouvrés ». Sans date, aucune alerte.</span></div>
     <h2 class="sous-titre-admin">Charte officielle</h2>
+    ${docCharteLu(A)}
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
-      <label class="champ" style="flex:1 1 360px">Google Doc de la charte en vigueur (lien ou identifiant)<input type="text" id="charte-doc" placeholder="Lien du Google Doc" value=""></label>
+      <label class="champ" style="flex:1 1 360px">Changer de Google Doc (lien ou identifiant)<input type="text" id="charte-doc" placeholder="Lien du nouveau Google Doc" value=""></label>
       <button type="button" class="btn btn-contour" id="definir-charte" style="min-height:46px">Utiliser ce document</button>
       <button type="button" class="btn btn-contour" id="relire-charte" style="min-height:46px">Relire la charte</button></div>
     <div class="item-admin" style="flex-wrap:wrap;align-items:flex-end;gap:12px">
@@ -12405,7 +12754,7 @@ function enregistrerCorrection(cible, site, cabinet) {
    Chaque page affichée est notée (fonction et arguments) ; la flèche rouvre la précédente. Visible partout sauf sur l'accueil. */
 const HISTORIQUE = [];
 let HISTORIQUE_PROF = 0;
-const PAGES_HISTORIQUE = ['rendreAccueil', 'rendreProgression', 'rendreClassement', 'rendreCatalogue', 'rendreWebinaires', 'rendreLexique', 'rendreCharteComplete',
+const PAGES_HISTORIQUE = ['rendreIdees', 'rendreAccueil', 'rendreProgression', 'rendreClassement', 'rendreCatalogue', 'rendreWebinaires', 'rendreLexique', 'rendreCharteComplete',
   'rendreGuide', 'rendreDemande', 'rendreAtelier', 'rendreQuizMois', 'rendreProfil', 'rendreEquipe', 'rendreAdmin', 'rendrePratique', 'ouvrirMission',
   'rendrePositionnement', 'rendreRecertification', 'rendreQuizAnnonce', 'rendreDefi', 'rendreGuideSlackMaquette'];
 function brancherHistorique() {
@@ -12465,6 +12814,7 @@ function adresseDe(nom, a) {
     case 'rendreCharteComplete': return a && a[0] ? '#etape0' : '#charte';
     case 'rendreGuide': return '#guide';
     case 'rendreDemande': return '#demande';
+    case 'rendreIdees': return '#idees';
     case 'rendreAtelier': return ATELIER_VUE === 'temoignages' && fonction('temoignages') ? '#atelier/temoignages' : '#atelier';
     case 'rendreQuizMois': return x ? null : '#quiz';
     case 'rendreProfil': return '#profil';
@@ -12525,6 +12875,7 @@ function ouvrirAdresse(h) {
     'guide-slack-maquette': () => maquetteGuideSlack() ? rendreGuideSlackMaquette() : false,
     catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
     demande: () => formulaireAcademie() ? rendreDemande() : false,
+    idees: () => boiteIdees() ? rendreIdees() : false,
     atelier: () => { ATELIER_VUE = a === 'temoignages' && fonction('temoignages') ? 'temoignages' : 'pratique'; return fonction('atelier') || ATELIER_VUE === 'temoignages' ? rendreAtelier() : false; },
     pratique: () => fonction('pratique') ? rendrePratique() : false,
     equipe: () => ETAT.manager ? rendreEquipe() : false,
@@ -12700,6 +13051,7 @@ document.addEventListener('click', (ev) => {
     if (aller.dataset.aller === 'lexique') { rendreLexique(); return; }
     if (aller.dataset.aller === 'guide') { rendreGuide(); return; }
     if (aller.dataset.aller === 'demande') { rendreDemande(''); return; }
+    if (aller.dataset.aller === 'idees') { rendreIdees(); return; }   /* J2 : boîte à idées */
     if (aller.dataset.aller === 'atelier') { rendreAtelier(); return; }
     if (aller.dataset.aller === 'quiz') { rendreQuizMois(); return; }
     if (aller.dataset.aller === 'defi') { rendreDefi(); return; }
@@ -12759,11 +13111,30 @@ document.addEventListener('click', (ev) => {
   const nomA = ev.target.closest('[data-nom-affiche], #nom-affiche-ajouter');
   if (nomA && ETAT && ETAT.admin) {
     const email = nomA.id === 'nom-affiche-ajouter' ? (document.getElementById('nom-affiche-adresse') || {}).value : nomA.dataset.nomAffiche;
-    const champ = nomA.id === 'nom-affiche-ajouter' ? document.getElementById('nom-affiche-nouveau') : [...document.querySelectorAll('[data-nom-affiche-champ]')].find((c) => c.dataset.nomAfficheChamp === nomA.dataset.nomAffiche);
-    const nom = champ ? champ.value.trim() : '', e = String(email || '').trim().toLowerCase();
+    const champ = nomA.id === 'nom-affiche-ajouter' ? document.getElementById('nom-affiche-nouveau') : (nomA.closest('.nom-affiche-ligne') || document).querySelector('[data-nom-affiche-champ]');
+    const nom = champ ? champ.value.replace(/\s+/g, ' ').trim() : '', e = String(email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)) { toast('Adresse à vérifier', 'Saisis l’adresse e-mail de la personne.'); return; }
-    agirAdmin(nomA, 'definirNomAffiche', [e, nom], [nom ? 'Nom affiché enregistré' : 'Nom affiché retiré', 'Il s’affiche partout dans quelques minutes.'],
+    if (nomA.id === 'nom-affiche-ajouter' && !nom) { toast('Nom à saisir', 'Saisis le nom à afficher.'); return; }
+    /* Tout de suite : liste des noms, nom de la personne dans Admin › Personnes et Mon équipe ; le nom complet exact revient du serveur */
+    const devine = nom ? { prenom: nom.split(' ')[0], nom: nom.split(' ').slice(1).join(' '), complet: nom } : null;
+    if (devine) appliquerNomAfficheLocal(e, devine);
+    agirAdmin(null, 'definirNomAffiche', [e, nom], [nom ? 'Nom affiché enregistré' : 'Nom affiché retiré', nom ? 'Il s’affiche déjà ici ; partout ailleurs à la prochaine ouverture de la page.' : 'La personne retrouve son nom Slack (règle automatique).'],
       (A) => { const l = (A.nomsAffiches || []).filter((n) => n.email !== e); if (nom) l.push({ email: e, nom: nom }); A.nomsAffiches = l.sort((a, b) => a.email.localeCompare(b.email)); });
+    /* Nom exact (prénom reconnu par le serveur, ou nom Slack après un retrait) : Admin › Personnes relu */
+    FILE_ADMIN.then(() => { oublierDonnees('equipe'); return chargerDonnees('equipe', 'getEquipe'); })
+      .then(() => { if (pageAffichee('admin')) dessinerSansGener('admin', () => dessinerAdmin(ADMIN, true)); }).catch(() => { });
+    return;
+  }
+  /* 02/01 · 1 : couronner un Kerogoat retenu pendant la bêta (confirmation, avec le texte de l'annonce) */
+  const cour = ev.target.closest('[data-couronner]');
+  if (cour && ETAT && ETAT.admin) {
+    const annoncer = cour.dataset.annoncer === 'oui', k = ((ADMIN && ADMIN.kerogoatsRetenus) || []).find((x) => x.mois === cour.dataset.couronner) || {};
+    (async () => {
+      if (!(await confirmerPage({ titre: annoncer ? 'Couronner et annoncer ?' : 'Couronner sans annonce ?', texte: annoncer ? 'Ce message part dans #kerogo-tools : « ' + String(k.annonce || '').replace(/\*/g, '') + ' »' : 'Le Kerogoat apparaît dans le tableau d’honneur, sans message Slack.', ok: annoncer ? 'Couronner et annoncer' : 'Couronner' }))) return;
+      agirAdmin(cour, 'couronnerKerogoat', [cour.dataset.couronner, annoncer], [annoncer ? 'Kerogoat couronné et annoncé' : 'Kerogoat couronné', 'Le tableau d’honneur se met à jour dans quelques minutes.'],
+        (A) => { A.kerogoatsRetenus = (A.kerogoatsRetenus || []).filter((x) => x.mois !== cour.dataset.couronner); });
+    })();
+    return;
   }
   /* 28/12 · 1 (J1, point 47) : mode sans points, à tout moment et dans les deux sens */
   const mode = ev.target.closest('[data-mode-points]');
@@ -12832,7 +13203,7 @@ function rubriquesMh() {
       e('defi', 'Défi de la semaine', 'Chaque mois et chaque semaine', fonction('defi') && !!ETAT.defi), e('lexique', 'Lexique', 'La charte')] },
     { id: 'atelier', t: 'Atelier', a: fonction('atelier') ? 'atelier' : 'atelier/temoignages', si: fonction('atelier') || fonction('temoignages'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner', fonction('atelier')), e('atelier/temoignages', 'Ils l’utilisent', 'Partager', fonction('temoignages'))] },
     { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [...entreesSectionsMh(e),
-      e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
+      e('idees', 'Boîte à idées', 'Partager', boiteIdees()), e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
       e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', murAstucesActif()), e('demande', 'Proposer une idée', 'Partager', formulaireAcademie())] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
     sansPoints() ? { id: 'classement', t: 'Mon équipe', a: 'equipe', si: !!ETAT.manager, s: [e('equipe', 'Mon équipe', 'Mon équipe', !!ETAT.manager)] }   /* 28/12 · 1 : sans points, pas de classement */
@@ -13079,7 +13450,7 @@ function proposerVisite() {
    toute autre action est refusée avant de partir, et plus rien n'est gardé dans le navigateur (localStorage et sessionStorage
    en lecture seule). « Revenir à mon compte » recharge la page : rien de l'aperçu ne reste en mémoire. */
 const LECTURES_APERCU = ['getEtat', 'getCatalogue', 'getWebinaires', 'getCharte', 'getQuizMois', 'getEquipe', 'getStatistiquesEquipe',
-  'getTicketsSupport', 'getFilTicket', 'getCasUsage', 'getAstuces', 'getQuizAnnonce', 'getChoixDemande', 'getRecertification',
+  'getTicketsSupport', 'getFilTicket', 'getFilsTickets', 'getCasUsage', 'getAstuces', 'getQuizAnnonce', 'getChoixDemande', 'getRecertification',
   'getPositionnement', 'getImpactStructures'];
 const APERCU_REFUSES = [];
 function appelApercu(fn, args) {
