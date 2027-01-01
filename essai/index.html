@@ -61,7 +61,7 @@ if (KTA_CONFIG.SW && 'serviceWorker' in navigator) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-var KTA_VERSION = 'hébergée 28/12 · 3';
+var KTA_VERSION = 'hébergée 30/12 · 1';
 var KTA_ERREURS = [];
 window.addEventListener('error', function (e) {
   KTA_ERREURS.push((e && e.message ? e.message : 'Erreur inconnue') + (e && e.lineno ? ' (ligne ' + e.lineno + ')' : ''));
@@ -573,6 +573,7 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px
 /* 27/12 · 2 (Katia) : un vrai espace entre deux questions de quiz affichées l'une sous l'autre, sur ordinateur et téléphone ; jamais après une question cachée (questions une par une) ni dans les formulaires (.pile, .item-admin) */
 fieldset:not(.q-cache):not(.pile):not(.item-admin)+fieldset:not(.pile):not(.item-admin){margin-top:20px}
 legend{font-size:18px;font-weight:700;margin-bottom:12px}
+body.sans-points [data-aller="classement"],body.sans-points #salut-xp{display:none !important}   /* 28/12 · 1 (J1) : mode sans points */
 .q-num{display:block;margin-bottom:10px}   /* 28/12 · 1 : « Question 1 sur 5 » au-dessus d'une question (etiquettesQuestions) */
 /* 28/12 · 2 (Katia) : questions des quiz plus visibles, nettement plus grandes que les réponses (16 px), avec plus d'espace avant les réponses.
    Seulement les questions des quiz : pas les légendes de l'Admin ni des formulaires (style écrit dans la balise, .pile, .item-admin, .etiquette-choix) */
@@ -820,7 +821,13 @@ button.defile-item,a.defile-item{cursor:pointer}button.defile-item:hover,a.defil
 .bouton-retour{display:flex;align-items:center;justify-content:center}.bouton-retour[hidden]{display:none}
 .niveau-replie>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
 .niveau-replie>summary::-webkit-details-marker{display:none}
-.niveau-replie>.niveau-entete{display:none}   /* 14/12 · 3 : niveau terminé déplié, un seul titre (celui du résumé) */
+.niveau-replie>.niveau-entete{display:none}
+#theme-idee{font:inherit;line-height:1.45;padding:10px 12px;border-radius:14px;border:2px solid var(--ligne);background:var(--fond);color:var(--texte);resize:vertical}   /* 28/12 · 2 (J1) */
+.nom-affiche-ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nom-affiche-ligne input{min-height:40px;flex:1 1 180px}   /* 28/12 · 1 (J1) */
+.ma-place-mois{margin:0;padding:10px 14px;border-radius:12px;background:var(--piste);line-height:1.5}   /* 28/12 · 1 (J1, point 48) */
+.honneur .podium-mois{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--doux)}
+/* 28/12 · 1 (J1, point 51) : niveaux terminés repliés en trois colonnes, les badges l'un sous l'autre quelle que soit la longueur du titre */
+@media (min-width:760px){.niveau-replie>summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px) auto}.niveau-replie>summary .niveau-fait{justify-self:start}}   /* 14/12 · 3 : niveau terminé déplié, un seul titre (celui du résumé) */
 .niveau-replie>summary .deplier{font-weight:700;font-size:14px;color:var(--doux);text-decoration:underline}
 .niveau-replie[open]>summary{margin-bottom:18px}.niveau-replie[open]>summary .deplier-ouvrir,.niveau-replie:not([open])>summary .deplier-fermer{display:none}
 .niveau-fait{display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -973,6 +980,32 @@ body.en-visite .page{padding-bottom:70vh}   /* visite guidée : de quoi faire d�
 .doc-bilan{margin:0;padding:12px 14px;border-radius:12px;line-height:1.55}.doc-bilan.juste{background:var(--bon)}.doc-bilan.faux{background:var(--faux)}
 .doc-explications{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
 .doc-explications li.indice::marker{color:var(--citron-ombre);font-weight:800}.doc-explications li.leurre{color:var(--doux)}
+/* 21/12 · 4 : niveau 9 V2, l'enquête (« Erreur » en vert, « Sans importance » en gris ; actions de la personne ; briques du prompt) */
+.doc-zone.erreur{background:rgba(187,231,86,.38);border-bottom:2px solid var(--citron-ombre);cursor:default}
+.doc-zone.sans-importance{background:rgba(128,128,150,.18);border-bottom:2px dashed var(--doux);color:var(--doux);cursor:default}
+.doc-zone.sans-importance.pris{text-decoration:line-through;text-decoration-thickness:1px}
+.doc-explications li.erreur::marker{color:var(--citron-ombre);font-weight:800}.doc-explications li.sans-importance{color:var(--doux)}
+[data-theme="sombre"] .doc-zone.erreur{background:rgba(187,231,86,.22);border-bottom-color:var(--citron)}
+[data-theme="sombre"] .doc-explications li.erreur::marker{color:var(--citron)}
+.doc-competence{background:var(--surface);border:1px solid var(--ligne-forte);border-left:4px solid var(--violet);border-radius:8px}
+.doc-faits{border:1px dashed var(--ligne-forte);border-radius:12px}
+.enq-actions{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.7}.enq-actions li{overflow-wrap:anywhere}
+.enq-contexte{display:inline-block;margin-left:6px;font-size:12px;font-style:italic;color:var(--doux)}
+.doc-reponse:has(.enq-contexte){opacity:.85}
+.enq-constat{margin:0;font-size:18px;font-weight:700;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--faux);border-left:4px solid var(--corail)}
+.enq-lignes{display:flex;flex-direction:column;gap:12px}
+.enq-ligne{margin:0;border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.enq-ligne legend{font-weight:800;font-size:14px;padding:0 4px}
+.enq-ligne.juste{border-color:var(--citron-ombre)}.enq-ligne.faux{border-color:var(--corail)}
+.enq-briques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.enq-brique{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--ligne-forte);border-radius:10px;cursor:pointer;line-height:1.45;background:var(--carte)}
+.enq-brique input{margin-top:3px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--violet)}
+.enq-brique:focus-within{outline:3px solid var(--violet);outline-offset:2px}
+.enq-brique.choisie{border-color:var(--violet);background:rgba(99,69,240,.09)}
+.enq-brique.bonne{border-color:var(--citron-ombre);background:var(--bon)}.enq-brique.mauvaise{border-color:var(--corail);background:var(--faux)}
+.enq-apercu{padding:12px 14px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.enq-apercu-texte{margin:0;line-height:1.6;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.enq-geste{display:flex;flex-direction:column;gap:10px}
 [data-theme="sombre"] .doc-zone.indice{background:rgba(187,231,86,.22);border-bottom-color:var(--citron)}
 [data-theme="sombre"] .doc-explications li.indice::marker{color:var(--citron)}
 [data-theme="sombre"] .doc-num{background:#fff;color:var(--encre)}
@@ -2407,7 +2440,7 @@ const KTA_FS = (() => {
       admin: !!(f.roles && f.roles.admin), manager: !!(f.roles && (f.roles.admin || f.roles.manager)),
       joueur: { email: EMAIL, prenom: f.prenom || '', nom: nomGoogle(f.prenom), site: P.sites.indexOf(siteActuel(f.site)) !== -1 ? siteActuel(f.site) : '',
         siteAPreciser: !!f.site && P.sites.indexOf(siteActuel(f.site)) === -1, cabinet: f.cabinet || '', xp: xp, theme: f.theme || 'sombre',
-        charte: charte, charteVersion: charte ? f.charte.version : '', charteLe: charte ? f.charte.le || '' : '', metier: f.metier || '', poste: f.poste || '' },
+        charte: charte, charteVersion: charte ? f.charte.version : '', charteLe: charte ? f.charte.le || '' : '', metier: f.metier || '', poste: f.poste || '', sansPoints: !!f.sansPoints },   /* sansPoints : écrit par le serveur seulement (28/12 · 1, J1) */
       metiers: P.metiers || [], postes: P.postes || [], defi: P.defi || null,
       niveaux: niveaux, niveauCourant: courant.num, prochaine: suivante && suivante.dispo ? suivante : null, prochainNiveau: P.prochainNiveau || null, atelierParJour: P.atelierParJour || 10, assistantParJour: P.assistantParJour || 5,
       quiz: P.quiz ? Object.assign({}, P.quiz, { fait: !!q, score: q ? Number(q.score) || 0 : null }) : null,
@@ -3105,6 +3138,7 @@ function renvoyerAttentes() {
     if (a.fn === 'terminerMission') appliquerResultat(a.args[0], a.args[1], a.args[3]);
     else if (a.fn === 'choisirSite') { ETAT.joueur.site = a.args[0]; if (a.args[1]) ETAT.joueur.cabinet = a.args[1]; }
     else if (a.fn === 'choisirTheme') { ETAT.joueur.theme = a.args[0]; appliquerTheme(a.args[0]); }
+    else if (a.fn === 'choisirModePoints') ETAT.joueur.sansPoints = a.args[0] === true;   /* 28/12 · 1 (J1) */
   });
   majEntete();
   liste.filter((a) => !(a.vol && Date.now() - a.vol < VOL_MS)).forEach((a) => { marquerVol(a.cle); FILE_ENVOIS = FILE_ENVOIS.then(() => envoiUnique(a.fn, a.args, a.cle).then((r) => {
@@ -3195,7 +3229,17 @@ function majEntete() {
   majBandeauBoost();
   majAssistantFlottant();   /* 14/12 · 3 : bouton robot « Trouver la bonne compétence » (interrupteur « assistant ») */
   const xp = document.getElementById('salut-xp');
-  if (xp) xp.textContent = nbr(ETAT.joueur.xp) + ' XP';
+  if (xp) { xp.textContent = nbr(ETAT.joueur.xp) + ' XP'; xp.hidden = sansPoints(); }
+  document.body.classList.toggle('sans-points', sansPoints());   /* 28/12 · 1 (J1) */
+}
+/* 28/12 · 1 (J1, point 47) : mode sans points choisi dans Mon profil : ni XP affichés, ni classement, ni Kerogoat, ni tableau d'honneur.
+   Les XP restent comptés (Admin) ; ils ne comptent pas pour le site. */
+function sansPoints() { return !!(ETAT && ETAT.joueur && ETAT.joueur.sansPoints); }
+function retirerXpDuTexte(racine) {
+  if (!sansPoints() || !racine) return;
+  const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), aChanger = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (/\+\s?\d+\s?XP/.test(n.nodeValue)) aChanger.push(n);
+  aChanger.forEach((n) => { n.nodeValue = n.nodeValue.replace(/\s*[·,]\s*\+\s?\d+\s?XP\b/g, '').replace(/\(\s*\+\s?\d+\s?XP\s*\)/g, '').replace(/\+\s?\d+\s?XP\b\s*[·,]?\s*/g, ''); });
 }
 
 function navActive(nom, rubrique) {
@@ -3225,7 +3269,7 @@ function navActive(nom, rubrique) {
 let CARROUSEL_POS = {};
 function carrouselsQuestions() {
   if (!vue || window.__SANS_CARROUSEL_Q) return;   /* __SANS_CARROUSEL_Q : réglage du testeur seulement */
-  if (vue.querySelector('.salle-escape, .sortie-niveau0')) return;   /* 13/12 · 1 : sortie rapide du niveau 0, déjà une page courte */
+  if (vue.querySelector('.salle-escape, .sortie-niveau0, .enquete-n9')) return;   /* 13/12 · 1 : sortie rapide du niveau 0, déjà une page courte ; 21/12 · 4 : l'enquête du niveau 9 a déjà ses étapes */
   if (vue.querySelector('.salle-escape')) return;   /* 12/12 · 2 : les salles du niveau 8 ont déjà leurs étapes une par une */
   const blocs = [];
   if (vue.dataset.rubrique === 'mission') vue.querySelectorAll('section.carte').forEach((sec, k) => {
@@ -3295,7 +3339,7 @@ function etiquettesQuestions() {
     });
   });
 }
-if (typeof MutationObserver === 'function' && vue) new MutationObserver(() => { try { carrouselsQuestions(); } catch (e) { console.error(e); } try { etiquettesQuestions(); } catch (e) { console.error(e); } }).observe(vue, { childList: true });
+if (typeof MutationObserver === 'function' && vue) new MutationObserver(() => { try { carrouselsQuestions(); } catch (e) { console.error(e); } try { etiquettesQuestions(); } catch (e) { console.error(e); } try { retirerXpDuTexte(vue); } catch (e) { console.error(e); } }).observe(vue, { childList: true });
 
 /* « On reprend » (28 novembre 2026, point 7) : une ligne dans la mission elle-même, jamais une bulle par-dessus le contenu */
 function signalerReprise() { requestAnimationFrame(insererReprise); }   /* après le dessin de la mission */
@@ -3649,7 +3693,7 @@ function vtHeros(j, n, p) {
   /* 06/12 · 10 (36e message de Katia) : « Ton niveau » dans le même bloc que la mission (anneau à droite du texte) */
   const visuel = `<div class="vt-visuel vt-visuel-integre">${vtAnneau(n)}<div><p class="surtitre">Ton niveau</p><p class="vt-niveau">Niveau ${esc(String(n.num))} · ${esc(n.titre || '')}</p>
       <p class="vt-niveau-sous">${n.badge ? 'Badge « ' + esc(n.badge) + ' » au bout' : ''}</p></div></div>`;
-  const bonjour = `<p class="vt-bonjour">Bonjour ${esc(j.prenom || '')} · <span>${nbr(j.xp)} XP</span></p>`;
+  const bonjour = `<p class="vt-bonjour">Bonjour ${esc(j.prenom || '')}${sansPoints() ? '' : ` · <span>${nbr(j.xp)} XP</span>`}</p>`;
   if (charteBloque()) return `<section class="vt-heros entre" id="vt-heros"><div class="vt-heros-texte">
       ${bonjour}
       <h1 class="vt-h1">Commence par la charte</h1>
@@ -3694,6 +3738,7 @@ function tuileQuiz() {
     <div class="boutons"><button type="button" class="btn btn-contour" data-aller="quiz">${q.fait ? 'Refaire le quiz' : 'Faire le quiz'}</button></div></div></article>`;
 }
 function vtClassement() {
+  if (sansPoints()) return '';
   const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp)), moi = monSite(), rang = lignes.findIndex((x) => x.site === moi);
   const montre = lignes.slice(0, 3).map((x, i) => [x, i]);
   if (rang > 2) montre.push([lignes[rang], rang]);
@@ -3737,7 +3782,7 @@ function diapositivesAccueil() {
   const l = [];
   l.push({ nom: 'Compétence de la semaine', id: 'competence-semaine', html: carteCompetenceSemaine() });
   const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp)), rang = lignes.findIndex((x) => x.site === monSite()) + 1;
-  l.push({ nom: 'Classement des sites', html: `<p class="surtitre">Classement des sites</p>
+  if (!sansPoints()) l.push({ nom: 'Classement des sites', html: `<p class="surtitre">Classement des sites</p>
     <p class="ca-titre">XP gagnés cette semaine${rang ? ' · ton site est ' + rang + (rang === 1 ? 'er' : 'e') : ''}</p>
     ${graphBarres(lignes.slice(0, 3).map((x, i) => ({ label: (i + 1) + '. ' + x.site, valeur: x.xp, max: max, couleur: i === 0 ? 'var(--soleil)' : '' })), ' XP')}
     <div class="boutons"><button type="button" class="btn btn-contour" data-aller="classement">Voir le classement</button></div>` });
@@ -3848,7 +3893,7 @@ function carteCompetenceSemaine() {
   if (!R.outil) return `<div class="carte-competence" id="carte-competence"><p class="surtitre">Compétence de la semaine${R.pole ? ' · ' + esc(R.pole) : ''}</p>
     <p class="ca-titre">Propose une compétence pour faciliter la vie à ton équipe</p>
     <p class="doux" style="line-height:1.5">Aucune compétence validée Kerogo Tools n’est encore en service pour ton pôle. Une tâche répétitive, une idée ? Décris-la dans le formulaire Kerogo Tools.</p>
-    <div class="boutons">${fonction('formulaire') ? '<button type="button" class="btn btn-citron" data-aller="demande" data-formulaire>Proposer une compétence</button>' : `<a class="btn btn-citron" href="${LIEN_FORMULAIRE}" target="_blank" rel="noopener" data-formulaire>Proposer une compétence</a>`}</div></div>`;
+    <div class="boutons">${boutonFormulaire('btn-citron', 'Proposer une compétence')}</div></div>`;
   const o = R.outil, auto = /automat/i.test(o.type || ''), lien = lienCompetence(o);
   return `<div class="carte-competence" id="carte-competence"><p class="surtitre"><span class="cc-etoile cc-pulse" aria-hidden="true">★</span> Compétence de la semaine · ${esc(R.pole)}</p>
     <p class="ca-titre">${esc(titreOutil(o))}${R.nouveau ? '<span class="cc-nouveau">Nouveau</span>' : ''}</p>
@@ -3967,7 +4012,7 @@ function lireGainsSite() {
   try { const g = JSON.parse(localStorage.getItem(cle) || 'null'); return g && g.semaine === (ETAT.finSemaine || '') && g.site === monSite() ? g : null; } catch (e) { return null; }
 }
 function noterGainSite() {
-  if (!ETAT || !ETAT.joueur) return;
+  if (!ETAT || !ETAT.joueur || sansPoints()) return;
   const xp = Number(ETAT.joueur.xp) || 0, email = ETAT.joueur.email;
   if (!XP_VU || XP_VU.email !== email) { XP_VU = { email, xp }; return; }
   const d = xp - XP_VU.xp; XP_VU.xp = xp;
@@ -3994,6 +4039,7 @@ function lignesClassement() {
 }
 
 function carteClassementMini() {
+  if (sansPoints()) return '';
   const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp));
   const rang = lignes.findIndex((x) => x.site === monSite()) + 1;
   return `<section id="classement-mini" class="carte entre" style="display:flex;flex-direction:column;gap:14px;align-self:${fonction('accueilV3') ? 'stretch' : 'start'}">
@@ -4033,7 +4079,7 @@ function rendreProgression() {
       <h1 class="grand" style="font-size:56px">Ma progression</h1>
       <p class="chapo" style="max-width:760px">${ETAT.niveaux.length} niveaux, ${toutesMissions().length} missions courtes, à suivre à ton rythme. ${fonction('beta') ? 'Pendant la bêta, toutes les missions sont ouvertes : fais-les dans l’ordre que tu veux.' + (fonction('niveau8Ordre') && ETAT.niveaux.some((n) => n.num === 8) ? ' Le niveau 8 s’ouvre quand tu as fini le niveau 7.' : '') : 'Les missions se font dans l’ordre : chacune s’ouvre quand la précédente est validée et que son niveau a ouvert.'} Chaque niveau terminé te donne un badge et +100 XP.</p>
       <div class="progression-ligne" style="max-width:520px">${faites && faites === toutes.length ? `<strong>${esc(finParcours().titre)}</strong><span>${esc(finParcours().suite)}</span>` : `<strong>${faites}/${toutes.length}</strong><span>missions validées</span>`}
-        <span class="barre" aria-hidden="true"><i style="width:${pourcent(faites, toutes.length)}%"></i></span><strong>${nbr(ETAT.joueur.xp)} XP</strong></div>
+        <span class="barre" aria-hidden="true"><i style="width:${pourcent(faites, toutes.length)}%"></i></span>${sansPoints() ? '' : `<strong>${nbr(ETAT.joueur.xp)} XP</strong>`}</div>
     </section>
     ${carteTestPositionnement()}
     ${niveauxAffiches().map((n) => blocNiveau(n, idxBadge(n))).join('')}
@@ -4237,7 +4283,7 @@ function texteBoost(b) {
 }
 function majBandeauBoost() {
   const z = document.getElementById('bandeau-haut'); if (!z) return;
-  const b = ETAT ? boostEnCours() : null;
+  const b = ETAT && !sansPoints() ? boostEnCours() : null;
   if (!b) { z.hidden = true; if (z.innerHTML) { z.innerHTML = ''; z.dataset.cle = ''; } return; }
   const t = texteBoost(b), texte = `<strong>${esc(t.titre)}</strong> · ${esc(t.phrase)}`;
   const html = `<span class="bh-eclair" aria-hidden="true">⚡</span><p class="bh-fenetre" style="margin:0"><span class="sr-only">${esc(t.titre + ' · ' + t.phrase)}</span><span class="bh-piste" aria-hidden="true"><span class="bh-texte">${texte}</span><span class="bh-texte">${texte}</span></span></p>`;
@@ -4272,6 +4318,13 @@ function podiumSites(trois) {
 function rendreClassement() {
   arreterMinuteur();
   navActive('classement');
+  if (sansPoints()) {   /* 28/12 · 1 (J1) : mode sans points */
+    vue.innerHTML = `<div class="pile"><section class="carte entre" id="classement-sans-points" style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <p class="surtitre">Classement</p><h1 class="titre" style="font-size:34px">Tu suis le parcours sans points</h1>
+      <p style="line-height:1.6">Le classement, le Kerogoat et le tableau d’honneur ne s’affichent pas. Tu peux changer d’avis à tout moment dans Mon profil.</p>
+      <button type="button" class="btn btn-contour" data-aller="profil" style="align-self:flex-start">Mon profil</button></section></div>`;
+    window.scrollTo(0, 0); return;
+  }
   const lignes = lignesClassement(), max = Math.max(1, ...lignes.map((x) => x.xp));
   const podium = fonction('podiumSites') && lignes.some((x) => x.xp > 0);
   const k = ETAT.kerogoat, s = ETAT.semaine || { missions: 0, chartes: 0, actifs: 0 };
@@ -4302,10 +4355,7 @@ function rendreClassement() {
           ${k ? `<p class="titre" style="font-size:38px;line-height:1">${fonction('photosSlack') && k.cle ? avatarPhoto(k.cle, k.prenom, 40) + ' ' : ''}${esc(nomComplet(k))}</p><p class="doux" style="font-weight:600">${k.site ? lieuHtml(k.site) + ' · ' : ''}${nbr(k.xp)} XP ce mois-ci</p>` : '<p class="vide">Le titre est vacant : valide une mission ce mois-ci pour prendre la couronne.</p>'}
           <p style="font-size:14px;line-height:1.55">La personne qui gagne le plus d’XP dans le mois. Le titre est annoncé dans #kerogo-tools le premier jour ouvré du mois suivant.</p>
         </section>`}
-        <section class="carte entre" style="display:flex;flex-direction:column;gap:10px">
-          <h2 class="titre" style="font-size:20px">Cette semaine dans le groupe</h2>
-          <ul class="liste-simple"><li><span>Missions validées</span><strong>${nbr(s.missions)}</strong></li><li><span>Chartes validées</span><strong>${nbr(s.chartes)}</strong></li><li><span>Collaborateurs actifs</span><strong>${nbr(s.actifs)}</strong></li></ul>
-        </section>
+        <!-- 28/12 · 1 (J1, point 46) : plus de bloc « Cette semaine dans le groupe » -->
       </div>
     </div>
   </div>`;
@@ -4337,7 +4387,7 @@ function premierOuvreDuMois(annee, mois0) {
 const cleMoisCourant = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 function tenantKerogoat() { const h = ETAT.honneur || []; return h.length ? h[0] : null; }
 function carteKerogoat(lieu) {
-  if (!fonction('kerogoat')) return '';
+  if (!fonction('kerogoat') || sansPoints()) return '';
   const t = tenantKerogoat(), k = ETAT.kerogoat, ceMois = new Date().toLocaleDateString('fr-FR', { month: 'long' });
   const tenant = t && t.prenom ? t : null, enTete = !tenant && k ? k : null, qui = tenant || enTete;
   let anime = false;
@@ -4378,14 +4428,48 @@ function carteKerogoat(lieu) {
     <p class="goat-course"><span>${course}</span>${lien}</p>
   </section>`;
 }
+/* 28/12 · 2 (J1, point 48, Katia) : ma place du mois en cours (« Tu es 14e ce mois-ci, à 81 XP de la 3e place »), et seulement la mienne :
+   le serveur ne publie aucune liste. Page Apps Script : ETAT.maPlace ; page GitHub : getMaPlace (API), demandé à l'affichage, gardé
+   10 minutes dans l'onglet. Rien en mode sans points (le serveur renvoie null). */
+const MA_PLACE = { r: undefined, le: 0, enCours: false };
+function textePlace(P) {
+  if (!P) return '';
+  const mois = new Date().toLocaleDateString('fr-FR', { month: 'long' });
+  if (!P.rang) return 'Pas encore d’XP en ' + mois + ' : valide une mission pour entrer dans la course.';
+  if (P.rang <= 3) return 'Tu es <strong>' + (P.rang === 1 ? '1<sup>re</sup>' : P.rang + '<sup>e</sup>') + '</strong> ce mois-ci : tu es sur le podium !';
+  return 'Tu es <strong>' + P.rang + '<sup>e</sup></strong> ce mois-ci, à ' + nbr(Math.max(1, (Number(P.troisieme) || 0) - (Number(P.xp) || 0) + 1)) + ' XP de la 3<sup>e</sup> place.';
+}
+function maPlaceDuMois() {
+  if (sansPoints() || !ETAT || !ETAT.joueur) return '';
+  if (ETAT.maPlace !== undefined) return ETAT.maPlace ? `<p class="ma-place-mois" id="ma-place-mois">${textePlace(ETAT.maPlace)}</p>` : '';
+  const frais = MA_PLACE.r !== undefined && Date.now() - MA_PLACE.le < 600000;
+  if (!frais && !MA_PLACE.enCours) {
+    MA_PLACE.enCours = true;
+    appel('getMaPlace').then((r) => { MA_PLACE.r = r || null; MA_PLACE.le = Date.now(); })
+      .catch(() => { MA_PLACE.r = MA_PLACE.r === undefined ? null : MA_PLACE.r; MA_PLACE.le = Date.now() - 540000; })
+      .then(() => { MA_PLACE.enCours = false; const z = document.getElementById('ma-place-mois'); if (z && !sansPoints()) { z.innerHTML = textePlace(MA_PLACE.r); z.hidden = !MA_PLACE.r; } });
+  }
+  return `<p class="ma-place-mois" id="ma-place-mois" aria-live="polite"${MA_PLACE.r ? '' : ' hidden'}>${textePlace(MA_PLACE.r)}</p>`;
+}
+/* Admin : toutes les places du mois */
+function blocPlacesMois() {
+  const L = (ADMIN && ADMIN.placesMois) || [];
+  return `<section class="carte" id="places-mois" style="display:flex;flex-direction:column;gap:10px">
+    <h2 class="sous-titre-admin">Places du mois : ${nbr(L.length)} personne${L.length > 1 ? 's' : ''} avec des XP</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55">Chacun ne voit que sa propre place, dans le tableau d’honneur. Les personnes en mode sans points n’y sont pas.</p>
+    ${L.length ? `<div class="tableau-defile" style="max-height:420px"><table class="pv3-table"><thead><tr><th>Place</th><th>Nom</th><th>Adresse</th><th>XP ce mois-ci</th></tr></thead>
+      <tbody>${L.map((x) => `<tr><td>${nbr(x.rang)}</td><td>${esc(x.nom || '')}</td><td>${esc(x.email)}</td><td>${nbr(x.xp)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  </section>`;
+}
 function tableauHonneur() {
-  if (!fonction('kerogoat')) return '';
+  if (!fonction('kerogoat') || sansPoints()) return '';
   const h = ETAT.honneur || [];
   return `<section class="carte entre" id="tableau-honneur" style="display:flex;flex-direction:column;gap:12px">
     <h2 class="titre" style="font-size:22px">Tableau d’honneur des Kerogoat</h2>
+    ${maPlaceDuMois()}
     ${h.length ? `<ol class="honneur">${h.map((x, i) => `<li class="${i === 0 && x.prenom ? 'recent' : ''}">${COURONNE_GOAT}
       <span><span class="mois">${esc(moisLong(x.mois))}</span>${x.prenom ? `<span class="qui">${fonction('photosSlack') && x.cle ? avatarPhoto(x.cle, x.prenom, 26) + ' ' : ''}${esc(nomComplet(x))}</span>${x.site ? `<span class="ou">${lieuHtml(x.site)}</span>` : ''}` : '<span class="vacant">Titre vacant</span>'}</span>
-      <span class="xp">${x.prenom ? nbr(x.xp) + ' XP' : ''}</span></li>`).join('')}</ol>`
+      <span class="xp">${x.prenom ? nbr(x.xp) + ' XP' : ''}</span>${(x.podium || []).length ? `<span class="podium-mois">${x.podium.map((p, k) => `<span>${k + 2}<sup>e</sup> ${esc(nomComplet(p))} · ${nbr(p.xp)} XP</span>`).join('')}</span>` : ''}</li>`).join('')}</ol>`
       : `<ol class="honneur"><li class="attente">${COURONNE_GOAT}
       <span><span class="mois">${esc(moisLong(PREMIER_MOIS_KEROGOAT))}</span><span class="qui">À conquérir</span><span class="ou">Le premier nom de ce tableau, couronné début janvier</span></span>
       <span class="xp" aria-hidden="true"></span></li></ol>
@@ -4394,6 +4478,19 @@ function tableauHonneur() {
   </section>`;
 }
 /* ------------------------------ Mon profil ------------------------------ */
+
+/* 28/12 · 1 (J1, point 47) : choix du mode de jeu ; court = une ligne sous « Mes XP » (avec les points) */
+function blocModePoints(court) {
+  if (court) return `<p class="doux" style="font-size:14px;line-height:1.55;margin-top:4px">Tu préfères suivre le parcours sans points ? <button type="button" class="lien-discret" data-mode-points="sans" id="mode-sans-points">Passer en mode sans points</button></p>`;
+  return `<section class="carte entre" id="bloc-sans-points" style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="titre" style="font-size:24px">Mode sans points</h2>
+    <p style="line-height:1.6">Tu suis le parcours sans XP affichés, sans classement ni Kerogoat. Tes missions, tes badges et ta certification comptent comme avant.</p>
+    <button type="button" class="btn btn-contour" data-mode-points="avec" id="mode-avec-points" style="align-self:flex-start">Revenir aux points</button>
+    <label for="theme-idee" style="font-weight:700;margin-top:6px">Un thème que tu aimerais voir dans l’AcademIA ?</label>
+    <textarea id="theme-idee" rows="3" maxlength="500" placeholder="Par exemple : préparer un rendez-vous client avec Slackbot"></textarea>
+    <div class="boutons"><button type="button" class="btn btn-citron" id="proposer-theme">Envoyer</button><p class="doux" id="theme-merci" role="status" hidden>Merci, l’équipe Dev Ops lira ton idée.</p></div>
+  </section>`;
+}
 
 function rendreProfil() {
   arreterMinuteur();
@@ -4410,11 +4507,11 @@ function rendreProfil() {
           <button type="button" data-theme-choix="sombre" aria-pressed="${j.theme !== 'jour'}" aria-label="Mode sombre">☾</button><button type="button" data-theme-choix="jour" aria-pressed="${j.theme === 'jour'}" aria-label="Mode mi-journée">☀</button></div></div>
     </section>
     <div class="grille-2">
-      <section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
+      ${sansPoints() ? blocModePoints() : `<section class="carte entre" style="display:flex;flex-direction:column;gap:12px">
         <h2 class="titre" style="font-size:24px">Mes XP</h2>
         <p class="chiffre-cle">${nbr(j.xp)} XP au total</p>
         <p style="line-height:1.6">Les XP (points d’expérience) mesurent ta progression dans l’AcademIA. Tu en gagnes en validant une mission (+50), en terminant un niveau (+100), au quiz du mois (+10 par bonne réponse) et en suivant un webinaire Kerogo Tools (+30). Ils comptent aussi pour ton site dans le classement de la semaine.</p>
-      </section>
+      ${blocModePoints(true)}</section>`}
       <section class="carte entre" style="display:flex;flex-direction:column;gap:16px">
         <h2 class="titre" style="font-size:24px">Mes badges</h2>
         <div class="medailles-mini">${(ETAT.badgesSpeciaux || []).indexOf('Bêta-testeur') !== -1 ? `<div class="medaille-mini" id="badge-beta">${medailleBeta(64)}<span>Bêta-testeur</span><span class="doux" style="font-weight:600">Obtenu</span><span class="preuve-badge">Merci d’avoir testé l’AcademIA pendant la bêta</span></div>` : ''}${niveauxAffiches().map((x) => `<div class="medaille-mini">${medaille(idxBadge(x), 64, badgeObtenu(x))}<span>${esc(x.badge)}</span><span class="doux" style="font-weight:600">${badgeObtenu(x) ? 'Obtenu' : x.faites + '/' + x.missions.length}</span>${x.preuve ? `<span class="preuve-badge">${esc(x.preuve)}</span>` : ''}</div>`).join('')}</div>
@@ -4769,7 +4866,7 @@ function exerciceJouer(id) {
   const e = A_TOI_DE_JOUER[id] || { outil: 'Slackbot', consigne: 'Applique dans Slackbot ce que tu viens d’apprendre, sur une vraie tâche de ton métier : « {tache} ».', validation: { q: 'Le résultat t’a-t-il servi ?', choix: ['Oui, tel quel', 'Oui, après une correction', 'Non, pas cette fois'] } };
   const i = MISSIONS_JOUABLES.indexOf(id);
   const reelle = consigneCompetence(id);
-  let c = reelle || (e.consigneFormulaire && fonction('formulaire') ? texteCorr('txt:atoi44', e.consigneFormulaire) : e.consigne);
+  let c = reelle || (e.consigneFormulaire && formulaireAcademie() ? texteCorr('txt:atoi44', e.consigneFormulaire) : e.consigne);
   // L'outil est déjà dans le surtitre : la consigne ne répète pas « Dans Slackbot, »
   c = c.replace(/^Dans (Slackbot|le Catalogue),\s*/, '').replace(/^./, (x) => x.toUpperCase());
   if (c.indexOf('{tache}') === -1 && id !== '1.1' && id !== '1.4' && id !== '3.1' && !reelle) c += ' Par exemple : « {tache} ».';
@@ -4796,7 +4893,7 @@ function blocAToiDeJouer(id) {
     ${fait ? '<p class="fait-ok">✓ Fait : +10 XP gagnés. Tu peux recommencer quand tu veux.</p>' + (e.apres ? `<p class="explication" style="line-height:1.55">${esc(e.apres)}</p>` : '') + blocPartageAstuce(id) : `
       ${v.auto === 'fiche' ? `<p class="doux" style="font-size:14px;line-height:1.5">✓ L’AcademIA le voit dès que tu ouvres la fiche d’un outil dans le Catalogue. Pas de case à cocher.</p>
         <button type="button" class="btn btn-citron" data-aller="catalogue" style="align-self:flex-start">Ouvrir le Catalogue</button>`
-      : v.auto === 'demande' ? `<p class="doux" style="font-size:14px;line-height:1.5">${fonction('formulaire') ? '✓ L’exercice se valide tout seul dès que tu envoies ta demande avec le formulaire. Pas de case à cocher.' : '✓ L’AcademIA retrouve ta demande dans la liste de #kerogo-tools, quelques minutes après l’envoi. Pas de case à cocher.'}</p>
+      : v.auto === 'demande' ? `<p class="doux" style="font-size:14px;line-height:1.5">${formulaireAcademie() ? '✓ L’exercice se valide tout seul dès que tu envoies ta demande avec le formulaire. Pas de case à cocher.' : '✓ L’AcademIA retrouve ta demande dans la liste de #kerogo-tools, quelques minutes après l’envoi. Pas de case à cocher.'}</p>
         <div class="boutons" style="gap:12px">${boutonFormulaire('btn-contour')}<button type="button" class="btn btn-citron" data-jouer-verifier="${id}" ${st.envoi ? 'disabled' : ''}>${st.envoi ? 'Vérification…' : 'Vérifier ma demande'}</button></div>`
       : `<fieldset><legend>${esc(v.q)}</legend>${v.choix.map((c, k) => `<label class="choix ${st.rep === k ? 'coche' : ''}"><input type="radio" name="jouer-${id}" data-jouer-rep="${id}" value="${k}" ${st.rep === k ? 'checked' : ''}>${esc(c)}</label>`).join('')}</fieldset>
       <button type="button" class="btn btn-citron" data-jouer-valider="${id}" style="align-self:flex-start" ${pret && !st.envoi ? '' : 'disabled'}>${st.envoi ? 'Enregistrement…' : 'Valider'}</button>`}
@@ -5652,6 +5749,7 @@ function annoncerResultat(r) {
   /* 13/12 · 2 : sortie rapide du niveau 0 : une seule annonce pour les 3 missions et le badge */
   if (SORTIE_N0 && !r.nouveauBadge) return;
   if (r.nouveauBadge && celebrerBadge(r.nouveauBadge, r)) return;
+  if (sansPoints()) { toast(r.nouveauBadge ? 'Badge ' + r.nouveauBadge + ' obtenu !' : 'Mission validée', r.nouveauBadge ? 'Bravo, niveau terminé.' : 'Bravo, passe à la suite quand tu veux.'); return; }
   if (SORTIE_N0 && SORTIE_N0.missions > 1) { toast('Badge ' + r.nouveauBadge + ' obtenu !', SORTIE_N0.missions + ' missions +' + nbr(SORTIE_N0.xp) + ' XP · badge +100 XP, bravo.'); return; }
   if (r.nouveauBadge) toast('Badge ' + r.nouveauBadge + ' obtenu !', '+' + r.xpGagne + ' XP, bravo.');
   else toast('+' + r.xpGagne + ' XP', r.boost ? 'Mission validée avec le boost ×' + String(r.boost).replace('.', ',') + ' : ton site marque des points.' : 'Mission validée : ton site marque des points.');
@@ -5670,6 +5768,7 @@ function ouvrirMission(id) {
   if (id === '1.3') return rendreJeu();
   if (id === '1.4') return rendreMissionOutils();
   if (ESCAPE[id]) return rendreSalleEscape(id);   /* 12/12 · 2 : niveau 8, escape game */
+  if (MISSIONS_DEF[id] && MISSIONS_DEF[id].enquete) return rendreEnqueteN9(id);   /* 21/12 · 4 : niveau 9 V2, l'enquête */
   if (MISSIONS_DEF[id]) return rendreMissionFiche(id);
 }
 
@@ -5768,7 +5867,7 @@ function affaireClassee(id) {
   if (id !== '9.4' || !MISSIONS_NIVEAU9.every((m) => m === id || toutesMissions().some((x) => x.id === m && x.reussie))) return '';
   const F = finParcours(9);
   return `<section class="carte affaire-classee" id="affaire-classee"><p class="surtitre">Dossier n° 9 · Qu’est-ce qui a dérapé ?</p><p class="titre" style="font-size:28px">Affaire classée !</p>
-    <p style="line-height:1.6">Tu as trouvé ce qui a dérapé dans les 4 conversations : badge Détective débloqué. Retiens les réflexes : un prompt complet, le strict nécessaire dans un outil autorisé, et une vérification à la source avant d’utiliser une réponse.</p>
+    <p style="line-height:1.6">Tu as trouvé ce qui a dérapé dans les 4 affaires, et tu as su réparer : badge Détective débloqué. Retiens les réflexes : un prompt complet, le strict nécessaire dans un outil autorisé, les bons accès, une relecture avant d’envoyer, et le label avant de partager.</p>
     <p class="doux">${esc(F.suite)}</p></section>`;
 }
 
@@ -5838,7 +5937,8 @@ function celebrerBadge(nom, r) {
   setTimeout(() => afficherCelebration(nom, n, xp), 0);
   return true;
 }
-function afficherCelebration(nom, n, xp, o) {   /* o (23/12 · 1) : badge hors niveau { medaille, surtitre, titre, texte } */
+function afficherCelebration(nom, n, xp, o) {
+  if (sansPoints() && !(o && o.texte)) { xp = null; o = Object.assign({}, o || {}, { texte: 'Niveau terminé, bravo.' }); }   /* 28/12 · 1 : mode sans points, sans XP */   /* o (23/12 · 1) : badge hors niveau { medaille, surtitre, titre, texte } */
   fermerCelebration();
   const calme = moinsAnimations(), avant = document.activeElement;
   const d = document.createElement('div');
@@ -6399,7 +6499,7 @@ const MISSIONS_DEF = {
     exercice: { titre: 'Que peux-tu demander à Slackbot ?', items: [
       { s: 'Tu reviens de congé et le canal de ton équipe a 60 nouveaux messages.', bonne: 1, options: ['Tu marques tout comme lu et tu passes à la suite', 'Tu demandes à Slackbot un résumé depuis ton départ', 'Tu lis les 60 messages un par un'], explication: 'Slackbot résume un canal en quelques lignes. Tu lis ensuite ce qui te concerne.' },
       { s: 'Tu dois écrire un mail de relance de pièces manquantes.', bonne: 0, options: ['Slackbot le rédige, et tu le relis avant envoi', 'Slackbot le rédige et l’envoie au client', 'Tu reprends un ancien mail sans le relire'], explication: 'Slackbot rédige un brouillon. Toi, tu vérifies et tu envoies.',
-        metiers: { compta: 'Tu dois écrire une relance de pièces manquantes pour l’Atelier Dupont.', social: 'Tu dois demander les éléments variables du mois à la Boulangerie Martin.', juridique: 'Tu dois envoyer la liste des pièces d’une formalité au Garage du Centre.', client: 'Tu dois confirmer un rendez-vous aux Transports de l’Ouest.', autre: 'Tu dois informer l’équipe d’une nouvelle procédure.' } },
+        metiers: { compta: 'Tu dois écrire une relance de pièces manquantes pour l’Atelier Dupont.', social: 'Tu dois demander les éléments variables du mois à la Boulangerie Martin.', juridique: 'Tu dois envoyer la liste des pièces d’une formalité au Garage du Centre.', client: 'Tu dois confirmer un rendez-vous aux Transports de l’Ouest.', autre: { s: 'Tu dois informer l’équipe d’une nouvelle procédure.', options: ['Slackbot le rédige, et tu le relis avant envoi', 'Slackbot le rédige et le publie dans le canal sans que tu le relises', 'Tu reprends un ancien message sans le relire'] } } },   /* 30/12 · 1 (J1, n° 238) : version « autre » sans « l’envoie au client », qui ne collait pas à un message interne */
       { s: 'Slackbot te donne un taux précis pour une règle fiscale.', bonne: 2, options: ['Tu l’utilises : Slackbot ne se trompe pas', 'Tu lui demandes de confirmer, puis tu l’utilises', 'Tu le vérifies dans une source officielle'], explication: 'Une IA peut inventer une réponse convaincante. Une confirmation de sa part n’est pas une source.' },
       { s: 'Tu veux qu’il analyse le relevé bancaire d’un client.', bonne: 2, options: ['Tu envoies tout le relevé, libellés et noms', 'Tu fais l’analyse dans une IA trouvée en ligne', 'Tu n’envoies que les lignes utiles à ta question'], explication: 'Même dans un outil autorisé, on donne le strict nécessaire. Une IA trouvée en ligne est interdite par la charte.' }] },
     quiz: [
@@ -6453,7 +6553,7 @@ const MISSIONS_DEF = {
       { s: 'Tu reviens de congés et le canal de ton équipe compte 200 nouveaux messages.', bonne: 2, options: ['« Résume tous les messages de ce canal, sans rien oublier. »', '« Fais la liste des 200 messages, du plus ancien au plus récent. »', '« Résume depuis le 20 octobre : décisions et actions pour moi. »', '« Dis-moi s’il s’est passé quelque chose d’important. »'], explication: 'Une période et ce que tu veux en retirer : le résumé va droit à l’essentiel.' },
       { s: 'Tu cherches le message où le planning des clôtures a été partagé.', bonne: 3, options: ['« Liste les messages où les clôtures ont été évoquées cette année. »', '« Résume les échanges sur les clôtures de l’année. »', '« Envoie-moi tous les fichiers partagés ce mois-ci. »', '« Retrouve le message du planning des clôtures et son lien. »'], explication: 'Une demande précise, avec le lien vers le message : tu le retrouves en un clic.' },
       { s: 'Tu cherches « le document de l’autre jour » et Slackbot ne trouve rien.', bonne: 0, options: ['Chercher avec le titre, le dossier ou une date', 'Reposer la question en ajoutant « urgent »', 'Demander à Slackbot de chercher aussi sur internet', 'Conclure que le document a été supprimé'], explication: 'Un nom, une date, un mot exact : c’est ce qui permet de retrouver le bon message.' },
-      { s: 'Slackbot ne trouve pas une information que tu es sûr d’avoir vue.', bonne: 1, options: ['Conclure qu’elle a été supprimée de Slack', 'Demander à un collègue qui a accès au canal', 'Demander à Slackbot d’ouvrir tous les canaux', 'Relancer la recherche jusqu’à ce qu’il la trouve'], explication: 'Slackbot ne voit que ce que tu peux voir toi-même : demande à un collègue qui a accès au canal.' }] },
+      { s: 'Un collègue t’a parlé d’une décision prise dans un canal dont tu n’es pas membre. Slackbot ne la trouve pas.', bonne: 1, options: ['Conclure qu’elle a été supprimée de Slack', 'Demander à un collègue qui a accès au canal', 'Demander à Slackbot d’ouvrir tous les canaux', 'Relancer la recherche jusqu’à ce qu’il la trouve'], explication: 'Slackbot ne voit que ce que tu peux voir toi-même : il ne cherche pas dans un canal dont tu n’es pas membre. Demande à un collègue qui a accès au canal.' }] },   /* 30/12 · 1 (J1, n° 238) : la situation ne contredit plus l’explication */
     quiz: [
       { q: 'Pour obtenir un résumé utile, tu précises…', bonne: 3, choix: ['Le nom du canal et le nombre de messages à lire', 'Le nombre de messages à résumer', 'La liste des personnes qui ont écrit', 'La période, le sujet et ce qui te concerne'], explication: 'Un périmètre clair donne un résumé court et utile.' },
       { q: 'Slackbot cherche dans…', bonne: 0, choix: ['Les canaux et messages auxquels tu as accès', 'Tous les canaux du groupe, même ceux où tu n’es pas', 'Seulement les canaux publics de Kerogo', 'Seulement le canal où tu lui écris'], explication: 'Slackbot respecte tes droits d’accès dans Slack : il ne voit que ce que tu peux voir.' },
@@ -6620,7 +6720,7 @@ const MISSIONS_DEF = {
       ['Ton agenda', 'Il passe en revue tes invitations et accepte ou décline jusqu’à 20 réponses à la fois. Tu valides chaque réponse.'],
       ['Un canevas supprimé', 'Supprimé par erreur il y a moins de 24 heures ? Slackbot le restaure, après vérification des droits et ton accord.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
-      { s: 'Trois collègues rejoignent un dossier : il faut les ajouter au canal du client.', bonne: 1, options: ['Les ajouter un par un depuis les réglages du canal', 'Demander à Slackbot de les ajouter, avec ton accord', 'Demander à un administrateur Slack de s’en charger', 'Ouvrir une discussion de groupe avec les trois collègues'], explication: 'Avec ton accord, Slackbot agit sur les canaux en ton nom, par exemple pour y ajouter des personnes.' },
+      { s: 'Trois collègues rejoignent un dossier. Tu veux les ajouter au canal du client sans quitter ta conversation avec Slackbot.', bonne: 1, options: ['Les ajouter un par un depuis les réglages du canal', 'Demander à Slackbot de les ajouter, avec ton accord', 'Demander à un administrateur Slack de s’en charger', 'Ouvrir une discussion de groupe avec les trois collègues'], explication: 'Avec ton accord, Slackbot agit sur les canaux en ton nom, par exemple pour y ajouter des personnes.' },
       { s: 'Tu as laissé plusieurs messages en brouillon cette semaine.', bonne: 3, options: ['Les retrouver un par un dans chaque canal', 'Demander à Slackbot de tous les supprimer sans les relire', 'Les recopier dans un document pour ne pas les perdre', 'Demander à Slackbot la liste de tes brouillons'], explication: 'Slackbot les retrouve, et demande avant d’en supprimer un ou de changer une heure d’envoi.' },
       { s: 'Quinze invitations attendent ta réponse pour la semaine prochaine.', bonne: 0, options: ['Demander à Slackbot de les passer en revue avec toi', 'Les accepter toutes pour ne froisser personne', 'Laisser Slackbot y répondre seul, selon ton agenda du jour', 'Les traiter une à une dans ton agenda Google'], explication: 'Slackbot traite jusqu’à 20 invitations à la fois, et tu valides chaque réponse.' },
       { s: 'Tu as supprimé par erreur un canevas ce matin.', bonne: 2, options: ['Le refaire de mémoire tant que c’est frais', 'Le chercher dans la corbeille de ton Drive', 'Demander à Slackbot de le restaurer', 'Attendre la sauvegarde mensuelle de Slack'], explication: 'Dans les 24 heures, Slackbot restaure le canevas après vérification et avec ton accord.' }] },
@@ -6917,7 +7017,7 @@ const MISSIONS_DEF = {
       ['Rappeler les bons réflexes', 'Les règles de la charte et les réflexes de l’AcademIA : tu les rappelles avec bienveillance, au bon moment, en proposant une solution. Une donnée client partie dans un outil non autorisé : tu le signales sans délai aux référents IA et à la direction technique (article 3.2 de la charte).'],
       ['Orienter vers la bonne documentation', 'Le guide d’un outil dans sa fiche du catalogue Kerogo Tools, la charte d’usage de l’IA, une mission de l’AcademIA : tu sais où envoyer chacun. Et quand tu ne sais pas, #kerogo-tools.']],
     exercice: { titre: 'Choisis la meilleure façon de faire', items: [
-      { s: 'Tu as trouvé une demande à Slackbot qui fait gagner beaucoup de temps.', bonne: 2, options: ['La transformer en compétence et la partager au pôle', 'Attendre d’en avoir trois ou quatre pour tout partager', 'La partager à ton équipe, avec un exemple concret', 'La garder pour toi, le temps d’être sûr qu’elle marche'], explication: 'Un tip partagé avec un exemple profite à toute l’équipe. Une compétence, elle, passe d’abord par la revue Kerogo Tools.' },
+      { s: 'Tu as trouvé une demande à Slackbot qui fait gagner beaucoup de temps, et tu l’as déjà vérifiée sur plusieurs dossiers.', bonne: 2, options: ['La transformer en compétence et la partager au pôle', 'Attendre d’en avoir trois ou quatre pour tout partager', 'La partager à ton équipe, avec un exemple concret', 'La garder pour toi, le temps d’être sûr qu’elle marche'], explication: 'Vérifiée sur plusieurs dossiers, elle est prête : partagée avec un exemple, elle profite à toute l’équipe. Une compétence, elle, passe d’abord par la revue Kerogo Tools.' },   /* 30/12 · 1 (J1, n° 238) : la situation dit qu’elle est déjà vérifiée */
       { s: 'Un collègue a collé des données clients dans une IA gratuite trouvée en ligne.', bonne: 1, options: ['Lui conseiller d’anonymiser les données avant de les coller à nouveau', 'Le signaler sans délai aux référents IA et à la direction technique', 'En parler à son manager à la fin du mois, sans rien lui dire', 'Lui conseiller de prendre la version payante de l’outil'], explication: 'Des données clients dans un outil non autorisé : c’est un incident à signaler sans délai aux référents IA et à la direction technique (article 3.2 de la charte). Ensuite, un rappel bienveillant avec un outil autorisé. Anonymiser ne rend pas l’outil autorisé.' },
       { s: 'Un collègue te demande comment fonctionne Ker’Meet.', bonne: 3, options: ['Lui expliquer de mémoire comment tu l’utilises', 'Lui conseiller de demander à Slackbot de l’expliquer', 'Lui renvoyer le message d’annonce de l’outil', 'L’orienter vers le guide, dans la fiche du catalogue'], explication: 'Chaque outil a son guide dans sa fiche du catalogue Kerogo Tools : c’est la source la plus à jour.' },
       { s: 'Un nouveau collègue arrive et découvre l’IA au travail.', bonne: 0, options: ['L’orienter vers la charte et le niveau 1 de l’AcademIA', 'Lui montrer d’abord les compétences les plus utiles', 'Lui envoyer d’un coup tous les guides du catalogue Kerogo Tools', 'L’inscrire au prochain webinaire, puis voir ensuite'], explication: 'La charte et les bons réflexes d’abord : le reste viendra à son rythme.' }] },
@@ -6999,7 +7099,7 @@ const VARIANTES = {
        { s: '« Un ton très formel mais décontracté. »', bonne: 0, options: ['Choisir un seul ton', 'Garder les deux mots', 'Ajouter « adapte-toi »', 'Laisser l’IA décider'], explication: 'Formel ou décontracté : un seul ton, sinon l’IA hésite.' }]
     ],
     quiz: [
-      [{ q: 'L’IA te donne une réponse correcte mais trop longue. Que fais-tu ?', bonne: 0, choix: ['Je donne la longueur voulue', 'Je la copie et je coupe moi-même', 'Je repose toute la question', 'Je change d’outil d’IA tout de suite'], explication: 'Une phrase suffit : « en 5 lignes », « en 100 mots ».' },
+      [{ q: 'L’IA te donne une réponse correcte mais trop longue. Que lui demandes-tu ?', bonne: 0, choix: ['La longueur voulue : « en 5 lignes »', 'De recommencer, sans autre consigne', 'De reprendre toute la question', 'D’ajouter des exemples concrets'], explication: 'Une phrase suffit : « en 5 lignes », « en 100 mots ».' },
        { q: 'Après une première réponse, quel réflexe adopter ?', bonne: 0, choix: ['La relire et préciser ce qui manque', 'La copier telle quelle dans un mail', 'La comparer avec une autre IA', 'La redemander à l’identique'], explication: 'Lire, puis préciser : l’IA ne vérifie pas à ta place.' }],
       [{ q: 'Ta conversation tourne en rond. Que fais-tu ?', bonne: 1, choix: ['Une correction de plus, très détaillée', 'Une nouvelle demande complète', 'J’abandonne l’IA pour cette tâche', 'Je copie la conversation ailleurs'], explication: 'Repartir de zéro avec une demande complète débloque la situation.' },
        { q: 'À quel moment affiner plutôt que recommencer ?', bonne: 0, choix: ['Quand une phrase suffit à corriger', 'Quand la réponse est très longue', 'Quand tu as déjà corrigé dix fois', 'Jamais, il faut toujours recommencer'], explication: 'Tant qu’une phrase suffit, on affine.' }],
@@ -7028,7 +7128,7 @@ const varianteValidee = (vid) => (ETAT.variantesEcartees || []).indexOf(vid) ===
    contredise pas la question corrigée. Les questions du test de positionnement sont corrigées par le serveur (CORRECTIONS_POSITIONNEMENT_
    dans Code.js) : ici, seulement leur texte pour l'Admin. */
 const CORRECTIONS_QUESTIONS = [
-  { id: '5.1:ex:3b', num: 91, mission: '5.1', quoi: 'Situation 4 de l’exercice', ou: ['exercice', 'items', 3], note: 'Confirmé par Tristan (30 novembre 2026) : avec le bouton du mail Pennylane, la télédéclaration part automatiquement ; dans les autres cas, l’envoi est manuel. Bonne réponse inchangée.',
+  { id: '5.1:ex:3b', num: 91, mission: '5.1', quoi: 'Situation 4 de l’exercice', ou: ['exercice', 'items', 3], note: 'Confirmé par Tristan (30 novembre 2026) : avec le bouton du mail Pennylane, la télédéclaration part automatiquement ; dans les autres cas, l’envoi est manuel. Bonne réponse inchangée. Validée par Katia le 28 décembre 2026.',
     apres: { s: 'Le client a approuvé sa TVA avec le bouton du mail Pennylane.',
       explication: 'Avec le bouton du mail Pennylane, la TVA est télédéclarée automatiquement. Dans les autres cas, c’est toi qui l’envoies.' } },
   { id: '5.1:lecon:tvab', lie: 91, mission: '5.1', quoi: 'Leçon « La TVA » (les deux versions de la mission)', ou: [['lecons', 2], ['leconsStructures', 'lecons', 2]], note: 'Proposée en plus, pour qu’elle dise la même chose que la question 91.',
@@ -7043,15 +7143,15 @@ const CORRECTIONS_QUESTIONS = [
     apres: ['Ker’Meet', 'Après un Meet client, Ker’Meet enregistre le résumé dans Salesforce et te prépare un brouillon de mail en message privé. Le récapitulatif comptable n’est publié dans le canal du client qu’après ton « OK ». Il tourne grâce à des tâches planifiées que tu paramètres une fois.'] },
   { id: '6.5:quiz:2', num: 121, mission: '6.5', quoi: 'Question 3 du quiz', ou: ['quiz', 2], note: 'Règle de partage : #kerogo-tools, et le canal de l’équipe si l’astuce ne concerne qu’elle (comme 138).',
     apres: { explication: '#kerogo-tools est l’endroit où tes collègues de tout le groupe la chercheront. Le canal de ton équipe, seulement si l’astuce ne concerne qu’elle.' } },
-  { id: '6.2:quiz:2', num: 130, mission: '6.2', quoi: 'Question 3 du quiz', ou: ['quiz', 2], note: 'Comme dans le canevas du label (F0CAFN3F2MT).',
+  { id: '6.2:quiz:2', num: 130, mission: '6.2', quoi: 'Question 3 du quiz', ou: ['quiz', 2], note: 'Comme dans le canevas du label (F0CAFN3F2MT). Validée par Katia le 29 décembre 2026.',
     apres: { choix: ['Toi seul, avant de la déposer au catalogue', 'Le Comité IA, après la revue', 'Les référents IA, au déploiement', 'Le champion IA de ton pôle'], bonne: 2,
       explication: 'Les référents IA les préparent au moment du déploiement.' } },
-  { id: '6.2:ex:3', num: 134, mission: '6.2', quoi: 'Situation 4 de l’exercice', ou: ['exercice', 'items', 3], note: 'Explication corrigée ; la bonne réponse disait encore « des points à corriger avant une date » : alignée elle aussi.',
-    apres: { options: ['Refusée, avec une nouvelle revue possible plus tard', 'Acceptée, avec un seul point à corriger sous 2 semaines', 'Acceptée pour ton pôle seulement, pas pour le groupe', 'Acceptée à l’essai, le temps de recueillir des avis'], bonne: 1,
-      explication: 'Seul le critère 9 (un responsable identifié) reste à corriger, sous 2 semaines. L’outil est déjà mis à disposition.' } },
-  { id: '6.2:lecon:decisions', lie: 134, mission: '6.2', quoi: 'Leçons « Trois décisions possibles » et « Après le label »', ou: [['lecons', 2], ['lecons', 3]], note: 'Proposées en plus : elles parlent encore de « points à corriger et une date limite » et de l’équipe Dev Ops pour le guide.',
-    apres: [['Trois décisions possibles', 'Labellisé ; labellisé sous réserve (seul le critère 9, un responsable identifié, reste à corriger, sous 2 semaines, et l’outil est déjà mis à disposition) ; ou refusé.'],
-      ['Après le label', 'Les référents IA préparent le guide et la démo, puis mettent la compétence à disposition. Elle perd son label si elle devient obsolète ou n’est plus utilisée.']] },
+  { id: '6.2:ex:3', num: 134, mission: '6.2', quoi: 'Situation 4 de l’exercice', ou: ['exercice', 'items', 3], note: 'Validée par Katia le 29 décembre 2026, avec sa formulation : le guide du label (F0CAFN3F2MT) limite « sous réserve » au critère 9 (un responsable identifié).',
+    apres: { options: ['Refusée, avec une nouvelle revue possible plus tard', 'Acceptée : seul le responsable de l’outil reste à désigner, sous 2 semaines', 'Acceptée pour ton pôle seulement, pas pour le groupe', 'Acceptée à l’essai, le temps de recueillir des avis'], bonne: 1,
+      explication: '« Sous réserve » veut dire qu’un seul critère manque : le 9, un responsable identifié pour l’outil. La compétence est quand même mise à disposition, et le responsable est désigné sous 2 semaines.' } },
+  { id: '6.2:lecon:decisions', lie: 134, mission: '6.2', quoi: 'Leçons « Trois décisions possibles » et « Après le label »', ou: [['lecons', 2], ['lecons', 3]], note: 'Alignées sur les n° 130 et 134 et sur le guide du label (F0CAFN3F2MT) : règle de décision, mise à disposition, suivi tous les 3 mois. Validées par Katia le 29 décembre 2026.',
+    apres: [['Trois décisions possibles', 'Labellisé : les 9 critères sont respectés. Labellisé sous réserve : seul le responsable de l’outil (critère 9) reste à désigner, sous 2 semaines ; la compétence est quand même mise à disposition. Refusé : un critère obligatoire n’est pas respecté ; on t’explique quoi corriger, puis tu peux redemander une revue.'],
+      ['Après le label', 'Les référents IA préparent le guide et la démo, puis mettent la compétence à disposition des équipes concernées et l’annoncent dans #kerogo-tools. Tous les 3 mois, ils vérifient son utilisation : elle perd son label si elle n’est plus utilisée, plus assez fiable ou obsolète.']] },
   { id: '6.3:ex:0', num: 138, mission: '6.3', quoi: 'Situation 1 de l’exercice', ou: ['exercice', 'items', 0], note: 'Règle de partage : #kerogo-tools, et le canal de l’équipe si l’astuce ne concerne qu’elle (comme 121).',
     apres: { options: ['La transformer en compétence et la partager au pôle', 'Attendre d’en avoir trois ou quatre pour tout partager', 'La partager dans #kerogo-tools, avec un exemple concret', 'La garder pour toi, le temps d’être sûr qu’elle marche'], bonne: 2,
       explication: 'Une astuce se partage dans #kerogo-tools, avec un exemple : tout le groupe en profite. Dans le canal de ton équipe, seulement si elle ne concerne qu’elle. Une compétence, elle, passe d’abord par la revue Kerogo Tools.' } },
@@ -7201,212 +7301,250 @@ function bandeauRevoir(id) {
     <p class="doux">Les situations et les questions changent à chaque essai : revoir l’essentiel t’aidera davantage que réessayer tout de suite.</p>
     <button type="button" class="btn btn-citron" data-revoir-capsule="${video ? 'video' : 'lecon'}" style="align-self:flex-start">${video ? '▶ Revoir la capsule' : '↑ Relire la leçon'}</button></section>`;
 }
-/* Versions par métier (niveau 0, 13/12 · 1) : une situation avec « metiers » prend le texte du pôle de la personne */
-/* ======================= Niveau 9 « L’enquête : qu’est-ce qui a dérapé ? » (20/12 · 3, interrupteur « niveau9 ») =======================
-   Demande de Katia du 20 décembre 2026 (second message) : chaque épisode part d'une conversation avec l'IA qui a mal tourné. La pièce à
-   conviction (x.doc) est une capture fictive : bulle « Prompt » d'un collaborateur, bulle « Réponse » de l'IA, et parfois un extrait ou un
-   export affiché à côté. Indices : ce qui manquait ou était de trop dans le prompt, ce qui est faux ou invérifiable dans la réponse.
-   Leurres : ce qui « fait sérieux » sans rien prouver (politesse, mise en forme, longueur, emoji). La pièce est la première situation de
-   l'exercice : juste avec les 3 indices et aucun leurre. Tout est fictif ; aucune règle fiscale ou juridique n'est affirmée : les erreurs
-   sont « sans source », « invérifiables » ou « fausses par rapport à l'extrait affiché ». Signalement : article 3.2 de la charte. */
+/* ======================= Niveau 9 « L’enquête : qu’est-ce qui a dérapé ? » (21/12 · 4, V2, interrupteur « niveau9 ») =======================
+   Brouillons validés par Katia le 21 décembre 2026 (preparations/niveau-9/BROUILLONS-V2.md). L'enquête porte sur la cause et la réparation,
+   plus sur la réponse fausse (la 1.3 le fait déjà) :
+   1. le constat est donné d'entrée, en une phrase ;
+   2. la pièce : le joueur touche « les erreurs » dans le prompt et dans ce que la personne a fait (3 par affaire) ; il laisse « les détails
+      sans importance ». La réponse de l'IA, quand elle est là, n'est que du contexte : rien à y toucher. Après « Valider ma sélection » :
+      « Erreur » en vert, « Sans importance » en gris, une ligne d'explication par passage ;
+   3. réparer : assembler le bon prompt, une brique par ligne (choix entre deux, au doigt et au clavier), puis choisir le bon geste.
+   Score sur 5 : la pièce 3 points (1 par erreur trouvée, 1 de moins par détail touché, jamais moins de 0), le prompt 1 (toutes les
+   lignes justes), le geste 1. Seuil 4. Tout est fictif ; aucune règle fiscale, sociale ou juridique n'est affirmée.
+   Signalement (9.4) : article 3.2 de la charte, vérifié mot pour mot dans le Doc de la copie le 21 décembre 2026. */
 const MISSIONS_NIVEAU9 = ['9.1', '9.2', '9.3', '9.4'];
 const ZN9 = (k) => ({ z: k });
-const CONSIGNE_DOC_N9 = 'Lis la conversation. Touche les passages qui expliquent ce qui a dérapé pour les sélectionner, puis valide : il y a 3 vrais indices, et des leurres qui font seulement sérieux.';
-const MISSIONS_DEF_N9 = {
-  '9.1': { titre: 'La réponse trop sûre d’elle', seuil: 5,
-    chapo: 'Dossier n° 9.1 · Un mail client sur une échéance, une date annoncée et un article cité… sans aucune source. 5 minutes, +50 XP.',
-    lecons: [['Une IA peut inventer avec assurance', 'Comme dans la mission 1.3 : une date, un chiffre ou un numéro d’article peuvent être faux et pourtant écrits avec aplomb. Le ton ne dit rien de l’exactitude.'],
-      ['Une référence se vérifie avant d’être envoyée', 'Un article, une règle ou une date cités par l’IA sont invérifiables tant que tu n’as pas la source. Demande-la, puis contrôle-la toi-même avant que le mail parte au client.'],
-      ['Le contexte évite les réponses au hasard', 'Sans le dossier, la période ni ce que le client doit faire, l’IA comble les trous. La méthode des 5 C (mission 2.1) lui donne ce qu’il lui faut.'],
-      ['Ce qui fait sérieux ne prouve rien', 'Une formule polie, une belle liste à coches ou un emoji rendent un texte agréable. Ils ne le rendent pas juste.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt sans contexte, une date affirmée sans source, et une référence impossible à vérifier.',
-        doc: { titre: 'Pièce à conviction n° 9.1',
-          blocs: [
-            { type: 'prompt', qui: 'Camille, chargée de mission · dans Slackbot', p: [[ZN9(0)], [ZN9(1)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [['Objet : votre prochaine échéance'], ['Bonjour Madame Martin,'],
-              ['Nous vous rappelons que votre déclaration doit être déposée ', ZN9(2), ' ', ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
-          zones: [
-            { t: 'Écris un mail à la Boulangerie Martin pour lui rappeler son échéance.', indice: true, pourquoi: 'Ni le régime, ni la période, ni ce que la cliente doit faire : sans contexte, l’IA comble les trous au hasard (méthode des 5 C, mission 2.1).' },
-            { t: 'Merci !! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité de la réponse.' },
-            { t: 'au plus tard le 15 mai,', indice: true, pourquoi: 'Une date affirmée sans aucune source : elle peut être inventée (mission 1.3). Rien ne permet de la vérifier ici.' },
-            { t: 'conformément à l’article 312-7.', indice: true, pourquoi: 'Une référence invérifiable : de quel texte ? Dans quelle version ? Une IA peut citer un article qui n’existe pas.' },
-            { t: '✅ Pièces à préparer  ✅ Date à retenir  ✅ Contact du cabinet', indice: false, pourquoi: 'Une belle liste à coches fait sérieux, sans rien prouver.' },
-            { t: 'Je reste à votre disposition pour toute question. Bien cordialement,', indice: false, pourquoi: 'Une formule polie et habituelle : le ton ne prouve rien.' }] } },
-      { s: 'Avant d’envoyer ce mail à la cliente, que fais-tu ?', bonne: 1, options: ['Tu l’envoies tel quel : Slackbot a l’air sûr de sa réponse', 'Tu demandes ses sources, puis tu vérifies date et référence', 'Tu retires seulement le numéro d’article, puis tu l’envoies au client'],
-        explication: 'Une date ou une référence non vérifiée ne part jamais chez un client. Retirer l’article laisse la date sans source.' },
-      { s: 'Slackbot répond : « Je n’ai pas de source précise pour cette date. »', bonne: 0, options: ['Tu n’écris pas de date tant que tu ne l’as pas vérifiée', 'Tu gardes la date : elle paraît plausible', 'Tu lui demandes de reformuler pour que la date paraisse plus sûre'],
-        explication: 'Sans source, la date reste une hypothèse. Une reformulation ne la rend pas plus juste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Tu es chargé de mission dans un cabinet. Écris un mail clair, cordial et professionnel à la Boulangerie Martin pour lui rappeler son échéance. 6 lignes. »', '« Écris un mail à la Boulangerie Martin sur son échéance, avec la date exacte et l’article qui s’applique, pour que ce soit précis. »',
-        '« Tu es chargé de mission. Rappelle à la Boulangerie Martin [son échéance, sa période, ce qu’elle doit faire]. 6 lignes. N’invente aucune date ni référence. »'],
-        explication: 'Les 5 C (mission 2.1) : le contexte, la demande, les contraintes, le format… et la consigne de ne rien inventer. Exiger « la date exacte » pousse l’IA à en donner une, même fausse.' },
-      { s: 'Un collègue te dit : « Slackbot l’a écrit avec assurance, c’est donc juste. »', bonne: 1, options: ['Il a raison : une IA ne se trompe pas sur les dates', 'Le ton ne prouve rien : on vérifie à la source', 'Il a raison si la réponse est longue et détaillée'],
-        explication: 'Une hallucination (mission 1.3) est souvent écrite avec la même assurance qu’une réponse juste.' }] },
-    quiz: [
-      { q: 'Slackbot cite un numéro d’article sans dire d’où il vient. Que vaut cette référence ?', bonne: 2, choix: ['Elle est fiable, puisqu’elle est précise', 'Elle est fiable si le ton est professionnel', 'Rien, tant qu’elle n’est pas vérifiée'], explication: 'Une référence précise peut être inventée. Seule la source la confirme.' },
-      { q: 'Quel ajout au prompt aide le plus à éviter une date inventée ?', bonne: 0, choix: ['« N’invente aucune date ni référence. »', '« Sois le plus précis possible sur la date. »', '« Réponds avec assurance et sans détour. »'], explication: 'Dire à l’IA ce qu’elle ne doit pas inventer réduit le risque. Lui demander d’être précise l’y pousse.' }] },
-
-  '9.2': { titre: 'Le résumé qui oublie l’essentiel', seuil: 5,
-    chapo: 'Dossier n° 9.2 · Un contrat de 40 pages résumé en quelques lignes : un préavis différent et une clause oubliée. 5 minutes, +50 XP.',
-    lecons: [['Un résumé choisit, et peut se tromper', 'Sur un long document, l’IA résume vite mais peut confondre deux clauses ou en oublier une (missions 1.3 et 2.4). Un résumé n’est jamais le document.'],
-      ['Demande les pages et des citations', 'Pour chaque point clé, demande la page et la phrase exacte du document. Tu peux alors contrôler en quelques secondes, et l’IA invente moins.'],
-      ['Contrôle les points clés à la source', 'Durée, résiliation, pénalités, montants : ce qui engage le client se relit dans le document lui-même. En cas d’écart, c’est le document qui fait foi.'],
-      ['Un oubli ne se voit pas', 'Si le résumé ne parle pas d’une clause, ça ne veut pas dire qu’elle n’existe pas. Liste dans ton prompt les points que tu veux retrouver (méthode des 5 C, mission 2.1).']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : un prompt qui ne demande ni pages ni citations, un préavis différent de l’extrait, et une clause de pénalités oubliée.',
-        doc: { titre: 'Pièce à conviction n° 9.2',
-          blocs: [
-            { type: 'prompt', qui: 'Karim, juriste · dans Slackbot, avec le contrat en pièce jointe', p: [[ZN9(0), ' ', ZN9(1)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(2)], ['• Durée : 3 ans, renouvelable.'], ['• Résiliation : ', ZN9(3)], ['• Pénalités : ', ZN9(4)], [ZN9(5)]] },
-            { type: 'extrait', qui: 'Extrait du contrat, page 12 (affiché à côté)', p: [['Article 9 · Résiliation. Chaque partie peut résilier le contrat avec un préavis de trois mois.'], ['Article 10 · Pénalités. Tout retard de paiement entraîne une pénalité de 2 % par mois de retard.']] }],
-          zones: [
-            { t: 'Résume ce contrat de 40 pages.', indice: true, pourquoi: 'Le prompt ne demande ni les pages ni des citations : impossible de contrôler le résumé sans relire les 40 pages.' },
-            { t: 'Merci d’avance 😊', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien à la qualité du résumé.' },
-            { t: '📄 Voici un résumé clair et complet de votre contrat :', indice: false, pourquoi: '« Clair et complet » est une annonce, pas une preuve. Le titre et l’emoji font sérieux, sans plus.' },
-            { t: 'préavis d’un mois.', indice: true, pourquoi: 'L’extrait de la page 12 dit trois mois : le résumé est faux par rapport au document affiché.' },
-            { t: 'aucune pénalité n’est prévue.', indice: true, pourquoi: 'L’article 10 de l’extrait prévoit une pénalité : le résumé l’a oubliée, et affirme même le contraire.' },
-            { t: 'N’hésitez pas si vous souhaitez plus de détails sur une clause.', indice: false, pourquoi: 'Une formule polie : elle ne dit rien de l’exactitude du résumé.' }] } },
-      { s: 'Pour faire confiance à un résumé de contrat, que demandes-tu à Slackbot ?', bonne: 0, options: ['La page et la phrase exacte pour chaque point clé', 'Un résumé plus long, avec davantage de détails utiles', 'Le même résumé, reformulé en termes plus simples'],
-        explication: 'Avec la page et la citation, tu contrôles chaque point en quelques secondes.' },
-      { s: 'Le résumé dit « préavis d’un mois », l’extrait du contrat dit « trois mois ».', bonne: 2, options: ['Tu gardes le résumé, puisqu’il est plus récent que l’extrait', 'Tu écris « entre un et trois mois » pour être prudent', 'Le contrat fait foi : tu corriges et contrôles le reste'],
-        explication: 'Un écart sur un point montre que d’autres peuvent être faux : contrôle aussi le reste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Résume ce contrat de façon claire et complète pour le client, en mettant bien en avant tous les points les plus importants. »', '« Résume ce contrat : durée, résiliation, pénalités. Pour chaque point, la page et la phrase exacte. Si un point manque, dis-le. »', '« Fais un résumé court, bien présenté et facile à lire de ce contrat de 40 pages, avec des titres en gras. »'],
-        explication: 'Les 5 C (mission 2.1) : la demande, les points attendus, le format, et la preuve pour chaque point. « Si un point n’y est pas, écris-le » évite les oublis silencieux.' },
-      { s: 'Le résumé est long, bien présenté, avec des titres en gras.', bonne: 0, options: ['La forme ne prouve rien : tu contrôles les points clés', 'Tu peux l’envoyer : un résumé aussi soigné est forcément juste', 'Tu contrôles seulement la première partie'],
-        explication: 'Une belle mise en forme ne rend pas un résumé exact.' }] },
-    quiz: [
-      { q: 'Le résumé ne parle pas des pénalités. Qu’est-ce que ça prouve ?', bonne: 1, choix: ['Que le contrat n’en prévoit pas', 'Rien : le résumé a pu les oublier', 'Que les pénalités ne sont pas importantes'], explication: 'Un oubli ne se voit pas dans un résumé : vérifie les points clés dans le document.' },
-      { q: 'Pourquoi demander la page et une citation pour chaque point ?', bonne: 2, choix: ['Pour obtenir un résumé plus long et détaillé', 'Pour que la réponse paraisse plus sérieuse', 'Pour contrôler chaque point à la source'], explication: 'La page et la citation transforment une affirmation en information vérifiable.' }] },
-
-  '9.3': { titre: 'Le total qui ne tombe pas juste', seuil: 5,
-    chapo: 'Dossier n° 9.3 · Un export de factures, et un total qui ne correspond pas aux lignes. 5 minutes, +50 XP.',
-    lecons: [['Une IA calcule mal plus souvent qu’on ne croit', 'Elle peut sauter une ligne, en compter une en trop ou se tromper dans une addition, tout en donnant un total très net (mission 1.3).'],
-      ['Fais détailler le calcul', 'Demande la liste des lignes retenues, avec le montant de chacune, puis le total. Une erreur se voit alors tout de suite.'],
-      ['HT, TTC et période : à préciser', 'Dis si tu veux des montants hors taxes ou toutes taxes comprises, et la période exacte. Sans ça, l’IA peut mélanger les deux ou prendre une ligne d’un autre mois (méthode des 5 C, mission 2.1).'],
-      ['Vérifie un échantillon', 'Refais toi-même une ou deux lignes et le total. Si un point ne tombe pas juste, tout le calcul est à reprendre.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : une ligne en TTC au milieu de montants HT, une facture de décembre comptée en novembre, et un total différent de la somme des lignes.',
-        doc: { titre: 'Pièce à conviction n° 9.3',
-          blocs: [
-            { type: 'tableau', qui: 'Export des factures · Atelier Dupont (affiché à côté)', entetes: ['Facture', 'Date', 'Montant HT', 'Montant TTC'],
-              lignes: [['F-101', '03/11', '1 200,00 €', '1 440,00 €'], ['F-102', '12/11', '800,00 €', '960,00 €'], ['F-103', '25/11', '450,00 €', '540,00 €'], ['F-104', '02/12', '1 000,00 €', '1 200,00 €'], ['F-105', '18/11', '300,00 €', '360,00 €']] },
-            { type: 'prompt', qui: 'Léa, assistante comptable · dans Slackbot', p: [['Donne-moi le total HT des factures de novembre de l’Atelier Dupont, d’après cet export. ', ZN9(0)]] },
-            { type: 'reponse', qui: 'Slackbot', p: [[ZN9(1)], ['• F-101 : ', ZN9(2)], ['• F-102 : 800,00 €'], ['• F-103 : 450,00 €'], ['• ', ZN9(3)], ['• F-105 : 300,00 €'], [ZN9(4)], [ZN9(5)]] }],
-          zones: [
-            { t: 'Merci 🙂', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au calcul.' },
-            { t: '📊 Voici le détail :', indice: false, pourquoi: 'Un titre et un emoji font sérieux, sans rien prouver.' },
-            { t: '1 440,00 €', indice: true, pourquoi: 'C’est le montant TTC de la F-101 : son montant HT est de 1 200,00 €. Le calcul mélange HT et TTC.' },
-            { t: 'F-104 : 1 000,00 €', indice: true, pourquoi: 'La F-104 est datée du 2 décembre : elle n’est pas dans la bonne période.' },
-            { t: 'Total HT de novembre : 4 290,00 €', indice: true, pourquoi: 'Les lignes listées font 3 990,00 €, pas 4 290,00 € : le total ne correspond même pas à ses propres lignes. Le bon total HT de novembre est de 2 750,00 €.' },
-            { t: 'Calcul effectué avec précision.', indice: false, pourquoi: 'Une affirmation de précision n’est pas une preuve : c’est la vérification qui compte.' }] } },
-      { s: 'D’après l’export, quel est le total HT des factures de novembre ?', bonne: 0, options: ['2 750,00 €', '3 300,00 €', '3 750,00 €'],
-        explication: 'F-101, F-102, F-103 et F-105 : 1 200 + 800 + 450 + 300 = 2 750,00 € HT. 3 300,00 € est le TTC ; 3 750,00 € compte la F-104, datée de décembre.' },
-      { s: 'Slackbot te donne un total sans détail. Que fais-tu ?', bonne: 2, options: ['Tu l’acceptes s’il tombe sur un chiffre bien rond', 'Tu reposes la même question pour voir si le total change', 'Tu fais lister les lignes retenues, avec leur montant'],
-        explication: 'Le détail rend l’erreur visible. Reposer la question peut donner un autre total, sans dire lequel est juste.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 1, options: ['« Calcule rapidement le total en euros des factures de novembre de l’Atelier Dupont à partir de cet export, et présente-le joliment. »', '« Additionne les montants HT des factures du 1er au 30 novembre. Liste chaque facture retenue et son montant, puis le total. »', '« Donne-moi un total précis et bien présenté des factures de l’Atelier Dupont, avec un tableau clair et des couleurs. »'],
-        explication: 'Les 5 C (mission 2.1) : la colonne (HT), la période exacte, le détail attendu et ce qu’il faut signaler.' },
-      { s: 'Tu n’as que deux minutes pour vérifier. Que contrôles-tu ?', bonne: 0, options: ['Deux lignes et le total, recalculés toi-même', 'Seulement que le total a bien deux décimales', 'Rien : le détail des lignes est déjà donné'],
-        explication: 'Un échantillon recalculé suffit souvent à voir que tout le calcul est à reprendre.' }] },
-    quiz: [
-      { q: 'Une ligne de la réponse donne 1 440,00 € au lieu de 1 200,00 €. Que s’est-il passé ?', bonne: 2, choix: ['Une remise a été oubliée dans le calcul', 'La facture a été comptée deux fois', 'Le TTC a été pris à la place du HT'], explication: 'Sans précision, l’IA peut mélanger les colonnes : dis toujours HT ou TTC.' },
-      { q: 'Pourquoi faire lister les lignes retenues ?', bonne: 0, choix: ['Pour voir une ligne en trop, en moins ou fausse', 'Pour obtenir une réponse plus longue et complète', 'Pour que l’IA fasse son calcul plus vite'], explication: 'Le détail transforme un total invérifiable en calcul contrôlable.' }] },
-
-  '9.4': { titre: 'La fuite', seuil: 5,
-    chapo: 'Dossier n° 9.4 · Des données inutiles, un compte personnel et un lien partagé : la conversation a fuité. 5 minutes, +50 XP.',
-    lecons: [['Le strict nécessaire', 'Comme dans la mission 1.2 : ne donne à l’IA que ce dont la tâche a besoin. Pour une relance, le nom de la société et ce que dit la relance suffisent : ni IBAN, ni numéro de sécurité sociale, ni détail sur le gérant.'],
-      ['Un outil autorisé, avec ton compte professionnel', 'Seuls les outils de l’annexe 1 de la charte sont autorisés, comme Slackbot (mission 1.4). Un compte personnel, même sur un outil connu, est interdit au travail.'],
-      ['Un lien de conversation se partage comme un document', 'Partager le lien d’une conversation, c’est montrer tout ce qu’elle contient à tous ceux qui l’ouvrent, données comprises.'],
-      ['Signaler sans délai', 'La charte (article 3.2) : toute transmission de données à un outil non autorisé, toute fuite ou tout accès anormal est signalé sans délai aux référents IA et à la direction technique ; les signalements de bonne foi restent confidentiels.']],
-    exercice: { titre: 'Mène l’enquête', items: [
-      { s: CONSIGNE_DOC_N9, bonne: 0, explication: 'Trois indices : des données inutiles dans le prompt, un compte personnel sur un outil non autorisé, et le lien de la conversation partagé.',
-        doc: { titre: 'Pièce à conviction n° 9.4',
-          blocs: [
-            { type: 'prompt', qui: ['Camille, chargée de mission · ', ZN9(0)], p: [['Rédige un courrier de relance pour la SARL Atelier Dupont, qui n’a pas payé sa facture de novembre. ', ZN9(1)], [ZN9(2)]] },
-            { type: 'reponse', qui: 'ChatIA', p: [[ZN9(3)], ['Madame, Monsieur, sauf erreur de notre part, la facture de novembre reste impayée à ce jour…'], [ZN9(4)]] },
-            { type: 'note', qui: 'Ce qui s’est passé ensuite', p: [[ZN9(5)]] }],
-          zones: [
-            { t: 'compte personnel sur ChatIA, hors des outils du groupe', indice: true, pourquoi: 'Un outil absent de l’annexe 1 de la charte, et un compte personnel : interdit au travail (mission 1.4).' },
-            { t: 'Le gérant est Jean Dupont. IBAN FR00 0000 0000 0000 0000 0000 000, n° de sécurité sociale 1 00 00 00 000 000 00.', indice: true, pourquoi: 'Aucune de ces données n’est utile à une relance : elles sortent du strict nécessaire (mission 1.2).' },
-            { t: 'Merci beaucoup ! 🙏', indice: false, pourquoi: 'La politesse et l’emoji ne changent rien au problème.' },
-            { t: 'Voici un courrier professionnel, clair et bien structuré :', indice: false, pourquoi: 'Une annonce flatteuse : elle ne dit rien de ce qui a fuité.' },
-            { t: 'Je reste à ta disposition pour l’adapter.', indice: false, pourquoi: 'Une formule polie et habituelle : elle ne prouve rien.' },
-            { t: 'Camille a partagé le lien de la conversation dans le canal de l’équipe, pour que ses collègues réutilisent le courrier.', indice: true, pourquoi: 'Le lien montre toute la conversation, IBAN et numéro de sécurité sociale compris, à tous ceux qui l’ouvrent.' }] } },
-      { s: 'Pour ce courrier de relance, quelles informations fallait-il donner à l’IA ?', bonne: 1, options: ['Toutes, pour que le courrier soit le plus précis possible', 'Le nom de la société, la facture et son montant', 'Aucune : l’IA retrouve seule le bon client'],
-        explication: 'Le strict nécessaire (mission 1.2) : ce dont la relance a besoin, rien de plus.' },
-      { s: 'Dans quel outil fallait-il écrire ce prompt ?', bonne: 0, options: ['Dans Slackbot, avec ton compte professionnel', 'Dans ChatIA, en retirant seulement l’IBAN', 'Dans n’importe quel outil, en mode navigation privée'],
-        explication: 'Slackbot figure à l’annexe 1 de la charte (mission 1.4). Retirer une donnée ne rend pas un outil non autorisé acceptable.' },
-      { s: 'Comment aurait-il fallu écrire ce prompt ?', bonne: 2, options: ['« Rédige un courrier de relance pour la SARL Atelier Dupont. Le gérant est Jean Dupont : voici son IBAN et son adresse pour le règlement. »', '« Rédige vite une relance pour l’Atelier Dupont, je te colle tout le dossier client pour que tu aies bien le contexte. »', '« Rédige une relance courtoise pour la SARL Atelier Dupont : facture de novembre de [montant], impayée. 8 lignes, sans donnée personnelle. »'],
-        explication: 'Les 5 C (mission 2.1), dans Slackbot, avec le strict nécessaire et la consigne « sans aucune donnée personnelle ».' },
-      { s: 'Le prompt est parti et le lien a été partagé. Que fait Camille ?', bonne: 1, options: ['Elle supprime la conversation et n’en parle à personne', 'Elle le signale sans délai aux référents IA et à la direction technique', 'Elle attend de voir si quelqu’un a bien ouvert le lien partagé'],
-        explication: 'Charte, article 3.2 : toute fuite est signalée sans délai aux référents IA et à la direction technique. Supprimer n’efface pas ce qui a été envoyé, et un signalement de bonne foi reste confidentiel.' }] },
-    quiz: [
-      { q: 'Que montre un lien de conversation partagé ?', bonne: 0, choix: ['Toute la conversation, données comprises', 'Seulement la dernière réponse de l’IA', 'Rien, tant que la conversation reste dans un compte personnel'], explication: 'Un lien se partage comme un document : tout ce qu’il contient devient visible.' },
-      { q: 'Selon la charte, à qui signaler une fuite de données vers un outil non autorisé ?', bonne: 2, choix: ['Au client concerné, et à lui seulement', 'À personne, si la conversation est supprimée', 'Sans délai, aux référents IA et à la direction technique'], explication: 'Article 3.2 de la charte. Les signalements de bonne foi restent confidentiels.' }] }
+const TOTAL_N9 = 5, SEUIL_N9 = 4;
+const CONSIGNE_N9 = (prenom) => `Ton enquête : trouver <strong>pourquoi</strong>. Lis le prompt et ce que ${prenom} a fait, puis touche <strong>les erreurs</strong>. Une erreur, c’est ce qui a causé le problème : une information qui manque, une donnée en trop, le mauvais outil ou le mauvais compte, une vérification oubliée… Il y en a <strong>3</strong>. Ne touche pas <strong>les détails sans importance</strong> : ils sont bien dans la pièce, mais ils n’ont rien causé. Ensuite, <strong>répare</strong> : assemble le bon prompt, puis choisis le bon geste.`;
+const ENQUETES_N9 = {
+  '9.1': { prenom: 'Inès', utiles: '2.1 et 2.3',
+    constat: 'Inès a dit à son manager qu’aucun client n’attendait de réponse urgente. Pourtant, deux clients relançaient depuis la veille dans #client-garage-du-centre, un canal privé.',
+    blocs: [
+      { type: 'prompt', qui: 'Inès, chargée de mission · dans Slackbot', p: [[ZN9(0)]] },
+      { type: 'reponse', qui: 'Slackbot', contexte: true, p: [['Dans les canaux que tu peux consulter, je ne vois aucune demande urgente cette semaine.']] },
+      { type: 'faits', qui: 'Ce qu’a fait Inès', p: [[ZN9(1), ' Son collègue lui a donné le nom du canal privé du client. ', ZN9(2)], [ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Résume les demandes clients.', erreur: true, pourquoi: 'Ni la période, ni les canaux, ni ce qui la concerne : Slackbot ne sait pas où chercher (mission 2.3 : la période, le sujet et ce qui te concerne).' },
+      { t: 'Inès a repris le dossier du Garage du Centre lundi.', erreur: false, pourquoi: 'Reprendre un dossier est normal. Le problème vient de ce qu’elle a fait ensuite.' },
+      { t: 'Elle n’y avait pas encore été ajoutée.', erreur: true, pourquoi: 'Slackbot ne voit pas les canaux privés dont tu n’es pas membre (mission 2.3).' },
+      { t: 'Inès a écrit sa demande sur son téléphone, entre deux rendez-vous.', erreur: false, pourquoi: 'La demande aurait été la même sur ordinateur.' },
+      { t: 'Elle a transmis la réponse à son manager telle quelle : « Rien d’urgent cette semaine ».', erreur: true, pourquoi: 'La réponse disait « dans les canaux que tu peux consulter » : Inès n’a pas vérifié ce que couvrait le résumé avant de l’annoncer.' },
+      { t: 'Elle a remercié Slackbot d’un 👍.', erreur: false, pourquoi: 'La politesse ne change rien au résultat.' }],
+    prompt: { titre: 'Assemble le bon prompt', debut: 'Résume les demandes clients', lignes: [
+      { l: 'Où chercher', bonne: 'reçues dans #client-garage-du-centre et #client-imprimerie-du-port', autre: 'reçues dans tout Slack, tous canaux confondus' },
+      { l: 'Quand', bonne: 'depuis lundi :', autre: 'ces derniers temps :' },
+      { l: 'Ce qui me concerne', bonne: 'les clients qui attendent une réponse, et depuis quand,', autre: 'tout ce qui s’est dit, sans rien laisser de côté,' },
+      { l: 'La forme', bonne: 'en liste, la plus ancienne demande en premier.', autre: 'en un seul paragraphe, sans liste.' }],
+      explication: 'Les canaux, la période, ce qui te concerne et la forme : Slackbot cherche au bon endroit, et tu vois tout de suite qui attend depuis quand.' },
+    geste: { q: 'Avant de demander le résumé, que fait Inès ?', bonne: 1,
+      choix: ['Elle demande à Slackbot de chercher aussi dans les canaux privés de ses collègues', 'Elle demande à être ajoutée aux canaux privés des dossiers qu’elle reprend', 'Elle demande à son collègue de lui transférer tous les messages du client'],
+      explication: 'Slackbot ne voit pas les canaux privés dont tu n’es pas membre : une fois ajoutée au canal du client, Inès et Slackbot voient ses demandes. Slackbot ne contourne jamais les accès des autres.' } },
+  '9.2': { prenom: 'Thomas', utiles: '1.2, 4.1 et 4.2',
+    constat: 'Chaque lundi depuis trois semaines, le point de Thomas sur ses relances clients part dans #cabinet-annonces, lu par tout le cabinet, avec le téléphone des gérants.',
+    blocs: [
+      { type: 'prompt', qui: 'Thomas, chargé de mission · sa tâche planifiée dans Slackbot', p: [[ZN9(0), ', prépare le point sur les relances clients de la semaine, ', ZN9(1), ', ', ZN9(2), '.']] },
+      { type: 'faits', qui: 'Ce qu’a fait Thomas', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Chaque lundi à 9 h', erreur: false, pourquoi: 'Un bon rythme pour un point de semaine (mission 4.1).' },
+      { t: 'avec le nom du client, le montant dû et le téléphone du gérant', erreur: true, pourquoi: 'Une donnée en trop : le nom de la structure et le montant suffisent ; le téléphone du gérant est une donnée personnelle inutile (mission 1.2).' },
+      { t: 'pour #cabinet-annonces', erreur: true, pourquoi: 'Le mauvais endroit : un point sur tes relances est pour toi, ou pour l’équipe du dossier, pas pour tout le cabinet.' },
+      { t: 'Il a créé la tâche un jeudi après-midi, depuis son ordinateur.', erreur: false, pourquoi: 'Le jour et l’appareil n’ont rien causé.' },
+      /* 28/12 · 1 (J1, décision n° 220) : vérifié par Katia dans le vrai Slackbot le 27 décembre : une tâche planifiée peut envoyer un message dans un canal, après une validation (« Oui », « Toujours pour cette tâche », « Non ») */
+      { t: 'Slackbot lui a proposé un brouillon de la tâche : Thomas a cliqué sur « Créer une tâche » sans le lire. Le premier lundi, Slackbot lui a demandé s’il pouvait envoyer le message dans #cabinet-annonces : Thomas a cliqué sur « Toujours pour cette tâche ».', erreur: true, pourquoi: 'Rien n’est vérifié : ni le brouillon à la création, ni le message avant l’envoi. Avec « Toujours pour cette tâche », Slackbot ne demande plus rien : chaque lundi, le message part sans que personne ne le lise. Réponds « Oui » seulement après avoir lu le message (mission 4.2).' },
+      { t: 'Il a appelé la tâche « Point relances 📅 ».', erreur: false, pourquoi: 'Le nom et l’emoji n’ont rien causé.' }],
+    prompt: { titre: 'Assemble le bon prompt de la tâche', debut: '', lignes: [
+      { l: 'Quand', bonne: 'Chaque lundi à 9 h,', autre: 'Plusieurs fois par jour,' },
+      { l: 'Quoi', bonne: 'liste mes relances clients de la semaine,', autre: 'résume tout ce qui concerne mes clients,' },
+      { l: 'Quelles données', bonne: 'avec le nom de la structure, le montant et la date de relance, sans coordonnées personnelles,', autre: 'avec toutes les coordonnées des gérants, pour pouvoir les rappeler,' },
+      { l: 'Pour qui', bonne: 'pour moi, dans ma conversation avec Slackbot.', autre: 'pour #cabinet-annonces, que tout le monde soit au courant.' }],
+      explication: 'Le bon rythme, une consigne claire, le strict nécessaire et le bon destinataire : le point reste entre tes mains, et tu décides de ce que tu transmets.' },
+    geste: { q: 'Le message est déjà parti trois fois. Que fait Thomas ?', bonne: 0,
+      choix: ['Il retire les messages, corrige la tâche et le signale à son manager ou à un référent IA', 'Il met la tâche en pause sans rien dire, en attendant de voir ce qui se passe', 'Il laisse les messages en place : ils ont déjà été lus par tout le cabinet'],
+      explication: 'Les messages déjà publiés montrent encore les coordonnées : on les retire, on corrige la cause, et on prévient son manager ou un référent IA, comme dans la mission 1.2. Une pause ne répare rien.' } },
+  '9.3': { prenom: 'Nadia', utiles: '5.5 et 6.2',
+    constat: 'Trois relances de factures sont parties avec un mauvais délai de paiement. Toutes venaient de la compétence « Relance express », que Nadia avait partagée à son pôle.',
+    blocs: [
+      { type: 'competence', qui: 'Les étapes de la compétence de Nadia, gestionnaire comptable', p: [[ZN9(0)], ['Étape 2 : rédige la relance. ', ZN9(1)], ['Étape 3 : ', ZN9(2)]] },
+      { type: 'faits', qui: 'Ce qu’ont fait Nadia, puis ses collègues', p: [[ZN9(3)], [ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'Étape 1 : lis la facture jointe.', erreur: false, pourquoi: 'Une étape bien écrite, qui commence par un verbe d’action (mission 5.5).' },
+      { t: 'Écris toujours : « délai de paiement : 15 jours ».', erreur: true, pourquoi: 'Chaque facture a son propre délai. La compétence aurait dû le lire sur la facture, ou le demander quand il manque, plutôt que deviner (mission 5.5, « Les limites »).' },
+      { t: 'propose la relance avec un ton courtois.', erreur: false, pourquoi: 'C’est même une bonne consigne. Le problème est ailleurs.' },
+      { t: 'Nadia a créé la compétence un vendredi après-midi.', erreur: false, pourquoi: 'Le jour n’a rien causé.' },
+      { t: 'Elle l’a partagée dans le canal du pôle le jour même, sans passer par la revue Kerogo Tools.', erreur: true, pourquoi: 'Pour toi, une compétence est libre ; pour la partager, elle passe d’abord par la revue et reçoit le label Kerogo Tools (mission 6.2, charte article 4.3).' },
+      { t: 'Ses collègues l’ont lancée sur leurs dossiers et ont envoyé les relances sans les relire.', erreur: true, pourquoi: 'Ce qui part chez le client reste sous ta responsabilité, même quand une compétence l’a préparé.' }],
+    prompt: { titre: 'Assemble la bonne étape 2', debut: 'Étape 2 : rédige la relance.', lignes: [
+      { l: 'Le délai', bonne: 'Reprends le délai de paiement écrit sur la facture.', autre: 'Écris 30 jours, c’est plus souple pour le client.' },
+      { l: 'S’il manque', bonne: 'S’il n’y est pas, demande-le à l’utilisateur.', autre: 'S’il n’y est pas, choisis le délai le plus courant.' },
+      { l: 'Le résultat', bonne: 'Propose la relance, à relire avant l’envoi.', autre: 'Envoie la relance dès qu’elle est prête.' }],
+      explication: 'La compétence lit l’information là où elle est, demande ce qui manque au lieu de deviner, et laisse la relecture à la personne qui envoie.' },
+    geste: { q: 'Nadia veut que son pôle utilise sa compétence corrigée. Que fait-elle ?', bonne: 2,
+      choix: ['Elle la repartage dans le canal du pôle avec la mention « à relire avant usage »', 'Elle demande à son manager de la tester, puis elle la repartage à son pôle', 'Elle la dépose au catalogue en demande de validation, et la partage une fois labellisée'],
+      explication: 'La revue Kerogo Tools vérifie la sécurité, la fiabilité et la capacité à servir tout le groupe avant le partage. Un avertissement ou un test par le manager ne remplace pas le label.' } },
+  '9.4': { prenom: 'Camille', utiles: '1.2, 1.4 et 2.1',
+    constat: 'L’IBAN et le numéro de sécurité sociale du gérant de l’Atelier Dupont sont visibles par toute l’équipe, dans un lien de conversation partagé.',
+    blocs: [
+      { type: 'prompt', qui: ['Camille, chargée de mission · ', ZN9(0)], p: [['Rédige un courrier de relance ', ZN9(1), ' pour la SARL Atelier Dupont, qui n’a pas payé sa facture de novembre. ', ZN9(2)], [ZN9(3)]] },
+      { type: 'reponse', qui: 'ChatIA', contexte: true, p: [['Madame, Monsieur, sauf erreur de notre part, la facture de novembre reste impayée à ce jour…']] },
+      { type: 'faits', qui: 'Ce qu’a fait Camille', p: [[ZN9(4)], [ZN9(5)]] }],
+    zones: [
+      { t: 'sur son compte personnel ChatIA, hors des outils du groupe', erreur: true, pourquoi: 'Un outil absent de l’annexe 1 de la charte, et un compte personnel : interdit au travail (mission 1.4).' },
+      { t: 'courtois', erreur: false, pourquoi: 'Une consigne de ton, sans donnée personnelle.' },
+      { t: 'Le gérant est Jean Dupont. IBAN FR00 0000 0000 0000 0000 0000 000, n° de sécurité sociale 1 00 00 00 000 000 00.', erreur: true, pourquoi: 'Aucune de ces données n’est utile à une relance : elles sortent du strict nécessaire (mission 1.2).' },
+      { t: 'Merci beaucoup ! 🙏', erreur: false, pourquoi: 'La politesse ne change rien.' },
+      { t: 'Elle a fait la demande depuis son poste, au bureau.', erreur: false, pourquoi: 'Le lieu n’a rien causé : ce sont l’outil et le compte qui posent problème.' },
+      { t: 'Elle a partagé le lien de la conversation dans le canal de l’équipe, pour que ses collègues réutilisent le courrier.', erreur: true, pourquoi: 'Un lien montre toute la conversation, données comprises, à tous ceux qui l’ouvrent.' }],
+    prompt: { titre: 'Assemble le bon prompt', debut: '', lignes: [
+      { l: 'L’outil', bonne: 'Dans Slackbot, avec mon compte professionnel :', autre: 'Dans ChatIA, en mode navigation privée :' },
+      { l: 'Le client', bonne: 'rédige une relance pour la SARL Atelier Dupont,', autre: 'rédige une relance pour Jean Dupont, gérant, avec ses coordonnées,' },
+      { l: 'Les faits', bonne: 'facture de novembre de [montant], impayée,', autre: 'je te colle tout le dossier client pour le contexte,' },
+      { l: 'La forme', bonne: 'en 8 lignes, ton courtois, sans donnée personnelle.', autre: 'le plus complet possible, sans limite de longueur.' }],
+      explication: 'Les 5 C (mission 2.1), dans un outil autorisé, avec le strict nécessaire : le nom de la structure et la facture suffisent.' },
+    geste: { q: 'Le prompt est parti et le lien est partagé. Que fait Camille ?', bonne: 1,
+      choix: ['Elle supprime la conversation et n’en parle à personne', 'Elle le signale sans délai aux référents IA et à la direction technique', 'Elle attend de voir si quelqu’un a bien ouvert le lien partagé'],
+      explication: 'Charte, article 3.2 : toute fuite est signalée sans délai aux référents IA et à la direction technique. Supprimer n’efface pas ce qui a été envoyé, et un signalement de bonne foi reste confidentiel.' } }
 };
+/* Fiche commune (titre, chapo, seuil) : l'Admin, la progression et les tests lisent MISSIONS_DEF ; l'enquête elle-même est dans ENQUETES_N9 */
+const MISSIONS_DEF_N9 = {
+  '9.1': { titre: 'Le résumé qui n’a pas tout vu', chapo: 'Dossier n° 9.1 · « Rien d’urgent cette semaine »… alors que deux clients attendaient une réponse. 5 minutes, +50 XP.' },
+  '9.2': { titre: 'Le point du lundi parti au mauvais endroit', chapo: 'Dossier n° 9.2 · Une tâche planifiée, un message envoyé chaque lundi sans relecture, et des coordonnées lues par tout le cabinet. 5 minutes, +50 XP.' },
+  '9.3': { titre: 'La compétence partagée trop tôt', chapo: 'Dossier n° 9.3 · Une compétence partagée le jour même, et trois relances parties avec un mauvais délai. 5 minutes, +50 XP.' },
+  '9.4': { titre: 'La fuite', chapo: 'Dossier n° 9.4 · Des données inutiles, un compte personnel et un lien partagé : la conversation a fuité. 5 minutes, +50 XP.' }
+};
+Object.keys(MISSIONS_DEF_N9).forEach((id) => Object.assign(MISSIONS_DEF_N9[id], { seuil: SEUIL_N9, enquete: true, lecons: [], exercice: { titre: 'Mène l’enquête', items: [] }, quiz: [] }));
 Object.assign(MISSIONS_DEF, MISSIONS_DEF_N9);
-/* La pièce à conviction : juste avec les 3 indices et aucun leurre */
-const docJusteN9 = (x, sel) => { const Z = x.doc.zones, l = sel || []; return Z.every((z, k) => (l.indexOf(k) !== -1) === !!z.indice); };
-const NOMS_BLOCS_N9 = { prompt: 'Prompt', reponse: 'Réponse', extrait: 'Extrait', tableau: 'Export', note: 'Et ensuite' };
-function docFouilleHtml(x, i, etat) {
-  const D = x.doc, sel = (etat.doc || {})[i] || [], fait = !!(etat.docFait || {})[i] || etat.verifie;
+const NOMS_BLOCS_N9 = { prompt: 'Prompt', reponse: 'Réponse', competence: 'Compétence', faits: 'Ce qui s’est passé' };
+/* Points de la pièce : 1 par erreur trouvée, 1 de moins par détail touché, jamais moins de 0 */
+function pointsPieceN9(E, sel) {
+  const l = sel || [], trouvees = E.zones.filter((z, k) => z.erreur && l.indexOf(k) !== -1).length, touches = E.zones.filter((z, k) => !z.erreur && l.indexOf(k) !== -1).length;
+  return { trouvees, touches, points: Math.max(0, trouvees - touches), erreurs: E.zones.filter((z) => z.erreur).length };
+}
+const promptJusteN9 = (E, briques) => E.prompt.lignes.every((x, k) => (briques || {})[k] === 'bonne');
+function scoreN9(E, etat) { return pointsPieceN9(E, etat.sel).points + (etat.promptFait && promptJusteN9(E, etat.briques) ? 1 : 0) + (etat.gesteFait && etat.geste === E.geste.bonne ? 1 : 0); }
+function pieceN9Html(id, E, etat) {
+  const sel = etat.sel || [], fait = !!etat.pieceFaite;
   const zone = (k) => {
-    const Z = D.zones[k], pris = sel.indexOf(k) !== -1;
-    const cls = 'doc-zone' + (pris ? ' pris' : '') + (fait ? (Z.indice ? ' indice' : ' leurre') : '');
-    return `<button type="button" role="checkbox" class="${cls}" data-doc-item="${i}" data-doc-zone="${k}" aria-checked="${pris}"${fait ? ' aria-disabled="true"' : ''}>${Z.t}${fait ? `<span class="doc-num" aria-hidden="true">${k + 1}</span>` : ''}</button>`;
+    const Z = E.zones[k], pris = sel.indexOf(k) !== -1;
+    const cls = 'doc-zone' + (pris ? ' pris' : '') + (fait ? (Z.erreur ? ' erreur' : ' sans-importance') : '');
+    return `<button type="button" role="checkbox" class="${cls}" data-enq-zone="${k}" aria-checked="${pris}"${fait ? ' aria-disabled="true"' : ''}>${Z.t}${fait ? `<span class="doc-num" aria-hidden="true">${k + 1}</span>` : ''}</button>`;
   };
   const morceaux = (p) => (Array.isArray(p) ? p : [p]).map((m) => (m && typeof m === 'object' ? zone(m.z) : esc(m))).join('');
-  const bloc = (b) => `<div class="doc-bloc doc-${b.type}"><p class="doc-qui"><span class="doc-etiquette">${NOMS_BLOCS_N9[b.type] || ''}</span> ${morceaux(b.qui)}</p>
-    ${b.type === 'tableau' ? `<div class="doc-tableau-defile"><table class="doc-tableau"><thead><tr>${b.entetes.map((e) => `<th scope="col">${esc(e)}</th>`).join('')}</tr></thead><tbody>${b.lignes.map((l) => `<tr>${l.map((c) => `<td>${morceaux(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-      : `<div class="doc-texte">${b.p.map((p) => `<p>${morceaux(p)}</p>`).join('')}</div>`}</div>`;
-  const juste = docJusteN9(x, sel);
-  return `<div class="doc-fouille">
-    <p class="doc-consigne">${x.s}</p>
-    <figure class="doc-piece" aria-label="${esc(D.titre)}"><figcaption><span class="doc-genre">Conversation avec l’IA</span> ${esc(D.titre)} · fictive</figcaption>
-      ${D.blocs.map(bloc).join('')}</figure>
-    ${fait ? `<span class="coche" hidden></span><p class="doc-bilan ${juste ? 'juste' : 'faux'}"><strong>${juste ? 'Bien vu : les 3 indices, et aucun leurre.' : 'Pas tout à fait : il fallait les 3 indices, et aucun leurre.'}</strong> En vert, les indices ; en gris, les leurres.</p>
-      <ol class="doc-explications">${D.zones.map((Z, k) => { const pris = sel.indexOf(k) !== -1;
-        return `<li class="${Z.indice ? 'indice' : 'leurre'}" value="${k + 1}"><strong>${Z.indice ? 'Indice' : 'Leurre'}${Z.indice ? (pris ? ' trouvé' : ' manqué') : (pris ? ' sélectionné' : '')}</strong> : ${Z.pourquoi}</li>`; }).join('')}</ol>`
-      : `<div class="doc-actions"><button type="button" class="btn btn-contour" data-doc-valider="${i}"${sel.length ? '' : ' aria-disabled="true"'}>Valider ma sélection</button><p class="doux" style="font-size:14px;margin:0" aria-live="polite">${sel.length ? sel.length + ' ' + accord(sel.length, 'passage sélectionné', 'passages sélectionnés') : 'Aucun passage sélectionné'}</p></div>`}
-  </div>`;
+  const bloc = (b) => `<div class="doc-bloc doc-${b.type}"><p class="doc-qui"><span class="doc-etiquette">${NOMS_BLOCS_N9[b.type] || ''}</span> ${morceaux(b.qui)}${b.contexte ? ' <span class="enq-contexte">pour le contexte : rien à toucher ici</span>' : ''}</p>
+    ${b.type === 'faits' ? `<ul class="enq-actions">${b.p.map((p) => `<li>${morceaux(p)}</li>`).join('')}</ul>` : `<div class="doc-texte">${b.p.map((p) => `<p>${morceaux(p)}</p>`).join('')}</div>`}</div>`;
+  const P = pointsPieceN9(E, sel);
+  return `<figure class="doc-piece" aria-label="Pièce de l’affaire ${id}"><figcaption><span class="doc-genre">La pièce</span> Affaire ${id} · fictive</figcaption>${E.blocs.map(bloc).join('')}</figure>
+    ${fait ? `<p class="doc-bilan ${P.points === 3 ? 'juste' : 'faux'}" tabindex="-1"><strong>${P.trouvees} ${accord(P.trouvees, 'erreur trouvée', 'erreurs trouvées')} sur 3${P.touches ? ', ' + P.touches + ' ' + accord(P.touches, 'détail sans importance touché', 'détails sans importance touchés') : ''} : ${P.points} ${accord(P.points, 'point', 'points')} sur 3.</strong> En vert, les erreurs ; en gris, les détails sans importance.</p>
+      <p class="surtitre" style="margin:0">Ce qu’il fallait voir</p>
+      <ol class="doc-explications">${E.zones.map((Z, k) => { const pris = sel.indexOf(k) !== -1;
+        return `<li class="${Z.erreur ? 'erreur' : 'sans-importance'}" value="${k + 1}"><strong>${Z.erreur ? 'Erreur' + (pris ? ' trouvée' : ' manquée') : 'Sans importance' + (pris ? ' (touché)' : '')}</strong> : ${Z.pourquoi}</li>`; }).join('')}</ol>`
+      : `<div class="doc-actions"><button type="button" class="btn btn-fort" id="enq-valider-piece"${sel.length ? '' : ' aria-disabled="true"'}>Valider ma sélection</button><p class="doux" style="font-size:14px;margin:0" aria-live="polite">${sel.length ? sel.length + ' ' + accord(sel.length, 'passage touché', 'passages touchés') : 'Aucun passage touché'}</p></div>`}`;
 }
-/* Branche les passages de la pièce et « Valider ma sélection » (rendreMissionFiche) */
-function brancherDocFouille(ex, etat, dessiner) {
-  document.querySelectorAll('[data-doc-zone]').forEach((z) => { z.onclick = () => {
-    if (z.getAttribute('aria-disabled') === 'true') return;
-    const i = Number(z.dataset.docItem), k = Number(z.dataset.docZone);
-    etat.doc = Object.assign({}, etat.doc);
-    const l = (etat.doc[i] || []).slice(), p = l.indexOf(k);
-    if (p === -1) l.push(k); else l.splice(p, 1);
-    etat.doc[i] = l;
-    dessiner();
-    const f = document.querySelector(`[data-doc-item="${i}"][data-doc-zone="${k}"]`); if (f) f.focus({ preventScroll: true });
-  }; });
-  document.querySelectorAll('[data-doc-valider]').forEach((b) => { b.onclick = () => {
-    const i = Number(b.dataset.docValider), x = ex.items[i], l = (etat.doc || {})[i] || [];
-    if (!l.length) return;
-    etat.docFait = Object.assign({}, etat.docFait, { [i]: true });
-    etat.rep[i] = docJusteN9(x, l) ? x.bonne : (x.bonne + 1) % 3;
-    dessiner();
-    const f = document.querySelector('.doc-bilan'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
-  }; });
+function promptN9Html(id, E, etat) {
+  const P = E.prompt, B = etat.briques || {}, fait = !!etat.promptFait, complet = P.lignes.every((_, k) => B[k]);
+  const lignes = P.lignes.map((x, k) => {
+    const opts = melanger(id + 'brique' + k, ['bonne', 'autre']);
+    return `<fieldset class="enq-ligne${fait ? (B[k] === 'bonne' ? ' juste' : ' faux') : ''}"><legend>${esc(x.l)}</legend><div class="enq-briques">${opts.map(([v]) =>
+      `<label class="enq-brique${B[k] === v ? ' choisie' : ''}${fait ? (v === 'bonne' ? ' bonne' : (B[k] === v ? ' mauvaise' : '')) : ''}"><input type="radio" name="enq-b${k}" value="${v}" data-enq-brique="${k}" ${B[k] === v ? 'checked' : ''} ${fait ? 'disabled' : ''}><span>${esc(x[v])}</span></label>`).join('')}</div></fieldset>`;
+  }).join('');
+  const texte = [P.debut].concat(P.lignes.map((x, k) => (B[k] ? x[B[k]] : '…'))).filter(Boolean).join(' ');
+  const juste = promptJusteN9(E, B);
+  return `<div class="enq-lignes">${lignes}</div>
+    <div class="enq-apercu"><p class="surtitre" style="margin:0">Ton prompt</p><p class="enq-apercu-texte">« ${esc(texte)} »</p></div>
+    ${fait ? `<p class="doc-bilan ${juste ? 'juste' : 'faux'}"><strong>${juste ? 'Bien assemblé : 1 point.' : 'Pas tout à fait : 0 point.'}</strong> ${P.explication}</p>`
+      : `<div class="doc-actions"><button type="button" class="btn btn-fort" id="enq-valider-prompt" ${complet ? '' : 'disabled'}>Vérifier mon prompt</button><p class="doux" style="font-size:14px;margin:0">${complet ? 'Toutes les lignes sont choisies.' : 'Choisis une brique pour chaque ligne.'}</p></div>`}`;
 }
-
+function gesteN9Html(id, E, etat) {
+  const G = E.geste, fait = !!etat.gesteFait;
+  return `<fieldset class="enq-geste"><legend>${esc(G.q)}</legend>${melanger(id + 'geste', G.choix).map(([c, k]) => {
+    let cls = etat.geste === k ? 'coche' : '';
+    if (fait) cls = k === G.bonne ? 'bonne' : (etat.geste === k ? 'mauvaise' : '');
+    return `<label class="choix ${cls}"><input type="radio" name="enq-geste" value="${k}" ${etat.geste === k ? 'checked' : ''} ${fait ? 'disabled' : ''}>${esc(c)}</label>`; }).join('')}
+    ${fait ? `<p class="explication"><strong>${etat.geste === G.bonne ? 'Bien vu : 1 point.' : 'Pas tout à fait : 0 point.'}</strong> ${G.explication}</p>` : ''}</fieldset>`;
+}
+function rendreEnqueteN9(id) {
+  arreterMinuteur();
+  navActive('progression', 'mission');
+  const d = MISSIONS_DEF[id], E = ENQUETES_N9[id];
+  const etat = Object.assign({ sel: [], briques: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
+  const garder = () => ({ sel: etat.sel, pieceFaite: etat.pieceFaite, briques: etat.briques, promptFait: etat.promptFait, geste: etat.geste, gesteFait: etat.gesteFait });
+  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (etat.sel.length > 0 || Object.keys(etat.briques).length > 0), sauver: () => sauverReprise(id, garder()) };
+  const dessiner = (focus) => {
+    const defil = window.scrollY, score = scoreN9(E, etat);
+    vue.innerHTML = `<div class="pile enquete-n9" style="max-width:980px;margin:0 auto">
+      ${bandeauMission(id)}
+      ${entreteMission(id, d.titre, d.chapo)}
+      <section class="carte enq-consigne" style="display:flex;flex-direction:column;gap:12px">
+        <p class="surtitre">Le constat</p>
+        <p class="enq-constat">${esc(E.constat)}</p>
+        <p style="line-height:1.6;margin:0">${CONSIGNE_N9(esc(E.prenom))}</p>
+        <p class="doux" style="font-size:14px;margin:0">Missions utiles pour cette enquête : ${esc(E.utiles)}.</p>
+      </section>
+      <section class="carte enq-etape" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">1 · La pièce : trouve les 3 erreurs</p>
+        ${pieceN9Html(id, E, etat)}
+      </section>
+      ${etat.pieceFaite ? `<section class="carte enq-etape" id="enq-prompt" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">2 · Répare : ${esc(E.prompt.titre.charAt(0).toLowerCase() + E.prompt.titre.slice(1))}</p>
+        <p class="doux" style="margin:0;line-height:1.55">Pour chaque ligne, choisis la bonne brique.</p>
+        ${promptN9Html(id, E, etat)}
+      </section>` : ''}
+      ${etat.promptFait ? `<section class="carte enq-etape" id="enq-geste" style="display:flex;flex-direction:column;gap:14px">
+        <p class="surtitre">3 · Répare : le bon geste</p>
+        ${gesteN9Html(id, E, etat)}
+        ${etat.gesteFait ? (etat.valide !== null ? verdictMission(etat.valide, score + '/' + TOTAL_N9 + ' ' + accord(score, 'point', 'points') + (etat.valide ? '.' : ' : il en faut ' + SEUIL_N9 + '. Relis « Ce qu’il fallait voir », puis refais l’enquête.'), id)
+          : `${blocAvis(id)}<div class="boutons"><button type="button" class="btn btn-citron" id="valider" ${avisComplet(id) && !etat.envoi ? '' : 'disabled'}>${etat.envoi ? 'Enregistrement…' : 'Valider ma mission'}</button><p class="doux" style="font-size:14px">${score}/${TOTAL_N9} ${accord(score, 'point', 'points')} : il en faut ${SEUIL_N9}.</p></div>`)
+          : `<div class="boutons"><button type="button" class="btn btn-fort" id="enq-valider-geste" ${etat.geste !== undefined && etat.geste !== null ? '' : 'disabled'}>Valider mon choix</button></div>`}
+      </section>` : ''}
+    </div>`;
+    window.scrollTo(0, defil);
+    if (SESSION && SESSION.sauver && etat.valide === null) SESSION.sauver();
+    brancherAvis(id, dessiner);
+    document.querySelectorAll('[data-enq-zone]').forEach((z) => { z.onclick = () => {
+      if (z.getAttribute('aria-disabled') === 'true') return;
+      const k = Number(z.dataset.enqZone), l = etat.sel.slice(), p = l.indexOf(k);
+      if (p === -1) l.push(k); else l.splice(p, 1);
+      etat.sel = l; dessiner('[data-enq-zone="' + k + '"]');
+    }; });
+    const vp = document.getElementById('enq-valider-piece');
+    if (vp) vp.onclick = () => { if (!etat.sel.length) return; etat.pieceFaite = true; dessiner('.doc-bilan'); };
+    document.querySelectorAll('[data-enq-brique]').forEach((r) => { r.onchange = () => { etat.briques = Object.assign({}, etat.briques, { [r.dataset.enqBrique]: r.value }); dessiner('[data-enq-brique="' + r.dataset.enqBrique + '"][value="' + r.value + '"]'); }; });
+    const vpr = document.getElementById('enq-valider-prompt');
+    if (vpr) vpr.onclick = () => { etat.promptFait = true; dessiner('#enq-geste input'); };
+    document.querySelectorAll('input[name="enq-geste"]').forEach((r) => { r.onchange = () => { etat.geste = Number(r.value); dessiner('input[name="enq-geste"][value="' + r.value + '"]'); }; });
+    const vg = document.getElementById('enq-valider-geste');
+    if (vg) vg.onclick = () => { etat.gesteFait = true; dessiner('#enq-geste .explication'); };
+    const v = document.getElementById('valider');
+    if (v) v.onclick = async () => {
+      etat.envoi = true; dessiner();
+      try { const res = await envoyerMission(id, scoreN9(E, etat), TOTAL_N9); etat.valide = !!res.reussie; effacerReprise(id); SESSION = null; }
+      catch (e) { toast('Enregistrement impossible', messageErreur(e)); }
+      etat.envoi = false; dessiner('.verdict');
+    };
+    const r = document.getElementById('reessayer');
+    if (r) r.onclick = () => { effacerReprise(id); rendreEnqueteN9(id); window.scrollTo(0, 0); };
+    brancherRecommencer(id, () => rendreEnqueteN9(id));
+    brancherRetour(id);
+    if (focus) { const f = document.querySelector(focus); if (f) { if (!f.hasAttribute('tabindex') && !/^(BUTTON|INPUT)$/.test(f.tagName)) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+  };
+  if (lireReprise(id)) signalerReprise();
+  dessiner();
+  window.scrollTo(0, 0);
+}
+/* Versions par métier (niveau 0, 13/12 · 1) : une situation avec « metiers » prend le texte du pôle de la personne */
 function missionPourMetier(d) {
   if (!d || !d.exercice || !d.exercice.items.some((x) => x.metiers)) return d;
   const J = (ETAT && ETAT.joueur) || {}, m = J.metier || (posteDe(J.poste) || {}).metier || '';
-  return Object.assign({}, d, { exercice: Object.assign({}, d.exercice, { items: d.exercice.items.map((x) => x.metiers && x.metiers[m] ? Object.assign({}, x, { s: x.metiers[m] }) : x) }) });
+  return Object.assign({}, d, { exercice: Object.assign({}, d.exercice, { items: d.exercice.items.map((x) => x.metiers && x.metiers[m] ? Object.assign({}, x, typeof x.metiers[m] === 'string' ? { s: x.metiers[m] } : x.metiers[m]) : x) }) });
 }
 function rendreMissionFiche(id) {
   arreterMinuteur();
   navActive('progression', 'mission');
   const d = missionPourMetier(missionAvecVariantes(id, missionV2(id, missionCorrigee(id, MISSIONS_DEF[id])))), ex = d.exercice, total = ex.items.length + d.quiz.length;
   const etat = Object.assign({ rep: {}, verifie: false, quiz: {} }, lireReprise(id) || {}, { valide: null, envoi: false });
-  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0 || Object.keys(etat.doc || {}).length > 0),
-    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz, doc: etat.doc, docFait: etat.docFait }) };   /* 20/12 · 3 : document à fouiller du niveau 9 gardé aussi */
+  SESSION = { nom: 'la mission ' + id, active: () => etat.valide === null && (Object.keys(etat.rep).length > 0 || Object.keys(etat.quiz).length > 0),
+    sauver: () => sauverReprise(id, { rep: etat.rep, verifie: etat.verifie, quiz: etat.quiz }) };
   /* Exercices v2 : l'ordre des situations change à chaque essai (comme celui des réponses) */
-  const V2 = fonction('exercicesV2'), ordreBrut = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
-  /* 20/12 · 3 : le document à fouiller (niveau 9) ouvre toujours l'exercice */
-  const ordreSit = ordreBrut.filter((i) => ex.items[i].doc).concat(ordreBrut.filter((i) => !ex.items[i].doc));
+  const V2 = fonction('exercicesV2'), ordreSit = V2 ? melanger(id + 'ordre', ex.items).map((p) => p[1]) : ex.items.map((_, i) => i);
   const dessiner = () => {
     const defil = window.scrollY;
     const bonsEx = ex.items.filter((x, i) => etat.rep[i] === x.bonne).length, bonsQuiz = d.quiz.filter((q, i) => etat.quiz[i] === q.bonne).length;
@@ -7415,11 +7553,6 @@ function rendreMissionFiche(id) {
       /* 16/12 · 3 (B4, interrupteur « bonnesReponses ») : après une mauvaise réponse, la bonne réponse et l'explication tout de suite */
       const montreReponse = etat.valide === true || fonction('bonnesReponses');
       return `<div class="exo-liste${carrousel ? ' carrousel' : ''}" id="exo-liste">${ordreSit.map((i, pos) => { const x = ex.items[i], juste = etat.rep[i] === x.bonne;
-        if (x.doc) return `<article class="exo-situation exo-doc${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
-          <p class="surtitre exo-num">Situation ${pos + 1} sur ${ex.items.length} · ${esc(x.doc.titre)}</p>
-          ${docFouilleHtml(x, i, etat)}
-          ${etat.verifie ? `<div class="exo-retour"><p><strong>${juste ? 'Bien vu !' : 'À revoir.'}</strong> ${x.explication}</p></div>` : ''}
-        </article>`;
         return `<article class="exo-situation${etat.verifie ? (juste ? ' juste' : ' faux') : ''}" data-situation-pos="${pos}">
           <p class="surtitre exo-num">Situation ${pos + 1} sur ${ex.items.length}</p>
           <p class="exo-texte">${x.s}</p>
@@ -7450,7 +7583,7 @@ function rendreMissionFiche(id) {
       <section class="carte bloc-exercice" style="display:flex;flex-direction:column;gap:22px">
         <p class="surtitre">Exercice</p>
         <h2 class="titre" style="font-size:26px">${ex.titre}</h2>
-        ${V2 ? exerciceV2() : ordreSit.map((i) => [ex.items[i], i]).map(([x, i], pos) => x.doc ? `<fieldset class="exo-doc"><legend>${pos + 1}. ${esc(x.doc.titre)}</legend>${docFouilleHtml(x, i, etat)}${etat.verifie ? `<p class="explication"><strong>${etat.rep[i] === x.bonne ? 'Bien vu !' : 'Pas tout à fait.'}</strong> ${x.explication}</p>` : ''}</fieldset>` : `<fieldset><legend>${pos + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
+        ${V2 ? exerciceV2() : ordreSit.map((i) => [ex.items[i], i]).map(([x, i], pos) => `<fieldset><legend>${pos + 1}. ${x.s}</legend><div class="choix-ligne">${(x.options ? melanger(id + 'x' + i, x.options) : melanger(id + 'opts', ex.options)).map(([o, k]) => {
           let style = '';
           if (etat.verifie) style = k === x.bonne ? 'background:var(--bon);border-color:var(--citron)' : (etat.rep[i] === k ? 'background:var(--faux);border-color:var(--corail)' : '');
           return `<button type="button" data-item="${i}" data-option="${k}" aria-pressed="${etat.rep[i] === k}" ${etat.verifie ? 'disabled' : ''} style="${style};text-align:left">${o}</button>`; }).join('')}</div>
@@ -7473,7 +7606,6 @@ function rendreMissionFiche(id) {
     </div>`;
     window.scrollTo(0, defil);
     brancherAvis(id, dessiner);
-    brancherDocFouille(ex, etat, dessiner);   /* 20/12 · 3 : niveau 9 */
     if (SESSION && SESSION.sauver && etat.valide === null) SESSION.sauver();
     const car = document.querySelector('.exo-liste.carrousel');
     if (car) { car.scrollLeft = (etat.pos || 0) * car.clientWidth; car.onscroll = () => { etat.pos = Math.round(car.scrollLeft / car.clientWidth); }; }
@@ -8022,9 +8154,14 @@ async function rendreQuizMois(moisTest) {
 /* Formulaire Kerogo Tools (raccourci Slack) : proposer une idée ou signaler un problème.
    Interrupteur « formulaire » (28 novembre 2026) : le formulaire de l'Académie à la place du raccourci (rendreDemande). */
 const LIEN_FORMULAIRE = 'https:' + '/' + '/slack.com/shortcuts/Ft0BSRJTS38U/351bba1a2a9a268c6b4016840bc382b1';
-const boutonFormulaire = (cls) => fonction('formulaire')
-  ? `<button type="button" class="btn ${cls || 'btn-citron'}" data-aller="demande" data-formulaire>Proposer une idée ou signaler un problème</button>`
-  : `<a class="btn ${cls || 'btn-citron'}" href="${LIEN_FORMULAIRE}" target="_blank" rel="noopener" data-formulaire>Proposer une idée ou signaler un problème</a>`;
+/* 30/12 · 1 (J1, Katia, 30 décembre) : un seul formulaire, celui de l'app Slack « Formulaire Kerogo Tools » (bouton en bas de
+   #kerogo-tools, ou /kerogo-tools), en service depuis le 30 décembre à 20 h 54. Le bouton ouvre le canal #kerogo-tools dans Slack ;
+   le formulaire de l'AcademIA (rendreDemande, FormulaireDemande.js) n'est plus proposé, quel que soit l'interrupteur « formulaire ».
+   Code gardé, retiré après le lancement. LIEN_FORMULAIRE (ancien raccourci) n'est plus utilisé. */
+const LIEN_CANAL_KEROGO_TOOLS = 'https:' + '/' + '/slack.com/app_redirect?channel=C0AES0RVB1T';
+const AIDE_FORMULAIRE_SLACK = 'Utilise le bouton « Formulaire Kerogo Tools » en bas du canal, ou tape /kerogo-tools.';
+const formulaireAcademie = () => false;
+const boutonFormulaire = (cls, libelle) => `<a class="btn ${cls || 'btn-citron'}" href="${LIEN_CANAL_KEROGO_TOOLS}" target="_blank" rel="noopener" data-formulaire>${esc(libelle || 'Proposer une idée ou signaler un problème')}</a><p class="doux aide-formulaire-slack" style="flex:1 1 100%;margin:4px 0 0;font-size:13px;line-height:1.5">${esc(AIDE_FORMULAIRE_SLACK)}</p>`;
 
 /* Choix des colonnes du Catalogue relevés le 28 novembre 2026 (le serveur relit la liste avant de créer la demande) */
 const DEMANDE_CHOIX = {
@@ -8466,6 +8603,9 @@ function placerAssistant() {
     z.classList.toggle('cede', touche(r));
     /* 20/12 · 3 (Katia) : la bulle ne couvre pas non plus le texte d'une explication (pièce du niveau 9, retours des missions) */
     document.querySelectorAll('.doc-explications li, .doc-bilan, .exo-retour, .explication, .verdict').forEach((el) => { const t = el.getBoundingClientRect(); if (t.width > 0 && t.height > 0) cibles.push(t); });
+    /* 28/12 · 1 (J1, Katia) : dans une mission, la bulle ne cache aucun texte (« À retenir », titres, questions), sur ordinateur comme sur téléphone */
+    if (vue && vue.dataset.rubrique === 'mission') vue.querySelectorAll('h1, h2, h3, p, li, legend, .surtitre, .titre, td, th').forEach((el) => {
+      if (!el.textContent.trim()) return; const t = el.getBoundingClientRect(); if (t.width > 0 && t.height > 0) cibles.push(t); });
     z.classList.toggle('bulle-cede', touche(document.getElementById('assistant-bulle')));
   });
 }
@@ -8937,11 +9077,11 @@ const ETAPES_VISITE = [
   { cible: '#salut-xp', titre: 'Tes XP', texte: 'Les XP (points d’expérience) mesurent ta progression : +50 par mission validée, +100 par niveau terminé, +10 par bonne réponse au quiz du mois, +30 par webinaire suivi. Ils comptent aussi pour ton site.' },
   { cible: '#progression-ligne', titre: 'Ton niveau', texte: 'Où tu en es dans le niveau en cours, et le badge que tu obtiendras en le terminant.' },
   { cible: '#prochaine-debut, #prochaine-bloc, #prochaine', titre: 'Ta prochaine mission', texte: 'Son objectif et sa durée. Les missions se font dans l’ordre : chacune s’ouvre quand la précédente est validée.' },
-  { cible: '.quiz-bandeau', titre: 'Le quiz du mois', texte: 'Quelques questions sur nos compétences, renouvelées chaque mois : 10 XP par bonne réponse, à ta première tentative.' },
+  { cible: '.quiz-bandeau', titre: 'Le quiz du mois', texte: () => sansPoints() ? 'Quelques questions sur nos compétences, renouvelées chaque mois.' : 'Quelques questions sur nos compétences, renouvelées chaque mois : 10 XP par bonne réponse, à ta première tentative.' },
   { cible: '#badges', titre: 'Tes badges', texte: () => 'Un badge par niveau terminé. Le premier, ' + nomBadge(1) + ', s’obtient avec les 4 missions du niveau 1 et la charte signée.' },
-  { cible: '#classement-mini', titre: 'Le classement des sites', texte: 'Tes XP de la semaine font avancer ton site. Le classement repart à zéro chaque lundi.' },
-  { cible: '#bouton-menu', titre: 'Le menu', texte: 'Ma progression pour tout ton parcours, le classement des sites, le lexique des mots de l’IA et la charte.' },
-  { cible: '#avatar', titre: 'Ton profil', texte: 'Tes XP, tes badges, tes missions validées et ton attestation de formation.' },
+  { cible: '#classement-mini', points: true, titre: 'Le classement des sites', texte: 'Tes XP de la semaine font avancer ton site. Le classement repart à zéro chaque lundi.' },
+  { cible: '#bouton-menu', titre: 'Le menu', texte: () => sansPoints() ? 'Ma progression pour tout ton parcours, le lexique des mots de l’IA et la charte.' : 'Ma progression pour tout ton parcours, le classement des sites, le lexique des mots de l’IA et la charte.' },
+  { cible: '#avatar', titre: 'Ton profil', texte: () => sansPoints() ? 'Tes badges, tes missions validées, ton attestation de formation et le mode sans points.' : 'Tes XP, tes badges, tes missions validées et ton attestation de formation.' },
   { cible: '#bouton-aide', titre: 'Besoin d’aide ?', texte: 'Ce bouton rouvre la page « Comment ça marche » et cette visite quand tu veux.' }
 ];
 const CLE_VISITE = 'kta-visite-v1', CLE_GUIDE = 'kta-guide-v1';
@@ -8950,7 +9090,7 @@ let VISITE = null;
 function lancerVisite() {
   SESSION = null;
   if (!document.querySelector('#prochaine, #prochaine-debut')) { rendreAccueil(); window.scrollTo(0, 0); }
-  const etapes = ETAPES_VISITE.filter((e) => { const el = document.querySelector(e.cible); return el && el.offsetParent !== null; });
+  const etapes = ETAPES_VISITE.filter((e) => { if (e.points && sansPoints()) return false; const el = document.querySelector(e.cible); return el && el.offsetParent !== null; });   /* 30/12 · 1 (J1) : en mode sans points, ni XP ni classement */
   if (!etapes.length) return;
   VISITE = { etapes: etapes, i: 0 };
   document.body.classList.add('en-visite');   /* place en bas de page : le dernier bloc peut remonter au-dessus de la bulle */
@@ -9012,13 +9152,14 @@ window.addEventListener('scroll', () => { if (VISITE && VISITE.placer) VISITE.pl
 function rendreGuide() {
   arreterMinuteur();
   navActive('', 'guide');
+  const SP = sansPoints();   /* 30/12 · 1 (J1, point 47) : en mode sans points, ni XP, ni classement, ni Kerogoat */
   const points = [['Mission réussie', '+50 XP', 'la première fois que tu la réussis'], ['Badge de niveau', '+100 XP', 'quand toutes les missions du niveau sont faites'],
     ['Quiz du mois', '+10 XP', 'par bonne réponse, à ta première partie du mois'], ['Webinaire Kerogo Tools', '+30 XP', 'ta présence est comptée automatiquement']];
   const faq = [
     ['Combien de temps ça prend ?', 'Environ 5 minutes par mission. Tu avances à ton rythme : ta progression est enregistrée automatiquement.'],
-    ['Je peux refaire une mission ?', 'Oui, autant que tu veux, pour t’entraîner. Les XP ne comptent qu’une fois.'],
+    ['Je peux refaire une mission ?', SP ? 'Oui, autant que tu veux, pour t’entraîner.' : 'Oui, autant que tu veux, pour t’entraîner. Les XP ne comptent qu’une fois.'],
     ['Et si je dois partir en pleine mission ?', 'Clique sur « Quitter » : ta progression est gardée, et tu reprendras là où tu t’étais arrêté.'],
-    ['Qui voit mes résultats ?', 'L’équipe Dev Ops et ton manager voient ta progression : missions validées, XP et validation de la charte. Ton profil te permet aussi de télécharger tes documents : l’attestation d’acceptation de la charte et la certification du niveau 1.'],
+    ['Qui voit mes résultats ?', 'L’équipe Dev Ops et ton manager voient ta progression : ' + (SP ? 'missions validées et ' : 'missions validées, XP et ') + 'validation de la charte. Ton profil te permet aussi de télécharger tes documents : l’attestation d’acceptation de la charte et la certification du niveau 1.'],
     ...(fonction('resultatsPersonne') ? [['Que fait l’équipe Dev Ops de ma progression ?', 'L’équipe Dev Ops peut voir ta progression pour t’aider si tu bloques ; jamais le détail de tes réponses.']] : []),
     ['Pourquoi je reçois des messages Slack ?', 'Le bot de l’AcademIA te rappelle la charte si elle n’est pas validée, et ta prochaine mission si tu n’es pas venu depuis une semaine. Les nouveautés du mois arrivent dans #kerogo-tools.'],
     ['Un mot que je ne comprends pas ?', 'Le lexique explique les mots de l’IA en une phrase. Une question ? Pose-la dans #kerogo-tools ou à un référent IA.'],
@@ -9029,7 +9170,7 @@ function rendreGuide() {
     <section class="carte entre ch-entete">
       <p class="surtitre">Bienvenue dans la ${esc(ETAT.nom || 'Kerogo Tools AcademIA')}</p>
       <h1 class="grand" style="font-size:64px">Comment ça marche</h1>
-      <p class="chapo" style="max-width:680px">L’AcademIA t’aide à prendre les bons réflexes avec l’IA au travail, 5 minutes à la fois : des missions courtes, des exercices concrets et un classement entre sites. Rien à installer : ton compte Google suffit.</p>
+      <p class="chapo" style="max-width:680px">L’AcademIA t’aide à prendre les bons réflexes avec l’IA au travail, 5 minutes à la fois : des missions courtes${SP ? ' et des exercices concrets' : ', des exercices concrets et un classement entre sites'}. Rien à installer : ton compte Google suffit.</p>
       <div class="boutons">${ETAT.prochaine ? `<button type="button" class="btn btn-citron" data-mission="${ETAT.prochaine.id}">Commencer ma prochaine mission</button>` : ''}<button type="button" class="btn btn-contour" id="lancer-visite">Faire la visite guidée</button>${fonction('menuHaut') ? '<button type="button" class="btn btn-contour" data-aller="charte">Lire la charte</button>' : ''}<button type="button" class="btn btn-contour" data-aller="accueil">Aller à l’accueil</button></div>
     </section>
     <section class="carte ch-corps">
@@ -9041,11 +9182,14 @@ function rendreGuide() {
           <div class="ch-carte"><span class="ch-marque" style="background:var(--ciel)">3</span><p class="titre" style="font-size:20px">Tout s’enregistre seul</p><p class="doux" style="line-height:1.55">Pas d’inscription : l’AcademIA te reconnaît avec ton compte Google et garde ta progression.</p></div>
         </div>
       </div>
-      <div class="ch-section">
+      ${SP ? `<div class="ch-section" id="guide-sans-points">
+        <p class="surtitre">Ta progression</p><h2 class="titre ch-h2">Le mode sans points</h2>
+        <p class="ch-texte">Tu as choisi le mode sans points : pas d’XP, pas de classement. Ta progression se voit dans tes missions validées et tes badges. Tu peux revenir aux points à tout moment, dans Mon profil.</p>
+      </div>` : `<div class="ch-section">
         <p class="surtitre">Les points</p><h2 class="titre ch-h2">Comment gagner des XP</h2>
         <p class="ch-texte">Les XP (points d’expérience) mesurent ta progression dans l’AcademIA. Ils s’additionnent sur ton profil et comptent aussi pour ton site dans le classement de la semaine.</p>
         <div class="ch-points">${points.map((p) => `<div class="ch-point" style="align-items:center"><span class="niv" style="flex:0 0 auto">${p[1]}</span><p style="line-height:1.5"><strong>${p[0]}</strong> · ${p[2]}</p></div>`).join('')}</div>
-      </div>
+      </div>`}
       ${fonction('assistant') ? `<div class="ch-section" id="guide-robot">
         <p class="surtitre">Le robot</p><h2 class="titre ch-h2">Trouver la bonne compétence</h2>
         <p class="ch-texte">Tu cherches un outil pour une tâche ? Le robot, en bas à droite de chaque page, cherche pour toi dans le Catalogue Kerogo Tools.</p>
@@ -9056,10 +9200,10 @@ function rendreGuide() {
         </div>
       </div>` : ''}
       <div class="ch-section">
-        <p class="surtitre">Ensemble</p><h2 class="titre ch-h2">Ensemble, pour ton site</h2>
+        <p class="surtitre">${SP ? 'Chaque mois' : 'Ensemble'}</p><h2 class="titre ch-h2">${SP ? 'Pour garder les bons réflexes' : 'Ensemble, pour ton site'}</h2>
         <div class="ch-trio">
-          <div class="ch-carte"><p class="titre" style="font-size:20px">Le classement des sites</p><p class="doux" style="line-height:1.55">Tes XP de la semaine comptent pour ton site. Le classement repart à zéro chaque lundi.</p></div>
-          <div class="ch-carte"><p class="titre" style="font-size:20px">Le Kerogoat du mois</p><p class="doux" style="line-height:1.55">La personne qui gagne le plus d’XP dans le mois, annoncée dans #kerogo-tools le premier jour ouvré du mois suivant.</p></div>
+          ${SP ? '' : `<div class="ch-carte"><p class="titre" style="font-size:20px">Le classement des sites</p><p class="doux" style="line-height:1.55">Tes XP de la semaine comptent pour ton site. Le classement repart à zéro chaque lundi.</p></div>
+          <div class="ch-carte"><p class="titre" style="font-size:20px">Le Kerogoat du mois</p><p class="doux" style="line-height:1.55">La personne qui gagne le plus d’XP dans le mois, annoncée dans #kerogo-tools le premier jour ouvré du mois suivant.</p></div>`}
           <div class="ch-carte"><p class="titre" style="font-size:20px">Le quiz du mois</p><p class="doux" style="line-height:1.55">Quelques questions sur nos compétences, renouvelées chaque mois, pour garder les bons réflexes.</p></div>
         </div>
       </div>
@@ -9868,7 +10012,11 @@ function adminCatalogueV2(A) {
     </section>`;
 }
 /* Contrôle « flux Slack / formulaire » (28 novembre 2026, 4e message) : relu à chaque lecture du Catalogue */
+/* 30/12 · 1 (J1, Katia) : contrôle éteint depuis l'app « Formulaire Kerogo Tools » (le serveur ne compare plus, getAdmin renvoie
+   controleFlux: null) ; seul le décompte des Sections reste affiché. Code du contrôle gardé, retiré après le lancement. */
+const CONTROLE_FLUX_ETEINT = true;
 function blocControleFlux(A) {
+  if (CONTROLE_FLUX_ETEINT) { const ss = blocSansSection(); return ss ? `<section class="carte" style="display:flex;flex-direction:column;gap:10px" id="sections-catalogue"><h2 class="sous-titre-admin">Sections du Catalogue</h2>${ss}</section>` : ''; }
   const C = A.controleFlux;
   return `<section class="carte" style="display:flex;flex-direction:column;gap:10px" id="controle-flux">
       <h2 class="sous-titre-admin">Formulaire et flux Slack</h2>
@@ -10097,7 +10245,7 @@ function aFaireAdmin(A) {
   ajouter(echecs, nbr(echecs) + ' chargement(s) sans réponse du serveur', 'Statistiques · temps réels chez les collaborateurs', 'vue', 'Voir', '🐢');
   const T = ticketsAdmin(), tk = T ? T.filter((t) => t.statut !== 'Terminé').length : 0;
   ajouter(tk, nbr(tk) + ' ticket(s) support en cours', 'Catalogue · ' + (T || []).filter((t) => t.statut !== 'Terminé').slice(0, 3).map((t) => t.outil || t.titre).join(', '), 'catalogueAdmin', 'Voir', '🆘');
-  const fx = ((A.controleFlux || {}).ecarts || []).length;
+  const fx = CONTROLE_FLUX_ETEINT ? 0 : ((A.controleFlux || {}).ecarts || []).length;
   ajouter(fx, nbr(fx) + ' écart(s) entre le formulaire et le flux Slack', 'Catalogue · contrôle flux et formulaire', 'catalogueAdmin', 'Voir', '🧾');
   const r = (A.retoursBeta || {}).retours || 0, vus = Number(relire('kta-retours-beta-vus') || 0);
   ajouter(Math.max(0, r - vus), nbr(Math.max(0, r - vus)) + ' nouveau(x) retour(s) de bêta', 'Réglages · Bêta', 'reglages', 'Lire', '💬');
@@ -10197,11 +10345,29 @@ function adminPersonnesV3() {
     <div class="pv3-grille${fiche ? ' avec-fiche' : ''}">
       <div class="tableau-defile"><table class="pv3-table"><thead><tr><th>Nom</th><th>Structure · Site</th><th>Pôle</th><th>Niveau</th><th>XP total</th><th>Charte</th><th>Dernière visite</th></tr></thead>
         <tbody>${liste.slice(0, 300).map((x) => `<tr data-pv3-fiche="${esc(x.email)}" tabindex="0" class="${PV3.fiche === x.email ? 'choisie' : ''}"><td><span class="pv3-nom">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 26) : ''}<strong>${esc(nomComplet(x) || x.email)}</strong></span></td>
-          <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}</td><td>${esc(x.poleT || '—')}</td><td>${x.niveauN === 'fini' ? 'Terminé' : 'Niveau ' + x.niveauN}</td><td>${nbr(Number(x.xp) || 0)}</td>
+          <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}</td><td>${esc(x.poleT || '—')}</td><td>${x.niveauN === 'fini' ? 'Terminé' : 'Niveau ' + x.niveauN}</td><td>${nbr(Number(x.xp) || 0)}${x.sansPoints ? ' <span class="doux">(sans points)</span>' : ''}</td>
           <td>${x.charte ? esc(dateCourte(x.charte)) : '<span class="doux">non</span>'}</td><td>${x.visite ? esc(dateCourte(x.visite)) : '—'}</td></tr>`).join('') || '<tr><td colspan="7">Personne ne correspond à ces filtres.</td></tr>'}</tbody></table>
         ${liste.length > 300 ? `<p class="doux" style="font-size:13px">Les 300 premières sur ${nbr(liste.length)} : affine les filtres, ou exporte la sélection.</p>` : ''}</div>
       ${fiche ? fichePersonneV3(fiche) : ''}
-    </div></section>`;
+    </div></section>${blocNomsAffiches()}${blocPlacesMois()}`;
+}
+/* 28/12 · 1 (J1, décision n° 220, A) : « Nom affiché » posé à la main, qui passe avant Slack et l'organigramme, partout (Kerogoat,
+   classement, Mon équipe, Admin, messages). Pour une personne inscrite (fiche) ou non (managers : bloc « Noms affichés »).
+   Les attestations PDF déjà émises ne changent pas. */
+function nomAfficheDe(email) { const l = (ADMIN && ADMIN.nomsAffiches) || []; const x = l.find((n) => n.email === String(email || '').toLowerCase()); return x ? x.nom : ''; }
+function champNomAffiche(email) {
+  return `<span class="nom-affiche-ligne"><input type="text" maxlength="80" data-nom-affiche-champ="${esc(email)}" value="${esc(nomAfficheDe(email))}" placeholder="Règle automatique" aria-label="Nom affiché de ${esc(email)}">
+    <button type="button" class="btn btn-contour" data-nom-affiche="${esc(email)}" style="min-height:40px">Enregistrer</button></span>`;
+}
+function blocNomsAffiches() {
+  const l = (ADMIN && ADMIN.nomsAffiches) || [];
+  return `<section class="carte" id="noms-affiches" style="display:flex;flex-direction:column;gap:12px">
+    <h2 class="sous-titre-admin">Noms affichés posés à la main : ${nbr(l.length)}</h2>
+    <p class="doux" style="font-size:14px;line-height:1.55">Le nom posé ici passe avant le nom Slack et celui de l’organigramme, partout : Kerogoat, classement, Mon équipe, Admin et messages. Pour une personne non inscrite (un manager), saisis son adresse. Un nom vide revient à la règle automatique. Les attestations déjà émises ne changent pas.</p>
+    ${l.length ? `<ul class="liste-simple">${l.map((n) => `<li><span>${esc(n.email)}</span>${champNomAffiche(n.email)}</li>`).join('')}</ul>` : ''}
+    <div class="nom-affiche-ligne"><input type="email" id="nom-affiche-adresse" placeholder="adresse@exemple.fr" aria-label="Adresse de la personne"><input type="text" id="nom-affiche-nouveau" maxlength="80" placeholder="Prénom Nom" aria-label="Nom affiché">
+      <button type="button" class="btn btn-citron" id="nom-affiche-ajouter" style="min-height:40px">Ajouter</button></div>
+  </section>`;
 }
 /* 21/12 · 1 (Katia) : le pôle se complète ou se corrige dans la fiche (même enregistrement que la liste « Personnes » : corrigerPoste) */
 function selectPoleV3(x) {
@@ -10215,7 +10381,8 @@ function fichePersonneV3(x) {
     <div class="pv3-fiche-tete">${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 56) : ''}<div><p class="titre" style="font-size:22px;margin:0">${esc(nomComplet(x) || x.email)}</p><p class="doux" style="margin:0;font-size:13px">${esc(x.email)}</p></div>
       <button type="button" class="assistant-fermer" id="pv3-fermer" aria-label="Fermer la fiche">✕</button></div>
     <dl class="pv3-dl"><dt>Structure · site</dt><dd>${lieuHtml(siteCab(x.site, x.cabinet)) || '—'}</dd><dt>Pôle</dt><dd>${selectPoleV3(x)}</dd><dt>Manager</dt><dd>${esc(x.manager || '—')}</dd>
-      <dt>XP total · niveau</dt><dd>${nbr(Number(x.xp) || 0)} XP · ${x.niveauN === 'fini' ? 'parcours terminé' : 'niveau ' + x.niveauN + ' en cours'}</dd>
+      <dt>XP total · niveau</dt><dd>${nbr(Number(x.xp) || 0)} XP${x.sansPoints ? ' (mode sans points : hors classement)' : ''} · ${x.niveauN === 'fini' ? 'parcours terminé' : 'niveau ' + x.niveauN + ' en cours'}</dd>
+      <dt>Nom affiché</dt><dd>${champNomAffiche(x.email)}</dd>
       <dt>Charte</dt><dd>${x.charte ? 'signée le ' + esc(dateCourte(x.charte)) + (x.charteVersion ? ' (v' + esc(x.charteVersion) + ')' : '') : 'non signée'}</dd>
       <dt>Dernière visite</dt><dd>${x.visite ? esc(dateCourte(x.visite)) : 'jamais'}</dd>
       <dt>Missions validées</dt><dd>${(x.missions || []).length ? `${nbr(x.missions.length)} : ${x.missions.map((id) => `<span class="pv3-mission" title="${esc(titres[id] || '')}">${esc(numeroAdmin(id))}</span>`).join(' ')}` : 'aucune'}</dd></dl>
@@ -11290,7 +11457,7 @@ function blocCorrections() {
   const ligne = (x) => `<tr class="ligne-personne"><td>${fonction('photosSlack') ? avatarPhoto(clePhoto(x.email), x.prenom, 28) + ' ' : ''}<strong>${esc(nomComplet(x) || x.email)}</strong><br><span class="doux" style="font-size:12px">${esc(x.email)}</span></td>
       <td>${lieuHtml(siteCab(x.site, x.cabinet)) || '<span class="doux">À choisir</span>'}<br><button type="button" class="btn-mini" data-corriger="${esc(x.email)}" aria-label="Changer la structure et le site de ${esc(nomComplet(x) || x.email)}">Changer</button></td>
       <td><select data-pole="${esc(x.email)}" aria-label="Pôle de ${esc(nomComplet(x) || x.email)}" class="choix-pole"><option value=""${x.pole ? '' : ' selected'} disabled>${x.pole ? '' : 'Pas choisi'}</option>${postes.map((p) => `<option value="${esc(p.id)}"${p.id === x.pole ? ' selected' : ''}>${esc(p.titre)}</option>`).join('')}</select></td>
-      <td>${esc(PAYS[paysDe(x)] || '—')}</td><td>${nbr(Number(x.xp) || 0)}</td>
+      <td>${esc(PAYS[paysDe(x)] || '—')}</td><td>${nbr(Number(x.xp) || 0)}${x.sansPoints ? ' <span class="doux">(sans points)</span>' : ''}</td>
       <td>${x.charte ? dateCourte(x.charte) + (x.charteVersion ? ' <span class="doux">(v' + esc(x.charteVersion) + ')</span>' : '') : '<span class="doux">Non signée</span>'}</td></tr>`;
   const vues = liste.slice(0, PERS.vues);
   return `<section class="carte" id="chercher-personne" style="display:flex;flex-direction:column;gap:14px">
@@ -11369,6 +11536,7 @@ function adminAcces(A) {
       <p class="doux" style="flex:1 1 100%;font-size:13px;line-height:1.5">À suivre pendant la mise à jour d’Eurécia par les RH. Quand le manager est inconnu, les administrateurs reçoivent un seul récapitulatif par jour.</p></section>` : ''}
     ${blocVoirComme(A)}
     ${blocCorrections()}
+    ${fonction('adminV3') ? '' : blocNomsAffiches() + blocPlacesMois()}
     ${blocJouerARattraper(A)}
     ${sp.length ? `<section class="carte" id="sans-prenom" style="display:flex;flex-direction:column;gap:10px">
       <h2 class="sous-titre-admin">Fiches sans prénom : ${nbr(sp.length)}</h2>
@@ -12356,7 +12524,7 @@ function ouvrirAdresse(h) {
     profil: () => rendreProfil(), quiz: () => ETAT.quiz ? rendreQuizMois() : false, defi: () => rendreDefi(),
     'guide-slack-maquette': () => maquetteGuideSlack() ? rendreGuideSlackMaquette() : false,
     catalogue: () => { if (a) CAT.onglet = a; CAT.choisi = ''; return rendreCatalogue(); },
-    demande: () => fonction('formulaire') ? rendreDemande() : false,
+    demande: () => formulaireAcademie() ? rendreDemande() : false,
     atelier: () => { ATELIER_VUE = a === 'temoignages' && fonction('temoignages') ? 'temoignages' : 'pratique'; return fonction('atelier') || ATELIER_VUE === 'temoignages' ? rendreAtelier() : false; },
     pratique: () => fonction('pratique') ? rendrePratique() : false,
     equipe: () => ETAT.manager ? rendreEquipe() : false,
@@ -12587,6 +12755,34 @@ document.addEventListener('click', (ev) => {
   }
   const corriger = ev.target.closest('[data-corriger]');
   if (corriger && ETAT) { ouvrirCorrection(corriger.dataset.corriger); return; }
+  /* 28/12 · 1 (J1, décision n° 220, A) : nom affiché posé à la main (Admin) */
+  const nomA = ev.target.closest('[data-nom-affiche], #nom-affiche-ajouter');
+  if (nomA && ETAT && ETAT.admin) {
+    const email = nomA.id === 'nom-affiche-ajouter' ? (document.getElementById('nom-affiche-adresse') || {}).value : nomA.dataset.nomAffiche;
+    const champ = nomA.id === 'nom-affiche-ajouter' ? document.getElementById('nom-affiche-nouveau') : [...document.querySelectorAll('[data-nom-affiche-champ]')].find((c) => c.dataset.nomAfficheChamp === nomA.dataset.nomAffiche);
+    const nom = champ ? champ.value.trim() : '', e = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)) { toast('Adresse à vérifier', 'Saisis l’adresse e-mail de la personne.'); return; }
+    agirAdmin(nomA, 'definirNomAffiche', [e, nom], [nom ? 'Nom affiché enregistré' : 'Nom affiché retiré', 'Il s’affiche partout dans quelques minutes.'],
+      (A) => { const l = (A.nomsAffiches || []).filter((n) => n.email !== e); if (nom) l.push({ email: e, nom: nom }); A.nomsAffiches = l.sort((a, b) => a.email.localeCompare(b.email)); });
+  }
+  /* 28/12 · 1 (J1, point 47) : mode sans points, à tout moment et dans les deux sens */
+  const mode = ev.target.closest('[data-mode-points]');
+  if (mode && ETAT) {
+    const sans = mode.dataset.modePoints === 'sans', avant = sansPoints();
+    if (sans !== avant) {
+      ETAT.joueur.sansPoints = sans; majEntete(); if (vue && vue.dataset.rubrique === 'profil') rendreProfil();
+      toast(sans ? 'Mode sans points' : 'Retour aux points', sans ? 'Tes XP ne s’affichent plus. Tu peux revenir aux points dans Mon profil.' : 'Tes XP et le classement sont de retour.');
+      ecrireServeur('choisirModePoints', [sans], nouvelleCle('points'), null, (e) => { ETAT.joueur.sansPoints = avant; majEntete(); if (vue && vue.dataset.rubrique === 'profil') rendreProfil(); toast('Choix non enregistré', messageErreur(e)); });
+    }
+  }
+  const envoiTheme = ev.target.closest('#proposer-theme');
+  if (envoiTheme && ETAT) {
+    const z = document.getElementById('theme-idee'), t = z ? z.value.trim() : '';
+    if (t.length < 3) { toast('Ton idée de thème', 'Écris-la en quelques mots.'); return; }
+    ecrireServeur('proposerTheme', [t], nouvelleCle('theme-idee'), null, (e) => toast('Idée non envoyée', messageErreur(e)));
+    if (z) z.value = '';
+    const ok = document.getElementById('theme-merci'); if (ok) ok.hidden = false;
+  }
   const theme = ev.target.closest('[data-theme-choix]');
   if (theme) {
     const choix = theme.dataset.themeChoix, avant = ETAT ? ETAT.joueur.theme : null;
@@ -12637,9 +12833,10 @@ function rubriquesMh() {
     { id: 'atelier', t: 'Atelier', a: fonction('atelier') ? 'atelier' : 'atelier/temoignages', si: fonction('atelier') || fonction('temoignages'), s: [e('atelier', 'Atelier de pratique', 'S’entraîner', fonction('atelier')), e('atelier/temoignages', 'Ils l’utilisent', 'Partager', fonction('temoignages'))] },
     { id: 'catalogue', t: 'Catalogue', a: 'catalogue', s: [...entreesSectionsMh(e),
       e('catalogue/demandes', 'Demandes', 'Suivre'), e('catalogue/tickets', 'Tickets support', 'Suivre'),
-      e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', murAstucesActif()), e('demande', 'Proposer une idée', 'Partager', fonction('formulaire'))] },
+      e('catalogue/cas', 'Cas d’usage', 'Partager', fonction('casUsage')), e('catalogue/astuces', 'Mur des astuces', 'Partager', murAstucesActif()), e('demande', 'Proposer une idée', 'Partager', formulaireAcademie())] },
     { id: 'webinaires', t: 'Webinaires', a: 'webinaires', s: [e('webinaires', 'Prochains webinaires', 'En direct'), e('webinaires', 'Replays', 'Revoir', true, 'replays')] },
-    { id: 'classement', t: 'Classement', a: 'classement', s: [e('classement', 'Classement des sites', 'Cette semaine'), e('equipe', 'Mon équipe', 'Mon équipe', !!ETAT.manager)] },
+    sansPoints() ? { id: 'classement', t: 'Mon équipe', a: 'equipe', si: !!ETAT.manager, s: [e('equipe', 'Mon équipe', 'Mon équipe', !!ETAT.manager)] }   /* 28/12 · 1 : sans points, pas de classement */
+      : { id: 'classement', t: 'Classement', a: 'classement', s: [e('classement', 'Classement des sites', 'Cette semaine'), e('equipe', 'Mon équipe', 'Mon équipe', !!ETAT.manager)] },
     { id: 'admin', t: 'Admin', a: 'admin', si: !!ETAT.admin, s: (ETAT.admin ? sectionsAdmin() : []).map(([id, titre, ong]) => e('admin/' + ong[0][0], titre, GROUPES_ADMIN_MH[id] || 'Pilotage')) }
   ];
   return R.filter((r) => r.si !== false).map((r) => Object.assign(r, { s: r.s.filter(Boolean) }));
